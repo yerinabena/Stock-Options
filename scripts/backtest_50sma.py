@@ -383,7 +383,7 @@ def main() -> int:
             return body, cross_actual, exit_actual
 
         def render_monthly_rows(target: list, out: list[str]) -> None:
-            out.append("# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
+            out.append("# | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
             out.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
             for n, e in enumerate(target, 1):
                 out.append(f"{n} | {monthly_row_parts(e)[0]}")
@@ -554,7 +554,7 @@ def main() -> int:
     consolidated_lines: list[str] = []
     consolidated_lines.append("## All 9 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)")
     consolidated_lines.append("")
-    consolidated_lines.append("Ticker | # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
+    consolidated_lines.append("Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
     consolidated_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
     for n, (_, _, row_ticker, body) in enumerate(sorted(consolidated_alerts, key=lambda t: (t[0], t[2])), 1):
         consolidated_lines.append(f"{row_ticker} | {n} | {body}")
@@ -568,7 +568,7 @@ def main() -> int:
         consolidated_lines.append("")
         consolidated_lines.append("Noise episodes excluded (no alert fired):")
         consolidated_lines.append("")
-        consolidated_lines.append("Ticker | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
+        consolidated_lines.append("Ticker | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
         consolidated_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
         for _, _, row_ticker, body in sorted(consolidated_noise, key=lambda t: (t[0], t[2])):
             consolidated_lines.append(f"{row_ticker} | — | {body}")
@@ -590,7 +590,7 @@ def main() -> int:
         if t[0] < FORWARD_LEDGER_START and (t[1] is None or t[1] >= FORWARD_LEDGER_START)
     ]
     fwd_noise = [t for t in consolidated_noise if t[0] >= FORWARD_LEDGER_START]
-    forward_lines.append("Ticker | # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
+    forward_lines.append("Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
     forward_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
     if fwd_alerts or fwd_boundary:
         for n, (_, _, row_ticker, body) in enumerate(
@@ -620,7 +620,7 @@ def main() -> int:
         forward_lines.append("")
         forward_lines.append("Noise episodes excluded in this window (no alert fired):")
         forward_lines.append("")
-        forward_lines.append("Ticker | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
+        forward_lines.append("Ticker | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
         forward_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
         for _, _, row_ticker, body in sorted(fwd_noise, key=lambda t: (t[0], t[2])):
             forward_lines.append(f"{row_ticker} | — | {body}")
