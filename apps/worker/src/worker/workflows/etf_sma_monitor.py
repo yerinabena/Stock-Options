@@ -39,6 +39,10 @@ MIN_HISTORY = SMA_WINDOW + 1
 MAX_DAILY_AGE_DAYS = 5
 MAX_MONTHLY_AGE_DAYS = 45
 MAX_CROSS_SOURCE_DEVIATION = 0.005
+FRESH_WINDOW_DAILY = 8
+FRESH_WINDOW_MONTHLY = 2
+DENOISE_MIN_GAP = 0.01
+DENOISE_MIN_BARS_BELOW = 2
 MARKET_TIMEZONE = ZoneInfo("America/New_York")
 
 YAHOO_HOSTS = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
@@ -204,6 +208,44 @@ def _sma(closes: list[float]) -> float:
     return sum(closes) / len(closes)
 
 
+def _sma_series(closes: list[float]) -> list[float | None]:
+    out: list[float | None] = [None] * len(closes)
+    running = 0.0
+    for i, close in enumerate(closes):
+        running += close
+        if i >= SMA_WINDOW:
+            running -= closes[i - SMA_WINDOW]
+        if i >= SMA_WINDOW - 1:
+            out[i] = running / SMA_WINDOW
+    return out
+
+
+def _fresh_cross(closes: list[float], max_age: int) -> bool:
+    """De-noised fresh downside crossing that still holds.
+
+    The below-SMA streak must have started within `max_age` bars with the prior
+    bar at or above its SMA, and the event must be either deep (latest close at
+    least DENOISE_MIN_GAP below the SMA) or persistent (below for at least
+    DENOISE_MIN_BARS_BELOW consecutive bars). Shallow one-bar wiggles are noise.
+    """
+    smas = _sma_series(closes)
+    n = len(closes)
+    streak = 0
+    i = n - 1
+    while i >= 0 and smas[i] is not None and closes[i] < smas[i]:
+        streak += 1
+        i -= 1
+    if streak == 0 or streak > max_age:
+        return False
+    prev = n - streak - 1
+    if prev < SMA_WINDOW - 1 or smas[prev] is None or smas[-1] is None:
+        return False
+    if closes[prev] < smas[prev]:
+        return False
+    gap = (closes[-1] - smas[-1]) / smas[-1]
+    return gap <= -DENOISE_MIN_GAP or streak >= DENOISE_MIN_BARS_BELOW
+
+
 def _strictly_increasing(dates: list[date]) -> bool:
     return all(later > earlier for earlier, later in zip(dates, dates[1:]))
 
@@ -243,16 +285,14 @@ def evaluate_ticker(data: TickerMarketData, now: datetime) -> TickerEvaluation:
     if len(data.daily.closes) >= MIN_HISTORY and _strictly_increasing(daily_dates):
         closes = data.daily.closes
         evaluation.sma50_day = _sma(closes[-SMA_WINDOW:])
-        sma_prev = _sma(closes[-SMA_WINDOW - 1 : -1])
         evaluation.daily_below = closes[-1] < evaluation.sma50_day
-        evaluation.daily_fresh_cross = evaluation.daily_below and closes[-2] >= sma_prev
+        evaluation.daily_fresh_cross = _fresh_cross(closes, FRESH_WINDOW_DAILY)
 
     if len(data.monthly.closes) >= MIN_HISTORY and _strictly_increasing(monthly_dates):
         closes = data.monthly.closes
         evaluation.sma50_month = _sma(closes[-SMA_WINDOW:])
-        sma_prev = _sma(closes[-SMA_WINDOW - 1 : -1])
         evaluation.monthly_below = closes[-1] < evaluation.sma50_month
-        evaluation.monthly_fresh_cross = evaluation.monthly_below and closes[-2] >= sma_prev
+        evaluation.monthly_fresh_cross = _fresh_cross(closes, FRESH_WINDOW_MONTHLY)
 
     return evaluation
 

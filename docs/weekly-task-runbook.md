@@ -56,10 +56,11 @@ DATA-QUALITY GUARDS (violations are reported as issues, never converted into sig
 COMPUTATION:
 - sma50d = mean of the last 50 daily closes. below_50d = latest close < sma50d.
 - sma50m = mean of the last 50 month-end closes. below_50m = latest close < sma50m.
-- Fresh crossing (only this triggers an alert line, standing-below is reported as status only):
-  below today AND NOT below on the prior bar:
-  - daily: close[-1] < mean(close[-50:]) AND close[-2] >= mean(close[-51:-1])
-  - monthly: same rule on the month-end close series.
+- De-noised fresh crossing (only this triggers an alert line, standing-below is reported as
+  status only): the below-SMA streak must have started within the last 8 trading days (2
+  month-ends for the monthly series), the bar before the streak must have been at or above
+  its SMA, AND the event must be either deep (latest close at least 1% below the SMA) or
+  persistent (below for 2+ consecutive bars). Shallow one-bar wiggles are noise: no alert.
 - Report SMA values rounded to 2 decimals, the latest close with its date, and the gap in percent.
 
 EMAIL (always send exactly one email per run — dead-man's switch):

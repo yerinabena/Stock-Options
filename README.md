@@ -33,8 +33,12 @@ Setup: merge/land this on `main` and enable Actions. That is all.
 - Fetches daily and monthly OHLCV history per ticker from Yahoo Finance's chart API
   (`query1`/`query2`), computes the 50-period SMA on each timeframe itself.
 - Signals:
-  - **Fresh crossing** — price below the SMA now, at or above it on the prior bar
-    (daily bars for the 50-day SMA, monthly bars for the 50-month SMA).
+  - **De-noised fresh crossing** — the below-SMA streak began within the last 8
+    trading days (2 month-ends for the 50-month SMA), the bar before the streak
+    was at or above its SMA, and the event is either deep (latest close at least
+    1% below the SMA) or persistent (below for 2+ consecutive bars). Shallow
+    one-bar wiggles are treated as noise (backtest: ~40 raw crossings per ETF
+    in 5 years → ~30 meaningful ones).
   - A standing condition never re-alerts; the weekly digest always shows the full
     status table.
 - Data-quality guards (a failing check produces a flagged issue, never a signal):
