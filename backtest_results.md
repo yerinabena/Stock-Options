@@ -3,13 +3,13 @@
 Window: 2021-11-30 to 2026-11-29.
 Crossing = close falls below its 50 SMA after being at or above it the prior bar.
 Alert = de-noised crossing: depth <= -1% OR below for 2+ bars. Data: Yahoo daily (5y)
-and monthly (15y); every event verified against Stooq full daily history.
+and monthly (15y); every event verified against stockanalysis.com full daily history.
 
 ## TradingView anchor verification (user's screenshots)
 
 ## XLP — Consumer Staples Select Sector SPDR Fund
 
-- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)
+- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 - XLP 50m SMA at 2026-11 (incl. live month): computed 79.11 vs TradingView 78.71 (deviation 0.512%)
 - XLP 50m SMA at 2026-11 (completed months only): computed 78.71 vs TradingView 78.71 (deviation 0.005%) MATCH
 
@@ -65,7 +65,7 @@ Sun | 2023-10-01 | 67.86 | 68.91 | -1.52% | 1 | ref 67.86 OK
 
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
-- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)
+- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 28 of 42 raw
 
@@ -110,7 +110,7 @@ None in the window.
 
 ## SOXX — iShares Semiconductor ETF
 
-- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)
+- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 32 of 38 raw
 
@@ -159,7 +159,7 @@ None in the window.
 
 ## QQQ — Invesco QQQ Trust
 
-- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)
+- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 - QQQ 50m SMA at 2025-11 (incl. live month): computed 414.28 vs TradingView 494.54 (deviation 16.229%)
 - QQQ 50m SMA at 2025-11 (completed months only): computed 409.06 vs TradingView 494.54 (deviation 17.285%)
 - QQQ 50m SMA at 2026-11 (incl. live month): computed 502.05 vs TradingView 494.54 (deviation 1.518%)
@@ -209,7 +209,7 @@ Thu | 2022-12-01 | 266.28 | 271.23 | -1.83% | 1 | ref 266.28 OK
 
 ## ACWI — iShares MSCI ACWI ETF
 
-- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)
+- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 29 of 38 raw
 
@@ -257,7 +257,7 @@ Thu | 2022-09-01 | 77.83 | 83.54 | -6.84% | 2 | ref 77.83 OK
 
 ## VTI — Vanguard Total Stock Market ETF
 
-- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)
+- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 31 of 41 raw
 
@@ -305,7 +305,7 @@ None in the window.
 
 ## XLK — Technology Select Sector SPDR Fund
 
-- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)
+- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 26 of 41 raw
 
@@ -348,7 +348,7 @@ None in the window.
 
 ## SPYM — SPDR Portfolio S&P 500 ETF
 
-- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)
+- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 34 of 43 raw
 
