@@ -6,6 +6,13 @@ the prior month-end. Monthly de-noise rule: depth <= -1% OR below for 2+
 month-ends. Current status uses the completed-months convention
 (fmean of the last 20 completed month-end closes, excluding the live month),
 the convention verified against the user's TradingView screenshots.
+
+Forensic data rule: the month-end series is built from the Yahoo DAILY series
+(the same series every date, span and recovered column is derived from), not
+from Yahoo's monthly bars. Yahoo's monthly series for stocks was autopsied and
+found unreliable (duplicate months, closes belonging to other dates), so it is
+used only for months older than daily coverage, and every overlapping bar is
+cross-checked against the daily-derived month-end close.
 """
 
 import sys
@@ -18,13 +25,13 @@ from backtest_50sma import (
     fetch_stockanalysis_closes,
     fetch_yahoo_closes,
     qualifies,
-    verify_event,
 )
 
 WINDOW = 20
 CUTOFF = date(2018, 1, 1)
 LEDGER_2024_START = date(2024, 1, 1)
 FORWARD_START = date(2026, 11, 29)
+OVERLAP_MAX_DEVIATION = 0.005
 
 STOCKS = (
     "AAPL", "AMAT", "AMD", "ANET", "AVGO", "CRWD", "CSCO", "DELL",
@@ -54,9 +61,85 @@ STOCK_NAMES = {
 }
 
 HEADER = "Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
-SEP = "--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
+SEP = "--- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
 NOISE_HEADER = "Ticker | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
-NOISE_SEP = "--- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
+NOISE_SEP = "--- | --- | --- | --- | --- | --- | --- | --- | ---"
+
+
+def month_end_map(daily: list[tuple[date, float]]) -> dict[tuple[int, int], tuple[date, float]]:
+    month_end: dict[tuple[int, int], tuple[date, float]] = {}
+    for d, c in daily:
+        key = (d.year, d.month)
+        if key not in month_end or d > month_end[key][0]:
+            month_end[key] = (d, c)
+    return month_end
+
+
+def build_monthly_series(
+    daily: list[tuple[date, float]],
+    monthly: list[tuple[date, float]],
+) -> tuple[list[tuple[date, float]], list[str]]:
+    """Authoritative month-end close series.
+
+    Daily-derived month-end closes win wherever daily data exists; Yahoo
+    monthly bars fill only the older history. Every Yahoo monthly bar inside
+    daily coverage is cross-checked against the daily-derived month-end close
+    and deviations are reported as an autopsy.
+    """
+    month_end = month_end_map(daily)
+    yahoo_by_key: dict[tuple[int, int], tuple[date, float]] = {}
+    duplicate_months: list[tuple[int, int]] = []
+    for d, c in monthly:
+        key = (d.year, d.month)
+        if key in yahoo_by_key:
+            duplicate_months.append(key)
+        yahoo_by_key[key] = (d, c)
+
+    autopsy: list[str] = []
+    if duplicate_months:
+        uniq = sorted(set(duplicate_months))
+        sample = ", ".join(f"{y}-{m:02d}" for y, m in uniq[:8])
+        autopsy.append(
+            f"yahoo monthly series has {len(duplicate_months)} extra bar(s) in "
+            f"already-seen months (e.g. {sample}) — not one bar per month; "
+            "excluded in favour of daily-derived month-ends"
+        )
+    overlap_total = 0
+    overlap_bad = 0
+    examples: list[str] = []
+    for key in sorted(yahoo_by_key):
+        if key not in month_end:
+            continue
+        md, mc = yahoo_by_key[key]
+        dd, dc = month_end[key]
+        overlap_total += 1
+        deviation = abs(mc - dc) / dc
+        if deviation > OVERLAP_MAX_DEVIATION:
+            overlap_bad += 1
+            if len(examples) < 6:
+                examples.append(
+                    f"{md.isoformat()} yahoo {mc:.2f} vs daily month-end {dc:.2f} ({deviation:.2%})"
+                )
+    if overlap_total:
+        line = (
+            f"yahoo monthly vs daily-derived month-end overlap: "
+            f"{overlap_bad}/{overlap_total} bars deviate > "
+            f"{OVERLAP_MAX_DEVIATION:.1%}"
+        )
+        if examples:
+            line += " (e.g. " + "; ".join(examples) + ")"
+        autopsy.append(line)
+
+    first_daily_key = min(month_end)
+    series: list[tuple[date, float]] = []
+    for key in sorted(yahoo_by_key):
+        if key < first_daily_key:
+            md, mc = yahoo_by_key[key]
+            series.append((md, mc))
+    for key in sorted(month_end):
+        dd, dc = month_end[key]
+        series.append((dd, dc))
+    return series, autopsy
 
 
 def monthly_sma20_completed(closes: list[float]) -> float | None:
@@ -65,53 +148,53 @@ def monthly_sma20_completed(closes: list[float]) -> float | None:
     return fmean(closes[-(WINDOW + 1) : -1])
 
 
-def actual_month_day(month_end: dict, label: date) -> date:
-    return month_end.get((label.year, label.month), label)
+def verify_monthly(event, refs: dict[date, float]) -> str:
+    from etf_sma_monitor import MAX_CROSS_SOURCE_DEVIATION
+
+    ref = refs.get(event["date"])
+    if ref is None:
+        month = event["date"].strftime("%Y-%m")
+        same_month = [d for d in refs if d.strftime("%Y-%m") == month]
+        ref = refs[max(same_month)] if same_month else None
+    if ref is None:
+        return "no cross-source bar"
+    deviation = abs(event["close"] - ref) / ref
+    flag = " OK" if deviation <= MAX_CROSS_SOURCE_DEVIATION else f" MISMATCH {deviation:.2%}"
+    return f"ref {ref:.2f}{flag}"
 
 
-def row_body(e, month_end, last_daily_date, refs) -> tuple:
+def row_body(e, last_daily_date, refs) -> str:
     gap = (e["close"] - e["sma"]) / e["sma"]
-    cross_actual = actual_month_day(month_end, e["date"])
     if e["exit_date"] is not None:
-        exit_actual = actual_month_day(month_end, e["exit_date"])
-        span = f"{(exit_actual - cross_actual).days} days"
-        recovered = exit_actual.strftime("%a %Y-%m-%d")
+        span = f"{(e['exit_date'] - e['date']).days} days"
+        recovered = e["exit_date"].strftime("%a %Y-%m-%d")
         exit_gap = (e["exit_close"] - e["exit_sma"]) / e["exit_sma"]
         exit_note = f" (recovered +{exit_gap:.2%} above SMA)" if exit_gap > 0 else " (recovered at SMA)"
         recovered += exit_note
     else:
-        exit_actual = None
-        span = f"{(last_daily_date - cross_actual).days} days so far"
+        span = f"{(last_daily_date - e['date']).days} days so far"
         recovered = f"ONGOING as of {last_daily_date.strftime('%a %Y-%m-%d')}"
     deepest = (
-        f"{e['max_depth']:+.2%} on {actual_month_day(month_end, e['max_depth_date']).strftime('%a %Y-%m-%d')}"
+        f"{e['max_depth']:+.2%} on {e['max_depth_date'].strftime('%a %Y-%m-%d')}"
         if e.get("max_depth") is not None
         else "n/a"
     )
     below = e["below_days"] if e["below_days"] is not None else "?"
-    body = (
-        f"{cross_actual.strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
+    return (
+        f"{e['date'].strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
         f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
-        f"{deepest} | {verify_event(e, refs, monthly=True)}"
+        f"{deepest} | {verify_monthly(e, refs)}"
     )
-    return body, cross_actual, exit_actual
 
 
-def render_rows(target: list, out: list[str]) -> None:
+def render_rows(target: list, refs, last_daily_date, out: list[str]) -> None:
     out.append("# | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
     out.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
     for n, e in enumerate(target, 1):
-        body, _, _ = row_body(e, MONTH_END, LAST_DAILY_DATE, REFS)
-        out.append(f"{n} | {body}")
-
-
-MONTH_END = {}
-LAST_DAILY_DATE = None
-REFS = {}
+        out.append(f"{n} | {row_body(e, last_daily_date, refs)}")
 
 
 def main() -> int:
-    global MONTH_END, LAST_DAILY_DATE, REFS
     today = date.today()
     lines = [
         "# 20-month SMA episode ledger — attached stocks",
@@ -121,6 +204,9 @@ def main() -> int:
         "after being at or above it the prior month-end. Monthly de-noise rule: "
         "depth <= -1% OR below for 2+ month-ends. Current status uses completed "
         "months only (verified TradingView convention).",
+        "Month-end closes are derived from the Yahoo daily series (validated source); "
+        "Yahoo monthly bars are used only for pre-daily history and are autopsied "
+        "against the daily-derived month-ends in the overlap.",
         "",
     ]
     consolidated: list[tuple] = []
@@ -140,28 +226,25 @@ def main() -> int:
             lines.append("")
             continue
 
-        m_dates = [d for d, _ in monthly]
-        m_closes = [c for _, c in monthly]
         d_dates = [d for d, _ in daily]
         d_closes = [c for _, c in daily]
-        audit = audit_series(m_dates, "monthly", 45) + audit_series(d_dates, "daily", 15)
-        REFS = {}
-        try:
-            REFS, _ = fetch_stockanalysis_closes(ticker, CUTOFF)
-        except Exception:
-            REFS = {}
-        coverage = (
-            f"{min(REFS).isoformat()} to {max(REFS).isoformat()}" if REFS else "none"
+        series, autopsy = build_monthly_series(daily, monthly)
+        s_dates = [d for d, _ in series]
+        s_closes = [c for _, c in series]
+        audit = audit_series([d for d, _ in daily], "daily", 15) + audit_series(
+            s_dates, "month-end series", 45
         )
-        MONTH_END = {}
-        for d in d_dates:
-            key = (d.year, d.month)
-            if key not in MONTH_END or d > MONTH_END[key]:
-                MONTH_END[key] = d
-        LAST_DAILY_DATE = d_dates[-1]
+        try:
+            refs, _ = fetch_stockanalysis_closes(ticker, CUTOFF)
+        except Exception:
+            refs = {}
+        coverage = (
+            f"{min(refs).isoformat()} to {max(refs).isoformat()}" if refs else "none"
+        )
+        last_daily_date = d_dates[-1]
 
         events = crossings(
-            m_dates, m_closes, CUTOFF, last_index=len(m_closes) - 1, window=WINDOW
+            s_dates, s_closes, CUTOFF, last_index=len(s_closes) - 1, window=WINDOW
         )
         m_keep = [
             e for e in events
@@ -174,7 +257,9 @@ def main() -> int:
         if audit:
             lines.append(f"- audit: {'; '.join(audit)}")
         else:
-            lines.append("- audit: monthly and daily series clean")
+            lines.append("- audit: daily and month-end series clean (monotonic, no gaps)")
+        for line in autopsy:
+            lines.append(f"- autopsy: {line}")
         lines.append(f"- cross-source coverage: {coverage}")
         lines.append("")
 
@@ -184,7 +269,7 @@ def main() -> int:
         )
         lines.append("")
         if m_keep:
-            render_rows(m_keep, lines)
+            render_rows(m_keep, refs, last_daily_date, lines)
         else:
             lines.append(
                 f"No month-end close slid below the 20m SMA on or after {CUTOFF.isoformat()}."
@@ -192,21 +277,19 @@ def main() -> int:
         lines.append("")
 
         for e in m_keep:
-            body, cross_actual, exit_actual = row_body(e, MONTH_END, LAST_DAILY_DATE, REFS)
-            consolidated.append((cross_actual, exit_actual, ticker, body))
+            consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
         for e in m_noise:
-            body, cross_actual, exit_actual = row_body(e, MONTH_END, LAST_DAILY_DATE, REFS)
-            consolidated_noise.append((cross_actual, exit_actual, ticker, body))
+            consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
 
-        sma20 = monthly_sma20_completed(m_closes)
+        sma20 = monthly_sma20_completed(s_closes)
         if sma20 is None:
             status_rows.append(
-                f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {d_closes[-1]:.2f} | "
+                f"{ticker} | {last_daily_date.strftime('%a %Y-%m-%d')} | {d_closes[-1]:.2f} | "
                 f"insufficient history (< {WINDOW + 1} monthly bars) | -"
             )
         else:
             status_rows.append(
-                f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {d_closes[-1]:.2f} | "
+                f"{ticker} | {last_daily_date.strftime('%a %Y-%m-%d')} | {d_closes[-1]:.2f} | "
                 f"{sma20:.2f} | {(d_closes[-1] - sma20) / sma20:+.2%}"
             )
 
@@ -295,7 +378,8 @@ def main() -> int:
         "# 20-month SMA episode ledger — attached stocks (saved artifact)",
         "",
         f"Generated {today.isoformat()}; window {CUTOFF.isoformat()} to date. "
-        "Same format and de-noise rules as the 50-month ETF ledger.",
+        "Same format and de-noise rules as the 50-month ETF ledger. Month-end "
+        "closes derived from the validated Yahoo daily series.",
         "",
         "## Current 20-month status",
         "",

@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/sma-backtest.yml"
       - "scripts/backtest_50sma.py"
+      - "scripts/backtest_20sma.py"
 
 permissions:
   contents: write
