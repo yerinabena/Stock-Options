@@ -128,7 +128,7 @@ def crossings(dates, closes, cutoff: date, last_index: int | None = None):
             events[-1]["exit_close"] = closes[i]
             events[-1]["exit_sma"] = smas[i]
     if last_index is not None and below_since is not None and events and events[-1]["below_days"] is None:
-        events[-1]["below_days"] = last_index - below_since
+        events[-1]["below_days"] = last_index - below_since + 1
     for e in events:
         if e["below_days"] is None:
             continue
