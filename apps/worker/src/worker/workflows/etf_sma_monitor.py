@@ -1,11 +1,12 @@
-"""Daily ETF monitor: alert when an ETF's price crosses below its 50-day or 50-month SMA.
+"""Weekly ETF monitor: alert when an ETF's price crosses below its 50-day or 50-month SMA.
 
 Zero-noise discipline:
-- Alerts fire only on a fresh crossing (price was at or above the SMA on the prior bar,
-  and is below it now); a standing condition never re-alerts.
-- A run with no crossings and no data-quality issues sends nothing at all.
-- Stale, short, or cross-source-inconsistent data produces a data-quality email instead
-  of a signal, so bad data can never masquerade as an alert.
+- Crossing alerts fire only on a fresh crossing (price was at or above the SMA on the
+  prior bar, and is below it now); a standing condition never re-alerts.
+- The run is scheduled weekly and always sends one digest email: the weekly proof of
+  life doubles as the dead-man's switch, so silence means the monitor is down.
+- Stale, short, or cross-source-inconsistent data is flagged as a data-quality issue
+  and excluded from trusted signals, so bad data can never masquerade as an alert.
 """
 
 import asyncio
@@ -50,6 +51,7 @@ HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (ETF SMA monitor; contact via Mistral
 
 class EtfMonitorInput(pydantic.BaseModel):
     dry_run: bool = False
+    always_email: bool = True
     recipients: list[str] = pydantic.Field(default_factory=lambda: list(ALERT_RECIPIENTS))
 
 
@@ -302,38 +304,38 @@ def _html_table(rows: list[TickerEvaluation]) -> str:
 
 
 def compose_email(
-    evaluations: list[TickerEvaluation], dry_run: bool
+    evaluations: list[TickerEvaluation], dry_run: bool, always_email: bool = True
 ) -> tuple[str, str, str] | None:
     alerts = [e for e in evaluations if e.fresh_cross]
     issues = [e for e in evaluations if not e.healthy]
 
-    if not alerts and not issues and not dry_run:
+    if not alerts and not issues and not dry_run and not always_email:
         return None
 
     if dry_run:
         subject = f"[ETF monitor verification] {len(alerts)} alert(s), {len(issues)} data issue(s)"
-        shown = evaluations
     elif alerts:
         tickers = ", ".join(e.ticker for e in alerts)
-        subject = f"ETF alert: {tickers} crossed below 50 SMA"
-        shown = alerts + issues
-    else:
+        subject = f"ETF weekly alert: {tickers} below 50 SMA"
+    elif issues:
         tickers = ", ".join(e.ticker for e in issues)
-        subject = f"ETF monitor data-quality check FAILED: {tickers}"
-        shown = issues
+        subject = f"ETF weekly check: data-quality issue on {tickers}"
+    else:
+        subject = "ETF weekly status: all clear, no crossings below 50 SMA"
 
     lines: list[str] = []
     if alerts:
         lines.append("New crossings below the 50 SMA (state change, not a standing condition):")
         for evaluation in alerts:
             lines.extend(_signal_lines(evaluation))
+        lines.append("")
     if issues:
         lines.append("Data-quality issues (these evaluations are NOT trusted as signals):")
         for evaluation in issues:
             lines.append(f"- {evaluation.ticker}: {'; '.join(evaluation.issues)}")
-    lines.append("")
+        lines.append("")
     lines.append("Status of all monitored ETFs (close vs SMA, exchange-time close):")
-    lines.extend(_format_row(e) for e in shown if e not in alerts and e not in issues)
+    lines.extend(_format_row(e) for e in evaluations)
 
     body = "\n".join(lines).strip()
     html = f"<html><body><pre>{body}</pre></body></html>"
@@ -361,7 +363,7 @@ class EtfSmaMonitorWorkflow:
             )
             evaluations.append(evaluation)
 
-        email = compose_email(evaluations, params.dry_run)
+        email = compose_email(evaluations, params.dry_run, params.always_email)
         if email is None:
             logger.info("etf monitor: no alerts, no issues; staying silent")
             return EtfMonitorOutput(

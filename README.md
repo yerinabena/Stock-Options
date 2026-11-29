@@ -1,0 +1,40 @@
+# ETF 50-SMA Monitor
+
+A Mistral Workflow that watches 8 ETFs and emails weekly alerts when an ETF's price
+crosses below its 50-day or 50-month simple moving average (SMA).
+
+**Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM
+**Alert recipient:** yerinabena@gmail.com
+
+## How it works
+
+- Runs weekly (Friday after the US close, America/New_York) as a scheduled execution on
+  a managed Mistral deployment.
+- Fetches daily and monthly OHLCV history per ticker from Yahoo Finance's chart API
+  (`query1`/`query2`), computes the 50-period SMA on each timeframe itself.
+- Signals:
+  - **Fresh crossing** — price below the SMA now, at or above it on the prior bar
+    (daily bars for the 50-day SMA, monthly bars for the 50-month SMA).
+  - A standing condition never re-alerts; the weekly digest always shows the full
+    status table.
+- Data-quality guards (a failing check produces a flagged issue, never a signal):
+  - History depth: at least 51 bars per timeframe.
+  - Freshness: last daily bar within 5 days, last monthly bar within 45 days.
+  - Date monotonicity per series.
+  - Cross-source verification of the latest close against Stooq; deviation > 0.5%
+    disqualifies the evaluation.
+- The weekly digest email doubles as a dead-man's switch: no email means the monitor
+  is not running.
+
+## Layout
+
+- `apps/worker/src/worker/workflows/etf_sma_monitor.py` — the workflow
+- `apps/worker/tests/test_etf_sma_monitor.py` — logic and workflow tests
+- `deploy/docker/Dockerfile.worker` — worker image for the managed deployment
+
+## Operations
+
+- Deployment name: `etf-sma-monitor-worker`
+- Test run: execute the `etf_sma_monitor` workflow with `{"dry_run": true}` to send a
+  verification email.
+- Schedule: weekly calendar, Friday 16:35 America/New_York, input `{}`.

@@ -136,8 +136,15 @@ class TestComposeEmail:
             issues=issues or [],
         )
 
-    def test_silent_when_all_clear_and_not_dry_run(self) -> None:
-        assert compose_email([self._evaluation("QQQ")], dry_run=False) is None
+    def test_silent_when_all_clear_and_email_disabled(self) -> None:
+        assert compose_email([self._evaluation("QQQ")], dry_run=False, always_email=False) is None
+
+    def test_weekly_digest_when_all_clear(self) -> None:
+        email = compose_email([self._evaluation("QQQ")], dry_run=False, always_email=True)
+        assert email is not None
+        subject, body, _ = email
+        assert "all clear" in subject
+        assert "QQQ" in body
 
     def test_alert_email_lists_signal(self) -> None:
         email = compose_email([self._evaluation("QQQ", fresh=True)], dry_run=False)
@@ -200,7 +207,7 @@ class TestWorkflow:
         assert len(stub.sent) == 1
         assert stub.sent[0]["recipients"] == ["yerinabena@gmail.com"]
 
-    async def test_all_clear_sends_nothing(self, temporal_env) -> None:
+    async def test_all_clear_sends_weekly_digest(self, temporal_env) -> None:
         from mistralai.workflows.testing import create_test_worker
 
         stub = _StubActivities()
@@ -212,7 +219,7 @@ class TestWorkflow:
             async with create_test_worker(temporal_env, workflows=[EtfSmaMonitorWorkflow]):
                 handle = await temporal_env.client.start_workflow(
                     "etf_sma_monitor",
-                    {"dry_run": False},
+                    {"dry_run": False, "always_email": False},
                     id="test-etf-sma-monitor-silent",
                     task_queue="test-task-queue",
                     execution_timeout=timedelta(seconds=10),
