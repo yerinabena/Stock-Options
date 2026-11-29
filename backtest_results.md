@@ -2,13 +2,14 @@
 
 Window: 2018-01-01 to 2026-11-29.
 Crossing = close falls below its 50 SMA after being at or above it the prior bar.
-Alert = de-noised crossing: depth <= -1% OR below for 2+ bars. Data: Yahoo daily (max)
-and monthly (15y); every event verified against stockanalysis.com full daily history.
+Alert = de-noised crossing: depth <= -1% OR below for 2+ bars. Data: Yahoo daily (10y)
+monthly (max); every event verified against stockanalysis.com full daily history.
 
 ## TradingView anchor verification (user's screenshots)
 
 ## XLP — Consumer Staples Select Sector SPDR Fund
 
+- cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 - XLP 50m SMA at 2026-11 (incl. live month): computed 79.11 vs TradingView 78.71 (deviation 0.512%)
 - XLP 50m SMA at 2026-11 (completed months only): computed 78.71 vs TradingView 78.71 (deviation 0.005%) MATCH
@@ -90,6 +91,7 @@ Sun | 2023-10-01 | 67.86 | 68.91 | -1.52% | 1 | ref 67.86 OK
 
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
+- cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 51 of 70 raw
@@ -160,6 +162,7 @@ Sun | 2020-03-01 | 84.02 | 96.62 | -13.04% | 2 | no cross-source bar
 
 ## SOXX — iShares Semiconductor ETF
 
+- cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 69 of 80 raw
@@ -246,6 +249,7 @@ None in the window.
 
 ## QQQ — Invesco QQQ Trust
 
+- cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 - QQQ 50m SMA at 2025-11 (incl. live month): computed 414.28 vs TradingView 494.54 (deviation 16.229%)
 - QQQ 50m SMA at 2025-11 (completed months only): computed 409.06 vs TradingView 494.54 (deviation 17.285%)
@@ -319,6 +323,7 @@ Thu | 2022-12-01 | 266.28 | 271.23 | -1.83% | 1 | ref 266.28 OK
 
 ## ACWI — iShares MSCI ACWI ETF
 
+- cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 58 of 77 raw
@@ -397,6 +402,7 @@ Thu | 2022-09-01 | 77.83 | 83.54 | -6.84% | 2 | ref 77.83 OK
 
 ## VTI — Vanguard Total Stock Market ETF
 
+- cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 53 of 71 raw
@@ -469,6 +475,7 @@ Sun | 2020-03-01 | 128.91 | 132.91 | -3.01% | 1 | no cross-source bar
 
 ## XLK — Technology Select Sector SPDR Fund
 
+- cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 55 of 80 raw
@@ -541,6 +548,7 @@ None in the window.
 
 ## SPYM — SPDR Portfolio S&P 500 ETF
 
+- cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
 ### 50-day SMA alerts (de-noised): 57 of 74 raw
