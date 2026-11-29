@@ -139,6 +139,8 @@ Mon 2026-10-12 | 84.41 | 84.01 | +0.47% | no | 84.41 | +0.000%
 
 - cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
+- RSP 50m SMA at 2026-11 (incl. live month): computed 176.28 vs TradingView 174.70 (deviation 0.903%)
+- RSP 50m SMA at 2026-11 (completed months only): computed 174.70 vs TradingView 174.70 (deviation 0.001%) MATCH
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
 
@@ -267,6 +269,8 @@ Wed 2026-11-25 | 215.74 | 214.82 | +0.43% | no | 215.74 | +0.000%
 
 - cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
+- SOXX 50m SMA at 2026-11 (incl. live month): computed 88.59 vs TradingView 86.64 (deviation 2.255%)
+- SOXX 50m SMA at 2026-11 (completed months only): computed 86.64 vs TradingView 86.64 (deviation 0.002%) MATCH
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
 
@@ -794,6 +798,8 @@ Fri 2026-11-27 | 359.40 | 372.19 | -3.44% | YES | 359.40 | -0.000%
 
 - cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
+- XLK 50m SMA at 2026-11 (incl. live month): computed 118.98 vs TradingView 117.06 (deviation 1.642%)
+- XLK 50m SMA at 2026-11 (completed months only): computed 117.06 vs TradingView 117.06 (deviation 0.002%) MATCH
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
 
@@ -1057,7 +1063,7 @@ SPYM | 74 | 32 | 1 | 0 | 43
 
 - engine selftest: PASS (fresh-cross 4+ bars/4+ day span, standing-below, short-span and shallow rejections, dedupe scenarios)
 - reconciliation: daily 287 alerts + 313 noise = 600 raw; monthly 9 alerts + 2 noise = 11 raw
-- TradingView anchors (completed months): XLP 2026-11 0.005% MATCH; QQQ 2026-11 0.009% MATCH; QQQ 2025-11 17.285% negative-control PASS
+- TradingView anchors (completed months): XLP 2026-11 0.005% MATCH; RSP 2026-11 0.001% MATCH; SOXX 2026-11 0.002% MATCH; QQQ 2026-11 0.009% MATCH; QQQ 2025-11 17.285% negative-control PASS; XLK 2026-11 0.002% MATCH
 - cross-source: 267 verified OK, 0 mismatches, 124 unverified (pre-cap rows beyond the stockanalysis.com 5-year history limit)
 - parameters in force: SMA_WINDOW=50, MIN_HISTORY=51, DENOISE_MIN_GAP=1%, DENOISE_MIN_BARS_BELOW=2 (monthly), DENOISE_MIN_BARS_BELOW_DAILY=4, DENOISE_MIN_SPAN_DAYS=4, FRESH_WINDOW_DAILY=8, FRESH_WINDOW_MONTHLY=2, MAX_CROSS_SOURCE_DEVIATION=0.5%, ANCHOR_MATCH_MAX_DEVIATION=0.15%, MONTHLY_LEDGER_START=2023-01-01
 
