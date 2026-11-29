@@ -57,18 +57,23 @@ def drift_alarms(
     series: list[tuple[date, float]],
     sealed_map: dict,
     flag_missing: bool = True,
+    window_start: date | None = None,
 ) -> list[str]:
     """Compare the live series against the sealed bars; return alarm strings.
 
     flag_missing=False for series fetched over a rolling window shorter than
     the sealed history (e.g. 2y/10y daily): bars legitimately leaving the
-    window are not alarms, value changes still are.
+    window are not alarms, value changes still are. window_start skips sealed
+    bars older than the fetched window entirely (they cannot be observed by
+    this fetch, so neither their absence nor their value can be judged).
     """
     if not sealed_map:
         return []
     live = {d.isoformat(): c for d, c in series}
     alarms: list[str] = []
     for iso, sealed in sorted(sealed_map.items()):
+        if window_start is not None and date.fromisoformat(iso) < window_start:
+            continue
         if iso not in live:
             if not flag_missing:
                 continue

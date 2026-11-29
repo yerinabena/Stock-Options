@@ -254,7 +254,9 @@ def main() -> int:
         last_daily_date = d_dates[-1]
 
         sealed = sealed_month_end.get(ticker, {})
-        alarms = drift_alarms(ticker, series, sealed)
+        alarms = drift_alarms(
+            ticker, series, sealed, window_start=d_dates[0] if d_dates else None
+        )
         all_alarms.extend(alarms)
         events = crossings(
             s_dates, s_closes, CUTOFF, last_index=len(s_closes) - 1, window=WINDOW

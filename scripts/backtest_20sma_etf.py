@@ -107,7 +107,9 @@ def main() -> int:
         s_dates = [d for d, _ in series]
         s_closes = [c for _, c in series]
         sealed = sealed_month_end.get(ticker, {})
-        alarms = drift_alarms(ticker, series, sealed)
+        alarms = drift_alarms(
+            ticker, series, sealed, window_start=d_dates[0] if d_dates else None
+        )
         all_alarms.extend(alarms)
         audit = audit_series(d_dates, "daily", 15) + audit_series(
             s_dates, "month-end series", 45

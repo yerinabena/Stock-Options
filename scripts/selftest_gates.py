@@ -150,6 +150,20 @@ def test_drift_alarms() -> None:
     assert len(alarms_missing) == 1 and "missing" in alarms_missing[0]
     assert drift_alarms(ticker, missing, sealed, flag_missing=False) == []
     assert drift_alarms(ticker, series, {}) == []
+    edge = drift_alarms(
+        ticker,
+        [(date(2024, 2, 29), 101.0)],
+        sealed,
+        window_start=date(2024, 2, 1),
+    )
+    assert edge == [], "sealed bars older than the fetch window must be skipped"
+    in_window = drift_alarms(
+        ticker,
+        [(date(2024, 2, 29), 101.0)],
+        sealed,
+        window_start=date(2024, 1, 1),
+    )
+    assert len(in_window) == 1 and "missing" in in_window[0]
     tiny = [(date(2024, 1, 31), 100.0004)]
     assert drift_alarms(ticker, tiny, {"2024-01-31": 100.0}) == []
     assert new_bars(series, sealed) == []

@@ -268,11 +268,16 @@ def collect_stock(
     sealed_month_end: dict | None = None,
     sealed_daily: dict | None = None,
 ) -> dict:
-    daily = fetch_yahoo_closes(ticker, "1d", "2y")
+    daily = fetch_yahoo_closes(ticker, "1d", "10y")
     monthly = fetch_yahoo_closes(ticker, "1mo", "max")
     ref_closes = fetch_stockanalysis_closes_1y(ticker)
     series, autopsy = build_monthly_series(daily, monthly)
-    alarms = drift_alarms(ticker, series, sealed_month_end or {})
+    alarms = drift_alarms(
+        ticker,
+        series,
+        sealed_month_end or {},
+        window_start=daily[0][0] if daily else None,
+    )
     alarms += drift_alarms(ticker, daily, sealed_daily or {}, flag_missing=False)
     return {
         "daily": daily,
