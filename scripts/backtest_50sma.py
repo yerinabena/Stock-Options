@@ -49,6 +49,7 @@ WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 LEDGER_START = date(2024, 1, 1)
 MONTHLY_LEDGER_START = date(2023, 1, 1)
 MONTHLY_LEDGER_START_2024 = date(2024, 1, 1)
+FORWARD_LEDGER_START = date(2026, 11, 29)
 AUTOPSY_RECENT_BARS = 40
 ANCHOR_MATCH_MAX_DEVIATION = 0.0015
 
@@ -354,7 +355,7 @@ def main() -> int:
         )
         m_lines.append("")
 
-        def monthly_row_body(e: dict) -> str:
+        def monthly_row_parts(e: dict) -> tuple:
             gap = (e["close"] - e["sma"]) / e["sma"]
             cross_actual = actual_month_day(e["date"])
             if e["exit_date"] is not None:
@@ -365,6 +366,7 @@ def main() -> int:
                 exit_note = f" (recovered +{exit_gap:.2%} above SMA)" if exit_gap > 0 else " (recovered at SMA)"
                 recovered += exit_note
             else:
+                exit_actual = None
                 span = f"{(d_dates[-1] - cross_actual).days} days so far"
                 recovered = f"ONGOING as of {d_dates[-1].strftime('%a %Y-%m-%d')}"
             deepest = (
@@ -373,17 +375,18 @@ def main() -> int:
                 else "n/a"
             )
             below = e["below_days"] if e["below_days"] is not None else "?"
-            return (
+            body = (
                 f"{cross_actual.strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
                 f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
                 f"{deepest} | {verify_event(e, stooq, monthly=True)}"
             )
+            return body, cross_actual, exit_actual
 
         def render_monthly_rows(target: list, out: list[str]) -> None:
             out.append("# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
             out.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
             for n, e in enumerate(target, 1):
-                out.append(f"{n} | {monthly_row_body(e)}")
+                out.append(f"{n} | {monthly_row_parts(e)[0]}")
 
         if m_keep:
             render_monthly_rows(m_keep, m_lines)
@@ -392,13 +395,18 @@ def main() -> int:
         m_lines.append("")
 
         m_smas_full = sma_series(m_closes)
-        for w_start in (MONTHLY_LEDGER_START, MONTHLY_LEDGER_START_2024):
-            w_keep = [e for e in m_keep if e["date"] >= w_start]
+        for w_start in (MONTHLY_LEDGER_START, MONTHLY_LEDGER_START_2024, FORWARD_LEDGER_START):
+            w_keep = [
+                e for e in m_keep
+                if actual_month_day(e["date"]) >= w_start
+            ]
             w_boundary = [
                 e for e in m_keep
-                if e["date"] < w_start
-                and e["exit_date"] is not None
-                and e["exit_date"] >= w_start
+                if actual_month_day(e["date"]) < w_start
+                and (
+                    e["exit_date"] is None
+                    or actual_month_day(e["exit_date"]) >= w_start
+                )
             ]
             m_lines.append(
                 f"### 50-month SMA episode ledger {w_start.isoformat()} to date: "
@@ -434,9 +442,11 @@ def main() -> int:
                 )
             m_lines.append("")
         for e in m_keep:
-            consolidated_alerts.append((e["date"], ticker, monthly_row_body(e)))
+            body, cross_actual, exit_actual = monthly_row_parts(e)
+            consolidated_alerts.append((cross_actual, exit_actual, ticker, body))
         for e in m_noise:
-            consolidated_noise.append((e["date"], ticker, monthly_row_body(e)))
+            body, cross_actual, exit_actual = monthly_row_parts(e)
+            consolidated_noise.append((cross_actual, exit_actual, ticker, body))
         lines.extend(m_lines)
         monthly_ledger_lines.extend([f"## {ticker} — {TICKER_NAMES[ticker]}", ""] + m_lines)
         m_close = m_closes[-1]
@@ -542,15 +552,15 @@ def main() -> int:
                 lines.append("")
 
     consolidated_lines: list[str] = []
-    consolidated_lines.append("## All 8 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)")
+    consolidated_lines.append("## All 9 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)")
     consolidated_lines.append("")
     consolidated_lines.append("Ticker | # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
     consolidated_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
-    for n, (_, row_ticker, body) in enumerate(sorted(consolidated_alerts, key=lambda t: (t[0], t[1])), 1):
+    for n, (_, _, row_ticker, body) in enumerate(sorted(consolidated_alerts, key=lambda t: (t[0], t[2])), 1):
         consolidated_lines.append(f"{row_ticker} | {n} | {body}")
     consolidated_lines.append("")
     consolidated_lines.append(
-        f"Consolidated: {len(consolidated_alerts)} verified alerts across all 8 ETFs, "
+        f"Consolidated: {len(consolidated_alerts)} verified alerts across all 9 ETFs, "
         f"{len(consolidated_noise)} noise episode(s) excluded by the de-noise rule "
         f"(monthly: depth <= -1% OR below for 2+ month-ends)."
     )
@@ -560,10 +570,62 @@ def main() -> int:
         consolidated_lines.append("")
         consolidated_lines.append("Ticker | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
         consolidated_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
-        for _, row_ticker, body in sorted(consolidated_noise, key=lambda t: (t[0], t[1])):
+        for _, _, row_ticker, body in sorted(consolidated_noise, key=lambda t: (t[0], t[2])):
             consolidated_lines.append(f"{row_ticker} | — | {body}")
         consolidated_lines.append("")
     lines.extend(consolidated_lines)
+
+    forward_lines: list[str] = []
+    forward_lines.append("## Consolidated 50-month SMA episode ledger (2026-11-29 → rolling, no end date)")
+    forward_lines.append("")
+    forward_lines.append(
+        "Window opens Sun 2026-11-29 and never closes; the first month-end captured is "
+        "Mon 2026-11-30. Every future run appends any new episode here; boundary and "
+        "ongoing episodes that began earlier but are live inside the window are listed too."
+    )
+    forward_lines.append("")
+    fwd_alerts = [t for t in consolidated_alerts if t[0] >= FORWARD_LEDGER_START]
+    fwd_boundary = [
+        t for t in consolidated_alerts
+        if t[0] < FORWARD_LEDGER_START and (t[1] is None or t[1] >= FORWARD_LEDGER_START)
+    ]
+    fwd_noise = [t for t in consolidated_noise if t[0] >= FORWARD_LEDGER_START]
+    forward_lines.append("Ticker | # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
+    forward_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
+    if fwd_alerts or fwd_boundary:
+        for n, (_, _, row_ticker, body) in enumerate(
+            sorted(fwd_alerts + fwd_boundary, key=lambda t: (t[0], t[2])), 1
+        ):
+            forward_lines.append(f"{row_ticker} | {n} | {body}")
+    else:
+        status_gaps = []
+        for row in monthly_status_lines:
+            parts = [p.strip() for p in row.split("|")]
+            try:
+                status_gaps.append(float(parts[-1].rstrip("%")) / 100)
+            except (ValueError, IndexError):
+                continue
+        if status_gaps:
+            tightest = min(status_gaps)
+            forward_lines.append(
+                f"No 50-month SMA episode has begun on or after 2026-11-29. All 9 ETFs "
+                f"closed above their 50-month SMA; tightest current margin {tightest:+.2%}. "
+                f"This table fills automatically the moment any month-end close crosses below."
+            )
+        else:
+            forward_lines.append(
+                "No 50-month SMA episode has begun on or after 2026-11-29."
+            )
+    if fwd_noise:
+        forward_lines.append("")
+        forward_lines.append("Noise episodes excluded in this window (no alert fired):")
+        forward_lines.append("")
+        forward_lines.append("Ticker | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
+        forward_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
+        for _, _, row_ticker, body in sorted(fwd_noise, key=lambda t: (t[0], t[2])):
+            forward_lines.append(f"{row_ticker} | — | {body}")
+        forward_lines.append("")
+    lines.extend(forward_lines)
 
     lines.append("## Current status (fresh data at run time)")
     lines.append("")
@@ -612,8 +674,9 @@ def main() -> int:
         "Primary focus per instruction: the 50-month SMA episode ledger, saved on every run.",
         "Alert rule: depth <= -1% OR below for 2+ month-end closes (completed-months SMA convention,",
         "verified against TradingView screenshots to <= 0.06%). Windows: full " + cutoff.isoformat(),
-        "to date, plus dedicated " + MONTHLY_LEDGER_START.isoformat() + " and "
-        + MONTHLY_LEDGER_START_2024.isoformat() + " to date ledgers.",
+        "to date, plus dedicated " + MONTHLY_LEDGER_START.isoformat() + ", "
+        + MONTHLY_LEDGER_START_2024.isoformat() + " and a rolling "
+        + FORWARD_LEDGER_START.isoformat() + " (no end date) ledger.",
         "",
         "## Current 50-month status",
         "",
@@ -624,6 +687,7 @@ def main() -> int:
     ]
     artifact.extend(monthly_ledger_lines)
     artifact.extend(consolidated_lines)
+    artifact.extend(forward_lines)
     with open("sma50m_episode_ledger.md", "w") as handle:
         handle.write("\n".join(artifact) + "\n")
 
