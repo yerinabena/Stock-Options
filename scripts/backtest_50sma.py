@@ -108,11 +108,39 @@ def crossings(dates, closes, cutoff: date, last_index: int | None = None):
         below_prev = closes[i - 1] < smas[i - 1]
         if below_now and not below_prev:
             below_since = i
-            events.append({"date": dates[i], "close": closes[i], "sma": smas[i], "below_days": None})
+            events.append(
+                {
+                    "date": dates[i],
+                    "close": closes[i],
+                    "sma": smas[i],
+                    "below_days": None,
+                    "since_idx": i,
+                    "exit_idx": None,
+                    "exit_date": None,
+                    "exit_close": None,
+                    "exit_sma": None,
+                }
+            )
         elif not below_now and below_prev and events and events[-1]["below_days"] is None:
             events[-1]["below_days"] = i - below_since
-    if last_index is not None and events and events[-1]["below_days"] is None:
+            events[-1]["exit_idx"] = i
+            events[-1]["exit_date"] = dates[i]
+            events[-1]["exit_close"] = closes[i]
+            events[-1]["exit_sma"] = smas[i]
+    if last_index is not None and below_since is not None and events and events[-1]["below_days"] is None:
         events[-1]["below_days"] = last_index - below_since
+    for e in events:
+        if e["below_days"] is None:
+            continue
+        end = e["exit_idx"] if e["exit_idx"] is not None else last_index
+        if end is None:
+            continue
+        depth_window = [
+            ((closes[j] - smas[j]) / smas[j], dates[j])
+            for j in range(e["since_idx"], end + 1)
+        ]
+        e["max_depth"], e["max_depth_date"] = min(depth_window)
+        e["span_days"] = (dates[end] - e["date"]).days
     return [e for e in events if e["date"] >= cutoff]
 
 
@@ -241,28 +269,62 @@ def main() -> int:
                 f"{e['sma']:.2f} | {gap:+.2%} | {below} | {verify_event(e, stooq)}"
             )
         lines.append("")
-        lines.append(f"### 50-month SMA alerts (de-noised): {len(m_keep)} of {len(monthly_events)} raw")
+        lines.append(f"### 50-month SMA episode ledger: {len(m_keep)} alert(s) of {len(monthly_events)} raw episode(s)")
         lines.append("")
-        if m_keep:
-            lines.append("Day | Month-end date | Close | 50m SMA | Gap | Months below | Cross-source check")
-            lines.append("--- | --- | --- | --- | --- | --- | ---")
-            for e in m_keep:
+        month_end: dict[tuple[int, int], date] = {}
+        for d in d_dates:
+            key = (d.year, d.month)
+            if key not in month_end or d > month_end[key]:
+                month_end[key] = d
+
+        def actual_month_day(label: date) -> date:
+            return month_end.get((label.year, label.month), label)
+
+        if monthly_events:
+            lines.append("# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source")
+            lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
+            for n, e in enumerate(monthly_events, 1):
                 gap = (e["close"] - e["sma"]) / e["sma"]
-                below = e["below_days"] if e["below_days"] is not None else "ongoing"
+                cross_actual = actual_month_day(e["date"])
+                if e["exit_date"] is not None:
+                    exit_actual = actual_month_day(e["exit_date"])
+                    span = f"{(exit_actual - cross_actual).days} days"
+                    recovered = exit_actual.strftime("%a %Y-%m-%d")
+                    exit_gap = (e["exit_close"] - e["exit_sma"]) / e["exit_sma"]
+                    exit_note = f" (recovered +{exit_gap:.2%} above SMA)" if exit_gap > 0 else " (recovered at SMA)"
+                    recovered += exit_note
+                else:
+                    span = f"{(d_dates[-1] - cross_actual).days} days so far"
+                    recovered = f"ONGOING as of {d_dates[-1].strftime('%a %Y-%m-%d')}"
+                deepest = (
+                    f"{e['max_depth']:+.2%} on {actual_month_day(e['max_depth_date']).strftime('%a %Y-%m-%d')}"
+                    if e.get("max_depth") is not None
+                    else "n/a"
+                )
+                below = e["below_days"] if e["below_days"] is not None else "?"
+                status = "ALERT" if e in m_keep else "noise"
+                if status == "noise":
+                    reasons = []
+                    if gap > -DENOISE_MIN_GAP:
+                        reasons.append(f"shallow gap {gap:+.2%} > -1%")
+                    if below < DENOISE_MIN_BARS_BELOW:
+                        reasons.append(f"below only {below} month(s) < 2")
+                    status = "noise (" + "; ".join(reasons) + ")"
                 lines.append(
-                    f"{e['date'].strftime('%a')} | {e['date'].isoformat()} | {e['close']:.2f} | "
-                    f"{e['sma']:.2f} | {gap:+.2%} | {below} | {verify_event(e, stooq, monthly=True)}"
+                    f"{n} | {cross_actual.strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
+                    f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
+                    f"{deepest} | {status} | {verify_event(e, stooq, monthly=True)}"
                 )
         else:
-            lines.append("None in the window.")
+            lines.append("No monthly episode in the window.")
         lines.append("")
         dropped = [
             f"{e['date'].isoformat()} ({e['date'].strftime('%a')}), gap "
             f"{(e['close'] - e['sma']) / e['sma']:+.2%}, below "
             f"{e['below_days'] if e['below_days'] is not None else '?'} bars"
-            for e in d_noise + m_noise
+            for e in d_noise
         ]
-        lines.append(f"### Removed as noise: {len(dropped)}")
+        lines.append(f"### Removed as noise: {len(d_noise) + len(m_noise)} total ({len(d_noise)} daily below; {len(m_noise)} monthly see ledger above)")
         lines.append("")
         if dropped:
             lines.append("; ".join(dropped))
