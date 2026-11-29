@@ -46,15 +46,26 @@ TV_ANCHORS = {
 }
 
 
-def fetch_stockanalysis_closes(ticker: str) -> dict[date, float]:
-    url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range=10Y"
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        payload = json.load(response)
-    out: dict[date, float] = {}
-    for row in payload["data"]:
-        out[date.fromisoformat(row["t"])] = float(row["c"])
-    return out
+def fetch_stockanalysis_closes(ticker: str, want_from: date) -> tuple[dict[date, float], str]:
+    best: dict[date, float] = {}
+    best_range = ""
+    for rng in ("MAX", "10Y", "5Y"):
+        url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range={rng}"
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                payload = json.load(response)
+            out = {
+                date.fromisoformat(row["t"]): float(row["c"])
+                for row in payload["data"]
+            }
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        if out and (not best or min(out) < min(best)):
+            best, best_range = out, rng
+        if best and min(best) <= want_from:
+            break
+    return best, best_range
 
 
 def sma_series(closes: list[float], window: int = WINDOW) -> list[float | None]:
@@ -161,8 +172,8 @@ def main() -> int:
         "",
         f"Window: {cutoff.isoformat()} to {today.isoformat()}.",
         "Crossing = close falls below its 50 SMA after being at or above it the prior bar.",
-        "Alert = de-noised crossing: depth <= -1% OR below for 2+ bars. Data: Yahoo daily (max)",
-        "and monthly (15y); every event verified against stockanalysis.com full daily history.",
+        "Alert = de-noised crossing: depth <= -1% OR below for 2+ bars. Data: Yahoo daily (10y)",
+        "monthly (max); every event verified against stockanalysis.com full daily history.",
         "",
         "## TradingView anchor verification (user's screenshots)",
         "",
@@ -179,7 +190,14 @@ def main() -> int:
             lines.append("")
             continue
         try:
-            stooq = fetch_stockanalysis_closes(ticker)
+            stooq, stooq_range = fetch_stockanalysis_closes(ticker, cutoff - timedelta(days=90))
+            if stooq:
+                lines.append(
+                    f"- cross-source coverage: {min(stooq).isoformat()} to {max(stooq).isoformat()} "
+                    f"(stockanalysis range {stooq_range})"
+                )
+            else:
+                lines.append("- cross-source coverage: none (stockanalysis unreachable)")
         except Exception as error:
             stooq = {}
             lines.append(f"note: stockanalysis fetch failed ({error}); events marked unverified")
@@ -269,7 +287,7 @@ def main() -> int:
         close = d_closes[-1]
         ref = "n/a"
         try:
-            refs = fetch_stockanalysis_closes(ticker)
+            refs, _ = fetch_stockanalysis_closes(ticker, d_dates[-1] - timedelta(days=30))
             r = refs.get(d_dates[-1])
             if r is not None:
                 deviation = abs(close - r) / r
