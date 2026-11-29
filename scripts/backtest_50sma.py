@@ -57,7 +57,12 @@ TV_ANCHORS = {
     "RSP": {"2026-11": {"sma": 174.70, "expect": "match"}},
     "SOXX": {"2026-11": {"sma": 86.64, "expect": "match"}},
     "XLK": {"2026-11": {"sma": 117.06, "expect": "match"}},
-    "XLV": {"2018-02": {"sma": 70.76, "expect": "match", "convention": "incl. live month"}},
+    "XLV": {
+        "2017-12": {"sma": 70.76, "expect": "match"},
+        "2018-01": {"sma": 70.76, "expect": "match"},
+        "2018-03": {"sma": 70.76, "expect": "match"},
+        "2018-04": {"sma": 70.76, "expect": "match"},
+    },
     "QQQ": {
         "2026-11": {"sma": 494.54, "expect": "match"},
         "2025-11": {"sma": 494.54, "expect": "mismatch"},
