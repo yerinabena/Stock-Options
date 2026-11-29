@@ -391,6 +391,21 @@ def main() -> int:
                 f"{MONTHLY_LEDGER_START.isoformat()}, recovered inside the window:"
             )
             render_monthly_rows(boundary_2023, m_lines)
+        m_smas_full = sma_series(m_closes)
+        gaps_since = [
+            ((m_closes[i] - m_smas_full[i]) / m_smas_full[i], d)
+            for i, d in enumerate(m_dates)
+            if d >= MONTHLY_LEDGER_START and i >= WINDOW - 1 and m_smas_full[i] is not None
+        ]
+        if gaps_since:
+            min_gap, min_date = min(gaps_since)
+            m_lines.append("")
+            m_lines.append(
+                f"_Closest approach of any month-end close to the 50m SMA since "
+                f"{MONTHLY_LEDGER_START.isoformat()}: {min_gap:+.2%} on "
+                f"{actual_month_day(min_date).strftime('%a %Y-%m-%d')} — a positive gap means "
+                f"the close stayed above the line._"
+            )
         m_lines.append("")
         lines.extend(m_lines)
         monthly_ledger_lines.extend([f"## {ticker} — {TICKER_NAMES[ticker]}", ""] + m_lines)
