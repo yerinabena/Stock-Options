@@ -76,59 +76,47 @@ Tue | 2026-07-14 | 83.42 | 84.11 | -0.82% | 2 | ref 83.42 OK
 Thu | 2026-07-23 | 83.21 | 84.18 | -1.15% | 2 | ref 83.21 OK
 Fri | 2026-09-04 | 84.58 | 85.03 | -0.53% | 25 | ref 84.58 OK
 
-### 50-day SMA episode ledger 2024-to-date: 26 alert(s) of 36 raw episode(s)
+### 50-day SMA episode ledger 2024-01-01 to date: 26 verified alert(s); 10 noise episode(s) excluded
 
-# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Thu 2024-04-04 | 74.21 | 74.50 | -0.39% | 12 | 18 days | Mon 2024-04-22 | -2.11% on Mon 2024-04-15 | ALERT | ref 74.21 OK
-2 | Fri 2024-06-28 | 76.58 | 76.82 | -0.32% | 4 | 7 days | Fri 2024-07-05 | -1.08% on Mon 2024-07-01 | ALERT | ref 76.58 OK
-3 | Mon 2024-07-15 | 77.00 | 77.17 | -0.22% | 1 | 1 days | Tue 2024-07-16 | -0.22% on Mon 2024-07-15 | noise (shallow gap -0.22% > -1%; below only 1 day(s) < 2) | ref 77.00 OK
-4 | Thu 2024-10-03 | 81.20 | 81.36 | -0.19% | 1 | 1 days | Fri 2024-10-04 | -0.19% on Thu 2024-10-03 | noise (shallow gap -0.19% > -1%; below only 1 day(s) < 2) | ref 81.20 OK
-5 | Mon 2024-10-07 | 80.66 | 81.48 | -1.00% | 5 | 7 days | Mon 2024-10-14 | -1.00% on Mon 2024-10-07 | ALERT | ref 80.66 OK
-6 | Mon 2024-10-21 | 81.55 | 82.15 | -0.73% | 24 | 32 days | Fri 2024-11-22 | -3.13% on Wed 2024-11-06 | ALERT | ref 81.55 OK
-7 | Tue 2024-12-17 | 81.47 | 81.48 | -0.01% | 25 | 41 days | Mon 2025-01-27 | -5.22% on Fri 2025-01-10 | ALERT | ref 81.47 OK
-8 | Tue 2025-01-28 | 78.76 | 79.92 | -1.45% | 9 | 13 days | Mon 2025-02-10 | -1.45% on Tue 2025-02-04 | ALERT | ref 78.76 OK
-9 | Wed 2025-03-12 | 79.70 | 79.73 | -0.04% | 3 | 5 days | Mon 2025-03-17 | -0.50% on Thu 2025-03-13 | ALERT | ref 79.70 OK
-10 | Tue 2025-03-18 | 79.75 | 79.82 | -0.09% | 7 | 9 days | Thu 2025-03-27 | -1.67% on Tue 2025-03-25 | ALERT | ref 79.75 OK
-11 | Fri 2025-04-04 | 78.46 | 80.64 | -2.70% | 6 | 10 days | Mon 2025-04-14 | -5.22% on Tue 2025-04-08 | ALERT | ref 78.46 OK
-12 | Wed 2025-04-16 | 80.16 | 80.71 | -0.68% | 1 | 1 days | Thu 2025-04-17 | -0.68% on Wed 2025-04-16 | noise (shallow gap -0.68% > -1%; below only 1 day(s) < 2) | ref 80.16 OK
-13 | Fri 2025-04-25 | 80.84 | 80.91 | -0.08% | 2 | 4 days | Tue 2025-04-29 | -0.40% on Mon 2025-04-28 | ALERT | ref 80.84 OK
-14 | Tue 2025-05-13 | 79.94 | 80.70 | -0.94% | 2 | 2 days | Thu 2025-05-15 | -1.41% on Wed 2025-05-14 | ALERT | ref 79.94 OK
-15 | Fri 2025-06-13 | 80.96 | 81.18 | -0.27% | 1 | 3 days | Mon 2025-06-16 | -0.27% on Fri 2025-06-13 | noise (shallow gap -0.27% > -1%; below only 1 day(s) < 2) | ref 80.96 OK
-16 | Tue 2025-06-17 | 80.53 | 81.21 | -0.83% | 3 | 6 days | Mon 2025-06-23 | -1.03% on Wed 2025-06-18 | ALERT | ref 80.53 OK
-17 | Tue 2025-06-24 | 81.33 | 81.44 | -0.13% | 5 | 7 days | Tue 2025-07-01 | -1.52% on Thu 2025-06-26 | ALERT | ref 81.33 OK
-18 | Tue 2025-07-08 | 81.35 | 81.45 | -0.12% | 10 | 14 days | Tue 2025-07-22 | -1.65% on Tue 2025-07-15 | ALERT | ref 81.35 OK
-19 | Thu 2025-07-24 | 81.36 | 81.38 | -0.03% | 1 | 1 days | Fri 2025-07-25 | -0.03% on Thu 2025-07-24 | noise (shallow gap -0.03% > -1%; below only 1 day(s) < 2) | ref 81.36 OK
-20 | Mon 2025-07-28 | 80.66 | 81.44 | -0.96% | 7 | 9 days | Wed 2025-08-06 | -1.94% on Thu 2025-07-31 | ALERT | ref 80.66 OK
-21 | Mon 2025-08-25 | 81.06 | 81.34 | -0.34% | 65 | 92 days | Tue 2025-11-25 | -4.25% on Mon 2025-11-03 | ALERT | ref 81.06 OK
-22 | Mon 2025-12-08 | 77.81 | 77.90 | -0.11% | 1 | 1 days | Tue 2025-12-09 | -0.11% on Mon 2025-12-08 | noise (shallow gap -0.11% > -1%; below only 1 day(s) < 2) | ref 77.81 OK
-23 | Mon 2025-12-22 | 77.88 | 78.07 | -0.24% | 2 | 2 days | Wed 2025-12-24 | -0.71% on Tue 2025-12-23 | ALERT | ref 77.88 OK
-24 | Wed 2025-12-31 | 77.68 | 77.95 | -0.34% | 5 | 8 days | Thu 2026-01-08 | -1.49% on Wed 2026-01-07 | ALERT | ref 77.68 OK
-25 | Thu 2026-03-12 | 84.25 | 84.44 | -0.23% | 1 | 1 days | Fri 2026-03-13 | -0.23% on Thu 2026-03-12 | noise (shallow gap -0.23% > -1%; below only 1 day(s) < 2) | ref 84.25 OK
-26 | Tue 2026-03-17 | 84.70 | 84.86 | -0.19% | 31 | 44 days | Thu 2026-04-30 | -4.85% on Tue 2026-03-24 | ALERT | ref 84.70 OK
-27 | Mon 2026-05-04 | 83.54 | 83.80 | -0.31% | 1 | 1 days | Tue 2026-05-05 | -0.31% on Mon 2026-05-04 | noise (shallow gap -0.31% > -1%; below only 1 day(s) < 2) | ref 83.54 OK
-28 | Fri 2026-05-29 | 82.91 | 83.04 | -0.16% | 5 | 7 days | Fri 2026-06-05 | -1.48% on Tue 2026-06-02 | ALERT | ref 82.91 OK
-29 | Mon 2026-06-08 | 83.07 | 83.17 | -0.12% | 1 | 1 days | Tue 2026-06-09 | -0.12% on Mon 2026-06-08 | noise (shallow gap -0.12% > -1%; below only 1 day(s) < 2) | ref 83.07 OK
-30 | Thu 2026-06-18 | 83.30 | 83.63 | -0.40% | 2 | 5 days | Tue 2026-06-23 | -1.71% on Mon 2026-06-22 | ALERT | ref 83.30 OK
-31 | Tue 2026-06-30 | 83.07 | 83.89 | -0.97% | 2 | 2 days | Thu 2026-07-02 | -0.97% on Tue 2026-06-30 | ALERT | ref 83.07 OK
-32 | Thu 2026-07-09 | 83.20 | 84.07 | -1.04% | 1 | 1 days | Fri 2026-07-10 | -1.04% on Thu 2026-07-09 | ALERT | ref 83.20 OK
-33 | Tue 2026-07-14 | 83.42 | 84.11 | -0.82% | 2 | 2 days | Thu 2026-07-16 | -0.82% on Tue 2026-07-14 | ALERT | ref 83.42 OK
-34 | Tue 2026-07-21 | 84.06 | 84.18 | -0.14% | 1 | 1 days | Wed 2026-07-22 | -0.14% on Tue 2026-07-21 | noise (shallow gap -0.14% > -1%; below only 1 day(s) < 2) | ref 84.06 OK
-35 | Thu 2026-07-23 | 83.21 | 84.18 | -1.15% | 2 | 4 days | Mon 2026-07-27 | -1.15% on Thu 2026-07-23 | ALERT | ref 83.21 OK
-36 | Fri 2026-09-04 | 84.58 | 85.03 | -0.53% | 25 | 38 days | Mon 2026-10-12 | -4.87% on Thu 2026-10-01 | ALERT | ref 84.58 OK
+# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Thu 2024-04-04 | 74.21 | 74.50 | -0.39% | 12 | 18 days | Mon 2024-04-22 | -2.11% on Mon 2024-04-15 | ref 74.21 OK
+2 | Fri 2024-06-28 | 76.58 | 76.82 | -0.32% | 4 | 7 days | Fri 2024-07-05 | -1.08% on Mon 2024-07-01 | ref 76.58 OK
+3 | Mon 2024-10-07 | 80.66 | 81.48 | -1.00% | 5 | 7 days | Mon 2024-10-14 | -1.00% on Mon 2024-10-07 | ref 80.66 OK
+4 | Mon 2024-10-21 | 81.55 | 82.15 | -0.73% | 24 | 32 days | Fri 2024-11-22 | -3.13% on Wed 2024-11-06 | ref 81.55 OK
+5 | Tue 2024-12-17 | 81.47 | 81.48 | -0.01% | 25 | 41 days | Mon 2025-01-27 | -5.22% on Fri 2025-01-10 | ref 81.47 OK
+6 | Tue 2025-01-28 | 78.76 | 79.92 | -1.45% | 9 | 13 days | Mon 2025-02-10 | -1.45% on Tue 2025-02-04 | ref 78.76 OK
+7 | Wed 2025-03-12 | 79.70 | 79.73 | -0.04% | 3 | 5 days | Mon 2025-03-17 | -0.50% on Thu 2025-03-13 | ref 79.70 OK
+8 | Tue 2025-03-18 | 79.75 | 79.82 | -0.09% | 7 | 9 days | Thu 2025-03-27 | -1.67% on Tue 2025-03-25 | ref 79.75 OK
+9 | Fri 2025-04-04 | 78.46 | 80.64 | -2.70% | 6 | 10 days | Mon 2025-04-14 | -5.22% on Tue 2025-04-08 | ref 78.46 OK
+10 | Fri 2025-04-25 | 80.84 | 80.91 | -0.08% | 2 | 4 days | Tue 2025-04-29 | -0.40% on Mon 2025-04-28 | ref 80.84 OK
+11 | Tue 2025-05-13 | 79.94 | 80.70 | -0.94% | 2 | 2 days | Thu 2025-05-15 | -1.41% on Wed 2025-05-14 | ref 79.94 OK
+12 | Tue 2025-06-17 | 80.53 | 81.21 | -0.83% | 3 | 6 days | Mon 2025-06-23 | -1.03% on Wed 2025-06-18 | ref 80.53 OK
+13 | Tue 2025-06-24 | 81.33 | 81.44 | -0.13% | 5 | 7 days | Tue 2025-07-01 | -1.52% on Thu 2025-06-26 | ref 81.33 OK
+14 | Tue 2025-07-08 | 81.35 | 81.45 | -0.12% | 10 | 14 days | Tue 2025-07-22 | -1.65% on Tue 2025-07-15 | ref 81.35 OK
+15 | Mon 2025-07-28 | 80.66 | 81.44 | -0.96% | 7 | 9 days | Wed 2025-08-06 | -1.94% on Thu 2025-07-31 | ref 80.66 OK
+16 | Mon 2025-08-25 | 81.06 | 81.34 | -0.34% | 65 | 92 days | Tue 2025-11-25 | -4.25% on Mon 2025-11-03 | ref 81.06 OK
+17 | Mon 2025-12-22 | 77.88 | 78.07 | -0.24% | 2 | 2 days | Wed 2025-12-24 | -0.71% on Tue 2025-12-23 | ref 77.88 OK
+18 | Wed 2025-12-31 | 77.68 | 77.95 | -0.34% | 5 | 8 days | Thu 2026-01-08 | -1.49% on Wed 2026-01-07 | ref 77.68 OK
+19 | Tue 2026-03-17 | 84.70 | 84.86 | -0.19% | 31 | 44 days | Thu 2026-04-30 | -4.85% on Tue 2026-03-24 | ref 84.70 OK
+20 | Fri 2026-05-29 | 82.91 | 83.04 | -0.16% | 5 | 7 days | Fri 2026-06-05 | -1.48% on Tue 2026-06-02 | ref 82.91 OK
+21 | Thu 2026-06-18 | 83.30 | 83.63 | -0.40% | 2 | 5 days | Tue 2026-06-23 | -1.71% on Mon 2026-06-22 | ref 83.30 OK
+22 | Tue 2026-06-30 | 83.07 | 83.89 | -0.97% | 2 | 2 days | Thu 2026-07-02 | -0.97% on Tue 2026-06-30 | ref 83.07 OK
+23 | Thu 2026-07-09 | 83.20 | 84.07 | -1.04% | 1 | 1 days | Fri 2026-07-10 | -1.04% on Thu 2026-07-09 | ref 83.20 OK
+24 | Tue 2026-07-14 | 83.42 | 84.11 | -0.82% | 2 | 2 days | Thu 2026-07-16 | -0.82% on Tue 2026-07-14 | ref 83.42 OK
+25 | Thu 2026-07-23 | 83.21 | 84.18 | -1.15% | 2 | 4 days | Mon 2026-07-27 | -1.15% on Thu 2026-07-23 | ref 83.21 OK
+26 | Fri 2026-09-04 | 84.58 | 85.03 | -0.53% | 25 | 38 days | Mon 2026-10-12 | -4.87% on Thu 2026-10-01 | ref 84.58 OK
 
-### 50-month SMA episode ledger: 4 alert(s) of 4 raw episode(s)
+### 50-month SMA episode ledger: 4 verified alert(s); 0 noise episode(s) excluded
 
-# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Mon 2018-04-30 | 50.45 | 50.93 | -0.95% | 2 | 60 days | Fri 2018-06-29 (recovered +0.63% above SMA) | -2.75% on Thu 2018-05-31 | ALERT | no cross-source bar
-2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | ALERT | no cross-source bar
-3 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | ALERT | no cross-source bar
-4 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ALERT | ref 67.86 OK
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Mon 2018-04-30 | 50.45 | 50.93 | -0.95% | 2 | 60 days | Fri 2018-06-29 (recovered +0.63% above SMA) | -2.75% on Thu 2018-05-31 | no cross-source bar
+2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | no cross-source bar
+3 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | no cross-source bar
+4 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
 
-### Removed as noise: 22 total (22 daily below; 0 monthly see ledger above)
-
-2018-10-26 (Fri), gap -0.54%, below 1 bars; 2018-11-21 (Wed), gap -0.09%, below 1 bars; 2019-08-12 (Mon), gap -0.25%, below 1 bars; 2019-08-14 (Wed), gap -0.88%, below 1 bars; 2019-10-02 (Wed), gap -0.46%, below 1 bars; 2019-10-08 (Tue), gap -0.08%, below 1 bars; 2020-04-21 (Tue), gap -0.77%, below 1 bars; 2020-04-23 (Thu), gap -0.29%, below 1 bars; 2020-10-06 (Tue), gap -0.03%, below 1 bars; 2021-10-27 (Wed), gap -0.03%, below 1 bars; 2022-01-26 (Wed), gap -0.53%, below 1 bars; 2023-01-05 (Thu), gap -0.86%, below 1 bars; 2024-07-15 (Mon), gap -0.22%, below 1 bars; 2024-10-03 (Thu), gap -0.19%, below 1 bars; 2025-04-16 (Wed), gap -0.68%, below 1 bars; 2025-06-13 (Fri), gap -0.27%, below 1 bars; 2025-07-24 (Thu), gap -0.03%, below 1 bars; 2025-12-08 (Mon), gap -0.11%, below 1 bars; 2026-03-12 (Thu), gap -0.23%, below 1 bars; 2026-05-04 (Mon), gap -0.31%, below 1 bars; 2026-06-08 (Mon), gap -0.12%, below 1 bars; 2026-07-21 (Tue), gap -0.14%, below 1 bars
+_Noise: 22 daily + 0 monthly crossing(s) excluded by the de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._
 
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
@@ -191,44 +179,33 @@ Fri | 2026-03-06 | 198.15 | 199.27 | -0.56% | 23 | ref 198.15 OK
 Tue | 2026-09-08 | 216.73 | 217.25 | -0.24% | 30 | ref 216.73 OK
 Thu | 2026-11-19 | 211.63 | 214.95 | -1.54% | 4 | ref 211.63 OK
 
-### 50-day SMA episode ledger 2024-to-date: 15 alert(s) of 24 raw episode(s)
+### 50-day SMA episode ledger 2024-01-01 to date: 15 verified alert(s); 9 noise episode(s) excluded
 
-# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2024-04-12 | 161.98 | 163.42 | -0.88% | 17 | 25 days | Tue 2024-05-07 | -2.67% on Thu 2024-04-18 | ALERT | ref 161.98 OK
-2 | Tue 2024-05-28 | 164.79 | 164.81 | -0.01% | 3 | 3 days | Fri 2024-05-31 | -1.17% on Wed 2024-05-29 | ALERT | ref 164.79 OK
-3 | Tue 2024-06-04 | 164.40 | 164.63 | -0.14% | 1 | 1 days | Wed 2024-06-05 | -0.14% on Tue 2024-06-04 | noise (shallow gap -0.14% > -1%; below only 1 day(s) < 2) | ref 164.40 OK
-4 | Tue 2024-06-11 | 164.32 | 164.34 | -0.01% | 1 | 1 days | Wed 2024-06-12 | -0.01% on Tue 2024-06-11 | noise (shallow gap -0.01% > -1%; below only 1 day(s) < 2) | ref 164.32 OK
-5 | Fri 2024-06-14 | 163.68 | 164.22 | -0.33% | 1 | 3 days | Mon 2024-06-17 | -0.33% on Fri 2024-06-14 | noise (shallow gap -0.33% > -1%; below only 1 day(s) < 2) | ref 163.68 OK
-6 | Wed 2024-06-26 | 163.96 | 164.28 | -0.19% | 9 | 14 days | Wed 2024-07-10 | -0.97% on Mon 2024-07-01 | ALERT | ref 163.96 OK
-7 | Mon 2024-08-05 | 162.83 | 166.11 | -1.97% | 3 | 3 days | Thu 2024-08-08 | -1.97% on Mon 2024-08-05 | ALERT | ref 162.83 OK
-8 | Mon 2024-08-12 | 165.85 | 166.20 | -0.21% | 1 | 1 days | Tue 2024-08-13 | -0.21% on Mon 2024-08-12 | noise (shallow gap -0.21% > -1%; below only 1 day(s) < 2) | ref 165.85 OK
-9 | Thu 2024-10-31 | 176.29 | 176.91 | -0.35% | 3 | 5 days | Tue 2024-11-05 | -0.35% on Thu 2024-10-31 | ALERT | ref 176.29 OK
-10 | Mon 2024-12-16 | 181.56 | 181.90 | -0.19% | 22 | 36 days | Tue 2025-01-21 | -4.17% on Thu 2024-12-19 | ALERT | ref 181.56 OK
-11 | Mon 2025-02-03 | 180.25 | 180.62 | -0.20% | 2 | 2 days | Wed 2025-02-05 | -0.20% on Mon 2025-02-03 | ALERT | ref 180.25 OK
-12 | Fri 2025-02-07 | 180.22 | 180.43 | -0.11% | 1 | 3 days | Mon 2025-02-10 | -0.11% on Fri 2025-02-07 | noise (shallow gap -0.11% > -1%; below only 1 day(s) < 2) | ref 180.22 OK
-13 | Wed 2025-02-12 | 179.70 | 180.02 | -0.18% | 1 | 1 days | Thu 2025-02-13 | -0.18% on Wed 2025-02-12 | noise (shallow gap -0.18% > -1%; below only 1 day(s) < 2) | ref 179.70 OK
-14 | Thu 2025-02-27 | 178.20 | 179.14 | -0.52% | 1 | 1 days | Fri 2025-02-28 | -0.52% on Thu 2025-02-27 | noise (shallow gap -0.52% > -1%; below only 1 day(s) < 2) | ref 178.20 OK
-15 | Mon 2025-03-03 | 178.26 | 179.03 | -0.43% | 43 | 60 days | Fri 2025-05-02 | -13.10% on Tue 2025-04-08 | ALERT | ref 178.26 OK
-16 | Tue 2025-05-06 | 170.05 | 170.17 | -0.07% | 1 | 1 days | Wed 2025-05-07 | -0.07% on Tue 2025-05-06 | noise (shallow gap -0.07% > -1%; below only 1 day(s) < 2) | ref 170.05 OK
-17 | Fri 2025-10-10 | 185.12 | 187.54 | -1.29% | 2 | 4 days | Tue 2025-10-14 | -1.29% on Fri 2025-10-10 | ALERT | ref 185.12 OK
-18 | Thu 2025-10-16 | 187.06 | 187.94 | -0.47% | 2 | 4 days | Mon 2025-10-20 | -0.47% on Thu 2025-10-16 | ALERT | ref 187.06 OK
-19 | Wed 2025-10-29 | 188.33 | 188.86 | -0.28% | 9 | 13 days | Tue 2025-11-11 | -1.47% on Thu 2025-11-06 | ALERT | ref 188.33 OK
-20 | Thu 2025-11-13 | 188.03 | 188.86 | -0.44% | 8 | 12 days | Tue 2025-11-25 | -3.35% on Thu 2025-11-20 | ALERT | ref 188.03 OK
-21 | Fri 2026-03-06 | 198.15 | 199.27 | -0.56% | 23 | 34 days | Thu 2026-04-09 | -5.30% on Mon 2026-03-30 | ALERT | ref 198.15 OK
-22 | Fri 2026-04-10 | 196.65 | 197.95 | -0.66% | 1 | 3 days | Mon 2026-04-13 | -0.66% on Fri 2026-04-10 | noise (shallow gap -0.66% > -1%; below only 1 day(s) < 2) | ref 196.65 OK
-23 | Tue 2026-09-08 | 216.73 | 217.25 | -0.24% | 30 | 42 days | Tue 2026-10-20 | -4.04% on Wed 2026-09-30 | ALERT | ref 216.73 OK
-24 | Thu 2026-11-19 | 211.63 | 214.95 | -1.54% | 4 | 6 days | Wed 2026-11-25 | -3.43% on Fri 2026-11-20 | ALERT | ref 211.63 OK
+# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2024-04-12 | 161.98 | 163.42 | -0.88% | 17 | 25 days | Tue 2024-05-07 | -2.67% on Thu 2024-04-18 | ref 161.98 OK
+2 | Tue 2024-05-28 | 164.79 | 164.81 | -0.01% | 3 | 3 days | Fri 2024-05-31 | -1.17% on Wed 2024-05-29 | ref 164.79 OK
+3 | Wed 2024-06-26 | 163.96 | 164.28 | -0.19% | 9 | 14 days | Wed 2024-07-10 | -0.97% on Mon 2024-07-01 | ref 163.96 OK
+4 | Mon 2024-08-05 | 162.83 | 166.11 | -1.97% | 3 | 3 days | Thu 2024-08-08 | -1.97% on Mon 2024-08-05 | ref 162.83 OK
+5 | Thu 2024-10-31 | 176.29 | 176.91 | -0.35% | 3 | 5 days | Tue 2024-11-05 | -0.35% on Thu 2024-10-31 | ref 176.29 OK
+6 | Mon 2024-12-16 | 181.56 | 181.90 | -0.19% | 22 | 36 days | Tue 2025-01-21 | -4.17% on Thu 2024-12-19 | ref 181.56 OK
+7 | Mon 2025-02-03 | 180.25 | 180.62 | -0.20% | 2 | 2 days | Wed 2025-02-05 | -0.20% on Mon 2025-02-03 | ref 180.25 OK
+8 | Mon 2025-03-03 | 178.26 | 179.03 | -0.43% | 43 | 60 days | Fri 2025-05-02 | -13.10% on Tue 2025-04-08 | ref 178.26 OK
+9 | Fri 2025-10-10 | 185.12 | 187.54 | -1.29% | 2 | 4 days | Tue 2025-10-14 | -1.29% on Fri 2025-10-10 | ref 185.12 OK
+10 | Thu 2025-10-16 | 187.06 | 187.94 | -0.47% | 2 | 4 days | Mon 2025-10-20 | -0.47% on Thu 2025-10-16 | ref 187.06 OK
+11 | Wed 2025-10-29 | 188.33 | 188.86 | -0.28% | 9 | 13 days | Tue 2025-11-11 | -1.47% on Thu 2025-11-06 | ref 188.33 OK
+12 | Thu 2025-11-13 | 188.03 | 188.86 | -0.44% | 8 | 12 days | Tue 2025-11-25 | -3.35% on Thu 2025-11-20 | ref 188.03 OK
+13 | Fri 2026-03-06 | 198.15 | 199.27 | -0.56% | 23 | 34 days | Thu 2026-04-09 | -5.30% on Mon 2026-03-30 | ref 198.15 OK
+14 | Tue 2026-09-08 | 216.73 | 217.25 | -0.24% | 30 | 42 days | Tue 2026-10-20 | -4.04% on Wed 2026-09-30 | ref 216.73 OK
+15 | Thu 2026-11-19 | 211.63 | 214.95 | -1.54% | 4 | 6 days | Wed 2026-11-25 | -3.43% on Fri 2026-11-20 | ref 211.63 OK
 
-### 50-month SMA episode ledger: 1 alert(s) of 1 raw episode(s)
+### 50-month SMA episode ledger: 1 verified alert(s); 0 noise episode(s) excluded
 
-# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | ALERT | no cross-source bar
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | no cross-source bar
 
-### Removed as noise: 19 total (19 daily below; 0 monthly see ledger above)
-
-2021-01-29 (Fri), gap -0.47%, below 1 bars; 2021-06-23 (Wed), gap -0.20%, below 1 bars; 2021-07-08 (Thu), gap -0.22%, below 1 bars; 2021-11-26 (Fri), gap -0.06%, below 1 bars; 2021-12-14 (Tue), gap -0.09%, below 1 bars; 2022-04-12 (Tue), gap -0.17%, below 1 bars; 2022-07-26 (Tue), gap -0.18%, below 1 bars; 2022-11-03 (Thu), gap -0.19%, below 1 bars; 2023-01-05 (Thu), gap -0.60%, below 1 bars; 2023-04-20 (Thu), gap -0.01%, below 1 bars; 2024-06-04 (Tue), gap -0.14%, below 1 bars; 2024-06-11 (Tue), gap -0.01%, below 1 bars; 2024-06-14 (Fri), gap -0.33%, below 1 bars; 2024-08-12 (Mon), gap -0.21%, below 1 bars; 2025-02-07 (Fri), gap -0.11%, below 1 bars; 2025-02-12 (Wed), gap -0.18%, below 1 bars; 2025-02-27 (Thu), gap -0.52%, below 1 bars; 2025-05-06 (Tue), gap -0.07%, below 1 bars; 2026-04-10 (Fri), gap -0.66%, below 1 bars
+_Noise: 19 daily + 0 monthly crossing(s) excluded by the de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._
 
 ## SOXX — iShares Semiconductor ETF
 
@@ -309,51 +286,47 @@ Mon | 2026-07-13 | 184.54 | 186.77 | -1.19% | 1 | ref 184.54 OK
 Wed | 2026-07-15 | 185.09 | 188.07 | -1.59% | 46 | ref 185.09 OK
 Wed | 2026-10-14 | 173.14 | 179.48 | -3.53% | 32 | ref 173.14 OK
 
-### 50-day SMA episode ledger 2024-to-date: 22 alert(s) of 24 raw episode(s)
+### 50-day SMA episode ledger 2024-01-01 to date: 22 verified alert(s); 2 noise episode(s) excluded
 
-# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Mon 2024-04-15 | 71.77 | 72.65 | -1.21% | 15 | 21 days | Mon 2024-05-06 | -9.23% on Fri 2024-04-19 | ALERT | ref 71.77 OK
-2 | Tue 2024-05-07 | 72.90 | 73.14 | -0.33% | 3 | 3 days | Fri 2024-05-10 | -0.71% on Thu 2024-05-09 | ALERT | ref 72.90 OK
-3 | Fri 2024-07-19 | 78.81 | 80.95 | -2.63% | 1 | 3 days | Mon 2024-07-22 | -2.63% on Fri 2024-07-19 | ALERT | ref 78.81 OK
-4 | Tue 2024-07-23 | 80.86 | 81.29 | -0.53% | 41 | 58 days | Thu 2024-09-19 | -17.43% on Wed 2024-08-07 | ALERT | ref 80.86 OK
-5 | Fri 2024-09-20 | 74.56 | 75.17 | -0.81% | 2 | 4 days | Tue 2024-09-24 | -0.81% on Fri 2024-09-20 | ALERT | ref 74.56 OK
-6 | Wed 2024-10-23 | 75.35 | 75.42 | -0.10% | 1 | 1 days | Thu 2024-10-24 | -0.10% on Wed 2024-10-23 | noise (shallow gap -0.10% > -1%; below only 1 day(s) < 2) | ref 75.35 OK
-7 | Thu 2024-10-31 | 72.75 | 75.29 | -3.38% | 4 | 6 days | Wed 2024-11-06 | -3.38% on Thu 2024-10-31 | ALERT | ref 72.75 OK
-8 | Tue 2024-11-12 | 74.37 | 75.22 | -1.13% | 23 | 34 days | Mon 2024-12-16 | -6.54% on Fri 2024-11-15 | ALERT | ref 74.37 OK
-9 | Wed 2024-12-18 | 71.86 | 74.36 | -3.36% | 4 | 6 days | Tue 2024-12-24 | -4.78% on Thu 2024-12-19 | ALERT | ref 71.86 OK
-10 | Mon 2024-12-30 | 72.43 | 73.74 | -1.78% | 3 | 4 days | Fri 2025-01-03 | -2.46% on Tue 2024-12-31 | ALERT | ref 72.43 OK
-11 | Fri 2025-01-10 | 72.73 | 73.42 | -0.93% | 3 | 5 days | Wed 2025-01-15 | -1.08% on Mon 2025-01-13 | ALERT | ref 72.73 OK
-12 | Mon 2025-01-27 | 70.85 | 73.41 | -3.49% | 7 | 9 days | Wed 2025-02-05 | -3.49% on Mon 2025-01-27 | ALERT | ref 70.85 OK
-13 | Thu 2025-02-06 | 73.43 | 73.47 | -0.04% | 5 | 7 days | Thu 2025-02-13 | -1.61% on Fri 2025-02-07 | ALERT | ref 73.43 OK
-14 | Mon 2025-02-24 | 72.91 | 73.83 | -1.25% | 48 | 67 days | Fri 2025-05-02 | -24.37% on Tue 2025-04-08 | ALERT | ref 72.91 OK
-15 | Mon 2025-05-05 | 62.86 | 63.05 | -0.30% | 2 | 2 days | Wed 2025-05-07 | -0.92% on Tue 2025-05-06 | ALERT | ref 62.86 OK
-16 | Tue 2025-09-02 | 80.94 | 81.26 | -0.39% | 3 | 3 days | Fri 2025-09-05 | -0.98% on Wed 2025-09-03 | ALERT | ref 80.94 OK
-17 | Tue 2025-11-18 | 92.33 | 94.48 | -2.28% | 6 | 8 days | Wed 2025-11-26 | -5.68% on Thu 2025-11-20 | ALERT | ref 92.33 OK
-18 | Wed 2025-12-17 | 95.08 | 98.26 | -3.24% | 2 | 2 days | Fri 2025-12-19 | -3.24% on Wed 2025-12-17 | ALERT | ref 95.08 OK
-19 | Tue 2026-03-03 | 111.59 | 112.42 | -0.73% | 1 | 1 days | Wed 2026-03-04 | -0.73% on Tue 2026-03-03 | noise (shallow gap -0.73% > -1%; below only 1 day(s) < 2) | ref 111.59 OK
-20 | Thu 2026-03-05 | 112.59 | 113.00 | -0.36% | 4 | 6 days | Wed 2026-03-11 | -4.68% on Fri 2026-03-06 | ALERT | ref 112.59 OK
-21 | Thu 2026-03-12 | 110.06 | 113.96 | -3.42% | 16 | 25 days | Mon 2026-04-06 | -10.09% on Mon 2026-03-30 | ALERT | ref 110.06 OK
-22 | Mon 2026-07-13 | 184.54 | 186.77 | -1.19% | 1 | 1 days | Tue 2026-07-14 | -1.19% on Mon 2026-07-13 | ALERT | ref 184.54 OK
-23 | Wed 2026-07-15 | 185.09 | 188.07 | -1.59% | 46 | 65 days | Fri 2026-09-18 | -18.04% on Wed 2026-07-29 | ALERT | ref 185.09 OK
-24 | Wed 2026-10-14 | 173.14 | 179.48 | -3.53% | 32 | 44 days so far | ONGOING as of Fri 2026-11-27 | -26.60% on Fri 2026-11-20 | ALERT | ref 173.14 OK
+# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Mon 2024-04-15 | 71.77 | 72.65 | -1.21% | 15 | 21 days | Mon 2024-05-06 | -9.23% on Fri 2024-04-19 | ref 71.77 OK
+2 | Tue 2024-05-07 | 72.90 | 73.14 | -0.33% | 3 | 3 days | Fri 2024-05-10 | -0.71% on Thu 2024-05-09 | ref 72.90 OK
+3 | Fri 2024-07-19 | 78.81 | 80.95 | -2.63% | 1 | 3 days | Mon 2024-07-22 | -2.63% on Fri 2024-07-19 | ref 78.81 OK
+4 | Tue 2024-07-23 | 80.86 | 81.29 | -0.53% | 41 | 58 days | Thu 2024-09-19 | -17.43% on Wed 2024-08-07 | ref 80.86 OK
+5 | Fri 2024-09-20 | 74.56 | 75.17 | -0.81% | 2 | 4 days | Tue 2024-09-24 | -0.81% on Fri 2024-09-20 | ref 74.56 OK
+6 | Thu 2024-10-31 | 72.75 | 75.29 | -3.38% | 4 | 6 days | Wed 2024-11-06 | -3.38% on Thu 2024-10-31 | ref 72.75 OK
+7 | Tue 2024-11-12 | 74.37 | 75.22 | -1.13% | 23 | 34 days | Mon 2024-12-16 | -6.54% on Fri 2024-11-15 | ref 74.37 OK
+8 | Wed 2024-12-18 | 71.86 | 74.36 | -3.36% | 4 | 6 days | Tue 2024-12-24 | -4.78% on Thu 2024-12-19 | ref 71.86 OK
+9 | Mon 2024-12-30 | 72.43 | 73.74 | -1.78% | 3 | 4 days | Fri 2025-01-03 | -2.46% on Tue 2024-12-31 | ref 72.43 OK
+10 | Fri 2025-01-10 | 72.73 | 73.42 | -0.93% | 3 | 5 days | Wed 2025-01-15 | -1.08% on Mon 2025-01-13 | ref 72.73 OK
+11 | Mon 2025-01-27 | 70.85 | 73.41 | -3.49% | 7 | 9 days | Wed 2025-02-05 | -3.49% on Mon 2025-01-27 | ref 70.85 OK
+12 | Thu 2025-02-06 | 73.43 | 73.47 | -0.04% | 5 | 7 days | Thu 2025-02-13 | -1.61% on Fri 2025-02-07 | ref 73.43 OK
+13 | Mon 2025-02-24 | 72.91 | 73.83 | -1.25% | 48 | 67 days | Fri 2025-05-02 | -24.37% on Tue 2025-04-08 | ref 72.91 OK
+14 | Mon 2025-05-05 | 62.86 | 63.05 | -0.30% | 2 | 2 days | Wed 2025-05-07 | -0.92% on Tue 2025-05-06 | ref 62.86 OK
+15 | Tue 2025-09-02 | 80.94 | 81.26 | -0.39% | 3 | 3 days | Fri 2025-09-05 | -0.98% on Wed 2025-09-03 | ref 80.94 OK
+16 | Tue 2025-11-18 | 92.33 | 94.48 | -2.28% | 6 | 8 days | Wed 2025-11-26 | -5.68% on Thu 2025-11-20 | ref 92.33 OK
+17 | Wed 2025-12-17 | 95.08 | 98.26 | -3.24% | 2 | 2 days | Fri 2025-12-19 | -3.24% on Wed 2025-12-17 | ref 95.08 OK
+18 | Thu 2026-03-05 | 112.59 | 113.00 | -0.36% | 4 | 6 days | Wed 2026-03-11 | -4.68% on Fri 2026-03-06 | ref 112.59 OK
+19 | Thu 2026-03-12 | 110.06 | 113.96 | -3.42% | 16 | 25 days | Mon 2026-04-06 | -10.09% on Mon 2026-03-30 | ref 110.06 OK
+20 | Mon 2026-07-13 | 184.54 | 186.77 | -1.19% | 1 | 1 days | Tue 2026-07-14 | -1.19% on Mon 2026-07-13 | ref 184.54 OK
+21 | Wed 2026-07-15 | 185.09 | 188.07 | -1.59% | 46 | 65 days | Fri 2026-09-18 | -18.04% on Wed 2026-07-29 | ref 185.09 OK
+22 | Wed 2026-10-14 | 173.14 | 179.48 | -3.53% | 32 | 44 days so far | ONGOING as of Fri 2026-11-27 | -26.60% on Fri 2026-11-20 | ref 173.14 OK
 
-### 50-month SMA episode ledger: 0 alert(s) of 0 raw episode(s)
+### 50-month SMA episode ledger: 0 verified alert(s); 0 noise episode(s) excluded
 
-No monthly episode in the window.
+No verified monthly alert in the window.
 
-### Removed as noise: 11 total (11 daily below; 0 monthly see ledger above)
-
-2018-09-17 (Mon), gap -0.48%, below 1 bars; 2019-09-03 (Tue), gap -0.72%, below 1 bars; 2019-10-02 (Wed), gap -0.82%, below 1 bars; 2019-10-08 (Tue), gap -0.88%, below 1 bars; 2020-04-15 (Wed), gap -0.80%, below 1 bars; 2022-04-01 (Fri), gap -0.93%, below 1 bars; 2022-07-26 (Tue), gap -0.25%, below 1 bars; 2022-11-09 (Wed), gap -0.75%, below 1 bars; 2023-04-12 (Wed), gap -0.35%, below 1 bars; 2024-10-23 (Wed), gap -0.10%, below 1 bars; 2026-03-03 (Tue), gap -0.73%, below 1 bars
+_Noise: 11 daily + 0 monthly crossing(s) excluded by the de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._
 
 ## QQQ — Invesco QQQ Trust
 
 - cross-source coverage: 2021-11-29 to 2026-11-27 (stockanalysis range 10Y)
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
-- QQQ 50m SMA at 2025-11 (incl. live month): computed 414.28 vs TradingView 494.54 (deviation 16.229%)
-- QQQ 50m SMA at 2025-11 (completed months only): computed 409.06 vs TradingView 494.54 (deviation 17.285%)
 - QQQ 50m SMA at 2026-11 (incl. live month): computed 502.05 vs TradingView 494.54 (deviation 1.518%)
 - QQQ 50m SMA at 2026-11 (completed months only): computed 494.58 vs TradingView 494.54 (deviation 0.009%) MATCH
+- QQQ 50m SMA at 2025-11 (incl. live month): computed 414.28 vs TradingView 494.54 (deviation 16.229%)
+- QQQ 50m SMA at 2025-11 (completed months only): computed 409.06 vs TradingView 494.54 (deviation 17.285%)
 
 ### 50-day SMA alerts (de-noised): 50 of 69 raw
 
@@ -410,47 +383,37 @@ Mon | 2026-09-14 | 709.18 | 710.34 | -0.16% | 3 | ref 709.18 OK
 Fri | 2026-10-16 | 709.80 | 726.77 | -2.34% | 8 | ref 709.80 OK
 Thu | 2026-10-29 | 715.34 | 725.41 | -1.39% | 21 | ref 715.34 OK
 
-### 50-day SMA episode ledger 2024-to-date: 19 alert(s) of 27 raw episode(s)
+### 50-day SMA episode ledger 2024-01-01 to date: 19 verified alert(s); 8 noise episode(s) excluded
 
-# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Thu 2024-04-04 | 435.34 | 435.79 | -0.10% | 1 | 1 days | Fri 2024-04-05 | -0.10% on Thu 2024-04-04 | noise (shallow gap -0.10% > -1%; below only 1 day(s) < 2) | ref 435.34 OK
-2 | Mon 2024-04-15 | 431.06 | 437.95 | -1.57% | 15 | 21 days | Mon 2024-05-06 | -5.22% on Fri 2024-04-19 | ALERT | ref 431.06 OK
-3 | Wed 2024-07-24 | 463.38 | 472.50 | -1.93% | 16 | 22 days | Thu 2024-08-15 | -8.03% on Mon 2024-08-05 | ALERT | ref 463.38 OK
-4 | Wed 2024-08-28 | 471.35 | 474.33 | -0.63% | 2 | 2 days | Fri 2024-08-30 | -0.71% on Thu 2024-08-29 | ALERT | ref 471.35 OK
-5 | Tue 2024-09-03 | 461.81 | 473.56 | -2.48% | 7 | 9 days | Thu 2024-09-12 | -5.00% on Fri 2024-09-06 | ALERT | ref 461.81 OK
-6 | Thu 2025-01-02 | 510.23 | 510.76 | -0.10% | 1 | 1 days | Fri 2025-01-03 | -0.10% on Thu 2025-01-02 | noise (shallow gap -0.10% > -1%; below only 1 day(s) < 2) | ref 510.23 OK
-7 | Fri 2025-01-10 | 507.19 | 513.03 | -1.14% | 3 | 5 days | Wed 2025-01-15 | -1.60% on Tue 2025-01-14 | ALERT | ref 507.19 OK
-8 | Thu 2025-01-16 | 513.08 | 514.48 | -0.27% | 1 | 1 days | Fri 2025-01-17 | -0.27% on Thu 2025-01-16 | noise (shallow gap -0.27% > -1%; below only 1 day(s) < 2) | ref 513.08 OK
-9 | Mon 2025-01-27 | 514.21 | 517.07 | -0.55% | 1 | 1 days | Tue 2025-01-28 | -0.55% on Mon 2025-01-27 | noise (shallow gap -0.55% > -1%; below only 1 day(s) < 2) | ref 514.21 OK
-10 | Mon 2025-02-03 | 518.11 | 518.58 | -0.09% | 1 | 1 days | Tue 2025-02-04 | -0.09% on Mon 2025-02-03 | noise (shallow gap -0.09% > -1%; below only 1 day(s) < 2) | ref 518.11 OK
-11 | Mon 2025-02-24 | 519.87 | 523.60 | -0.71% | 47 | 66 days | Thu 2025-05-01 | -16.32% on Tue 2025-04-08 | ALERT | ref 519.87 OK
-12 | Mon 2025-11-17 | 603.66 | 606.35 | -0.44% | 6 | 8 days | Tue 2025-11-25 | -3.53% on Thu 2025-11-20 | ALERT | ref 603.66 OK
-13 | Mon 2025-12-15 | 610.54 | 613.56 | -0.49% | 4 | 4 days | Fri 2025-12-19 | -2.14% on Wed 2025-12-17 | ALERT | ref 610.54 OK
-14 | Wed 2025-12-31 | 614.31 | 616.37 | -0.33% | 2 | 5 days | Mon 2026-01-05 | -0.53% on Fri 2026-01-02 | ALERT | ref 614.31 OK
-15 | Tue 2026-01-20 | 608.06 | 615.95 | -1.28% | 1 | 1 days | Wed 2026-01-21 | -1.28% on Tue 2026-01-20 | ALERT | ref 608.06 OK
-16 | Tue 2026-02-03 | 616.52 | 618.73 | -0.36% | 15 | 22 days | Wed 2026-02-25 | -3.59% on Thu 2026-02-05 | ALERT | ref 616.52 OK
-17 | Thu 2026-02-26 | 609.24 | 615.89 | -1.08% | 28 | 41 days | Wed 2026-04-08 | -7.75% on Mon 2026-03-30 | ALERT | ref 609.24 OK
-18 | Tue 2026-07-07 | 709.43 | 711.66 | -0.31% | 2 | 2 days | Thu 2026-07-09 | -0.31% on Tue 2026-07-07 | ALERT | ref 709.43 OK
-19 | Mon 2026-07-13 | 711.74 | 716.16 | -0.62% | 1 | 1 days | Tue 2026-07-14 | -0.62% on Mon 2026-07-13 | noise (shallow gap -0.62% > -1%; below only 1 day(s) < 2) | ref 711.74 OK
-20 | Wed 2026-07-15 | 717.74 | 718.07 | -0.05% | 14 | 20 days | Tue 2026-08-04 | -7.55% on Wed 2026-07-29 | ALERT | ref 717.74 OK
-21 | Thu 2026-08-06 | 714.65 | 714.70 | -0.01% | 1 | 1 days | Fri 2026-08-07 | -0.01% on Thu 2026-08-06 | noise (shallow gap -0.01% > -1%; below only 1 day(s) < 2) | ref 714.65 OK
-22 | Thu 2026-08-20 | 710.93 | 713.05 | -0.30% | 5 | 7 days | Thu 2026-08-27 | -0.97% on Mon 2026-08-24 | ALERT | ref 710.93 OK
-23 | Tue 2026-09-01 | 707.64 | 710.98 | -0.47% | 2 | 2 days | Thu 2026-09-03 | -0.47% on Tue 2026-09-01 | ALERT | ref 707.64 OK
-24 | Thu 2026-09-10 | 708.69 | 710.61 | -0.27% | 1 | 1 days | Fri 2026-09-11 | -0.27% on Thu 2026-09-10 | noise (shallow gap -0.27% > -1%; below only 1 day(s) < 2) | ref 708.69 OK
-25 | Mon 2026-09-14 | 709.18 | 710.34 | -0.16% | 3 | 3 days | Thu 2026-09-17 | -0.77% on Tue 2026-09-15 | ALERT | ref 709.18 OK
-26 | Fri 2026-10-16 | 709.80 | 726.77 | -2.34% | 8 | 12 days | Wed 2026-10-28 | -3.01% on Thu 2026-10-22 | ALERT | ref 709.80 OK
-27 | Thu 2026-10-29 | 715.34 | 725.41 | -1.39% | 21 | 29 days so far | ONGOING as of Fri 2026-11-27 | -14.42% on Fri 2026-11-20 | ALERT | ref 715.34 OK
+# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Mon 2024-04-15 | 431.06 | 437.95 | -1.57% | 15 | 21 days | Mon 2024-05-06 | -5.22% on Fri 2024-04-19 | ref 431.06 OK
+2 | Wed 2024-07-24 | 463.38 | 472.50 | -1.93% | 16 | 22 days | Thu 2024-08-15 | -8.03% on Mon 2024-08-05 | ref 463.38 OK
+3 | Wed 2024-08-28 | 471.35 | 474.33 | -0.63% | 2 | 2 days | Fri 2024-08-30 | -0.71% on Thu 2024-08-29 | ref 471.35 OK
+4 | Tue 2024-09-03 | 461.81 | 473.56 | -2.48% | 7 | 9 days | Thu 2024-09-12 | -5.00% on Fri 2024-09-06 | ref 461.81 OK
+5 | Fri 2025-01-10 | 507.19 | 513.03 | -1.14% | 3 | 5 days | Wed 2025-01-15 | -1.60% on Tue 2025-01-14 | ref 507.19 OK
+6 | Mon 2025-02-24 | 519.87 | 523.60 | -0.71% | 47 | 66 days | Thu 2025-05-01 | -16.32% on Tue 2025-04-08 | ref 519.87 OK
+7 | Mon 2025-11-17 | 603.66 | 606.35 | -0.44% | 6 | 8 days | Tue 2025-11-25 | -3.53% on Thu 2025-11-20 | ref 603.66 OK
+8 | Mon 2025-12-15 | 610.54 | 613.56 | -0.49% | 4 | 4 days | Fri 2025-12-19 | -2.14% on Wed 2025-12-17 | ref 610.54 OK
+9 | Wed 2025-12-31 | 614.31 | 616.37 | -0.33% | 2 | 5 days | Mon 2026-01-05 | -0.53% on Fri 2026-01-02 | ref 614.31 OK
+10 | Tue 2026-01-20 | 608.06 | 615.95 | -1.28% | 1 | 1 days | Wed 2026-01-21 | -1.28% on Tue 2026-01-20 | ref 608.06 OK
+11 | Tue 2026-02-03 | 616.52 | 618.73 | -0.36% | 15 | 22 days | Wed 2026-02-25 | -3.59% on Thu 2026-02-05 | ref 616.52 OK
+12 | Thu 2026-02-26 | 609.24 | 615.89 | -1.08% | 28 | 41 days | Wed 2026-04-08 | -7.75% on Mon 2026-03-30 | ref 609.24 OK
+13 | Tue 2026-07-07 | 709.43 | 711.66 | -0.31% | 2 | 2 days | Thu 2026-07-09 | -0.31% on Tue 2026-07-07 | ref 709.43 OK
+14 | Wed 2026-07-15 | 717.74 | 718.07 | -0.05% | 14 | 20 days | Tue 2026-08-04 | -7.55% on Wed 2026-07-29 | ref 717.74 OK
+15 | Thu 2026-08-20 | 710.93 | 713.05 | -0.30% | 5 | 7 days | Thu 2026-08-27 | -0.97% on Mon 2026-08-24 | ref 710.93 OK
+16 | Tue 2026-09-01 | 707.64 | 710.98 | -0.47% | 2 | 2 days | Thu 2026-09-03 | -0.47% on Tue 2026-09-01 | ref 707.64 OK
+17 | Mon 2026-09-14 | 709.18 | 710.34 | -0.16% | 3 | 3 days | Thu 2026-09-17 | -0.77% on Tue 2026-09-15 | ref 709.18 OK
+18 | Fri 2026-10-16 | 709.80 | 726.77 | -2.34% | 8 | 12 days | Wed 2026-10-28 | -3.01% on Thu 2026-10-22 | ref 709.80 OK
+19 | Thu 2026-10-29 | 715.34 | 725.41 | -1.39% | 21 | 29 days so far | ONGOING as of Fri 2026-11-27 | -14.42% on Fri 2026-11-20 | ref 715.34 OK
 
-### 50-month SMA episode ledger: 1 alert(s) of 1 raw episode(s)
+### 50-month SMA episode ledger: 1 verified alert(s); 0 noise episode(s) excluded
 
-# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ALERT | ref 266.28 OK
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
 
-### Removed as noise: 19 total (19 daily below; 0 monthly see ledger above)
-
-2019-09-24 (Tue), gap -0.68%, below 1 bars; 2020-09-11 (Fri), gap -0.34%, below 1 bars; 2020-10-02 (Fri), gap -0.31%, below 1 bars; 2020-10-06 (Tue), gap -0.29%, below 1 bars; 2020-10-26 (Mon), gap -0.22%, below 1 bars; 2021-05-21 (Fri), gap -0.31%, below 1 bars; 2021-06-03 (Thu), gap -0.16%, below 1 bars; 2023-01-19 (Thu), gap -0.99%, below 1 bars; 2023-03-10 (Fri), gap -0.35%, below 1 bars; 2023-09-07 (Thu), gap -0.04%, below 1 bars; 2023-10-13 (Fri), gap -0.47%, below 1 bars; 2024-04-04 (Thu), gap -0.10%, below 1 bars; 2025-01-02 (Thu), gap -0.10%, below 1 bars; 2025-01-16 (Thu), gap -0.27%, below 1 bars; 2025-01-27 (Mon), gap -0.55%, below 1 bars; 2025-02-03 (Mon), gap -0.09%, below 1 bars; 2026-07-13 (Mon), gap -0.62%, below 1 bars; 2026-08-06 (Thu), gap -0.01%, below 1 bars; 2026-09-10 (Thu), gap -0.27%, below 1 bars
+_Noise: 19 daily + 0 monthly crossing(s) excluded by the de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._
 
 ## ACWI — iShares MSCI ACWI ETF
 
@@ -520,42 +483,36 @@ Tue | 2026-09-15 | 158.20 | 158.74 | -0.34% | 2 | ref 158.20 OK
 Tue | 2026-09-29 | 159.46 | 159.49 | -0.02% | 3 | ref 159.46 OK
 Wed | 2026-10-14 | 158.75 | 160.46 | -1.07% | 32 | ref 158.75 OK
 
-### 50-day SMA episode ledger 2024-to-date: 17 alert(s) of 21 raw episode(s)
+### 50-day SMA episode ledger 2024-01-01 to date: 17 verified alert(s); 4 noise episode(s) excluded
 
-# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Mon 2024-04-15 | 106.29 | 107.35 | -0.99% | 10 | 14 days | Mon 2024-04-29 | -2.72% on Fri 2024-04-19 | ALERT | ref 106.29 OK
-2 | Tue 2024-04-30 | 106.22 | 107.73 | -1.40% | 3 | 3 days | Fri 2024-05-03 | -1.68% on Wed 2024-05-01 | ALERT | ref 106.22 OK
-3 | Wed 2024-07-24 | 112.02 | 112.77 | -0.67% | 5 | 7 days | Wed 2024-07-31 | -1.19% on Thu 2024-07-25 | ALERT | ref 112.02 OK
-4 | Thu 2024-08-01 | 112.10 | 112.89 | -0.70% | 10 | 14 days | Thu 2024-08-15 | -4.89% on Mon 2024-08-05 | ALERT | ref 112.10 OK
-5 | Fri 2024-09-06 | 112.31 | 113.69 | -1.22% | 3 | 5 days | Wed 2024-09-11 | -1.22% on Fri 2024-09-06 | ALERT | ref 112.31 OK
-6 | Thu 2024-10-31 | 117.05 | 117.77 | -0.61% | 3 | 5 days | Tue 2024-11-05 | -0.61% on Thu 2024-10-31 | ALERT | ref 117.05 OK
-7 | Fri 2024-11-15 | 118.64 | 118.72 | -0.07% | 1 | 3 days | Mon 2024-11-18 | -0.07% on Fri 2024-11-15 | noise (shallow gap -0.07% > -1%; below only 1 day(s) < 2) | ref 118.64 OK
-8 | Wed 2024-12-18 | 117.19 | 120.36 | -2.63% | 20 | 34 days | Tue 2025-01-21 | -3.00% on Fri 2025-01-10 | ALERT | ref 117.19 OK
-9 | Thu 2025-02-27 | 119.67 | 120.40 | -0.61% | 1 | 1 days | Fri 2025-02-28 | -0.61% on Thu 2025-02-27 | noise (shallow gap -0.61% > -1%; below only 1 day(s) < 2) | ref 119.67 OK
-10 | Mon 2025-03-03 | 119.55 | 120.32 | -0.64% | 2 | 2 days | Wed 2025-03-05 | -1.33% on Tue 2025-03-04 | ALERT | ref 119.55 OK
-11 | Thu 2025-03-06 | 118.70 | 120.38 | -1.39% | 37 | 54 days | Tue 2025-04-29 | -12.89% on Tue 2025-04-08 | ALERT | ref 118.70 OK
-12 | Mon 2025-11-17 | 138.58 | 139.03 | -0.32% | 6 | 8 days | Tue 2025-11-25 | -2.59% on Thu 2025-11-20 | ALERT | ref 138.58 OK
-13 | Tue 2025-12-16 | 139.99 | 140.17 | -0.13% | 3 | 3 days | Fri 2025-12-19 | -1.14% on Wed 2025-12-17 | ALERT | ref 139.99 OK
-14 | Tue 2026-03-03 | 143.68 | 144.95 | -0.88% | 25 | 36 days | Wed 2026-04-08 | -6.65% on Mon 2026-03-30 | ALERT | ref 143.68 OK
-15 | Fri 2026-06-26 | 154.28 | 154.44 | -0.10% | 1 | 3 days | Mon 2026-06-29 | -0.10% on Fri 2026-06-26 | noise (shallow gap -0.10% > -1%; below only 1 day(s) < 2) | ref 154.28 OK
-16 | Fri 2026-07-17 | 155.00 | 156.19 | -0.76% | 2 | 4 days | Tue 2026-07-21 | -1.08% on Mon 2026-07-20 | ALERT | ref 155.00 OK
-17 | Wed 2026-07-22 | 156.19 | 156.23 | -0.03% | 7 | 9 days | Fri 2026-07-31 | -2.33% on Wed 2026-07-29 | ALERT | ref 156.19 OK
-18 | Tue 2026-09-15 | 158.20 | 158.74 | -0.34% | 2 | 2 days | Thu 2026-09-17 | -0.73% on Wed 2026-09-16 | ALERT | ref 158.20 OK
-19 | Tue 2026-09-29 | 159.46 | 159.49 | -0.02% | 3 | 3 days | Fri 2026-10-02 | -0.53% on Thu 2026-10-01 | ALERT | ref 159.46 OK
-20 | Thu 2026-10-08 | 159.79 | 160.26 | -0.29% | 1 | 1 days | Fri 2026-10-09 | -0.29% on Thu 2026-10-08 | noise (shallow gap -0.29% > -1%; below only 1 day(s) < 2) | ref 159.79 OK
-21 | Wed 2026-10-14 | 158.75 | 160.46 | -1.07% | 32 | 44 days so far | ONGOING as of Fri 2026-11-27 | -9.53% on Fri 2026-11-20 | ALERT | ref 158.75 OK
+# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Mon 2024-04-15 | 106.29 | 107.35 | -0.99% | 10 | 14 days | Mon 2024-04-29 | -2.72% on Fri 2024-04-19 | ref 106.29 OK
+2 | Tue 2024-04-30 | 106.22 | 107.73 | -1.40% | 3 | 3 days | Fri 2024-05-03 | -1.68% on Wed 2024-05-01 | ref 106.22 OK
+3 | Wed 2024-07-24 | 112.02 | 112.77 | -0.67% | 5 | 7 days | Wed 2024-07-31 | -1.19% on Thu 2024-07-25 | ref 112.02 OK
+4 | Thu 2024-08-01 | 112.10 | 112.89 | -0.70% | 10 | 14 days | Thu 2024-08-15 | -4.89% on Mon 2024-08-05 | ref 112.10 OK
+5 | Fri 2024-09-06 | 112.31 | 113.69 | -1.22% | 3 | 5 days | Wed 2024-09-11 | -1.22% on Fri 2024-09-06 | ref 112.31 OK
+6 | Thu 2024-10-31 | 117.05 | 117.77 | -0.61% | 3 | 5 days | Tue 2024-11-05 | -0.61% on Thu 2024-10-31 | ref 117.05 OK
+7 | Wed 2024-12-18 | 117.19 | 120.36 | -2.63% | 20 | 34 days | Tue 2025-01-21 | -3.00% on Fri 2025-01-10 | ref 117.19 OK
+8 | Mon 2025-03-03 | 119.55 | 120.32 | -0.64% | 2 | 2 days | Wed 2025-03-05 | -1.33% on Tue 2025-03-04 | ref 119.55 OK
+9 | Thu 2025-03-06 | 118.70 | 120.38 | -1.39% | 37 | 54 days | Tue 2025-04-29 | -12.89% on Tue 2025-04-08 | ref 118.70 OK
+10 | Mon 2025-11-17 | 138.58 | 139.03 | -0.32% | 6 | 8 days | Tue 2025-11-25 | -2.59% on Thu 2025-11-20 | ref 138.58 OK
+11 | Tue 2025-12-16 | 139.99 | 140.17 | -0.13% | 3 | 3 days | Fri 2025-12-19 | -1.14% on Wed 2025-12-17 | ref 139.99 OK
+12 | Tue 2026-03-03 | 143.68 | 144.95 | -0.88% | 25 | 36 days | Wed 2026-04-08 | -6.65% on Mon 2026-03-30 | ref 143.68 OK
+13 | Fri 2026-07-17 | 155.00 | 156.19 | -0.76% | 2 | 4 days | Tue 2026-07-21 | -1.08% on Mon 2026-07-20 | ref 155.00 OK
+14 | Wed 2026-07-22 | 156.19 | 156.23 | -0.03% | 7 | 9 days | Fri 2026-07-31 | -2.33% on Wed 2026-07-29 | ref 156.19 OK
+15 | Tue 2026-09-15 | 158.20 | 158.74 | -0.34% | 2 | 2 days | Thu 2026-09-17 | -0.73% on Wed 2026-09-16 | ref 158.20 OK
+16 | Tue 2026-09-29 | 159.46 | 159.49 | -0.02% | 3 | 3 days | Fri 2026-10-02 | -0.53% on Thu 2026-10-01 | ref 159.46 OK
+17 | Wed 2026-10-14 | 158.75 | 160.46 | -1.07% | 32 | 44 days so far | ONGOING as of Fri 2026-11-27 | -9.53% on Fri 2026-11-20 | ref 158.75 OK
 
-### 50-month SMA episode ledger: 2 alert(s) of 2 raw episode(s)
+### 50-month SMA episode ledger: 2 verified alert(s); 0 noise episode(s) excluded
 
-# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | ALERT | no cross-source bar
-2 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ALERT | ref 77.83 OK
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | no cross-source bar
+2 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
 
-### Removed as noise: 19 total (19 daily below; 0 monthly see ledger above)
-
-2018-05-29 (Tue), gap -0.70%, below 1 bars; 2018-07-19 (Thu), gap -0.25%, below 1 bars; 2019-05-09 (Thu), gap -0.50%, below 1 bars; 2019-06-12 (Wed), gap -0.03%, below 1 bars; 2020-10-02 (Fri), gap -0.19%, below 1 bars; 2021-02-26 (Fri), gap -0.29%, below 1 bars; 2021-05-12 (Wed), gap -0.16%, below 1 bars; 2021-06-18 (Fri), gap -0.60%, below 1 bars; 2021-08-19 (Thu), gap -0.37%, below 1 bars; 2021-11-26 (Fri), gap -0.64%, below 1 bars; 2022-03-23 (Wed), gap -0.24%, below 1 bars; 2022-10-31 (Mon), gap -0.11%, below 1 bars; 2022-11-09 (Wed), gap -0.09%, below 1 bars; 2022-12-22 (Thu), gap -0.16%, below 1 bars; 2023-01-05 (Thu), gap -0.66%, below 1 bars; 2024-11-15 (Fri), gap -0.07%, below 1 bars; 2025-02-27 (Thu), gap -0.61%, below 1 bars; 2026-06-26 (Fri), gap -0.10%, below 1 bars; 2026-10-08 (Thu), gap -0.29%, below 1 bars
+_Noise: 19 daily + 0 monthly crossing(s) excluded by the de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._
 
 ## VTI — Vanguard Total Stock Market ETF
 
@@ -620,44 +577,36 @@ Wed | 2026-10-14 | 376.88 | 378.55 | -0.44% | 5 | ref 376.88 OK
 Thu | 2026-10-22 | 374.90 | 378.05 | -0.83% | 3 | ref 374.90 OK
 Fri | 2026-10-30 | 371.57 | 377.44 | -1.55% | 20 | ref 371.57 OK
 
-### 50-day SMA episode ledger 2024-to-date: 18 alert(s) of 23 raw episode(s)
+### 50-day SMA episode ledger 2024-01-01 to date: 18 verified alert(s); 5 noise episode(s) excluded
 
-# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2024-04-12 | 253.00 | 253.14 | -0.06% | 16 | 24 days | Mon 2024-05-06 | -3.24% on Fri 2024-04-19 | ALERT | ref 253.00 OK
-2 | Thu 2024-07-25 | 266.50 | 267.20 | -0.26% | 1 | 1 days | Fri 2024-07-26 | -0.26% on Thu 2024-07-25 | noise (shallow gap -0.26% > -1%; below only 1 day(s) < 2) | ref 266.50 OK
-3 | Fri 2024-08-02 | 262.90 | 267.99 | -1.90% | 9 | 13 days | Thu 2024-08-15 | -4.73% on Mon 2024-08-05 | ALERT | ref 262.90 OK
-4 | Fri 2024-09-06 | 266.44 | 270.72 | -1.58% | 3 | 5 days | Wed 2024-09-11 | -1.58% on Fri 2024-09-06 | ALERT | ref 266.44 OK
-5 | Wed 2024-12-18 | 290.39 | 292.80 | -0.82% | 2 | 2 days | Fri 2024-12-20 | -1.00% on Thu 2024-12-19 | ALERT | ref 290.39 OK
-6 | Mon 2024-12-30 | 290.82 | 293.84 | -1.03% | 4 | 7 days | Mon 2025-01-06 | -1.57% on Thu 2025-01-02 | ALERT | ref 290.82 OK
-7 | Tue 2025-01-07 | 291.41 | 294.30 | -0.98% | 7 | 10 days | Fri 2025-01-17 | -2.42% on Fri 2025-01-10 | ALERT | ref 291.41 OK
-8 | Fri 2025-02-21 | 295.92 | 296.85 | -0.31% | 48 | 69 days | Thu 2025-05-01 | -14.66% on Tue 2025-04-08 | ALERT | ref 295.92 OK
-9 | Mon 2025-11-17 | 326.43 | 329.54 | -0.94% | 6 | 8 days | Tue 2025-11-25 | -2.88% on Thu 2025-11-20 | ALERT | ref 326.43 OK
-10 | Wed 2025-12-17 | 330.71 | 332.08 | -0.41% | 1 | 1 days | Thu 2025-12-18 | -0.41% on Wed 2025-12-17 | noise (shallow gap -0.41% > -1%; below only 1 day(s) < 2) | ref 330.71 OK
-11 | Tue 2026-01-20 | 335.11 | 335.34 | -0.07% | 1 | 1 days | Wed 2026-01-21 | -0.07% on Tue 2026-01-20 | noise (shallow gap -0.07% > -1%; below only 1 day(s) < 2) | ref 335.11 OK
-12 | Thu 2026-02-05 | 333.90 | 338.15 | -1.26% | 1 | 1 days | Fri 2026-02-06 | -1.26% on Thu 2026-02-05 | ALERT | ref 333.90 OK
-13 | Thu 2026-02-12 | 336.01 | 338.89 | -0.85% | 5 | 8 days | Fri 2026-02-20 | -0.85% on Thu 2026-02-12 | ALERT | ref 336.01 OK
-14 | Mon 2026-02-23 | 336.46 | 339.05 | -0.77% | 1 | 1 days | Tue 2026-02-24 | -0.77% on Mon 2026-02-23 | noise (shallow gap -0.77% > -1%; below only 1 day(s) < 2) | ref 336.46 OK
-15 | Fri 2026-02-27 | 338.77 | 339.26 | -0.15% | 27 | 40 days | Wed 2026-04-08 | -6.89% on Mon 2026-03-30 | ALERT | ref 338.77 OK
-16 | Fri 2026-07-17 | 367.01 | 367.23 | -0.06% | 2 | 4 days | Tue 2026-07-21 | -0.29% on Mon 2026-07-20 | ALERT | ref 367.01 OK
-17 | Thu 2026-07-23 | 364.69 | 367.64 | -0.80% | 6 | 8 days | Fri 2026-07-31 | -1.96% on Wed 2026-07-29 | ALERT | ref 364.69 OK
-18 | Thu 2026-09-10 | 373.24 | 374.34 | -0.29% | 1 | 1 days | Fri 2026-09-11 | -0.29% on Thu 2026-09-10 | noise (shallow gap -0.29% > -1%; below only 1 day(s) < 2) | ref 373.24 OK
-19 | Tue 2026-09-15 | 372.84 | 374.62 | -0.48% | 2 | 2 days | Thu 2026-09-17 | -0.91% on Wed 2026-09-16 | ALERT | ref 372.84 OK
-20 | Mon 2026-09-28 | 375.84 | 375.89 | -0.01% | 4 | 4 days | Fri 2026-10-02 | -0.51% on Wed 2026-09-30 | ALERT | ref 375.84 OK
-21 | Wed 2026-10-14 | 376.88 | 378.55 | -0.44% | 5 | 7 days | Wed 2026-10-21 | -1.15% on Fri 2026-10-16 | ALERT | ref 376.88 OK
-22 | Thu 2026-10-22 | 374.90 | 378.05 | -0.83% | 3 | 5 days | Tue 2026-10-27 | -1.27% on Fri 2026-10-23 | ALERT | ref 374.90 OK
-23 | Fri 2026-10-30 | 371.57 | 377.44 | -1.55% | 20 | 28 days so far | ONGOING as of Fri 2026-11-27 | -9.00% on Fri 2026-11-20 | ALERT | ref 371.57 OK
+# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2024-04-12 | 253.00 | 253.14 | -0.06% | 16 | 24 days | Mon 2024-05-06 | -3.24% on Fri 2024-04-19 | ref 253.00 OK
+2 | Fri 2024-08-02 | 262.90 | 267.99 | -1.90% | 9 | 13 days | Thu 2024-08-15 | -4.73% on Mon 2024-08-05 | ref 262.90 OK
+3 | Fri 2024-09-06 | 266.44 | 270.72 | -1.58% | 3 | 5 days | Wed 2024-09-11 | -1.58% on Fri 2024-09-06 | ref 266.44 OK
+4 | Wed 2024-12-18 | 290.39 | 292.80 | -0.82% | 2 | 2 days | Fri 2024-12-20 | -1.00% on Thu 2024-12-19 | ref 290.39 OK
+5 | Mon 2024-12-30 | 290.82 | 293.84 | -1.03% | 4 | 7 days | Mon 2025-01-06 | -1.57% on Thu 2025-01-02 | ref 290.82 OK
+6 | Tue 2025-01-07 | 291.41 | 294.30 | -0.98% | 7 | 10 days | Fri 2025-01-17 | -2.42% on Fri 2025-01-10 | ref 291.41 OK
+7 | Fri 2025-02-21 | 295.92 | 296.85 | -0.31% | 48 | 69 days | Thu 2025-05-01 | -14.66% on Tue 2025-04-08 | ref 295.92 OK
+8 | Mon 2025-11-17 | 326.43 | 329.54 | -0.94% | 6 | 8 days | Tue 2025-11-25 | -2.88% on Thu 2025-11-20 | ref 326.43 OK
+9 | Thu 2026-02-05 | 333.90 | 338.15 | -1.26% | 1 | 1 days | Fri 2026-02-06 | -1.26% on Thu 2026-02-05 | ref 333.90 OK
+10 | Thu 2026-02-12 | 336.01 | 338.89 | -0.85% | 5 | 8 days | Fri 2026-02-20 | -0.85% on Thu 2026-02-12 | ref 336.01 OK
+11 | Fri 2026-02-27 | 338.77 | 339.26 | -0.15% | 27 | 40 days | Wed 2026-04-08 | -6.89% on Mon 2026-03-30 | ref 338.77 OK
+12 | Fri 2026-07-17 | 367.01 | 367.23 | -0.06% | 2 | 4 days | Tue 2026-07-21 | -0.29% on Mon 2026-07-20 | ref 367.01 OK
+13 | Thu 2026-07-23 | 364.69 | 367.64 | -0.80% | 6 | 8 days | Fri 2026-07-31 | -1.96% on Wed 2026-07-29 | ref 364.69 OK
+14 | Tue 2026-09-15 | 372.84 | 374.62 | -0.48% | 2 | 2 days | Thu 2026-09-17 | -0.91% on Wed 2026-09-16 | ref 372.84 OK
+15 | Mon 2026-09-28 | 375.84 | 375.89 | -0.01% | 4 | 4 days | Fri 2026-10-02 | -0.51% on Wed 2026-09-30 | ref 375.84 OK
+16 | Wed 2026-10-14 | 376.88 | 378.55 | -0.44% | 5 | 7 days | Wed 2026-10-21 | -1.15% on Fri 2026-10-16 | ref 376.88 OK
+17 | Thu 2026-10-22 | 374.90 | 378.05 | -0.83% | 3 | 5 days | Tue 2026-10-27 | -1.27% on Fri 2026-10-23 | ref 374.90 OK
+18 | Fri 2026-10-30 | 371.57 | 377.44 | -1.55% | 20 | 28 days so far | ONGOING as of Fri 2026-11-27 | -9.00% on Fri 2026-11-20 | ref 371.57 OK
 
-### 50-month SMA episode ledger: 1 alert(s) of 2 raw episode(s)
+### 50-month SMA episode ledger: 1 verified alert(s); 1 noise episode(s) excluded
 
-# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | ALERT | no cross-source bar
-2 | Fri 2022-09-30 | 179.47 | 179.60 | -0.07% | 1 | 31 days | Mon 2022-10-31 (recovered +7.51% above SMA) | -0.07% on Fri 2022-09-30 | noise (shallow gap -0.07% > -1%; below only 1 month(s) < 2) | ref 179.47 OK
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | no cross-source bar
 
-### Removed as noise: 19 total (18 daily below; 1 monthly see ledger above)
-
-2018-07-03 (Tue), gap -0.08%, below 1 bars; 2020-10-02 (Fri), gap -0.03%, below 1 bars; 2021-03-08 (Mon), gap -0.19%, below 1 bars; 2021-03-24 (Wed), gap -0.23%, below 1 bars; 2021-05-12 (Wed), gap -0.53%, below 1 bars; 2021-06-18 (Fri), gap -0.03%, below 1 bars; 2021-07-19 (Mon), gap -0.18%, below 1 bars; 2021-12-14 (Tue), gap -0.10%, below 1 bars; 2022-07-26 (Tue), gap -0.06%, below 1 bars; 2023-01-19 (Thu), gap -0.62%, below 1 bars; 2023-04-26 (Wed), gap -0.20%, below 1 bars; 2023-05-04 (Thu), gap -0.05%, below 1 bars; 2023-11-09 (Thu), gap -0.21%, below 1 bars; 2024-07-25 (Thu), gap -0.26%, below 1 bars; 2025-12-17 (Wed), gap -0.41%, below 1 bars; 2026-01-20 (Tue), gap -0.07%, below 1 bars; 2026-02-23 (Mon), gap -0.77%, below 1 bars; 2026-09-10 (Thu), gap -0.29%, below 1 bars
+_Noise: 18 daily + 1 monthly crossing(s) excluded by the de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._
 
 ## XLK — Technology Select Sector SPDR Fund
 
@@ -724,47 +673,33 @@ Mon | 2026-08-24 | 180.05 | 182.97 | -1.60% | 2 | ref 180.05 OK
 Thu | 2026-10-15 | 189.19 | 189.97 | -0.41% | 9 | ref 189.19 OK
 Thu | 2026-10-29 | 188.74 | 189.76 | -0.54% | 21 | ref 188.74 OK
 
-### 50-day SMA episode ledger 2024-to-date: 17 alert(s) of 29 raw episode(s)
+### 50-day SMA episode ledger 2024-01-01 to date: 17 verified alert(s); 12 noise episode(s) excluded
 
-# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Thu 2024-04-04 | 102.06 | 102.88 | -0.80% | 1 | 1 days | Fri 2024-04-05 | -0.80% on Thu 2024-04-04 | noise (shallow gap -0.80% > -1%; below only 1 day(s) < 2) | ref 102.06 OK
-2 | Wed 2024-04-10 | 102.36 | 103.00 | -0.62% | 1 | 1 days | Thu 2024-04-11 | -0.62% on Wed 2024-04-10 | noise (shallow gap -0.62% > -1%; below only 1 day(s) < 2) | ref 102.36 OK
-3 | Fri 2024-04-12 | 102.71 | 103.14 | -0.42% | 16 | 24 days | Mon 2024-05-06 | -6.49% on Fri 2024-04-19 | ALERT | ref 102.71 OK
-4 | Tue 2024-05-07 | 102.13 | 102.31 | -0.17% | 1 | 1 days | Wed 2024-05-08 | -0.17% on Tue 2024-05-07 | noise (shallow gap -0.17% > -1%; below only 1 day(s) < 2) | ref 102.13 OK
-5 | Fri 2024-07-19 | 110.43 | 110.54 | -0.09% | 1 | 3 days | Mon 2024-07-22 | -0.09% on Fri 2024-07-19 | noise (shallow gap -0.09% > -1%; below only 1 day(s) < 2) | ref 110.44 OK
-6 | Wed 2024-07-24 | 107.94 | 111.06 | -2.81% | 17 | 23 days | Fri 2024-08-16 | -10.84% on Wed 2024-08-07 | ALERT | ref 107.94 OK
-7 | Thu 2024-08-22 | 110.19 | 110.94 | -0.68% | 1 | 1 days | Fri 2024-08-23 | -0.68% on Thu 2024-08-22 | noise (shallow gap -0.68% > -1%; below only 1 day(s) < 2) | ref 110.19 OK
-8 | Mon 2024-08-26 | 110.57 | 110.88 | -0.27% | 1 | 1 days | Tue 2024-08-27 | -0.27% on Mon 2024-08-26 | noise (shallow gap -0.27% > -1%; below only 1 day(s) < 2) | ref 110.58 OK
-9 | Wed 2024-08-28 | 109.71 | 110.71 | -0.90% | 10 | 15 days | Thu 2024-09-12 | -7.12% on Fri 2024-09-06 | ALERT | ref 109.71 OK
-10 | Wed 2024-09-18 | 108.58 | 108.65 | -0.06% | 1 | 1 days | Thu 2024-09-19 | -0.06% on Wed 2024-09-18 | noise (shallow gap -0.06% > -1%; below only 1 day(s) < 2) | ref 108.58 OK
-11 | Thu 2024-10-31 | 111.12 | 111.57 | -0.40% | 1 | 1 days | Fri 2024-11-01 | -0.40% on Thu 2024-10-31 | noise (shallow gap -0.40% > -1%; below only 1 day(s) < 2) | ref 111.12 OK
-12 | Wed 2024-12-18 | 116.12 | 116.57 | -0.39% | 2 | 2 days | Fri 2024-12-20 | -0.39% on Wed 2024-12-18 | ALERT | ref 116.12 OK
-13 | Tue 2024-12-31 | 116.26 | 117.05 | -0.67% | 2 | 3 days | Fri 2025-01-03 | -0.91% on Thu 2025-01-02 | ALERT | ref 116.26 OK
-14 | Tue 2025-01-07 | 116.98 | 117.24 | -0.22% | 8 | 14 days | Tue 2025-01-21 | -3.09% on Mon 2025-01-13 | ALERT | ref 116.98 OK
-15 | Mon 2025-01-27 | 113.79 | 117.61 | -3.25% | 10 | 14 days | Mon 2025-02-10 | -3.25% on Mon 2025-01-27 | ALERT | ref 113.78 OK
-16 | Fri 2025-02-21 | 117.43 | 117.76 | -0.27% | 48 | 69 days | Thu 2025-05-01 | -18.47% on Tue 2025-04-08 | ALERT | ref 117.44 OK
-17 | Mon 2025-11-17 | 141.82 | 142.79 | -0.68% | 10 | 15 days | Tue 2025-12-02 | -4.87% on Thu 2025-11-20 | ALERT | ref 141.82 OK
-18 | Fri 2025-12-12 | 143.69 | 144.55 | -0.60% | 5 | 7 days | Fri 2025-12-19 | -3.51% on Wed 2025-12-17 | ALERT | ref 143.69 OK
-19 | Wed 2025-12-31 | 143.97 | 144.88 | -0.63% | 3 | 6 days | Tue 2026-01-06 | -0.63% on Wed 2025-12-31 | ALERT | ref 143.97 OK
-20 | Thu 2026-01-08 | 144.24 | 144.86 | -0.43% | 1 | 1 days | Fri 2026-01-09 | -0.43% on Thu 2026-01-08 | noise (shallow gap -0.43% > -1%; below only 1 day(s) < 2) | ref 144.24 OK
-21 | Tue 2026-01-20 | 141.84 | 144.22 | -1.65% | 2 | 2 days | Thu 2026-01-22 | -1.65% on Tue 2026-01-20 | ALERT | ref 141.84 OK
-22 | Fri 2026-01-30 | 143.88 | 144.39 | -0.35% | 1 | 3 days | Mon 2026-02-02 | -0.35% on Fri 2026-01-30 | noise (shallow gap -0.35% > -1%; below only 1 day(s) < 2) | ref 143.88 OK
-23 | Tue 2026-02-03 | 142.08 | 144.54 | -1.70% | 44 | 64 days | Wed 2026-04-08 | -9.02% on Mon 2026-03-30 | ALERT | ref 142.08 OK
-24 | Tue 2026-07-07 | 179.18 | 179.55 | -0.21% | 1 | 1 days | Wed 2026-07-08 | -0.21% on Tue 2026-07-07 | noise (shallow gap -0.21% > -1%; below only 1 day(s) < 2) | ref 179.18 OK
-25 | Mon 2026-07-13 | 181.28 | 181.47 | -0.11% | 1 | 1 days | Tue 2026-07-14 | -0.11% on Mon 2026-07-13 | noise (shallow gap -0.11% > -1%; below only 1 day(s) < 2) | ref 181.28 OK
-26 | Wed 2026-07-15 | 181.58 | 182.35 | -0.42% | 14 | 20 days | Tue 2026-08-04 | -8.93% on Wed 2026-07-29 | ALERT | ref 181.58 OK
-27 | Mon 2026-08-24 | 180.05 | 182.97 | -1.60% | 2 | 2 days | Wed 2026-08-26 | -1.60% on Mon 2026-08-24 | ALERT | ref 180.05 OK
-28 | Thu 2026-10-15 | 189.19 | 189.97 | -0.41% | 9 | 13 days | Wed 2026-10-28 | -3.93% on Thu 2026-10-22 | ALERT | ref 189.19 OK
-29 | Thu 2026-10-29 | 188.74 | 189.76 | -0.54% | 21 | 29 days so far | ONGOING as of Fri 2026-11-27 | -19.20% on Fri 2026-11-20 | ALERT | ref 188.74 OK
+# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2024-04-12 | 102.71 | 103.14 | -0.42% | 16 | 24 days | Mon 2024-05-06 | -6.49% on Fri 2024-04-19 | ref 102.71 OK
+2 | Wed 2024-07-24 | 107.94 | 111.06 | -2.81% | 17 | 23 days | Fri 2024-08-16 | -10.84% on Wed 2024-08-07 | ref 107.94 OK
+3 | Wed 2024-08-28 | 109.71 | 110.71 | -0.90% | 10 | 15 days | Thu 2024-09-12 | -7.12% on Fri 2024-09-06 | ref 109.71 OK
+4 | Wed 2024-12-18 | 116.12 | 116.57 | -0.39% | 2 | 2 days | Fri 2024-12-20 | -0.39% on Wed 2024-12-18 | ref 116.12 OK
+5 | Tue 2024-12-31 | 116.26 | 117.05 | -0.67% | 2 | 3 days | Fri 2025-01-03 | -0.91% on Thu 2025-01-02 | ref 116.26 OK
+6 | Tue 2025-01-07 | 116.98 | 117.24 | -0.22% | 8 | 14 days | Tue 2025-01-21 | -3.09% on Mon 2025-01-13 | ref 116.98 OK
+7 | Mon 2025-01-27 | 113.79 | 117.61 | -3.25% | 10 | 14 days | Mon 2025-02-10 | -3.25% on Mon 2025-01-27 | ref 113.78 OK
+8 | Fri 2025-02-21 | 117.43 | 117.76 | -0.27% | 48 | 69 days | Thu 2025-05-01 | -18.47% on Tue 2025-04-08 | ref 117.44 OK
+9 | Mon 2025-11-17 | 141.82 | 142.79 | -0.68% | 10 | 15 days | Tue 2025-12-02 | -4.87% on Thu 2025-11-20 | ref 141.82 OK
+10 | Fri 2025-12-12 | 143.69 | 144.55 | -0.60% | 5 | 7 days | Fri 2025-12-19 | -3.51% on Wed 2025-12-17 | ref 143.69 OK
+11 | Wed 2025-12-31 | 143.97 | 144.88 | -0.63% | 3 | 6 days | Tue 2026-01-06 | -0.63% on Wed 2025-12-31 | ref 143.97 OK
+12 | Tue 2026-01-20 | 141.84 | 144.22 | -1.65% | 2 | 2 days | Thu 2026-01-22 | -1.65% on Tue 2026-01-20 | ref 141.84 OK
+13 | Tue 2026-02-03 | 142.08 | 144.54 | -1.70% | 44 | 64 days | Wed 2026-04-08 | -9.02% on Mon 2026-03-30 | ref 142.08 OK
+14 | Wed 2026-07-15 | 181.58 | 182.35 | -0.42% | 14 | 20 days | Tue 2026-08-04 | -8.93% on Wed 2026-07-29 | ref 181.58 OK
+15 | Mon 2026-08-24 | 180.05 | 182.97 | -1.60% | 2 | 2 days | Wed 2026-08-26 | -1.60% on Mon 2026-08-24 | ref 180.05 OK
+16 | Thu 2026-10-15 | 189.19 | 189.97 | -0.41% | 9 | 13 days | Wed 2026-10-28 | -3.93% on Thu 2026-10-22 | ref 189.19 OK
+17 | Thu 2026-10-29 | 188.74 | 189.76 | -0.54% | 21 | 29 days so far | ONGOING as of Fri 2026-11-27 | -19.20% on Fri 2026-11-20 | ref 188.74 OK
 
-### 50-month SMA episode ledger: 0 alert(s) of 0 raw episode(s)
+### 50-month SMA episode ledger: 0 verified alert(s); 0 noise episode(s) excluded
 
-No monthly episode in the window.
+No verified monthly alert in the window.
 
-### Removed as noise: 25 total (25 daily below; 0 monthly see ledger above)
-
-2018-06-27 (Wed), gap -0.90%, below 1 bars; 2018-07-03 (Tue), gap -0.36%, below 1 bars; 2019-08-20 (Tue), gap -0.17%, below 1 bars; 2019-09-24 (Tue), gap -0.28%, below 1 bars; 2019-09-27 (Fri), gap -0.31%, below 1 bars; 2020-04-15 (Wed), gap -0.83%, below 1 bars; 2020-10-02 (Fri), gap -0.06%, below 1 bars; 2021-03-12 (Fri), gap -0.49%, below 1 bars; 2021-05-21 (Fri), gap -0.44%, below 1 bars; 2021-06-03 (Thu), gap -0.32%, below 1 bars; 2022-03-23 (Wed), gap -0.54%, below 1 bars; 2023-01-19 (Thu), gap -0.94%, below 1 bars; 2023-10-13 (Fri), gap -0.12%, below 1 bars; 2024-04-04 (Thu), gap -0.80%, below 1 bars; 2024-04-10 (Wed), gap -0.62%, below 1 bars; 2024-05-07 (Tue), gap -0.17%, below 1 bars; 2024-07-19 (Fri), gap -0.09%, below 1 bars; 2024-08-22 (Thu), gap -0.68%, below 1 bars; 2024-08-26 (Mon), gap -0.27%, below 1 bars; 2024-09-18 (Wed), gap -0.06%, below 1 bars; 2024-10-31 (Thu), gap -0.40%, below 1 bars; 2026-01-08 (Thu), gap -0.43%, below 1 bars; 2026-01-30 (Fri), gap -0.35%, below 1 bars; 2026-07-07 (Tue), gap -0.21%, below 1 bars; 2026-07-13 (Mon), gap -0.11%, below 1 bars
+_Noise: 25 daily + 0 monthly crossing(s) excluded by the de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._
 
 ## SPYM — SPDR Portfolio S&P 500 ETF
 
@@ -833,45 +768,36 @@ Fri | 2026-10-16 | 89.83 | 90.43 | -0.67% | 2 | ref 89.83 OK
 Thu | 2026-10-22 | 89.93 | 90.39 | -0.51% | 3 | ref 89.93 OK
 Fri | 2026-10-30 | 88.95 | 90.31 | -1.51% | 20 | ref 88.95 OK
 
-### 50-day SMA episode ledger 2024-to-date: 20 alert(s) of 25 raw episode(s)
+### 50-day SMA episode ledger 2024-01-01 to date: 20 verified alert(s); 5 noise episode(s) excluded
 
-# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Mon 2024-04-15 | 59.32 | 60.00 | -1.13% | 15 | 21 days | Mon 2024-05-06 | -3.00% on Fri 2024-04-19 | ALERT | ref 59.32 OK
-2 | Wed 2024-07-24 | 63.64 | 63.70 | -0.09% | 2 | 2 days | Fri 2024-07-26 | -0.66% on Thu 2024-07-25 | ALERT | ref 63.64 OK
-3 | Tue 2024-07-30 | 63.74 | 63.86 | -0.18% | 1 | 1 days | Wed 2024-07-31 | -0.18% on Tue 2024-07-30 | noise (shallow gap -0.18% > -1%; below only 1 day(s) < 2) | ref 63.74 OK
-4 | Thu 2024-08-01 | 63.86 | 63.93 | -0.12% | 10 | 14 days | Thu 2024-08-15 | -4.80% on Mon 2024-08-05 | ALERT | ref 63.86 OK
-5 | Fri 2024-09-06 | 63.55 | 64.57 | -1.58% | 3 | 5 days | Wed 2024-09-11 | -1.58% on Fri 2024-09-06 | ALERT | ref 63.55 OK
-6 | Wed 2024-12-18 | 68.97 | 69.50 | -0.77% | 2 | 2 days | Fri 2024-12-20 | -0.83% on Thu 2024-12-19 | ALERT | ref 68.97 OK
-7 | Mon 2024-12-30 | 69.20 | 69.75 | -0.79% | 4 | 7 days | Mon 2025-01-06 | -1.41% on Thu 2025-01-02 | ALERT | ref 69.20 OK
-8 | Tue 2025-01-07 | 69.27 | 69.84 | -0.81% | 7 | 10 days | Fri 2025-01-17 | -2.24% on Fri 2025-01-10 | ALERT | ref 69.27 OK
-9 | Mon 2025-02-03 | 70.31 | 70.31 | -0.00% | 1 | 1 days | Tue 2025-02-04 | -0.00% on Mon 2025-02-03 | noise (shallow gap -0.00% > -1%; below only 1 day(s) < 2) | ref 70.31 OK
-10 | Mon 2025-02-24 | 70.26 | 70.49 | -0.32% | 47 | 66 days | Thu 2025-05-01 | -14.22% on Tue 2025-04-08 | ALERT | ref 70.26 OK
-11 | Mon 2025-11-17 | 78.32 | 78.70 | -0.49% | 6 | 8 days | Tue 2025-11-25 | -2.50% on Thu 2025-11-20 | ALERT | ref 78.32 OK
-12 | Wed 2025-12-17 | 78.96 | 79.39 | -0.54% | 1 | 1 days | Thu 2025-12-18 | -0.54% on Wed 2025-12-17 | noise (shallow gap -0.54% > -1%; below only 1 day(s) < 2) | ref 78.96 OK
-13 | Tue 2026-01-20 | 79.72 | 80.15 | -0.54% | 1 | 1 days | Wed 2026-01-21 | -0.54% on Tue 2026-01-20 | noise (shallow gap -0.54% > -1%; below only 1 day(s) < 2) | ref 79.72 OK
-14 | Thu 2026-02-05 | 79.71 | 80.74 | -1.28% | 1 | 1 days | Fri 2026-02-06 | -1.28% on Thu 2026-02-05 | ALERT | ref 79.71 OK
-15 | Thu 2026-02-12 | 80.16 | 80.89 | -0.90% | 5 | 8 days | Fri 2026-02-20 | -0.90% on Thu 2026-02-12 | ALERT | ref 80.16 OK
-16 | Mon 2026-02-23 | 80.29 | 80.90 | -0.76% | 2 | 2 days | Wed 2026-02-25 | -0.76% on Mon 2026-02-23 | ALERT | ref 80.29 OK
-17 | Fri 2026-02-27 | 80.76 | 80.94 | -0.23% | 27 | 40 days | Wed 2026-04-08 | -6.79% on Mon 2026-03-30 | ALERT | ref 80.76 OK
-18 | Thu 2026-06-25 | 86.31 | 86.35 | -0.04% | 2 | 4 days | Mon 2026-06-29 | -0.76% on Fri 2026-06-26 | ALERT | ref 86.31 OK
-19 | Fri 2026-07-17 | 87.48 | 87.59 | -0.13% | 2 | 4 days | Tue 2026-07-21 | -0.29% on Mon 2026-07-20 | ALERT | ref 87.48 OK
-20 | Thu 2026-07-23 | 86.91 | 87.67 | -0.87% | 6 | 8 days | Fri 2026-07-31 | -1.94% on Wed 2026-07-29 | ALERT | ref 86.91 OK
-21 | Thu 2026-09-10 | 89.21 | 89.25 | -0.05% | 1 | 1 days | Fri 2026-09-11 | -0.05% on Thu 2026-09-10 | noise (shallow gap -0.05% > -1%; below only 1 day(s) < 2) | ref 89.21 OK
-22 | Mon 2026-09-14 | 89.32 | 89.32 | -0.00% | 3 | 3 days | Thu 2026-09-17 | -0.91% on Wed 2026-09-16 | ALERT | ref 89.32 OK
-23 | Fri 2026-10-16 | 89.83 | 90.43 | -0.67% | 2 | 4 days | Tue 2026-10-20 | -0.67% on Fri 2026-10-16 | ALERT | ref 89.83 OK
-24 | Thu 2026-10-22 | 89.93 | 90.39 | -0.51% | 3 | 5 days | Tue 2026-10-27 | -1.00% on Fri 2026-10-23 | ALERT | ref 89.93 OK
-25 | Fri 2026-10-30 | 88.95 | 90.31 | -1.51% | 20 | 28 days so far | ONGOING as of Fri 2026-11-27 | -9.15% on Fri 2026-11-20 | ALERT | ref 88.95 OK
+# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Mon 2024-04-15 | 59.32 | 60.00 | -1.13% | 15 | 21 days | Mon 2024-05-06 | -3.00% on Fri 2024-04-19 | ref 59.32 OK
+2 | Wed 2024-07-24 | 63.64 | 63.70 | -0.09% | 2 | 2 days | Fri 2024-07-26 | -0.66% on Thu 2024-07-25 | ref 63.64 OK
+3 | Thu 2024-08-01 | 63.86 | 63.93 | -0.12% | 10 | 14 days | Thu 2024-08-15 | -4.80% on Mon 2024-08-05 | ref 63.86 OK
+4 | Fri 2024-09-06 | 63.55 | 64.57 | -1.58% | 3 | 5 days | Wed 2024-09-11 | -1.58% on Fri 2024-09-06 | ref 63.55 OK
+5 | Wed 2024-12-18 | 68.97 | 69.50 | -0.77% | 2 | 2 days | Fri 2024-12-20 | -0.83% on Thu 2024-12-19 | ref 68.97 OK
+6 | Mon 2024-12-30 | 69.20 | 69.75 | -0.79% | 4 | 7 days | Mon 2025-01-06 | -1.41% on Thu 2025-01-02 | ref 69.20 OK
+7 | Tue 2025-01-07 | 69.27 | 69.84 | -0.81% | 7 | 10 days | Fri 2025-01-17 | -2.24% on Fri 2025-01-10 | ref 69.27 OK
+8 | Mon 2025-02-24 | 70.26 | 70.49 | -0.32% | 47 | 66 days | Thu 2025-05-01 | -14.22% on Tue 2025-04-08 | ref 70.26 OK
+9 | Mon 2025-11-17 | 78.32 | 78.70 | -0.49% | 6 | 8 days | Tue 2025-11-25 | -2.50% on Thu 2025-11-20 | ref 78.32 OK
+10 | Thu 2026-02-05 | 79.71 | 80.74 | -1.28% | 1 | 1 days | Fri 2026-02-06 | -1.28% on Thu 2026-02-05 | ref 79.71 OK
+11 | Thu 2026-02-12 | 80.16 | 80.89 | -0.90% | 5 | 8 days | Fri 2026-02-20 | -0.90% on Thu 2026-02-12 | ref 80.16 OK
+12 | Mon 2026-02-23 | 80.29 | 80.90 | -0.76% | 2 | 2 days | Wed 2026-02-25 | -0.76% on Mon 2026-02-23 | ref 80.29 OK
+13 | Fri 2026-02-27 | 80.76 | 80.94 | -0.23% | 27 | 40 days | Wed 2026-04-08 | -6.79% on Mon 2026-03-30 | ref 80.76 OK
+14 | Thu 2026-06-25 | 86.31 | 86.35 | -0.04% | 2 | 4 days | Mon 2026-06-29 | -0.76% on Fri 2026-06-26 | ref 86.31 OK
+15 | Fri 2026-07-17 | 87.48 | 87.59 | -0.13% | 2 | 4 days | Tue 2026-07-21 | -0.29% on Mon 2026-07-20 | ref 87.48 OK
+16 | Thu 2026-07-23 | 86.91 | 87.67 | -0.87% | 6 | 8 days | Fri 2026-07-31 | -1.94% on Wed 2026-07-29 | ref 86.91 OK
+17 | Mon 2026-09-14 | 89.32 | 89.32 | -0.00% | 3 | 3 days | Thu 2026-09-17 | -0.91% on Wed 2026-09-16 | ref 89.32 OK
+18 | Fri 2026-10-16 | 89.83 | 90.43 | -0.67% | 2 | 4 days | Tue 2026-10-20 | -0.67% on Fri 2026-10-16 | ref 89.83 OK
+19 | Thu 2026-10-22 | 89.93 | 90.39 | -0.51% | 3 | 5 days | Tue 2026-10-27 | -1.00% on Fri 2026-10-23 | ref 89.93 OK
+20 | Fri 2026-10-30 | 88.95 | 90.31 | -1.51% | 20 | 28 days so far | ONGOING as of Fri 2026-11-27 | -9.15% on Fri 2026-11-20 | ref 88.95 OK
 
-### 50-month SMA episode ledger: 0 alert(s) of 1 raw episode(s)
+### 50-month SMA episode ledger: 0 verified alert(s); 1 noise episode(s) excluded
 
-# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2020-03-31 | 30.25 | 30.45 | -0.65% | 1 | 30 days | Thu 2020-04-30 (recovered +11.20% above SMA) | -0.65% on Tue 2020-03-31 | noise (shallow gap -0.65% > -1%; below only 1 month(s) < 2) | no cross-source bar
+No verified monthly alert in the window.
 
-### Removed as noise: 18 total (17 daily below; 1 monthly see ledger above)
-
-2018-06-25 (Mon), gap -0.13%, below 1 bars; 2018-07-03 (Tue), gap -0.36%, below 1 bars; 2019-09-27 (Fri), gap -0.01%, below 1 bars; 2020-10-02 (Fri), gap -0.55%, below 1 bars; 2020-10-06 (Tue), gap -0.40%, below 1 bars; 2021-01-29 (Fri), gap -0.10%, below 1 bars; 2021-06-18 (Fri), gap -0.22%, below 1 bars; 2021-12-01 (Wed), gap -0.46%, below 1 bars; 2022-07-26 (Tue), gap -0.07%, below 1 bars; 2023-01-19 (Thu), gap -0.80%, below 1 bars; 2023-02-24 (Fri), gap -0.11%, below 1 bars; 2023-03-07 (Tue), gap -0.01%, below 1 bars; 2024-07-30 (Tue), gap -0.18%, below 1 bars; 2025-02-03 (Mon), gap -0.00%, below 1 bars; 2025-12-17 (Wed), gap -0.54%, below 1 bars; 2026-01-20 (Tue), gap -0.54%, below 1 bars; 2026-09-10 (Thu), gap -0.05%, below 1 bars
+_Noise: 17 daily + 1 monthly crossing(s) excluded by the de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._
 
 ## Current status (fresh data at run time)
 
@@ -898,3 +824,12 @@ ACWI | 77 | 58 | 2 | 2 | 19
 VTI | 71 | 53 | 2 | 1 | 19
 XLK | 80 | 55 | 0 | 0 | 25
 SPYM | 74 | 57 | 1 | 0 | 18
+
+## Validation (self-checks at run time)
+
+- engine selftest: PASS (fresh-cross, standing-below, shallow 1-bar and 2-bar, dedupe scenarios)
+- reconciliation: daily 450 alerts + 150 noise = 600 raw; monthly 9 alerts + 2 noise = 11 raw
+- TradingView anchors (completed months): XLP 2026-11 0.005% MATCH; QQQ 2026-11 0.009% MATCH; QQQ 2025-11 17.285% MATCH
+- cross-source: 419 verified OK, 0 mismatches, 194 unverified (pre-cap rows beyond the stockanalysis.com 5-year history limit)
+- parameters in force: SMA_WINDOW=50, MIN_HISTORY=51, DENOISE_MIN_GAP=1%, DENOISE_MIN_BARS_BELOW=2, FRESH_WINDOW_DAILY=8, FRESH_WINDOW_MONTHLY=2, MAX_CROSS_SOURCE_DEVIATION=0.5%, ANCHOR_MATCH_MAX_DEVIATION=0.15%
+
