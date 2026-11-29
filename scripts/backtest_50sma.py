@@ -45,6 +45,7 @@ from etf_sma_monitor import (
 WINDOW = 50
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 LEDGER_START = date(2024, 1, 1)
+AUTOPSY_RECENT_BARS = 40
 ANCHOR_MATCH_MAX_DEVIATION = 0.0015
 
 TV_ANCHORS = {
@@ -386,6 +387,46 @@ def main() -> int:
             f"de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._"
         )
         lines.append("")
+
+        autopsy_episodes = [
+            e for e in daily_events
+            if e["exit_idx"] is None
+            or (len(d_closes) - 1 - e["exit_idx"] <= AUTOPSY_RECENT_BARS)
+        ]
+        if autopsy_episodes:
+            d_smas = sma_series(d_closes)
+            lines.append("#### Autopsy: bar-by-bar evidence, recent and ongoing episodes")
+            lines.append("")
+            lines.append(
+                "Close-basis convention: a bar is below only if its CLOSE < its 50d SMA; "
+                "the crossing bar is the first close below after a close at or above."
+            )
+            lines.append("")
+            for e in autopsy_episodes:
+                start = e["since_idx"] - 1 if e["since_idx"] >= 1 else e["since_idx"]
+                end = e["exit_idx"] if e["exit_idx"] is not None else len(d_closes) - 1
+                status = "ONGOING" if e["exit_idx"] is None else "recovered"
+                lines.append(
+                    f"Episode from {e['date'].isoformat()} ({status}): "
+                    f"prior bar + every bar of the episode:"
+                )
+                lines.append("")
+                lines.append("Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev")
+                lines.append("--- | --- | --- | --- | --- | --- | ---")
+                for j in range(start, end + 1):
+                    gap = (d_closes[j] - d_smas[j]) / d_smas[j]
+                    below = "YES" if d_closes[j] < d_smas[j] else "no"
+                    ref = stooq.get(d_dates[j])
+                    if ref is None:
+                        ref_txt, dev_txt = "n/a", "-"
+                    else:
+                        dev = (d_closes[j] - ref) / ref
+                        ref_txt, dev_txt = f"{ref:.2f}", f"{dev:+.3%}"
+                    lines.append(
+                        f"{d_dates[j].strftime('%a %Y-%m-%d')} | {d_closes[j]:.2f} | "
+                        f"{d_smas[j]:.2f} | {gap:+.2%} | {below} | {ref_txt} | {dev_txt}"
+                    )
+                lines.append("")
 
     lines.append("## Current status (fresh data at run time)")
     lines.append("")
