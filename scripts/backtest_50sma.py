@@ -459,18 +459,33 @@ def main() -> int:
         m_close = m_closes[-1]
         m_sma_comp = monthly_sma_completed(m_closes)
         m_sma20_comp = monthly_sma_completed_window(m_closes, 20)
+        m_sma200_comp = monthly_sma_completed_window(m_closes, 200)
         if m_sma20_comp is None:
-            above20_txt, align20_txt = "n/a", "n/a"
+            above20_txt, above50_txt, align20_txt = "n/a", "n/a", "n/a"
         else:
             above20_txt = "yes" if m_close > m_sma20_comp else "NO — BELOW 20m"
+            above50_txt = "yes" if m_close > m_sma_comp else "NO — BELOW 50m"
             align20_txt = (
-                "yes" if m_sma_comp < m_sma20_comp else "NO — 50m ABOVE 20m"
+                "yes" if m_sma_comp < m_sma20_comp else "NO — 20m BELOW 50m"
+            )
+        if m_sma200_comp is None:
+            above200_txt, b200_20_txt, b200_50_txt = "n/a", "n/a", "n/a"
+        else:
+            above200_txt = "yes" if m_close > m_sma200_comp else "NO — BELOW 200m"
+            b200_20_txt = (
+                "yes" if (m_sma20_comp is not None and m_sma20_comp < m_sma200_comp)
+                else "NO — 20m ABOVE 200m"
+            )
+            b200_50_txt = (
+                "yes" if m_sma_comp < m_sma200_comp else "NO — 50m ABOVE 200m"
             )
         monthly_status_lines.append(
             f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {m_close:.2f} | "
             f"{m_sma_comp:.2f} | {(m_close - m_sma_comp) / m_sma_comp:+.2%} | "
             + (f"{m_sma20_comp:.2f}" if m_sma20_comp is not None else "n/a")
-            + f" | {above20_txt} | {align20_txt}"
+            + f" | {above20_txt} | {above50_txt} | {align20_txt}"
+            + (f"{m_sma200_comp:.2f}" if m_sma200_comp is not None else "n/a")
+            + f" | {above200_txt} | {b200_20_txt} | {b200_50_txt}"
         )
 
         lines.append(f"### 50-day SMA alerts (de-noised): {len(d_keep)} of {len(daily_events)} raw")
@@ -647,13 +662,14 @@ def main() -> int:
     lines.append("## Current status (fresh data at run time)")
     lines.append("")
     lines.append(
-        "Rule check per ticker: price must be ABOVE the 20-month SMA, and the "
-        "50-month SMA must be BELOW the 20-month SMA (bullish alignment)."
+        "Rule check per ticker: price must be ABOVE all three of the 20-month, "
+        "50-month and 200-month SMAs; the 20-month SMA must be ABOVE the 50-month "
+        "SMA; and both the 20m and 50m SMAs must be BELOW the 200-month SMA."
     )
     lines.append("")
-    lines.append("Ticker | As of | Close | 50m SMA | Gap now | 20m SMA | Price>20m | 50m<20m | Cross-source")
-    lines.append("--- | --- | --- | --- | --- | --- | --- | --- | ---")
-    status_align: list[tuple[str, bool, bool]] = []
+    lines.append("Ticker | As of | Close | 50m SMA | Gap now | 20m SMA | Price>20m | Price>50m | 50m<20m | 200m SMA | Price>200m | 20m<200m | 50m<200m | Cross-source")
+    lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
+    status_align: list[tuple[str, bool]] = []
     for ticker in ETF_TICKERS:
         try:
             daily = fetch_yahoo_closes(ticker, "1d", "10y")
@@ -666,6 +682,7 @@ def main() -> int:
         m_closes = [c for _, c in monthly]
         sma50m = monthly_sma_completed(m_closes)
         sma20m = monthly_sma_completed_window(m_closes, 20)
+        sma200m = monthly_sma_completed_window(m_closes, 200)
         close = d_closes[-1]
         ref = "n/a"
         try:
@@ -676,34 +693,54 @@ def main() -> int:
                 ref = f"{r:.2f} ({deviation:.2%})"
         except Exception:
             pass
+        row_flags: list[bool] = []
         if sma20m is None:
-            above20_txt, align_txt = "n/a", "n/a"
-            above20 = align = None
+            above20_txt, above50_txt, align_txt = "n/a", "n/a", "n/a"
         else:
-            above20 = close > sma20m
-            above20_txt = "yes" if above20 else "NO — BELOW 20m"
+            above20_txt = "yes" if close > sma20m else "NO — BELOW 20m"
+            row_flags.append(close > sma20m)
             if sma50m is None:
-                align_txt, align = "n/a", None
+                above50_txt, align_txt = "n/a", "n/a"
             else:
-                align = sma50m < sma20m
-                align_txt = "yes" if align else "NO — 50m ABOVE 20m"
-        status_align.append((ticker, bool(above20), bool(align)))
+                above50_txt = "yes" if close > sma50m else "NO — BELOW 50m"
+                align_txt = "yes" if sma50m < sma20m else "NO — 20m BELOW 50m"
+                row_flags.extend([close > sma50m, sma50m < sma20m])
+        if sma200m is None:
+            above200_txt, b200_20_txt, b200_50_txt = "n/a", "n/a", "n/a"
+        else:
+            above200_txt = "yes" if close > sma200m else "NO — BELOW 200m"
+            b200_20_txt = (
+                "yes" if (sma20m is not None and sma20m < sma200m)
+                else "NO — 20m ABOVE 200m"
+            )
+            b200_50_txt = (
+                "yes" if (sma50m is not None and sma50m < sma200m)
+                else "NO — 50m ABOVE 200m"
+            )
+            row_flags.extend(
+                [close > sma200m, "NO" not in b200_20_txt, "NO" not in b200_50_txt]
+            )
+        status_align.append((ticker, all(row_flags)))
         lines.append(
             f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {close:.2f} | "
             f"{sma50m:.2f} | {(close - sma50m) / sma50m:+.2%} | {sma20m:.2f} | "
-            f"{above20_txt} | {align_txt} | {ref}"
+            f"{above20_txt} | {above50_txt} | {align_txt} | "
+            + (f"{sma200m:.2f}" if sma200m is not None else "n/a")
+            + f" | {above200_txt} | {b200_20_txt} | {b200_50_txt} | {ref}"
         )
-    breaches = [t for t, a, g in status_align if not a or not g]
+    breaches = [t for t, ok in status_align if not ok]
     lines.append("")
     if breaches:
         lines.append(
-            "**RULE BREACH: " + ", ".join(breaches) + " — price not above the 20m SMA "
-            "and/or 50m SMA not below the 20m SMA.**"
+            "**RULE BREACH: " + ", ".join(breaches) + " — price not above the 20m, "
+            "50m or 200m SMA, 20m SMA not above the 50m SMA, and/or 20m/50m SMA "
+            "not below the 200m SMA.**"
         )
     else:
         lines.append(
             "Rule check: all " + str(len(status_align)) + " ETFs hold price above the "
-            "20m SMA with the 50m SMA below the 20m SMA."
+            "20m, 50m and 200m SMAs, with the 20m SMA above the 50m SMA and both the "
+            "20m and 50m SMAs below the 200m SMA."
         )
     lines.append("")
     lines.append("## Summary")
@@ -725,9 +762,9 @@ def main() -> int:
         + MONTHLY_LEDGER_START_2024.isoformat() + " and a rolling "
         + FORWARD_LEDGER_START.isoformat() + " (no end date) ledger.",
         "",
-        "## Current 50-month status (with 20m rule check: price above 20m, 50m below 20m)",
+        "## Current 50-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both below 200m)",
         "",
-        "Ticker | As of | Close | 50m SMA (completed) | Gap now | 20m SMA | Price>20m | 50m<20m",
+        "Ticker | As of | Close | 50m SMA (completed) | Gap now | 20m SMA | Price>20m | Price>50m | 50m<20m | 200m SMA | Price>200m | 20m<200m | 50m<200m",
         "--- | --- | --- | --- | --- | --- | --- | ---",
         *monthly_status_lines,
         "",

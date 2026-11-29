@@ -34,6 +34,7 @@ ALERT_RECIPIENTS = ["yerinabena@gmail.com"]
 ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM", "XLV")
 SMA_WINDOW = 50
 SMA20_MONTH_WINDOW = 20
+SMA200_MONTH_WINDOW = 200
 MIN_HISTORY = SMA_WINDOW + 1
 MAX_DAILY_AGE_DAYS = 5
 MAX_MONTHLY_AGE_DAYS = 45
@@ -86,9 +87,13 @@ class TickerEvaluation(pydantic.BaseModel):
     sma50_day: float | None = None
     sma50_month: float | None = None
     sma20_month: float | None = None
+    sma200_month: float | None = None
     daily_below: bool = False
     monthly_below: bool = False
     monthly20_below: bool = False
+    monthly200_below: bool = False
+    monthly20_below_200: bool = False
+    monthly50_below_200: bool = False
     monthly20_fresh_cross: bool = False
     aligned: bool = False
     daily_fresh_cross: bool = False
@@ -238,9 +243,13 @@ def _monthly_sma_completed(closes: list[float]) -> float | None:
 
 def _monthly_sma20_completed(closes: list[float]) -> float | None:
     """20-month SMA over completed months (same convention as the 50-month)."""
-    if len(closes) < SMA20_MONTH_WINDOW + 1:
+    return _monthly_sma_window_completed(closes, SMA20_MONTH_WINDOW)
+
+
+def _monthly_sma_window_completed(closes: list[float], window: int) -> float | None:
+    if len(closes) < window + 1:
         return None
-    return sum(closes[-(SMA20_MONTH_WINDOW + 1) : -1]) / SMA20_MONTH_WINDOW
+    return sum(closes[-(window + 1) : -1]) / window
 
 
 def _monthly_fresh_cross(closes: list[float], max_age: int, window: int = SMA_WINDOW) -> bool:
@@ -358,6 +367,15 @@ def evaluate_ticker(data: TickerMarketData, now: datetime) -> TickerEvaluation:
             closes, FRESH_WINDOW_MONTHLY, window=SMA20_MONTH_WINDOW
         )
 
+    if len(data.monthly.closes) >= SMA200_MONTH_WINDOW + 1 and _strictly_increasing(monthly_dates):
+        closes = data.monthly.closes
+        evaluation.sma200_month = _monthly_sma_window_completed(closes, SMA200_MONTH_WINDOW)
+        evaluation.monthly200_below = closes[-1] < evaluation.sma200_month
+        if evaluation.sma20_month is not None:
+            evaluation.monthly20_below_200 = evaluation.sma20_month < evaluation.sma200_month
+        if evaluation.sma50_month is not None:
+            evaluation.monthly50_below_200 = evaluation.sma50_month < evaluation.sma200_month
+
     if evaluation.sma50_month is not None and evaluation.sma20_month is not None:
         evaluation.aligned = evaluation.sma50_month < evaluation.sma20_month
 
@@ -368,15 +386,33 @@ def _format_row(evaluation: TickerEvaluation) -> str:
     sma_day = f"{evaluation.sma50_day:.2f}" if evaluation.sma50_day is not None else "n/a"
     sma_month = f"{evaluation.sma50_month:.2f}" if evaluation.sma50_month is not None else "n/a"
     sma20 = f"{evaluation.sma20_month:.2f}" if evaluation.sma20_month is not None else "n/a"
+    sma200 = f"{evaluation.sma200_month:.2f}" if evaluation.sma200_month is not None else "n/a"
     alignment = (
-        ("50m<20m" if evaluation.aligned else "50m>20m BREACH")
+        ("50m<20m" if evaluation.aligned else "20m<50m BREACH")
         if (evaluation.sma20_month is not None and evaluation.sma50_month is not None)
+        else "n/a"
+    )
+    b200 = (
+        (
+            "20m<200m"
+            if evaluation.monthly20_below_200
+            else "20m>200m BREACH"
+        )
+        + "/"
+        + (
+            "50m<200m"
+            if evaluation.monthly50_below_200
+            else "50m>200m BREACH"
+        )
+        if (evaluation.sma200_month is not None and evaluation.sma20_month is not None)
         else "n/a"
     )
     return (
         f"{evaluation.ticker:<6} price {evaluation.price:>9.2f} | 20m SMA {sma20:>9} "
         f"({'BELOW' if evaluation.monthly20_below else 'above'}) | 50d SMA {sma_day:>9} | "
-        f"50m SMA {sma_month:>9} ({'BELOW' if evaluation.monthly_below else 'above'}) | {alignment}"
+        f"50m SMA {sma_month:>9} ({'BELOW' if evaluation.monthly_below else 'above'}) | "
+        f"200m SMA {sma200:>9} ({'BELOW' if evaluation.monthly200_below else 'above'}) | "
+        f"{alignment} | {b200}"
     )
 
 
@@ -403,22 +439,60 @@ def _signal_lines(evaluation: TickerEvaluation) -> list[str]:
         and not evaluation.aligned
     ):
         lines.append(
-            f"- {evaluation.ticker}: ALIGNMENT BREACH — 50-month SMA {evaluation.sma50_month:.2f} "
-            f"is above the 20-month SMA {evaluation.sma20_month:.2f} (rule: 50m < 20m)"
+            f"- {evaluation.ticker}: ALIGNMENT BREACH — 20-month SMA {evaluation.sma20_month:.2f} "
+            f"is below the 50-month SMA {evaluation.sma50_month:.2f} (rule: 20m > 50m)"
         )
+    if evaluation.sma200_month is not None:
+        breaches_200 = []
+        if evaluation.monthly200_below:
+            breaches_200.append(
+                f"price {evaluation.price:.2f} is below the 200-month SMA {evaluation.sma200_month:.2f}"
+            )
+        if (
+            evaluation.sma20_month is not None
+            and not evaluation.monthly20_below_200
+        ):
+            breaches_200.append(
+                f"20-month SMA {evaluation.sma20_month:.2f} is above the 200-month SMA {evaluation.sma200_month:.2f}"
+            )
+        if (
+            evaluation.sma50_month is not None
+            and not evaluation.monthly50_below_200
+        ):
+            breaches_200.append(
+                f"50-month SMA {evaluation.sma50_month:.2f} is above the 200-month SMA {evaluation.sma200_month:.2f}"
+            )
+        if breaches_200:
+            lines.append(
+                f"- {evaluation.ticker}: 200-MONTH RULE BREACH — " + "; ".join(breaches_200)
+            )
     return lines
 
 
 def _html_table(rows: list[TickerEvaluation]) -> str:
-    header = "<tr><th>Ticker</th><th>Price</th><th>20-month SMA</th><th>50-day SMA</th><th>50-month SMA</th><th>50m<20m</th><th>Signals</th></tr>"
+    header = "<tr><th>Ticker</th><th>Price</th><th>20-month SMA</th><th>50-day SMA</th><th>50-month SMA</th><th>200-month SMA</th><th>50m<20m</th><th>200m rule</th><th>Signals</th></tr>"
     body_rows = []
     for row in rows:
         sma_day = f"{row.sma50_day:.2f}" if row.sma50_day is not None else "n/a"
         sma_month = f"{row.sma50_month:.2f}" if row.sma50_month is not None else "n/a"
         sma20 = f"{row.sma20_month:.2f}" if row.sma20_month is not None else "n/a"
+        sma200 = f"{row.sma200_month:.2f}" if row.sma200_month is not None else "n/a"
         alignment = (
             ("yes" if row.aligned else "NO")
             if (row.sma20_month is not None and row.sma50_month is not None)
+            else "n/a"
+        )
+        b200 = (
+            (
+                "yes"
+                if (
+                    not row.monthly200_below
+                    and row.monthly20_below_200
+                    and row.monthly50_below_200
+                )
+                else "NO"
+            )
+            if row.sma200_month is not None
             else "n/a"
         )
         signals = []
@@ -428,14 +502,19 @@ def _html_table(rows: list[TickerEvaluation]) -> str:
             signals.append("below 50-month")
         if row.monthly20_below:
             signals.append("below 20-month")
+        if row.monthly200_below:
+            signals.append("below 200-month")
         if not row.aligned and row.sma20_month is not None and row.sma50_month is not None:
-            signals.append("50m>20m BREACH")
+            signals.append("20m<50m BREACH")
+        if row.sma200_month is not None and b200 == "NO":
+            signals.append("200m BREACH")
         if row.fresh_cross:
             signals.append("NEW CROSSING")
         signal_text = ", ".join(signals) if signals else "OK"
         body_rows.append(
             f"<tr><td>{row.ticker}</td><td>{row.price:.2f}</td><td>{sma20}</td>"
-            f"<td>{sma_day}</td><td>{sma_month}</td><td>{alignment}</td><td>{signal_text}</td></tr>"
+            f"<td>{sma_day}</td><td>{sma_month}</td><td>{sma200}</td><td>{alignment}</td>"
+            f"<td>{b200}</td><td>{signal_text}</td></tr>"
         )
     return f"<table border='1' cellpadding='4' cellspacing='0'>{''.join([header, *body_rows])}</table>"
 
