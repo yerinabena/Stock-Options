@@ -2,19 +2,19 @@
 
 Generated 2026-11-29; window 2018-01-01 to date. Month-end closes derived from the validated Yahoo daily series. Post-recovery anchor = latest 50m recovery per ETF.
 
-## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both below 200m)
+## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)
 
-Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m<200m | 50m<200m
+Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m
 --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Fri 2026-11-27 | 92.68 | 82.27 | +12.65% | 78.20 | yes | yes | yes | 56.94 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-RSP | Fri 2026-11-27 | 218.38 | 195.71 | +11.58% | 172.88 | yes | yes | yes | 108.63 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-SOXX | Fri 2026-11-27 | 134.07 | 120.52 | +11.24% | 84.67 | yes | yes | yes | 34.76 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-QQQ | Fri 2026-11-27 | 650.99 | 619.87 | +5.02% | 486.91 | yes | yes | yes | 234.27 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-ACWI | Fri 2026-11-27 | 150.58 | 142.09 | +5.97% | 118.07 | yes | yes | yes | 77.81 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-VTI | Fri 2026-11-27 | 359.40 | 334.74 | +7.37% | 277.31 | yes | yes | yes | 160.99 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-XLK | Fri 2026-11-27 | 160.15 | 149.25 | +7.31% | 115.04 | yes | yes | yes | 52.40 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-SPYM | Fri 2026-11-27 | 85.75 | 79.97 | +7.22% | 65.95 | yes | yes | yes | 37.48 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-XLV | Fri 2026-11-27 | 184.20 | 150.98 | +22.00% | 143.44 | yes | yes | yes | 91.32 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+XLP | Fri 2026-11-27 | 92.68 | 82.27 | +12.65% | 78.20 | yes | yes | yes | 56.94 | yes | yes | yes
+RSP | Fri 2026-11-27 | 218.38 | 195.71 | +11.58% | 172.88 | yes | yes | yes | 108.63 | yes | yes | yes
+SOXX | Fri 2026-11-27 | 134.07 | 120.52 | +11.24% | 84.67 | yes | yes | yes | 34.76 | yes | yes | yes
+QQQ | Fri 2026-11-27 | 650.99 | 619.87 | +5.02% | 486.91 | yes | yes | yes | 234.27 | yes | yes | yes
+ACWI | Fri 2026-11-27 | 150.58 | 142.09 | +5.97% | 118.07 | yes | yes | yes | 77.81 | yes | yes | yes
+VTI | Fri 2026-11-27 | 359.40 | 334.74 | +7.37% | 277.31 | yes | yes | yes | 160.99 | yes | yes | yes
+XLK | Fri 2026-11-27 | 160.15 | 149.25 | +7.31% | 115.04 | yes | yes | yes | 52.40 | yes | yes | yes
+SPYM | Fri 2026-11-27 | 85.75 | 79.97 | +7.22% | 65.95 | yes | yes | yes | 37.48 | yes | yes | yes
+XLV | Fri 2026-11-27 | 184.20 | 150.98 | +22.00% | 143.44 | yes | yes | yes | 91.32 | yes | yes | yes
 
 ## Post-50m-recovery anchors
 
@@ -116,21 +116,21 @@ No verified alert in this window. This table fills automatically the moment any 
 
 ## Current 20-month status (completed months, fresh data at run time)
 
-Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month and 200-month SMAs; the 20-month SMA must be ABOVE the 50-month SMA; and both the 20m and 50m SMAs must be BELOW the 200-month SMA.
+Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month and 200-month SMAs; the 20-month SMA must be ABOVE the 50-month SMA; and both the 20m and 50m SMAs must be ABOVE the 200-month SMA.
 
-Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m<200m | 50m<200m
+Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Fri 2026-11-27 | 92.68 | 82.27 | +12.65% | 78.20 | yes | yes | yes | 56.94 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-RSP | Fri 2026-11-27 | 218.38 | 195.71 | +11.58% | 172.88 | yes | yes | yes | 108.63 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-SOXX | Fri 2026-11-27 | 134.07 | 120.52 | +11.24% | 84.67 | yes | yes | yes | 34.76 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-QQQ | Fri 2026-11-27 | 650.99 | 619.87 | +5.02% | 486.91 | yes | yes | yes | 234.27 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-ACWI | Fri 2026-11-27 | 150.58 | 142.09 | +5.97% | 118.07 | yes | yes | yes | 77.81 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-VTI | Fri 2026-11-27 | 359.40 | 334.74 | +7.37% | 277.31 | yes | yes | yes | 160.99 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-XLK | Fri 2026-11-27 | 160.15 | 149.25 | +7.31% | 115.04 | yes | yes | yes | 52.40 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-SPYM | Fri 2026-11-27 | 85.75 | 79.97 | +7.22% | 65.95 | yes | yes | yes | 37.48 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-XLV | Fri 2026-11-27 | 184.20 | 150.98 | +22.00% | 143.44 | yes | yes | yes | 91.32 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+XLP | Fri 2026-11-27 | 92.68 | 82.27 | +12.65% | 78.20 | yes | yes | yes | 56.94 | yes | yes | yes
+RSP | Fri 2026-11-27 | 218.38 | 195.71 | +11.58% | 172.88 | yes | yes | yes | 108.63 | yes | yes | yes
+SOXX | Fri 2026-11-27 | 134.07 | 120.52 | +11.24% | 84.67 | yes | yes | yes | 34.76 | yes | yes | yes
+QQQ | Fri 2026-11-27 | 650.99 | 619.87 | +5.02% | 486.91 | yes | yes | yes | 234.27 | yes | yes | yes
+ACWI | Fri 2026-11-27 | 150.58 | 142.09 | +5.97% | 118.07 | yes | yes | yes | 77.81 | yes | yes | yes
+VTI | Fri 2026-11-27 | 359.40 | 334.74 | +7.37% | 277.31 | yes | yes | yes | 160.99 | yes | yes | yes
+XLK | Fri 2026-11-27 | 160.15 | 149.25 | +7.31% | 115.04 | yes | yes | yes | 52.40 | yes | yes | yes
+SPYM | Fri 2026-11-27 | 85.75 | 79.97 | +7.22% | 65.95 | yes | yes | yes | 37.48 | yes | yes | yes
+XLV | Fri 2026-11-27 | 184.20 | 150.98 | +22.00% | 143.44 | yes | yes | yes | 91.32 | yes | yes | yes
 
-Rule breaches: 9 — see NO rows above.
+Rule check: all ETFs with sufficient history hold price above the 20m, 50m and 200m SMAs, with the 20m SMA above the 50m SMA and both the 20m and 50m SMAs above the 200m SMA.
 
 Noise episodes excluded (no alert fired):
 
