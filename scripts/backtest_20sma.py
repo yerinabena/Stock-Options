@@ -158,63 +158,83 @@ def rule_gate(
     sma50: float | None,
     sma200: float | None,
     close: float,
-) -> tuple[list[str], bool]:
+) -> tuple[list[str], list[str], bool]:
     """Evaluate the 20m > 50m > 200m rule for one ticker.
 
-    Returns (failed_conditions, caveat_200_missing). Price must be ABOVE all
-    three SMAs and the stack must be ordered 20m > 50m > 200m. Insufficient
-    20m or 50m history fails; a missing 200m SMA (young listing) passes with
-    a caveat instead of failing.
+    The removal trigger is the PRICE: it must be ABOVE the 20m, 50m and 200m
+    SMAs of the 20m > 50m > 200m stack. Price below any of them (or
+    insufficient history) fails and the ticker is removed from the
+    consolidated analysis. SMA-vs-SMA ordering violations (20m below 50m,
+    20m/50m below 200m) are warnings only — they do not remove a ticker whose
+    price is above all three SMAs. A missing 200m SMA (young listing) passes
+    with a caveat instead of failing.
+
+    Returns (failed_conditions, ordering_warnings, caveat_200_missing).
     """
     failed: list[str] = []
+    warnings: list[str] = []
     if sma20 is None:
-        return [f"insufficient history (< {WINDOW + 1} monthly bars)"], False
+        return [f"insufficient history (< {WINDOW + 1} monthly bars)"], [], False
     if not (close > sma20):
         failed.append("price below 20m SMA")
     if sma50 is None:
         failed.append("insufficient history for 50m SMA (< 51 monthly bars)")
-    else:
-        if not (close > sma50):
-            failed.append("price below 50m SMA")
-        if not (sma20 > sma50):
-            failed.append("20m SMA below 50m SMA")
+    elif not (close > sma50):
+        failed.append("price below 50m SMA")
     if sma200 is None:
-        return failed, True
+        return failed, warnings, True
     if not (close > sma200):
         failed.append("price below 200m SMA")
+    if sma50 is not None:
+        if not (sma20 > sma50):
+            warnings.append("20m SMA below 50m SMA")
+        if not (sma50 > sma200):
+            warnings.append("50m SMA below 200m SMA")
     if not (sma20 > sma200):
-        failed.append("20m SMA below 200m SMA")
-    if sma50 is not None and not (sma50 > sma200):
-        failed.append("50m SMA below 200m SMA")
-    return failed, False
+        warnings.append("20m SMA below 200m SMA")
+    return failed, warnings, False
 
 
 def emit_removed_section(
     out: list[str],
     removed: list[str],
     passing: list[str],
-    rule_detail: dict[str, tuple[str, str, list[str], bool]],
+    rule_detail: dict[str, tuple[str, str, list[str], list[str], bool]],
 ) -> None:
     out.append("## Removed from analysis \u2014 FAILED the 20m > 50m > 200m rule")
     out.append("")
     out.append(
-        "Rule: the price must be ABOVE all three of the 20-month, 50-month and "
-        "200-month SMAs, with the stack ordered 20m > 50m > 200m. Tickers that "
-        "currently FAIL are excluded from every consolidated table below until "
-        "the rule holds again; their per-ticker sections keep the full history."
+        "Rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs "
+        "of the 20m > 50m > 200m stack. A ticker whose price is below any of "
+        "them is REMOVED from every consolidated table below until the price "
+        "is back above the stack; its per-ticker section keeps the full "
+        "history. SMA-ordering deviations (20m/50m vs 200m) are reported as "
+        "warnings but do not remove a ticker whose price is above all three."
     )
     out.append("")
     out.append("Ticker | As of | Close | Failed conditions")
     out.append("--- | --- | --- | ---")
     for ticker in removed:
-        as_of, close_txt, failed, _ = rule_detail.get(
+        as_of, close_txt, failed, _, _ = rule_detail.get(
             ticker, ("\u2014", "\u2014", ["no data \u2014 excluded (fail-closed)"])
         )
         out.append(f"{ticker} | {as_of} | {close_txt} | {'; '.join(failed)}")
     out.append("")
+    warned = [
+        (t, rule_detail[t][3]) for t in passing
+        if rule_detail.get(t) and rule_detail[t][3]
+    ]
+    if warned:
+        out.append(
+            "Stack warnings (price above all three SMAs — NOT removed):"
+        )
+        out.append("")
+        for ticker, w in warned:
+            out.append(f"- {ticker}: {'; '.join(w)}")
+        out.append("")
     caveat = [
         t for t in passing
-        if rule_detail.get(t) and rule_detail[t][3]
+        if rule_detail.get(t) and rule_detail[t][4]
     ]
     if caveat:
         out.append(
@@ -339,7 +359,7 @@ def main() -> int:
     status_rows: list[str] = []
     fetch_failures: list[str] = []
     rule_status: dict[str, list[str]] = {}
-    rule_detail: dict[str, tuple[str, str, list[str], bool]] = {}
+    rule_detail: dict[str, tuple[str, str, list[str], list[str], bool]] = {}
 
     for ticker in STOCKS:
         try:
@@ -453,12 +473,13 @@ def main() -> int:
         sma50 = monthly_sma_completed_window(s_closes, 50)
         sma200 = monthly_sma_completed_window(s_closes, 200)
         close = d_closes[-1]
-        failed, caveat200 = rule_gate(sma20, sma50, sma200, close)
+        failed, warnings, caveat200 = rule_gate(sma20, sma50, sma200, close)
         rule_status[ticker] = failed
         rule_detail[ticker] = (
             last_daily_date.strftime("%a %Y-%m-%d"),
             f"{close:.2f}",
             failed,
+            warnings,
             caveat200,
         )
         if sma20 is None:

@@ -62,7 +62,7 @@ def main() -> int:
     status_rows: list[str] = []
     fetch_failures: list[str] = []
     rule_status: dict[str, list[str]] = {}
-    rule_detail: dict[str, tuple[str, str, list[str], bool]] = {}
+    rule_detail: dict[str, tuple[str, str, list[str], list[str], bool]] = {}
     baseline = load_baseline()
     sealed_month_end = baseline.get("month_end", {})
     all_alarms: list[str] = []
@@ -205,12 +205,13 @@ def main() -> int:
         sma50 = monthly_sma_completed_window(s_closes, 50)
         sma200 = monthly_sma_completed_window(s_closes, 200)
         close = d_closes[-1]
-        failed, caveat200 = rule_gate(sma20, sma50, sma200, close)
+        failed, warnings, caveat200 = rule_gate(sma20, sma50, sma200, close)
         rule_status[ticker] = failed
         rule_detail[ticker] = (
             last_daily_date.strftime("%a %Y-%m-%d"),
             f"{close:.2f}",
             failed,
+            warnings,
             caveat200,
         )
         if sma20 is None:

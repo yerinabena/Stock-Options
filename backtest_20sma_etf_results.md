@@ -180,7 +180,7 @@ full window from 2018-01-01.
 
 ## Removed from analysis — FAILED the 20m > 50m > 200m rule
 
-Rule: the price must be ABOVE all three of the 20-month, 50-month and 200-month SMAs, with the stack ordered 20m > 50m > 200m. Tickers that currently FAIL are excluded from every consolidated table below until the rule holds again; their per-ticker sections keep the full history.
+Rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of the 20m > 50m > 200m stack. A ticker whose price is below any of them is REMOVED from every consolidated table below until the price is back above the stack; its per-ticker section keeps the full history. SMA-ordering deviations (20m/50m vs 200m) are reported as warnings but do not remove a ticker whose price is above all three.
 
 Ticker | As of | Close | Failed conditions
 --- | --- | --- | ---
