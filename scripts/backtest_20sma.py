@@ -512,6 +512,14 @@ def main() -> int:
         f"{len(STOCKS)} stocks, {len(consolidated_50_noise)} noise episode(s) excluded."
     )
     lines.append("")
+    if consolidated_50_noise:
+        lines.append("50m noise episodes excluded (no alert fired):")
+        lines.append("")
+        lines.append(NOISE_HEADER)
+        lines.append(NOISE_SEP)
+        for _, _, row_ticker, body in sorted(consolidated_50_noise, key=lambda t: (t[0], t[2])):
+            lines.append(f"{row_ticker} | \u2014 | {body}")
+        lines.append("")
 
     stocks_50_post = [
         t for t in consolidated_50 if anchor is not None and t[0] > anchor
