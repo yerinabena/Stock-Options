@@ -33,6 +33,7 @@ from etf_sma_monitor import (
     TICKER_NAMES,
     USER_AGENT,
     fetch_yahoo_closes,
+    monthly_sma_completed,
 )
 
 WINDOW = 50
@@ -247,6 +248,38 @@ def main() -> int:
             lines.append("; ".join(dropped))
         lines.append("")
 
+    lines.append("## Current status (fresh data at run time)")
+    lines.append("")
+    lines.append("Ticker | As of | Close | 50d SMA | Gap now | 50m SMA | Gap now | Cross-source")
+    lines.append("--- | --- | --- | --- | --- | --- | --- | ---")
+    for ticker in ETF_TICKERS:
+        try:
+            daily = fetch_yahoo_closes(ticker, "1d", "5y")
+            monthly = fetch_yahoo_closes(ticker, "1mo", "15y")
+        except Exception as error:
+            lines.append(f"{ticker} | FETCH FAILED: {error}")
+            continue
+        d_dates = [d for d, _ in daily]
+        d_closes = [c for _, c in daily]
+        m_closes = [c for _, c in monthly]
+        sma50d = sma_series(d_closes)[-1]
+        sma50m = monthly_sma_completed(m_closes)
+        close = d_closes[-1]
+        ref = "n/a"
+        try:
+            refs = fetch_stockanalysis_closes(ticker)
+            r = refs.get(d_dates[-1])
+            if r is not None:
+                deviation = abs(close - r) / r
+                ref = f"{r:.2f} ({deviation:.2%})"
+        except Exception:
+            pass
+        lines.append(
+            f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {close:.2f} | "
+            f"{sma50d:.2f} | {(close - sma50d) / sma50d:+.2%} | "
+            f"{sma50m:.2f} | {(close - sma50m) / sma50m:+.2%} | {ref}"
+        )
+    lines.append("")
     lines.append("## Summary")
     lines.append("")
     lines.append("Ticker | 50d raw | 50d alerts | 50m raw | 50m alerts | Noise removed")
