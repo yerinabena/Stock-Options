@@ -18,6 +18,7 @@ ACWI | Fri 2026-11-27 | 150.58 | 119.52 | +25.98%
 VTI | Fri 2026-11-27 | 359.40 | 280.91 | +27.94%
 XLK | Fri 2026-11-27 | 160.15 | 117.06 | +36.81%
 SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32%
+XLV | Fri 2026-11-27 | 184.20 | 144.70 | +27.30%
 
 ## XLP — Consumer Staples Select Sector SPDR Fund
 
@@ -184,6 +185,30 @@ No month-end close slid below the 50m SMA on or after 2024-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +19.13% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
 
+## XLV — Health Care Select Sector SPDR Fund
+
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
+
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2025-05-30 | 132.64 | 135.75 | -2.29% | 3 | 91 days | Fri 2025-08-29 (recovered +0.77% above SMA) | -4.21% on Thu 2025-07-31 | ref 132.64 OK
+
+### 50-month SMA episode ledger 2023-01-01 to date: 1 verified alert(s)
+
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2025-05-30 | 132.64 | 135.75 | -2.29% | 3 | 91 days | Fri 2025-08-29 (recovered +0.77% above SMA) | -4.21% on Thu 2025-07-31 | ref 132.64 OK
+
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: -4.21% on Thu 2025-07-31 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2024-01-01 to date: 1 verified alert(s)
+
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2025-05-30 | 132.64 | 135.75 | -2.29% | 3 | 91 days | Fri 2025-08-29 (recovered +0.77% above SMA) | -4.21% on Thu 2025-07-31 | ref 132.64 OK
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: -4.21% on Thu 2025-07-31 — a positive gap means the close stayed above the line._
+
 ## All 8 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)
 
 Ticker | # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
@@ -197,8 +222,9 @@ XLP | 6 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30
 ACWI | 7 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
 QQQ | 8 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
 XLP | 9 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
+XLV | 10 | Fri 2025-05-30 | 132.64 | 135.75 | -2.29% | 3 | 91 days | Fri 2025-08-29 (recovered +0.77% above SMA) | -4.21% on Thu 2025-07-31 | ref 132.64 OK
 
-Consolidated: 9 verified alerts across all 8 ETFs, 2 noise episode(s) excluded by the de-noise rule (monthly: depth <= -1% OR below for 2+ month-ends).
+Consolidated: 10 verified alerts across all 8 ETFs, 2 noise episode(s) excluded by the de-noise rule (monthly: depth <= -1% OR below for 2+ month-ends).
 
 Noise episodes excluded (no alert fired):
 
