@@ -465,7 +465,10 @@ def main() -> int:
     lines.append(
         "Rule check per ticker: price must be ABOVE all three of the 20-month, "
         "50-month and 200-month SMAs; the 20-month SMA must be ABOVE the 50-month "
-        "SMA; and both the 20m and 50m SMAs must be BELOW the 200-month SMA."
+        "SMA; and both the 20m and 50m SMAs must be BELOW the 200-month SMA. "
+        "The 200-month SMA spans more than 16 years, so its pre-daily segment "
+        "(before 2016-11) comes from the Yahoo monthly series — see each ticker's "
+        "audit/autopsy lines for that segment's verified gaps."
     )
     lines.append("")
     lines.append("Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m<200m | 50m<200m")
