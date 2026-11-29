@@ -27,7 +27,12 @@ from backtest_50sma import (
     monthly_sma_completed_window,
     qualifies,
 )
-from drift_guard import drift_alarms, load as load_baseline, verify_ref
+from drift_guard import (
+    completed_months,
+    drift_alarms,
+    load as load_baseline,
+    verify_ref,
+)
 from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES
 
 WINDOW = 20
@@ -153,21 +158,45 @@ def monthly_sma20_completed(closes: list[float]) -> float | None:
     return fmean(closes[-(WINDOW + 1) : -1])
 
 
+def rising_check(
+    series: list[tuple[date, float]],
+) -> tuple[bool | None, str]:
+    """Last 2 completed monthly bars both green (each above the prior one).
+
+    Uses completed months only (the live month's close changes daily and
+    would make the gate non-deterministic). Returns (None, note) when there
+    is not enough completed history.
+    """
+    comp = completed_months(series)
+    closes = [c for _, c in comp]
+    if len(closes) < 3:
+        return None, (
+            f"insufficient completed months for the 2-bar rising check ({len(closes)})"
+        )
+    if closes[-1] > closes[-2] > closes[-3]:
+        return True, ""
+    chg1 = (closes[-1] - closes[-2]) / closes[-2]
+    chg2 = (closes[-2] - closes[-3]) / closes[-3]
+    return False, f"last 2 monthly bars not both green ({chg2:+.2%} then {chg1:+.2%})"
+
+
 def rule_gate(
     sma20: float | None,
     sma50: float | None,
     sma200: float | None,
     close: float,
+    rising2: bool | None,
+    rising_note: str,
 ) -> tuple[list[str], list[str], bool]:
-    """Evaluate the 20m > 50m > 200m rule for one ticker.
+    """Evaluate the full pass rule for one ticker.
 
     The removal trigger is the PRICE: it must be ABOVE the 20m, 50m and 200m
-    SMAs of the 20m > 50m > 200m stack. Price below any of them (or
-    insufficient history) fails and the ticker is removed from the
-    consolidated analysis. SMA-vs-SMA ordering violations (20m below 50m,
-    20m/50m below 200m) are warnings only — they do not remove a ticker whose
-    price is above all three SMAs. A missing 200m SMA (young listing) passes
-    with a caveat instead of failing.
+    SMAs of the 20m > 50m > 200m stack, AND the last 2 completed monthly bars
+    must be rising (green). Failing either (or insufficient history) removes
+    the ticker from the consolidated analysis. SMA-vs-SMA ordering violations
+    (20m below 50m, 20m/50m below 200m) are warnings only — they do not
+    remove a ticker whose price is above all three SMAs. A missing 200m SMA
+    (young listing) passes with a caveat instead of failing.
 
     Returns (failed_conditions, ordering_warnings, caveat_200_missing).
     """
@@ -181,6 +210,10 @@ def rule_gate(
         failed.append("insufficient history for 50m SMA (< 51 monthly bars)")
     elif not (close > sma50):
         failed.append("price below 50m SMA")
+    if rising2 is False:
+        failed.append(rising_note)
+    elif rising2 is None:
+        failed.append(rising_note)
     if sma200 is None:
         return failed, warnings, True
     if not (close > sma200):
@@ -201,15 +234,19 @@ def emit_removed_section(
     passing: list[str],
     rule_detail: dict[str, tuple[str, str, list[str], list[str], bool]],
 ) -> None:
-    out.append("## Removed from analysis \u2014 FAILED the 20m > 50m > 200m rule")
+    out.append(
+        "## Removed from analysis \u2014 FAILED the pass rule "
+        "(price above 20m > 50m > 200m + last 2 monthly bars green)"
+    )
     out.append("")
     out.append(
-        "Rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs "
-        "of the 20m > 50m > 200m stack. A ticker whose price is below any of "
-        "them is REMOVED from every consolidated table below until the price "
-        "is back above the stack; its per-ticker section keeps the full "
-        "history. SMA-ordering deviations (20m/50m vs 200m) are reported as "
-        "warnings but do not remove a ticker whose price is above all three."
+        "Pass rule: the PRICE must be ABOVE the 20-month, 50-month and "
+        "200-month SMAs of the 20m > 50m > 200m stack, AND the last 2 "
+        "completed monthly bars must be rising (green). A ticker failing "
+        "either is REMOVED from every consolidated table below until it "
+        "passes again; its per-ticker section keeps the full history. "
+        "SMA-ordering deviations (20m/50m vs 200m) are reported as warnings "
+        "but do not remove a ticker whose price is above all three."
     )
     out.append("")
     out.append("Ticker | As of | Close | Failed conditions")
@@ -473,7 +510,10 @@ def main() -> int:
         sma50 = monthly_sma_completed_window(s_closes, 50)
         sma200 = monthly_sma_completed_window(s_closes, 200)
         close = d_closes[-1]
-        failed, warnings, caveat200 = rule_gate(sma20, sma50, sma200, close)
+        rising2, rising_note = rising_check(series)
+        failed, warnings, caveat200 = rule_gate(
+            sma20, sma50, sma200, close, rising2, rising_note
+        )
         rule_status[ticker] = failed
         rule_detail[ticker] = (
             last_daily_date.strftime("%a %Y-%m-%d"),
@@ -535,7 +575,7 @@ def main() -> int:
     lines.append(
         f"Consolidated: {len(consolidated)} verified alerts across {len(passing)} of "
         f"{len(STOCKS)} stocks ({len(removed)} removed — failed the "
-        f"20m > 50m > 200m rule, see removal section), "
+        f"pass rule: price above the 20m > 50m > 200m stack + last 2 monthly bars green), "
         f"{len(consolidated_noise)} noise episode(s) excluded (noise table "
         "unfiltered, informational)."
     )
@@ -584,7 +624,8 @@ def main() -> int:
         f"Ledger window: 2018-01-01 → {today.isoformat()} (full window, as required). "
         "The joint 50m recovery of all 9 ETFs is the gate that switches this "
         f"all-stocks ledger ON; its anchor is {anchor_label}. Tickers whose PRICE "
-        "is below the 20m/50m/200m stack are removed (see removal section)."
+        "is below the 20m/50m/200m stack, or whose last 2 completed monthly "
+        "bars are not both rising (green), are removed (see removal section)."
     )
     lines.append("")
     if anchor is None:
@@ -610,7 +651,7 @@ def main() -> int:
         f"Full-window consolidated: {len(consolidated)} verified alerts "
         f"(2018-01-01 → {today.isoformat()}), of which {len(stocks_post)} began "
         f"after the joint 50m recovery anchor {anchor_label} (broken out below); "
-        f"{len(removed)} tickers removed by the 20m > 50m > 200m rule gate."
+        f"{len(removed)} tickers removed by the pass rule gate."
     )
     lines.append("")
     lines.append(
@@ -659,7 +700,7 @@ def main() -> int:
     lines.append(
         f"Consolidated 50m: {len(consolidated_50)} verified alerts across "
         f"{len(passing)} of {len(STOCKS)} stocks ({len(removed)} removed — failed "
-        f"the 20m > 50m > 200m rule), {len(consolidated_50_noise)} noise episode(s) "
+        f"the pass rule), {len(consolidated_50_noise)} noise episode(s) "
         "excluded (noise table unfiltered, informational)."
     )
     lines.append("")
@@ -705,7 +746,7 @@ def main() -> int:
         lines.append(
             f"Post-recovery 50m consolidated: {len(stocks_50_post)} verified alerts, "
             f"{len(stocks_50_post_noise)} noise episode(s) excluded after {anchor_label}; "
-            f"{len(removed)} tickers removed by the 20m > 50m > 200m rule gate."
+            f"{len(removed)} tickers removed by the pass rule gate."
         )
         lines.append("")
 
