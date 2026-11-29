@@ -629,8 +629,8 @@ def main() -> int:
 
     lines.append("## Current status (fresh data at run time)")
     lines.append("")
-    lines.append("Ticker | As of | Close | 50d SMA | Gap now | 50m SMA | Gap now | Cross-source")
-    lines.append("--- | --- | --- | --- | --- | --- | --- | ---")
+    lines.append("Ticker | As of | Close | 50m SMA | Gap now | Cross-source")
+    lines.append("--- | --- | --- | --- | --- | ---")
     for ticker in ETF_TICKERS:
         try:
             daily = fetch_yahoo_closes(ticker, "1d", "10y")
@@ -641,7 +641,6 @@ def main() -> int:
         d_dates = [d for d, _ in daily]
         d_closes = [c for _, c in daily]
         m_closes = [c for _, c in monthly]
-        sma50d = sma_series(d_closes)[-1]
         sma50m = monthly_sma_completed(m_closes)
         close = d_closes[-1]
         ref = "n/a"
@@ -655,7 +654,6 @@ def main() -> int:
             pass
         lines.append(
             f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {close:.2f} | "
-            f"{sma50d:.2f} | {(close - sma50d) / sma50d:+.2%} | "
             f"{sma50m:.2f} | {(close - sma50m) / sma50m:+.2%} | {ref}"
         )
     lines.append("")

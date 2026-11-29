@@ -345,9 +345,8 @@ def _format_row(evaluation: TickerEvaluation) -> str:
     sma_day = f"{evaluation.sma50_day:.2f}" if evaluation.sma50_day is not None else "n/a"
     sma_month = f"{evaluation.sma50_month:.2f}" if evaluation.sma50_month is not None else "n/a"
     return (
-        f"{evaluation.ticker:<6} price {evaluation.price:>9.2f} | 50d SMA {sma_day:>9} "
-        f"({'BELOW' if evaluation.daily_below else 'above'}) | 50m SMA {sma_month:>9} "
-        f"({'BELOW' if evaluation.monthly_below else 'above'})"
+        f"{evaluation.ticker:<6} price {evaluation.price:>9.2f} | 50d SMA {sma_day:>9} | "
+        f"50m SMA {sma_month:>9} ({'BELOW' if evaluation.monthly_below else 'above'})"
     )
 
 

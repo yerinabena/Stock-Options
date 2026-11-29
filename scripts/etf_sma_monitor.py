@@ -290,14 +290,13 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
 
     lines = ["ETF 50-SMA weekly monitor", ""]
     lines.append(
-        "Ticker | Close (date) | 50d SMA | <50d | 50m SMA | <50m | Fresh cross | Issues"
+        "Ticker | Close (date) | 50m SMA | <50m | Fresh cross | Issues"
     )
-    lines.append("--- | --- | --- | --- | --- | --- | --- | ---")
+    lines.append("--- | --- | --- | --- | --- | ---")
     for e in evaluations:
         close_date = e["close_date"].isoformat() if e["close_date"] else "n/a"
         lines.append(
             f"{e['ticker']} | {e['close']:.2f} ({close_date}) | "
-            f"{e['sma50d']:.2f} | {'YES' if e['below_d'] else 'no'} | "
             f"{e['sma50m']:.2f} | {'YES' if e['below_m'] else 'no'} | "
             f"{'YES' if e['fresh'] else 'no'} | {', '.join(e['issues']) or '-'}"
         )
