@@ -31,7 +31,7 @@ logger = structlog.get_logger(__name__)
 gmail = connector("gmail", run_as="deployment")
 
 ALERT_RECIPIENTS = ["yerinabena@gmail.com"]
-ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM")
+ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM", "XLV")
 SMA_WINDOW = 50
 MIN_HISTORY = SMA_WINDOW + 1
 MAX_DAILY_AGE_DAYS = 5

@@ -21,7 +21,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from email.message import EmailMessage
 
-ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM")
+ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM", "XLV")
 TICKER_NAMES = {
     "XLP": "Consumer Staples Select Sector SPDR Fund",
     "RSP": "Invesco S&P 500 Equal Weight ETF",
@@ -31,6 +31,7 @@ TICKER_NAMES = {
     "VTI": "Vanguard Total Stock Market ETF",
     "XLK": "Technology Select Sector SPDR Fund",
     "SPYM": "SPDR Portfolio S&P 500 ETF",
+    "XLV": "Health Care Select Sector SPDR Fund",
 }
 SMA_WINDOW = 50
 MIN_HISTORY = 51

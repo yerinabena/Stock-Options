@@ -57,6 +57,7 @@ TV_ANCHORS = {
     "RSP": {"2026-11": {"sma": 174.70, "expect": "match"}},
     "SOXX": {"2026-11": {"sma": 86.64, "expect": "match"}},
     "XLK": {"2026-11": {"sma": 117.06, "expect": "match"}},
+    "XLV": {"2018-02": {"sma": 70.76, "expect": "match", "convention": "incl. live month"}},
     "QQQ": {
         "2026-11": {"sma": 494.54, "expect": "match"},
         "2025-11": {"sma": 494.54, "expect": "mismatch"},
@@ -220,7 +221,7 @@ def anchor_check(monthly, ticker: str) -> tuple[list[str], list[dict]]:
             results.append(("completed months only", smas[idx - 1]))
         for convention, sma in results:
             deviation = abs(sma - anchor["sma"]) / anchor["sma"]
-            enforced = convention == "completed months only"
+            enforced = convention == anchor.get("convention", "completed months only")
             if enforced:
                 match = (
                     deviation <= ANCHOR_MATCH_MAX_DEVIATION
@@ -620,7 +621,7 @@ def main() -> int:
     total_alert_d = sum(t[2] for t in daily_totals)
     total_raw_m = sum(t[3] for t in daily_totals)
     total_alert_m = sum(t[4] for t in daily_totals)
-    completed_anchors = [v for v in ALL_ANCHOR_VERDICTS if v["convention"] == "completed months only"]
+    completed_anchors = list(ALL_ANCHOR_VERDICTS)
     anchors_match = all(v["match"] for v in completed_anchors)
     drift_alarm = not (selftest_ok and anchors_match)
 
@@ -640,7 +641,7 @@ def main() -> int:
         return f"{v['ticker']} {v['label']} {v['deviation']:.3%} MATCH"
 
     anchor_text = "; ".join(anchor_verdict_text(v) for v in completed_anchors) or "no anchors configured"
-    lines.append(f"- TradingView anchors (completed months): {anchor_text}")
+    lines.append(f"- TradingView anchors (per-anchor convention): {anchor_text}")
     lines.append(
         f"- cross-source: {verified_ok} verified OK, {mismatches} mismatches, {unverified} unverified "
         "(pre-cap rows beyond the stockanalysis.com 5-year history limit)"
