@@ -26,9 +26,9 @@ XLV | Fri 2026-11-27 | 184.20 | 144.70 | +27.30% | 152.89 | yes | yes | yes | 92
 
 # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Mon 2018-04-30 | 50.45 | 50.93 | -0.95% | 2 | 60 days | Fri 2018-06-29 (recovered +0.63% above SMA) | -2.75% on Thu 2018-05-31 | no cross-source bar
-2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | no cross-source bar
-3 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | no cross-source bar
+1 | Mon 2018-04-30 | 50.45 | 50.93 | -0.95% | 2 | 60 days | Fri 2018-06-29 (recovered +0.63% above SMA) | -2.75% on Thu 2018-05-31 | ref 50.45 OK (sealed)
+2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | ref 50.78 OK (sealed)
+3 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | ref 54.47 OK (sealed)
 4 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
 
 ### 50-month SMA episode ledger 2023-01-01 to date: 1 verified alert(s)
@@ -55,7 +55,7 @@ No month-end close slid below the 50m SMA on or after 2026-11-29.
 
 # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | no cross-source bar
+1 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | ref 84.02 OK (sealed)
 
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
@@ -130,7 +130,7 @@ No month-end close slid below the 50m SMA on or after 2026-11-29.
 
 # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | no cross-source bar
+1 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | ref 62.57 OK (sealed)
 2 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
 
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
@@ -155,7 +155,7 @@ No month-end close slid below the 50m SMA on or after 2026-11-29.
 
 # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | no cross-source bar
+1 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | ref 128.91 OK (sealed)
 
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
@@ -249,12 +249,12 @@ No month-end close slid below the 50m SMA on or after 2026-11-29.
 
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | 1 | Mon 2018-04-30 | 50.45 | 50.93 | -0.95% | 2 | 60 days | Fri 2018-06-29 (recovered +0.63% above SMA) | -2.75% on Thu 2018-05-31 | no cross-source bar
-XLP | 2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | no cross-source bar
-ACWI | 3 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | no cross-source bar
-RSP | 4 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | no cross-source bar
-VTI | 5 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | no cross-source bar
-XLP | 6 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | no cross-source bar
+XLP | 1 | Mon 2018-04-30 | 50.45 | 50.93 | -0.95% | 2 | 60 days | Fri 2018-06-29 (recovered +0.63% above SMA) | -2.75% on Thu 2018-05-31 | ref 50.45 OK (sealed)
+XLP | 2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | ref 50.78 OK (sealed)
+ACWI | 3 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | ref 62.57 OK (sealed)
+RSP | 4 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | ref 84.02 OK (sealed)
+VTI | 5 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | ref 128.91 OK (sealed)
+XLP | 6 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | ref 54.47 OK (sealed)
 ACWI | 7 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
 QQQ | 8 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
 XLP | 9 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
@@ -266,7 +266,7 @@ Noise episodes excluded (no alert fired):
 
 Ticker | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-SPYM | — | Tue 2020-03-31 | 30.25 | 30.45 | -0.65% | 1 | 30 days | Thu 2020-04-30 (recovered +11.20% above SMA) | -0.65% on Tue 2020-03-31 | no cross-source bar
+SPYM | — | Tue 2020-03-31 | 30.25 | 30.45 | -0.65% | 1 | 30 days | Thu 2020-04-30 (recovered +11.20% above SMA) | -0.65% on Tue 2020-03-31 | ref 30.25 OK (sealed)
 VTI | — | Fri 2022-09-30 | 179.47 | 179.60 | -0.07% | 1 | 31 days | Mon 2022-10-31 (recovered +7.51% above SMA) | -0.07% on Fri 2022-09-30 | ref 179.47 OK
 
 ## Consolidated 50-month SMA episode ledger (2026-11-29 → rolling, no end date)

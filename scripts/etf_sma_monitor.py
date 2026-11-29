@@ -7,6 +7,12 @@ crossings only: below the 50 SMA now, at or above it on the prior bar, and on
 the daily tier the episode has lasted 4+ trading bars below over a 4+ calendar-
 day span; the monthly tier requires depth <= -1% or 2+ months below. Guard
 violations are reported as issues, never converted into signals.
+
+Drift guard: the fetched monthly series is checked bar-by-bar against the
+sealed baseline snapshot (data/baseline/month_end_closes.json, append-only,
+maintained by scripts/seal_baseline.py). Any sealed bar that goes missing or
+changes value beyond tolerance is a DRIFT ALARM and disqualifies the signal
+(fail-closed) — sealed history can never silently mutate.
 """
 
 from __future__ import annotations
@@ -20,6 +26,8 @@ import sys
 import urllib.request
 from datetime import date, datetime, timezone
 from email.message import EmailMessage
+
+from drift_guard import drift_alarms, load as load_baseline
 
 ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM", "XLV")
 TICKER_NAMES = {
@@ -220,8 +228,12 @@ def evaluate_ticker(
     monthly: list[tuple[date, float]],
     today: date,
     ref_closes: dict[date, float] | None,
+    drift_alarm_list: list[str] | None = None,
+    sealed_monthly: dict | None = None,
 ) -> dict:
     issues: list[str] = []
+    if drift_alarm_list:
+        issues.extend(drift_alarm_list)
 
     if len(daily) < MIN_HISTORY:
         issues.append(f"daily history too short ({len(daily)} bars, need {MIN_HISTORY})")
@@ -308,11 +320,18 @@ def evaluate_ticker(
     }
 
 
-def collect(ticker: str) -> dict:
+def collect(ticker: str, sealed_monthly: dict | None = None, sealed_daily: dict | None = None) -> dict:
     daily = fetch_yahoo_closes(ticker, "1d", "2y")
     monthly = fetch_yahoo_closes(ticker, "1mo", "max")
     ref_closes = fetch_stockanalysis_closes(ticker)
-    return {"daily": daily, "monthly": monthly, "ref_closes": ref_closes}
+    alarms = drift_alarms(ticker, monthly, sealed_monthly or {})
+    alarms += drift_alarms(ticker, daily, sealed_daily or {}, flag_missing=False)
+    return {
+        "daily": daily,
+        "monthly": monthly,
+        "ref_closes": ref_closes,
+        "drift_alarms": alarms,
+    }
 
 
 def compose_email(evaluations: list[dict]) -> tuple[str, str]:
@@ -568,10 +587,13 @@ def main() -> int:
         )
         return 1
     today = datetime.now(timezone.utc).date()
+    baseline = load_baseline()
+    sealed_monthly = baseline.get("yahoo_monthly", {})
+    sealed_daily = baseline.get("daily", {})
     evaluations = []
     for ticker in ETF_TICKERS:
         try:
-            data = collect(ticker)
+            data = collect(ticker, sealed_monthly.get(ticker), sealed_daily.get(ticker))
         except (OSError, KeyError, IndexError, ValueError) as error:
             evaluations.append(
                 {
@@ -599,8 +621,18 @@ def main() -> int:
             )
             continue
         evaluations.append(
-            evaluate_ticker(ticker, data["daily"], data["monthly"], today, data["ref_closes"])
+            evaluate_ticker(
+                ticker,
+                data["daily"],
+                data["monthly"],
+                today,
+                data["ref_closes"],
+                drift_alarm_list=data["drift_alarms"],
+            )
         )
+        for alarm in data["drift_alarms"]:
+            print(f"DRIFT ALARM: {alarm}")
+
     subject, body = compose_email(evaluations)
     if dry_run:
         print("DRY RUN — delivery target: " + ("GitHub issues" if has_github else "Gmail" if has_gmail else "stdout"))

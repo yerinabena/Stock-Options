@@ -7,14 +7,15 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 
 - audit: month-end series: 128 calendar gaps > 45d (e.g. 1984-12-01 -> 1985-03-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 40/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 34.25 vs daily month-end 28.95 (18.28%); 2017-03-01 yahoo 38.19 vs daily month-end 35.92 (6.33%); 2017-06-01 yahoo 41.00 vs daily month-end 36.01 (13.87%); 2017-09-01 yahoo 42.96 vs daily month-end 38.53 (11.50%); 2017-12-01 yahoo 44.53 vs daily month-end 42.31 (5.25%); 2018-03-01 yahoo 46.72 vs daily month-end 41.94 (11.38%))
+- drift-guard: 248 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 6 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-29 (recovered +5.32% above SMA) | -10.46% on Mon 2018-12-31 | no cross-source bar
-2 | Fri 2019-05-31 | 43.77 | 45.81 | -4.46% | 1 | 28 days | Fri 2019-06-28 (recovered +7.17% above SMA) | -4.46% on Fri 2019-05-31 | no cross-source bar
+1 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-29 (recovered +5.32% above SMA) | -10.46% on Mon 2018-12-31 | ref 39.44 OK (sealed)
+2 | Fri 2019-05-31 | 43.77 | 45.81 | -4.46% | 1 | 28 days | Fri 2019-06-28 (recovered +7.17% above SMA) | -4.46% on Fri 2019-05-31 | ref 43.77 OK (sealed)
 3 | Thu 2022-06-30 | 136.72 | 145.49 | -6.03% | 1 | 29 days | Fri 2022-07-29 (recovered +10.06% above SMA) | -6.03% on Thu 2022-06-30 | ref 136.72 OK
 4 | Fri 2022-09-30 | 138.20 | 149.20 | -7.37% | 1 | 31 days | Mon 2022-10-31 (recovered +1.68% above SMA) | -7.37% on Fri 2022-09-30 | ref 138.20 OK
 5 | Wed 2022-11-30 | 148.03 | 152.10 | -2.67% | 4 | 121 days | Fri 2023-03-31 (recovered +6.75% above SMA) | -14.53% on Fri 2022-12-30 | ref 148.03 OK
@@ -24,13 +25,14 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 
 - audit: month-end series: 128 calendar gaps > 45d (e.g. 1984-12-01 -> 1985-03-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 40/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 36.22 vs daily month-end 32.27 (12.24%); 2017-03-01 yahoo 45.88 vs daily month-end 38.90 (17.94%); 2017-06-01 yahoo 45.12 vs daily month-end 41.31 (9.22%); 2017-09-01 yahoo 52.77 vs daily month-end 52.09 (1.31%); 2017-12-01 yahoo 57.59 vs daily month-end 51.12 (12.66%); 2018-03-01 yahoo 50.78 vs daily month-end 55.61 (8.69%))
+- drift-guard: 248 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 7 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2018-08-31 | 43.02 | 47.21 | -8.87% | 10 | 301 days | Fri 2019-06-28 (recovered +0.32% above SMA) | -30.43% on Wed 2018-10-31 | no cross-source bar
+1 | Fri 2018-08-31 | 43.02 | 47.21 | -8.87% | 10 | 301 days | Fri 2019-06-28 (recovered +0.32% above SMA) | -30.43% on Wed 2018-10-31 | ref 43.02 OK (sealed)
 2 | Fri 2022-04-29 | 110.35 | 120.43 | -8.37% | 11 | 336 days | Fri 2023-03-31 (recovered +4.29% above SMA) | -34.84% on Fri 2022-09-30 | ref 110.35 OK
 3 | Fri 2023-04-28 | 113.03 | 116.67 | -3.12% | 1 | 33 days | Wed 2023-05-31 (recovered +14.03% above SMA) | -3.12% on Fri 2023-04-28 | ref 113.03 OK
 4 | Tue 2024-12-31 | 162.63 | 175.86 | -7.52% | 1 | 31 days | Fri 2025-01-31 (recovered +1.20% above SMA) | -7.52% on Tue 2024-12-31 | ref 162.63 OK
@@ -42,13 +44,14 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 
 - audit: month-end series: 128 calendar gaps > 45d (e.g. 1984-12-01 -> 1985-03-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 40/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 14.46 vs daily month-end 11.34 (27.51%); 2017-03-01 yahoo 11.19 vs daily month-end 14.55 (23.09%); 2017-06-01 yahoo 13.00 vs daily month-end 12.48 (4.17%); 2017-09-01 yahoo 10.89 vs daily month-end 12.75 (14.59%); 2017-12-01 yahoo 12.11 vs daily month-end 10.28 (17.80%); 2018-03-01 yahoo 13.73 vs daily month-end 10.05 (36.62%))
+- drift-guard: 248 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Thu 2018-03-29 | 10.05 | 11.24 | -10.63% | 2 | 63 days | Thu 2018-05-31 (recovered +15.60% above SMA) | -10.63% on Thu 2018-03-29 | no cross-source bar
+1 | Thu 2018-03-29 | 10.05 | 11.24 | -10.63% | 2 | 63 days | Thu 2018-05-31 (recovered +15.60% above SMA) | -10.63% on Thu 2018-03-29 | ref 10.05 OK (sealed)
 2 | Fri 2022-04-29 | 85.52 | 101.03 | -15.36% | 11 | 336 days | Fri 2023-03-31 (recovered +0.84% above SMA) | -39.64% on Mon 2022-10-31 | ref 85.52 OK
 3 | Fri 2023-04-28 | 89.37 | 96.12 | -7.02% | 1 | 33 days | Wed 2023-05-31 (recovered +22.01% above SMA) | -7.02% on Fri 2023-04-28 | ref 89.37 OK
 4 | Fri 2024-11-29 | 137.18 | 138.90 | -1.24% | 7 | 213 days | Mon 2025-06-30 (recovered +0.48% above SMA) | -29.79% on Wed 2025-04-30 | ref 137.18 OK
@@ -58,16 +61,17 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-11) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
+- drift-guard: 148 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 5 verified alert(s); 1 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Mon 2018-12-31 | 13.17 | 14.24 | -7.49% | 2 | 59 days | Thu 2019-02-28 (recovered +19.90% above SMA) | -7.49% on Mon 2018-12-31 | no cross-source bar
-2 | Fri 2019-05-31 | 15.29 | 15.98 | -4.35% | 1 | 28 days | Fri 2019-06-28 (recovered +0.35% above SMA) | -4.35% on Fri 2019-05-31 | no cross-source bar
-3 | Fri 2019-08-30 | 14.16 | 16.27 | -12.93% | 11 | 336 days | Fri 2020-07-31 (recovered +9.02% above SMA) | -23.23% on Fri 2019-11-29 | no cross-source bar
-4 | Mon 2020-08-31 | 13.97 | 14.93 | -6.47% | 3 | 91 days | Mon 2020-11-30 (recovered +16.43% above SMA) | -13.24% on Wed 2020-09-30 | no cross-source bar
+1 | Mon 2018-12-31 | 13.17 | 14.24 | -7.49% | 2 | 59 days | Thu 2019-02-28 (recovered +19.90% above SMA) | -7.49% on Mon 2018-12-31 | ref 13.17 OK (sealed)
+2 | Fri 2019-05-31 | 15.29 | 15.98 | -4.35% | 1 | 28 days | Fri 2019-06-28 (recovered +0.35% above SMA) | -4.35% on Fri 2019-05-31 | ref 15.29 OK (sealed)
+3 | Fri 2019-08-30 | 14.16 | 16.27 | -12.93% | 11 | 336 days | Fri 2020-07-31 (recovered +9.02% above SMA) | -23.23% on Fri 2019-11-29 | ref 14.16 OK (sealed)
+4 | Mon 2020-08-31 | 13.97 | 14.93 | -6.47% | 3 | 91 days | Mon 2020-11-30 (recovered +16.43% above SMA) | -13.24% on Wed 2020-09-30 | ref 13.97 OK (sealed)
 5 | Thu 2022-06-30 | 23.43 | 24.48 | -4.25% | 1 | 29 days | Fri 2022-07-29 (recovered +16.22% above SMA) | -4.25% on Thu 2022-06-30 | ref 23.43 OK
 
 ## AVGO — Broadcom Inc.
@@ -75,15 +79,16 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-11) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
+- drift-guard: 206 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 6 verified alert(s); 1 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2018-07-31 | 22.18 | 23.58 | -5.94% | 2 | 59 days | Fri 2018-09-28 (recovered +2.70% above SMA) | -7.93% on Fri 2018-08-31 | no cross-source bar
-2 | Wed 2018-10-31 | 22.35 | 24.09 | -7.22% | 2 | 61 days | Mon 2018-12-31 (recovered +4.44% above SMA) | -7.22% on Wed 2018-10-31 | no cross-source bar
-3 | Fri 2020-02-28 | 27.26 | 27.28 | -0.07% | 3 | 91 days | Fri 2020-05-29 (recovered +4.61% above SMA) | -13.34% on Tue 2020-03-31 | no cross-source bar
+1 | Tue 2018-07-31 | 22.18 | 23.58 | -5.94% | 2 | 59 days | Fri 2018-09-28 (recovered +2.70% above SMA) | -7.93% on Fri 2018-08-31 | ref 22.18 OK (sealed)
+2 | Wed 2018-10-31 | 22.35 | 24.09 | -7.22% | 2 | 61 days | Mon 2018-12-31 (recovered +4.44% above SMA) | -7.22% on Wed 2018-10-31 | ref 22.35 OK (sealed)
+3 | Fri 2020-02-28 | 27.26 | 27.28 | -0.07% | 3 | 91 days | Fri 2020-05-29 (recovered +4.61% above SMA) | -13.34% on Tue 2020-03-31 | ref 27.26 OK (sealed)
 4 | Thu 2022-06-30 | 48.58 | 51.35 | -5.40% | 1 | 29 days | Fri 2022-07-29 (recovered +2.93% above SMA) | -5.40% on Thu 2022-06-30 | ref 48.58 OK
 5 | Wed 2022-08-31 | 49.91 | 52.33 | -4.62% | 3 | 91 days | Wed 2022-11-30 (recovered +4.49% above SMA) | -15.10% on Fri 2022-09-30 | ref 49.91 OK
 6 | Fri 2026-10-30 | 326.08 | 327.83 | -0.53% | 2 | 28 days so far | ONGOING as of Fri 2026-11-27 | -6.78% on Fri 2026-11-27 | ref 326.08 OK
@@ -93,6 +98,7 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - audit: daily and month-end series clean (monotonic, no gaps)
 - autopsy: yahoo monthly series has 301 extra bar(s) in already-seen months (e.g. 2019-06, 2019-07, 2019-08, 2019-09, 2019-10, 2019-11, 2019-12, 2020-01) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 46/90 bars deviate > 0.5% (e.g. 2019-07-29 yahoo 22.00 vs daily month-end 22.27 (1.19%); 2019-09-30 yahoo 15.96 vs daily month-end 14.58 (9.48%); 2019-10-28 yahoo 12.12 vs daily month-end 12.48 (2.83%); 2019-12-30 yahoo 12.69 vs daily month-end 12.47 (1.76%); 2020-03-30 yahoo 14.45 vs daily month-end 13.92 (3.84%); 2020-04-27 yahoo 17.30 vs daily month-end 16.92 (2.29%))
+- drift-guard: 89 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s); 0 noise episode(s) excluded
@@ -108,14 +114,15 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-11) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
+- drift-guard: 440 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 6 verified alert(s); 1 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2019-08-30 | 46.81 | 47.64 | -1.75% | 1 | 31 days | Mon 2019-09-30 (recovered +2.86% above SMA) | -1.75% on Fri 2019-08-30 | no cross-source bar
-2 | Thu 2019-10-31 | 47.51 | 48.17 | -1.38% | 16 | 484 days | Fri 2021-02-26 (recovered +0.12% above SMA) | -23.27% on Fri 2020-10-30 | no cross-source bar
+1 | Fri 2019-08-30 | 46.81 | 47.64 | -1.75% | 1 | 31 days | Mon 2019-09-30 (recovered +2.86% above SMA) | -1.75% on Fri 2019-08-30 | ref 46.81 OK (sealed)
+2 | Thu 2019-10-31 | 47.51 | 48.17 | -1.38% | 16 | 484 days | Fri 2021-02-26 (recovered +0.12% above SMA) | -23.27% on Fri 2020-10-30 | ref 47.51 OK (sealed)
 3 | Fri 2022-04-29 | 48.98 | 51.01 | -3.98% | 11 | 336 days | Fri 2023-03-31 (recovered +3.14% above SMA) | -22.36% on Fri 2022-09-30 | ref 48.98 OK
 4 | Fri 2023-04-28 | 47.25 | 50.10 | -5.69% | 2 | 63 days | Fri 2023-06-30 (recovered +4.21% above SMA) | -5.69% on Fri 2023-04-28 | ref 47.25 OK
 5 | Thu 2024-02-29 | 48.37 | 49.18 | -1.65% | 1 | 28 days | Thu 2024-03-28 (recovered +1.01% above SMA) | -1.65% on Thu 2024-02-29 | ref 48.37 OK
@@ -126,13 +133,14 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-11) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
+- drift-guard: 122 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2019-11-29 | 24.58 | 26.61 | -7.65% | 7 | 214 days | Tue 2020-06-30 (recovered +5.85% above SMA) | -24.52% on Tue 2020-03-31 | no cross-source bar
+1 | Fri 2019-11-29 | 24.58 | 26.61 | -7.65% | 7 | 214 days | Tue 2020-06-30 (recovered +5.85% above SMA) | -24.52% on Tue 2020-03-31 | ref 24.58 OK (sealed)
 2 | Thu 2022-06-30 | 46.21 | 48.29 | -4.31% | 12 | 365 days | Fri 2023-06-30 (recovered +17.81% above SMA) | -29.85% on Fri 2022-09-30 | ref 46.21 OK
 3 | Mon 2025-03-31 | 91.15 | 102.50 | -11.07% | 2 | 60 days | Fri 2025-05-30 (recovered +4.59% above SMA) | -12.00% on Wed 2025-04-30 | ref 91.15 OK
 4 | Fri 2026-01-30 | 114.44 | 120.38 | -4.93% | 1 | 28 days | Fri 2026-02-27 (recovered +22.50% above SMA) | -4.93% on Fri 2026-01-30 | ref 114.44 OK
@@ -141,17 +149,18 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 
 - audit: month-end series: 220 calendar gaps > 45d (e.g. 1962-01-01 -> 1962-04-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 36/41 bars deviate > 0.5% (e.g. 2017-04-01 yahoo 147.07 vs daily month-end 153.24 (4.03%); 2018-01-01 yahoo 146.68 vs daily month-end 156.50 (6.27%); 2018-04-01 yahoo 133.56 vs daily month-end 138.59 (3.63%); 2018-07-01 yahoo 144.56 vs daily month-end 138.56 (4.33%); 2018-10-01 yahoo 108.67 vs daily month-end 110.35 (1.52%); 2019-01-01 yahoo 134.89 vs daily month-end 128.51 (4.97%))
+- drift-guard: 340 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 10 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Wed 2018-02-28 | 148.98 | 151.30 | -1.54% | 17 | 518 days | Wed 2019-07-31 (recovered +5.31% above SMA) | -22.84% on Wed 2018-10-31 | no cross-source bar
-2 | Fri 2019-08-30 | 129.57 | 133.72 | -3.11% | 1 | 31 days | Mon 2019-09-30 (recovered +4.65% above SMA) | -3.11% on Fri 2019-08-30 | no cross-source bar
-3 | Thu 2019-10-31 | 127.85 | 131.79 | -2.99% | 3 | 92 days | Fri 2020-01-31 (recovered +5.31% above SMA) | -2.99% on Thu 2019-10-31 | no cross-source bar
-4 | Fri 2020-02-28 | 124.43 | 130.02 | -4.30% | 13 | 397 days | Wed 2021-03-31 (recovered +4.95% above SMA) | -17.40% on Tue 2020-03-31 | no cross-source bar
-5 | Fri 2021-10-29 | 119.60 | 122.37 | -2.26% | 2 | 63 days | Fri 2021-12-31 (recovered +8.14% above SMA) | -4.74% on Tue 2021-11-30 | no cross-source bar
+1 | Wed 2018-02-28 | 148.98 | 151.30 | -1.54% | 17 | 518 days | Wed 2019-07-31 (recovered +5.31% above SMA) | -22.84% on Wed 2018-10-31 | ref 148.98 OK (sealed)
+2 | Fri 2019-08-30 | 129.57 | 133.72 | -3.11% | 1 | 31 days | Mon 2019-09-30 (recovered +4.65% above SMA) | -3.11% on Fri 2019-08-30 | ref 129.57 OK (sealed)
+3 | Thu 2019-10-31 | 127.85 | 131.79 | -2.99% | 3 | 92 days | Fri 2020-01-31 (recovered +5.31% above SMA) | -2.99% on Thu 2019-10-31 | ref 127.85 OK (sealed)
+4 | Fri 2020-02-28 | 124.43 | 130.02 | -4.30% | 13 | 397 days | Wed 2021-03-31 (recovered +4.95% above SMA) | -17.40% on Tue 2020-03-31 | ref 124.43 OK (sealed)
+5 | Fri 2021-10-29 | 119.60 | 122.37 | -2.26% | 2 | 63 days | Fri 2021-12-31 (recovered +8.14% above SMA) | -4.74% on Tue 2021-11-30 | ref 119.60 OK (sealed)
 6 | Mon 2022-02-28 | 122.51 | 124.66 | -1.73% | 1 | 31 days | Thu 2022-03-31 (recovered +3.78% above SMA) | -1.73% on Mon 2022-02-28 | ref 122.51 OK
 7 | Wed 2022-08-31 | 128.45 | 129.89 | -1.11% | 2 | 61 days | Mon 2022-10-31 (recovered +5.27% above SMA) | -8.71% on Fri 2022-09-30 | ref 128.45 OK
 8 | Tue 2023-02-28 | 129.30 | 132.03 | -2.07% | 4 | 122 days | Fri 2023-06-30 (recovered +1.40% above SMA) | -3.84% on Fri 2023-04-28 | ref 129.30 OK
@@ -163,14 +172,15 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - audit: month-end series: 130 calendar gaps > 45d (e.g. 1984-05-01 -> 1984-08-01)
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-11) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 39/41 bars deviate > 0.5% (e.g. 2016-11-01 yahoo 11.49 vs daily month-end 10.60 (8.34%); 2017-02-01 yahoo 14.48 vs daily month-end 11.85 (22.20%); 2017-05-01 yahoo 15.95 vs daily month-end 15.52 (2.76%); 2017-08-01 yahoo 20.86 vs daily month-end 16.60 (25.66%); 2018-02-01 yahoo 18.51 vs daily month-end 19.19 (3.54%); 2018-05-01 yahoo 19.06 vs daily month-end 19.82 (3.80%))
+- drift-guard: 250 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 6 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2018-09-28 | 15.17 | 17.21 | -11.85% | 6 | 182 days | Fri 2019-03-29 (recovered +0.75% above SMA) | -21.85% on Mon 2018-12-31 | no cross-source bar
-2 | Fri 2019-05-31 | 17.46 | 17.92 | -2.58% | 1 | 28 days | Fri 2019-06-28 (recovered +5.41% above SMA) | -2.58% on Fri 2019-05-31 | no cross-source bar
+1 | Fri 2018-09-28 | 15.17 | 17.21 | -11.85% | 6 | 182 days | Fri 2019-03-29 (recovered +0.75% above SMA) | -21.85% on Mon 2018-12-31 | ref 15.17 OK (sealed)
+2 | Fri 2019-05-31 | 17.46 | 17.92 | -2.58% | 1 | 28 days | Fri 2019-06-28 (recovered +5.41% above SMA) | -2.58% on Fri 2019-05-31 | ref 17.46 OK (sealed)
 3 | Thu 2022-03-31 | 53.76 | 54.83 | -1.94% | 12 | 365 days | Fri 2023-03-31 (recovered +2.38% above SMA) | -35.01% on Fri 2022-09-30 | ref 53.76 OK
 4 | Thu 2024-10-31 | 74.35 | 76.89 | -3.30% | 3 | 92 days | Fri 2025-01-31 (recovered +1.45% above SMA) | -8.48% on Tue 2024-12-31 | ref 74.35 OK
 5 | Fri 2025-02-28 | 76.74 | 80.51 | -4.69% | 4 | 122 days | Mon 2025-06-30 (recovered +16.63% above SMA) | -11.11% on Wed 2025-04-30 | ref 76.74 OK
@@ -180,6 +190,7 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 
 - audit: month-end series: 123 calendar gaps > 45d (e.g. 1986-03-01 -> 1986-06-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 40/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 63.98 vs daily month-end 62.14 (2.96%); 2017-03-01 yahoo 69.84 vs daily month-end 65.86 (6.04%); 2017-06-01 yahoo 74.77 vs daily month-end 68.93 (8.47%); 2017-09-01 yahoo 84.17 vs daily month-end 74.49 (13.00%); 2017-12-01 yahoo 93.77 vs daily month-end 85.54 (9.62%); 2018-03-01 yahoo 98.84 vs daily month-end 91.27 (8.29%))
+- drift-guard: 243 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 5 verified alert(s); 0 noise episode(s) excluded
@@ -196,15 +207,16 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 
 - audit: month-end series: 128 calendar gaps > 45d (e.g. 1984-12-01 -> 1985-03-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 39/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 23.44 vs daily month-end 21.92 (6.93%); 2017-03-01 yahoo 30.77 vs daily month-end 28.90 (6.47%); 2017-06-01 yahoo 31.97 vs daily month-end 29.86 (7.07%); 2017-09-01 yahoo 42.39 vs daily month-end 39.33 (7.78%); 2017-12-01 yahoo 48.81 vs daily month-end 41.12 (18.70%); 2018-03-01 yahoo 57.59 vs daily month-end 52.14 (10.45%))
+- drift-guard: 248 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 6 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Wed 2018-10-31 | 37.72 | 41.67 | -9.48% | 9 | 273 days | Wed 2019-07-31 (recovered +2.15% above SMA) | -26.07% on Fri 2019-05-31 | no cross-source bar
-2 | Mon 2019-09-30 | 42.85 | 44.11 | -2.86% | 1 | 31 days | Thu 2019-10-31 (recovered +7.95% above SMA) | -2.86% on Mon 2019-09-30 | no cross-source bar
-3 | Tue 2020-03-31 | 42.06 | 43.45 | -3.20% | 1 | 30 days | Thu 2020-04-30 (recovered +10.81% above SMA) | -3.20% on Tue 2020-03-31 | no cross-source bar
+1 | Wed 2018-10-31 | 37.72 | 41.67 | -9.48% | 9 | 273 days | Wed 2019-07-31 (recovered +2.15% above SMA) | -26.07% on Fri 2019-05-31 | ref 37.72 OK (sealed)
+2 | Mon 2019-09-30 | 42.85 | 44.11 | -2.86% | 1 | 31 days | Thu 2019-10-31 (recovered +7.95% above SMA) | -2.86% on Mon 2019-09-30 | ref 42.85 OK (sealed)
+3 | Tue 2020-03-31 | 42.06 | 43.45 | -3.20% | 1 | 30 days | Thu 2020-04-30 (recovered +10.81% above SMA) | -3.20% on Tue 2020-03-31 | ref 42.06 OK (sealed)
 4 | Fri 2022-04-29 | 68.19 | 76.77 | -11.18% | 13 | 397 days | Wed 2023-05-31 (recovered +2.26% above SMA) | -34.00% on Fri 2022-09-30 | ref 68.19 OK
 5 | Fri 2023-06-30 | 63.11 | 66.39 | -4.94% | 1 | 31 days | Mon 2023-07-31 (recovered +8.56% above SMA) | -4.94% on Fri 2023-06-30 | ref 63.11 OK
 6 | Tue 2024-12-31 | 84.16 | 91.21 | -7.73% | 6 | 181 days | Mon 2025-06-30 (recovered +24.30% above SMA) | -19.01% on Wed 2025-04-30 | ref 84.16 OK
@@ -214,13 +226,14 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-11) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
+- drift-guard: 333 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2018-11-30 | 4.09 | 5.15 | -20.65% | 11 | 335 days | Thu 2019-10-31 (recovered +2.31% above SMA) | -35.64% on Mon 2018-12-31 | no cross-source bar
+1 | Fri 2018-11-30 | 4.09 | 5.15 | -20.65% | 11 | 335 days | Thu 2019-10-31 (recovered +2.31% above SMA) | -35.64% on Mon 2018-12-31 | ref 4.09 OK (sealed)
 2 | Fri 2022-04-29 | 18.55 | 19.44 | -4.59% | 10 | 305 days | Tue 2023-02-28 (recovered +12.71% above SMA) | -39.68% on Fri 2022-09-30 | ref 18.55 OK
 3 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -17.88% on Fri 2026-11-27 | ref 150.49 OK
 
@@ -228,15 +241,16 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 
 - audit: month-end series: 123 calendar gaps > 45d (e.g. 1986-03-01 -> 1986-06-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 36/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 42.59 vs daily month-end 38.45 (10.77%); 2017-03-01 yahoo 45.39 vs daily month-end 44.61 (1.75%); 2017-09-01 yahoo 49.06 vs daily month-end 48.35 (1.47%); 2017-12-01 yahoo 50.67 vs daily month-end 47.28 (7.17%); 2018-03-01 yahoo 46.72 vs daily month-end 45.75 (2.12%); 2018-06-01 yahoo 48.58 vs daily month-end 44.06 (10.26%))
+- drift-guard: 243 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 6 verified alert(s); 1 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2018-06-29 | 44.06 | 46.34 | -4.92% | 1 | 32 days | Tue 2018-07-31 (recovered +2.07% above SMA) | -4.92% on Fri 2018-06-29 | no cross-source bar
-2 | Mon 2018-12-31 | 45.15 | 48.32 | -6.56% | 1 | 31 days | Thu 2019-01-31 (recovered +3.43% above SMA) | -6.56% on Mon 2018-12-31 | no cross-source bar
-3 | Fri 2020-02-28 | 49.46 | 51.92 | -4.74% | 2 | 62 days | Thu 2020-04-30 (recovered +1.52% above SMA) | -6.98% on Tue 2020-03-31 | no cross-source bar
+1 | Fri 2018-06-29 | 44.06 | 46.34 | -4.92% | 1 | 32 days | Tue 2018-07-31 (recovered +2.07% above SMA) | -4.92% on Fri 2018-06-29 | ref 44.06 OK (sealed)
+2 | Mon 2018-12-31 | 45.15 | 48.32 | -6.56% | 1 | 31 days | Thu 2019-01-31 (recovered +3.43% above SMA) | -6.56% on Mon 2018-12-31 | ref 45.15 OK (sealed)
+3 | Fri 2020-02-28 | 49.46 | 51.92 | -4.74% | 2 | 62 days | Thu 2020-04-30 (recovered +1.52% above SMA) | -6.98% on Tue 2020-03-31 | ref 49.46 OK (sealed)
 4 | Fri 2022-04-29 | 73.40 | 75.81 | -3.18% | 7 | 215 days | Wed 2022-11-30 (recovered +3.86% above SMA) | -22.33% on Fri 2022-09-30 | ref 73.40 OK
 5 | Fri 2026-01-30 | 164.58 | 184.88 | -10.98% | 4 | 119 days | Fri 2026-05-29 (recovered +19.30% above SMA) | -21.44% on Fri 2026-02-27 | ref 164.58 OK
 6 | Tue 2026-06-30 | 146.55 | 188.19 | -22.12% | 6 | 150 days so far | ONGOING as of Fri 2026-11-27 | -40.32% on Fri 2026-11-27 | ref 146.55 OK
@@ -246,6 +260,7 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - audit: daily and month-end series clean (monotonic, no gaps)
 - autopsy: yahoo monthly series has 248 extra bar(s) in already-seen months (e.g. 2020-10, 2020-11, 2020-12, 2021-01, 2021-02, 2021-03, 2021-04, 2021-05) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 41/75 bars deviate > 0.5% (e.g. 2020-09-28 yahoo 9.20 vs daily month-end 9.50 (3.16%); 2020-11-30 yahoo 23.85 vs daily month-end 27.11 (12.03%); 2021-03-29 yahoo 23.07 vs daily month-end 23.29 (0.94%); 2021-05-31 yahoo 24.03 vs daily month-end 22.95 (4.71%); 2021-06-28 yahoo 24.44 vs daily month-end 26.36 (7.28%); 2021-08-30 yahoo 26.64 vs daily month-end 26.34 (1.14%))
+- drift-guard: 74 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
@@ -259,6 +274,7 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - audit: daily and month-end series clean (monotonic, no gaps)
 - autopsy: yahoo monthly series has 94 extra bar(s) in already-seen months (e.g. 2026-07, 2026-08, 2026-09, 2026-10, 2026-11) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/5 bars deviate > 0.5%
+- drift-guard: 4 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2026-07-10 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
@@ -270,14 +286,15 @@ No month-end close slid below the 20m SMA on or after 2018-01-01.
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-11) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
+- drift-guard: 348 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s); 1 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Wed 2018-10-31 | 38.10 | 39.07 | -2.49% | 5 | 149 days | Fri 2019-03-29 (recovered +2.22% above SMA) | -6.57% on Mon 2018-12-31 | no cross-source bar
-2 | Fri 2019-05-31 | 38.35 | 40.45 | -5.20% | 2 | 61 days | Wed 2019-07-31 (recovered +5.40% above SMA) | -5.20% on Fri 2019-05-31 | no cross-source bar
+1 | Wed 2018-10-31 | 38.10 | 39.07 | -2.49% | 5 | 149 days | Fri 2019-03-29 (recovered +2.22% above SMA) | -6.57% on Mon 2018-12-31 | ref 38.10 OK (sealed)
+2 | Fri 2019-05-31 | 38.35 | 40.45 | -5.20% | 2 | 61 days | Wed 2019-07-31 (recovered +5.40% above SMA) | -5.20% on Fri 2019-05-31 | ref 38.35 OK (sealed)
 3 | Mon 2022-02-28 | 107.01 | 108.86 | -1.70% | 15 | 457 days | Wed 2023-05-31 (recovered +5.43% above SMA) | -40.73% on Mon 2022-10-31 | ref 107.01 OK
 4 | Fri 2023-09-29 | 86.90 | 88.85 | -2.19% | 2 | 62 days | Thu 2023-11-30 (recovered +11.26% above SMA) | -2.19% on Fri 2023-09-29 | ref 86.90 OK
 
@@ -285,15 +302,16 @@ No month-end close slid below the 20m SMA on or after 2018-01-01.
 
 - audit: month-end series: 128 calendar gaps > 45d (e.g. 1984-12-01 -> 1985-03-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 38/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 76.62 vs daily month-end 72.97 (5.00%); 2017-03-01 yahoo 82.49 vs daily month-end 80.56 (2.40%); 2017-06-01 yahoo 82.82 vs daily month-end 76.93 (7.66%); 2017-09-01 yahoo 97.29 vs daily month-end 89.64 (8.53%); 2017-12-01 yahoo 108.35 vs daily month-end 104.44 (3.74%); 2018-03-01 yahoo 111.91 vs daily month-end 103.89 (7.72%))
+- drift-guard: 248 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 12 verified alert(s); 1 noise episode(s) excluded
 
 # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Wed 2018-10-31 | 92.83 | 97.04 | -4.34% | 1 | 30 days | Fri 2018-11-30 (recovered +1.89% above SMA) | -4.34% on Wed 2018-10-31 | no cross-source bar
-2 | Mon 2018-12-31 | 94.50 | 98.77 | -4.32% | 1 | 31 days | Thu 2019-01-31 (recovered +1.01% above SMA) | -4.32% on Mon 2018-12-31 | no cross-source bar
-3 | Tue 2020-03-31 | 99.93 | 111.78 | -10.60% | 1 | 30 days | Thu 2020-04-30 (recovered +3.67% above SMA) | -10.60% on Tue 2020-03-31 | no cross-source bar
+1 | Wed 2018-10-31 | 92.83 | 97.04 | -4.34% | 1 | 30 days | Fri 2018-11-30 (recovered +1.89% above SMA) | -4.34% on Wed 2018-10-31 | ref 92.83 OK (sealed)
+2 | Mon 2018-12-31 | 94.50 | 98.77 | -4.32% | 1 | 31 days | Thu 2019-01-31 (recovered +1.01% above SMA) | -4.32% on Mon 2018-12-31 | ref 94.50 OK (sealed)
+3 | Tue 2020-03-31 | 99.93 | 111.78 | -10.60% | 1 | 30 days | Thu 2020-04-30 (recovered +3.67% above SMA) | -10.60% on Tue 2020-03-31 | ref 99.93 OK (sealed)
 4 | Mon 2022-02-28 | 169.99 | 173.18 | -1.84% | 1 | 31 days | Thu 2022-03-31 (recovered +4.26% above SMA) | -1.84% on Mon 2022-02-28 | ref 169.99 OK
 5 | Fri 2022-04-29 | 170.25 | 177.38 | -4.02% | 7 | 215 days | Wed 2022-11-30 (recovered +0.86% above SMA) | -14.42% on Thu 2022-06-30 | ref 170.25 OK
 6 | Fri 2022-12-30 | 165.22 | 178.15 | -7.26% | 3 | 91 days | Fri 2023-03-31 (recovered +5.54% above SMA) | -7.26% on Fri 2022-12-30 | ref 165.22 OK
@@ -308,39 +326,39 @@ No month-end close slid below the 20m SMA on or after 2018-01-01.
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-IBM | 1 | Wed 2018-02-28 | 148.98 | 151.30 | -1.54% | 17 | 518 days | Wed 2019-07-31 (recovered +5.31% above SMA) | -22.84% on Wed 2018-10-31 | no cross-source bar
-AMD | 2 | Thu 2018-03-29 | 10.05 | 11.24 | -10.63% | 2 | 63 days | Thu 2018-05-31 (recovered +15.60% above SMA) | -10.63% on Thu 2018-03-29 | no cross-source bar
-ORCL | 3 | Fri 2018-06-29 | 44.06 | 46.34 | -4.92% | 1 | 32 days | Tue 2018-07-31 (recovered +2.07% above SMA) | -4.92% on Fri 2018-06-29 | no cross-source bar
-AVGO | 4 | Tue 2018-07-31 | 22.18 | 23.58 | -5.94% | 2 | 59 days | Fri 2018-09-28 (recovered +2.70% above SMA) | -7.93% on Fri 2018-08-31 | no cross-source bar
-AMAT | 5 | Fri 2018-08-31 | 43.02 | 47.21 | -8.87% | 10 | 301 days | Fri 2019-06-28 (recovered +0.32% above SMA) | -30.43% on Wed 2018-10-31 | no cross-source bar
-LRCX | 6 | Fri 2018-09-28 | 15.17 | 17.21 | -11.85% | 6 | 182 days | Fri 2019-03-29 (recovered +0.75% above SMA) | -21.85% on Mon 2018-12-31 | no cross-source bar
-AVGO | 7 | Wed 2018-10-31 | 22.35 | 24.09 | -7.22% | 2 | 61 days | Mon 2018-12-31 (recovered +4.44% above SMA) | -7.22% on Wed 2018-10-31 | no cross-source bar
-MU | 8 | Wed 2018-10-31 | 37.72 | 41.67 | -9.48% | 9 | 273 days | Wed 2019-07-31 (recovered +2.15% above SMA) | -26.07% on Fri 2019-05-31 | no cross-source bar
-TSM | 9 | Wed 2018-10-31 | 38.10 | 39.07 | -2.49% | 5 | 149 days | Fri 2019-03-29 (recovered +2.22% above SMA) | -6.57% on Mon 2018-12-31 | no cross-source bar
-TXN | 10 | Wed 2018-10-31 | 92.83 | 97.04 | -4.34% | 1 | 30 days | Fri 2018-11-30 (recovered +1.89% above SMA) | -4.34% on Wed 2018-10-31 | no cross-source bar
-NVDA | 11 | Fri 2018-11-30 | 4.09 | 5.15 | -20.65% | 11 | 335 days | Thu 2019-10-31 (recovered +2.31% above SMA) | -35.64% on Mon 2018-12-31 | no cross-source bar
-AAPL | 12 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-29 (recovered +5.32% above SMA) | -10.46% on Mon 2018-12-31 | no cross-source bar
-ANET | 13 | Mon 2018-12-31 | 13.17 | 14.24 | -7.49% | 2 | 59 days | Thu 2019-02-28 (recovered +19.90% above SMA) | -7.49% on Mon 2018-12-31 | no cross-source bar
-ORCL | 14 | Mon 2018-12-31 | 45.15 | 48.32 | -6.56% | 1 | 31 days | Thu 2019-01-31 (recovered +3.43% above SMA) | -6.56% on Mon 2018-12-31 | no cross-source bar
-TXN | 15 | Mon 2018-12-31 | 94.50 | 98.77 | -4.32% | 1 | 31 days | Thu 2019-01-31 (recovered +1.01% above SMA) | -4.32% on Mon 2018-12-31 | no cross-source bar
-AAPL | 16 | Fri 2019-05-31 | 43.77 | 45.81 | -4.46% | 1 | 28 days | Fri 2019-06-28 (recovered +7.17% above SMA) | -4.46% on Fri 2019-05-31 | no cross-source bar
-ANET | 17 | Fri 2019-05-31 | 15.29 | 15.98 | -4.35% | 1 | 28 days | Fri 2019-06-28 (recovered +0.35% above SMA) | -4.35% on Fri 2019-05-31 | no cross-source bar
-LRCX | 18 | Fri 2019-05-31 | 17.46 | 17.92 | -2.58% | 1 | 28 days | Fri 2019-06-28 (recovered +5.41% above SMA) | -2.58% on Fri 2019-05-31 | no cross-source bar
-TSM | 19 | Fri 2019-05-31 | 38.35 | 40.45 | -5.20% | 2 | 61 days | Wed 2019-07-31 (recovered +5.40% above SMA) | -5.20% on Fri 2019-05-31 | no cross-source bar
-ANET | 20 | Fri 2019-08-30 | 14.16 | 16.27 | -12.93% | 11 | 336 days | Fri 2020-07-31 (recovered +9.02% above SMA) | -23.23% on Fri 2019-11-29 | no cross-source bar
-CSCO | 21 | Fri 2019-08-30 | 46.81 | 47.64 | -1.75% | 1 | 31 days | Mon 2019-09-30 (recovered +2.86% above SMA) | -1.75% on Fri 2019-08-30 | no cross-source bar
-IBM | 22 | Fri 2019-08-30 | 129.57 | 133.72 | -3.11% | 1 | 31 days | Mon 2019-09-30 (recovered +4.65% above SMA) | -3.11% on Fri 2019-08-30 | no cross-source bar
-MU | 23 | Mon 2019-09-30 | 42.85 | 44.11 | -2.86% | 1 | 31 days | Thu 2019-10-31 (recovered +7.95% above SMA) | -2.86% on Mon 2019-09-30 | no cross-source bar
-CSCO | 24 | Thu 2019-10-31 | 47.51 | 48.17 | -1.38% | 16 | 484 days | Fri 2021-02-26 (recovered +0.12% above SMA) | -23.27% on Fri 2020-10-30 | no cross-source bar
-IBM | 25 | Thu 2019-10-31 | 127.85 | 131.79 | -2.99% | 3 | 92 days | Fri 2020-01-31 (recovered +5.31% above SMA) | -2.99% on Thu 2019-10-31 | no cross-source bar
-DELL | 26 | Fri 2019-11-29 | 24.58 | 26.61 | -7.65% | 7 | 214 days | Tue 2020-06-30 (recovered +5.85% above SMA) | -24.52% on Tue 2020-03-31 | no cross-source bar
-AVGO | 27 | Fri 2020-02-28 | 27.26 | 27.28 | -0.07% | 3 | 91 days | Fri 2020-05-29 (recovered +4.61% above SMA) | -13.34% on Tue 2020-03-31 | no cross-source bar
-IBM | 28 | Fri 2020-02-28 | 124.43 | 130.02 | -4.30% | 13 | 397 days | Wed 2021-03-31 (recovered +4.95% above SMA) | -17.40% on Tue 2020-03-31 | no cross-source bar
-ORCL | 29 | Fri 2020-02-28 | 49.46 | 51.92 | -4.74% | 2 | 62 days | Thu 2020-04-30 (recovered +1.52% above SMA) | -6.98% on Tue 2020-03-31 | no cross-source bar
-MU | 30 | Tue 2020-03-31 | 42.06 | 43.45 | -3.20% | 1 | 30 days | Thu 2020-04-30 (recovered +10.81% above SMA) | -3.20% on Tue 2020-03-31 | no cross-source bar
-TXN | 31 | Tue 2020-03-31 | 99.93 | 111.78 | -10.60% | 1 | 30 days | Thu 2020-04-30 (recovered +3.67% above SMA) | -10.60% on Tue 2020-03-31 | no cross-source bar
-ANET | 32 | Mon 2020-08-31 | 13.97 | 14.93 | -6.47% | 3 | 91 days | Mon 2020-11-30 (recovered +16.43% above SMA) | -13.24% on Wed 2020-09-30 | no cross-source bar
-IBM | 33 | Fri 2021-10-29 | 119.60 | 122.37 | -2.26% | 2 | 63 days | Fri 2021-12-31 (recovered +8.14% above SMA) | -4.74% on Tue 2021-11-30 | no cross-source bar
+IBM | 1 | Wed 2018-02-28 | 148.98 | 151.30 | -1.54% | 17 | 518 days | Wed 2019-07-31 (recovered +5.31% above SMA) | -22.84% on Wed 2018-10-31 | ref 148.98 OK (sealed)
+AMD | 2 | Thu 2018-03-29 | 10.05 | 11.24 | -10.63% | 2 | 63 days | Thu 2018-05-31 (recovered +15.60% above SMA) | -10.63% on Thu 2018-03-29 | ref 10.05 OK (sealed)
+ORCL | 3 | Fri 2018-06-29 | 44.06 | 46.34 | -4.92% | 1 | 32 days | Tue 2018-07-31 (recovered +2.07% above SMA) | -4.92% on Fri 2018-06-29 | ref 44.06 OK (sealed)
+AVGO | 4 | Tue 2018-07-31 | 22.18 | 23.58 | -5.94% | 2 | 59 days | Fri 2018-09-28 (recovered +2.70% above SMA) | -7.93% on Fri 2018-08-31 | ref 22.18 OK (sealed)
+AMAT | 5 | Fri 2018-08-31 | 43.02 | 47.21 | -8.87% | 10 | 301 days | Fri 2019-06-28 (recovered +0.32% above SMA) | -30.43% on Wed 2018-10-31 | ref 43.02 OK (sealed)
+LRCX | 6 | Fri 2018-09-28 | 15.17 | 17.21 | -11.85% | 6 | 182 days | Fri 2019-03-29 (recovered +0.75% above SMA) | -21.85% on Mon 2018-12-31 | ref 15.17 OK (sealed)
+AVGO | 7 | Wed 2018-10-31 | 22.35 | 24.09 | -7.22% | 2 | 61 days | Mon 2018-12-31 (recovered +4.44% above SMA) | -7.22% on Wed 2018-10-31 | ref 22.35 OK (sealed)
+MU | 8 | Wed 2018-10-31 | 37.72 | 41.67 | -9.48% | 9 | 273 days | Wed 2019-07-31 (recovered +2.15% above SMA) | -26.07% on Fri 2019-05-31 | ref 37.72 OK (sealed)
+TSM | 9 | Wed 2018-10-31 | 38.10 | 39.07 | -2.49% | 5 | 149 days | Fri 2019-03-29 (recovered +2.22% above SMA) | -6.57% on Mon 2018-12-31 | ref 38.10 OK (sealed)
+TXN | 10 | Wed 2018-10-31 | 92.83 | 97.04 | -4.34% | 1 | 30 days | Fri 2018-11-30 (recovered +1.89% above SMA) | -4.34% on Wed 2018-10-31 | ref 92.83 OK (sealed)
+NVDA | 11 | Fri 2018-11-30 | 4.09 | 5.15 | -20.65% | 11 | 335 days | Thu 2019-10-31 (recovered +2.31% above SMA) | -35.64% on Mon 2018-12-31 | ref 4.09 OK (sealed)
+AAPL | 12 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-29 (recovered +5.32% above SMA) | -10.46% on Mon 2018-12-31 | ref 39.44 OK (sealed)
+ANET | 13 | Mon 2018-12-31 | 13.17 | 14.24 | -7.49% | 2 | 59 days | Thu 2019-02-28 (recovered +19.90% above SMA) | -7.49% on Mon 2018-12-31 | ref 13.17 OK (sealed)
+ORCL | 14 | Mon 2018-12-31 | 45.15 | 48.32 | -6.56% | 1 | 31 days | Thu 2019-01-31 (recovered +3.43% above SMA) | -6.56% on Mon 2018-12-31 | ref 45.15 OK (sealed)
+TXN | 15 | Mon 2018-12-31 | 94.50 | 98.77 | -4.32% | 1 | 31 days | Thu 2019-01-31 (recovered +1.01% above SMA) | -4.32% on Mon 2018-12-31 | ref 94.50 OK (sealed)
+AAPL | 16 | Fri 2019-05-31 | 43.77 | 45.81 | -4.46% | 1 | 28 days | Fri 2019-06-28 (recovered +7.17% above SMA) | -4.46% on Fri 2019-05-31 | ref 43.77 OK (sealed)
+ANET | 17 | Fri 2019-05-31 | 15.29 | 15.98 | -4.35% | 1 | 28 days | Fri 2019-06-28 (recovered +0.35% above SMA) | -4.35% on Fri 2019-05-31 | ref 15.29 OK (sealed)
+LRCX | 18 | Fri 2019-05-31 | 17.46 | 17.92 | -2.58% | 1 | 28 days | Fri 2019-06-28 (recovered +5.41% above SMA) | -2.58% on Fri 2019-05-31 | ref 17.46 OK (sealed)
+TSM | 19 | Fri 2019-05-31 | 38.35 | 40.45 | -5.20% | 2 | 61 days | Wed 2019-07-31 (recovered +5.40% above SMA) | -5.20% on Fri 2019-05-31 | ref 38.35 OK (sealed)
+ANET | 20 | Fri 2019-08-30 | 14.16 | 16.27 | -12.93% | 11 | 336 days | Fri 2020-07-31 (recovered +9.02% above SMA) | -23.23% on Fri 2019-11-29 | ref 14.16 OK (sealed)
+CSCO | 21 | Fri 2019-08-30 | 46.81 | 47.64 | -1.75% | 1 | 31 days | Mon 2019-09-30 (recovered +2.86% above SMA) | -1.75% on Fri 2019-08-30 | ref 46.81 OK (sealed)
+IBM | 22 | Fri 2019-08-30 | 129.57 | 133.72 | -3.11% | 1 | 31 days | Mon 2019-09-30 (recovered +4.65% above SMA) | -3.11% on Fri 2019-08-30 | ref 129.57 OK (sealed)
+MU | 23 | Mon 2019-09-30 | 42.85 | 44.11 | -2.86% | 1 | 31 days | Thu 2019-10-31 (recovered +7.95% above SMA) | -2.86% on Mon 2019-09-30 | ref 42.85 OK (sealed)
+CSCO | 24 | Thu 2019-10-31 | 47.51 | 48.17 | -1.38% | 16 | 484 days | Fri 2021-02-26 (recovered +0.12% above SMA) | -23.27% on Fri 2020-10-30 | ref 47.51 OK (sealed)
+IBM | 25 | Thu 2019-10-31 | 127.85 | 131.79 | -2.99% | 3 | 92 days | Fri 2020-01-31 (recovered +5.31% above SMA) | -2.99% on Thu 2019-10-31 | ref 127.85 OK (sealed)
+DELL | 26 | Fri 2019-11-29 | 24.58 | 26.61 | -7.65% | 7 | 214 days | Tue 2020-06-30 (recovered +5.85% above SMA) | -24.52% on Tue 2020-03-31 | ref 24.58 OK (sealed)
+AVGO | 27 | Fri 2020-02-28 | 27.26 | 27.28 | -0.07% | 3 | 91 days | Fri 2020-05-29 (recovered +4.61% above SMA) | -13.34% on Tue 2020-03-31 | ref 27.26 OK (sealed)
+IBM | 28 | Fri 2020-02-28 | 124.43 | 130.02 | -4.30% | 13 | 397 days | Wed 2021-03-31 (recovered +4.95% above SMA) | -17.40% on Tue 2020-03-31 | ref 124.43 OK (sealed)
+ORCL | 29 | Fri 2020-02-28 | 49.46 | 51.92 | -4.74% | 2 | 62 days | Thu 2020-04-30 (recovered +1.52% above SMA) | -6.98% on Tue 2020-03-31 | ref 49.46 OK (sealed)
+MU | 30 | Tue 2020-03-31 | 42.06 | 43.45 | -3.20% | 1 | 30 days | Thu 2020-04-30 (recovered +10.81% above SMA) | -3.20% on Tue 2020-03-31 | ref 42.06 OK (sealed)
+TXN | 31 | Tue 2020-03-31 | 99.93 | 111.78 | -10.60% | 1 | 30 days | Thu 2020-04-30 (recovered +3.67% above SMA) | -10.60% on Tue 2020-03-31 | ref 99.93 OK (sealed)
+ANET | 32 | Mon 2020-08-31 | 13.97 | 14.93 | -6.47% | 3 | 91 days | Mon 2020-11-30 (recovered +16.43% above SMA) | -13.24% on Wed 2020-09-30 | ref 13.97 OK (sealed)
+IBM | 33 | Fri 2021-10-29 | 119.60 | 122.37 | -2.26% | 2 | 63 days | Fri 2021-12-31 (recovered +8.14% above SMA) | -4.74% on Tue 2021-11-30 | ref 119.60 OK (sealed)
 CRWD | 34 | Mon 2022-01-31 | 45.16 | 49.08 | -7.99% | 2 | 59 days | Thu 2022-03-31 (recovered +9.83% above SMA) | -7.99% on Mon 2022-01-31 | ref 45.16 OK
 IBM | 35 | Mon 2022-02-28 | 122.51 | 124.66 | -1.73% | 1 | 31 days | Thu 2022-03-31 (recovered +3.78% above SMA) | -1.73% on Mon 2022-02-28 | ref 122.51 OK
 TSM | 36 | Mon 2022-02-28 | 107.01 | 108.86 | -1.70% | 15 | 457 days | Wed 2023-05-31 (recovered +5.43% above SMA) | -40.73% on Mon 2022-10-31 | ref 107.01 OK
@@ -515,10 +533,10 @@ Noise episodes excluded (no alert fired):
 
 Ticker | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | ---
-ORCL | — | Mon 2018-04-30 | 45.67 | 45.87 | -0.43% | 1 | 31 days | Thu 2018-05-31 (recovered +1.25% above SMA) | -0.43% on Mon 2018-04-30 | no cross-source bar
-TSM | — | Fri 2018-06-29 | 36.56 | 36.76 | -0.55% | 1 | 32 days | Tue 2018-07-31 (recovered +10.37% above SMA) | -0.55% on Fri 2018-06-29 | no cross-source bar
-AVGO | — | Fri 2019-05-31 | 25.16 | 25.35 | -0.74% | 1 | 28 days | Fri 2019-06-28 (recovered +13.02% above SMA) | -0.74% on Fri 2019-05-31 | no cross-source bar
-TXN | — | Fri 2019-05-31 | 104.31 | 104.84 | -0.50% | 1 | 28 days | Fri 2019-06-28 (recovered +8.53% above SMA) | -0.50% on Fri 2019-05-31 | no cross-source bar
+ORCL | — | Mon 2018-04-30 | 45.67 | 45.87 | -0.43% | 1 | 31 days | Thu 2018-05-31 (recovered +1.25% above SMA) | -0.43% on Mon 2018-04-30 | ref 45.67 OK (sealed)
+TSM | — | Fri 2018-06-29 | 36.56 | 36.76 | -0.55% | 1 | 32 days | Tue 2018-07-31 (recovered +10.37% above SMA) | -0.55% on Fri 2018-06-29 | ref 36.56 OK (sealed)
+AVGO | — | Fri 2019-05-31 | 25.16 | 25.35 | -0.74% | 1 | 28 days | Fri 2019-06-28 (recovered +13.02% above SMA) | -0.74% on Fri 2019-05-31 | ref 25.16 OK (sealed)
+TXN | — | Fri 2019-05-31 | 104.31 | 104.84 | -0.50% | 1 | 28 days | Fri 2019-06-28 (recovered +8.53% above SMA) | -0.50% on Fri 2019-05-31 | ref 104.31 OK (sealed)
 CSCO | — | Thu 2023-11-30 | 48.38 | 48.56 | -0.37% | 1 | 29 days | Fri 2023-12-29 (recovered +3.87% above SMA) | -0.37% on Thu 2023-11-30 | ref 48.38 OK
 ANET | — | Mon 2025-03-31 | 77.48 | 77.84 | -0.46% | 1 | 30 days | Wed 2025-04-30 (recovered +3.47% above SMA) | -0.46% on Mon 2025-03-31 | ref 77.48 OK
 

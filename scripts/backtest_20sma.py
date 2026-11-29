@@ -27,6 +27,7 @@ from backtest_50sma import (
     monthly_sma_completed_window,
     qualifies,
 )
+from drift_guard import drift_alarms, load as load_baseline, verify_ref
 from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES
 
 WINDOW = 20
@@ -192,22 +193,13 @@ def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
     return joint, notes
 
 
-def verify_monthly(event, refs: dict[date, float]) -> str:
-    from etf_sma_monitor import MAX_CROSS_SOURCE_DEVIATION
-
-    ref = refs.get(event["date"])
-    if ref is None:
-        month = event["date"].strftime("%Y-%m")
-        same_month = [d for d in refs if d.strftime("%Y-%m") == month]
-        ref = refs[max(same_month)] if same_month else None
-    if ref is None:
-        return "no cross-source bar"
-    deviation = abs(event["close"] - ref) / ref
-    flag = " OK" if deviation <= MAX_CROSS_SOURCE_DEVIATION else f" MISMATCH {deviation:.2%}"
-    return f"ref {ref:.2f}{flag}"
+def verify_monthly(event, refs: dict[date, float], sealed_map: dict | None = None) -> str:
+    if sealed_map is None:
+        sealed_map = {}
+    return verify_ref(event["date"], event["close"], refs, sealed_map)
 
 
-def row_body(e, last_daily_date, refs) -> str:
+def row_body(e, last_daily_date, refs, sealed_map: dict | None = None) -> str:
     gap = (e["close"] - e["sma"]) / e["sma"]
     if e["exit_date"] is not None:
         span = f"{(e['exit_date'] - e['date']).days} days"
@@ -227,22 +219,32 @@ def row_body(e, last_daily_date, refs) -> str:
     return (
         f"{e['date'].strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
         f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
-        f"{deepest} | {verify_monthly(e, refs)}"
+        f"{deepest} | {verify_monthly(e, refs, sealed_map)}"
     )
 
 
-def render_rows(target: list, refs, last_daily_date, out: list[str]) -> None:
+def render_rows(target: list, refs, last_daily_date, out: list[str], sealed_map: dict | None = None) -> None:
     out.append("# | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
     out.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
     for n, e in enumerate(target, 1):
-        out.append(f"{n} | {row_body(e, last_daily_date, refs)}")
+        out.append(f"{n} | {row_body(e, last_daily_date, refs, sealed_map)}")
 
 
 def main() -> int:
     today = date.today()
+    baseline = load_baseline()
+    sealed_month_end = baseline.get("month_end", {})
+    all_alarms: list[str] = []
     lines = [
         "# 20-month SMA episode ledger — attached stocks",
         "",
+    ]
+    if all_alarms:
+        lines.append(f"**DRIFT ALARM — {len(all_alarms)} sealed baseline violation(s); treat all numbers below as untrusted:**")
+        lines.append("")
+        lines.extend(f"- {a}" for a in all_alarms)
+        lines.append("")
+    lines.extend([
         f"Window: {CUTOFF.isoformat()} to {today.isoformat()}. Format identical to the "
         "50-month ETF ledger. Crossing = month-end close falls below its 20-month SMA "
         "after being at or above it the prior month-end. Monthly de-noise rule: "
@@ -252,7 +254,7 @@ def main() -> int:
         "Yahoo monthly bars are used only for pre-daily history and are autopsied "
         "against the daily-derived month-ends in the overlap.",
         "",
-    ]
+    ])
     consolidated: list[tuple] = []
     consolidated_noise: list[tuple] = []
     status_rows: list[str] = []
@@ -287,6 +289,9 @@ def main() -> int:
         )
         last_daily_date = d_dates[-1]
 
+        sealed = sealed_month_end.get(ticker, {})
+        alarms = drift_alarms(ticker, series, sealed)
+        all_alarms.extend(alarms)
         events = crossings(
             s_dates, s_closes, CUTOFF, last_index=len(s_closes) - 1, window=WINDOW
         )
@@ -304,6 +309,12 @@ def main() -> int:
             lines.append("- audit: daily and month-end series clean (monotonic, no gaps)")
         for line in autopsy:
             lines.append(f"- autopsy: {line}")
+        if sealed:
+            lines.append(
+                f"- drift-guard: {len(sealed)} sealed baseline bars, {len(alarms)} alarm(s)"
+            )
+        else:
+            lines.append("- drift-guard: no sealed baseline for this ticker yet")
         lines.append(f"- cross-source coverage: {coverage}")
         lines.append("")
 
@@ -313,7 +324,7 @@ def main() -> int:
         )
         lines.append("")
         if m_keep:
-            render_rows(m_keep, refs, last_daily_date, lines)
+            render_rows(m_keep, refs, last_daily_date, lines, sealed)
         else:
             lines.append(
                 f"No month-end close slid below the 20m SMA on or after {CUTOFF.isoformat()}."
@@ -321,9 +332,9 @@ def main() -> int:
         lines.append("")
 
         for e in m_keep:
-            consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
         for e in m_noise:
-            consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
 
         sma20 = monthly_sma20_completed(s_closes)
         sma50 = monthly_sma_completed_window(s_closes, 50)
@@ -542,6 +553,9 @@ def main() -> int:
         f"20m stocks: {len(consolidated)} alerts, {len(consolidated_noise)} noise, "
         f"{len(fetch_failures)} fetch failures"
     )
+    if all_alarms:
+        print(f"DRIFT ALARM: {len(all_alarms)} sealed baseline violation(s)")
+        return 1
     return 0
 
 

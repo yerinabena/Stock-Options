@@ -27,6 +27,8 @@ jobs:
           python-version: "3.12"
       - name: Sync with main
         run: git pull --rebase --autostash origin main
+      - name: Seal new bars into the drift-guard baseline (append-only)
+        run: python scripts/seal_baseline.py
       - name: Run 2018-to-date 50-SMA backtest
         run: python scripts/backtest_50sma.py
       - name: Run 20-month SMA stock ledgers
@@ -51,6 +53,6 @@ jobs:
         run: |
           git config user.name "sma-backtest"
           git config user.email "actions@github.com"
-          git add backtest_results.md sma50m_episode_ledger.md backtest_20sma_results.md sma20m_stocks_episode_ledger.md backtest_20sma_etf_results.md sma20m_etf_episode_ledger.md
+          git add data/baseline/month_end_closes.json backtest_results.md sma50m_episode_ledger.md backtest_20sma_results.md sma20m_stocks_episode_ledger.md backtest_20sma_etf_results.md sma20m_etf_episode_ledger.md
           git diff --cached --quiet || git commit -m "Backtest results: 2018-to-date 50-SMA crossings"
           git push origin HEAD:main || (git pull --rebase --autostash origin main && git push origin HEAD:main)

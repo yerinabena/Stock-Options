@@ -34,6 +34,7 @@ from backtest_20sma import (
     monthly_sma20_completed,
     row_body,
 )
+from drift_guard import drift_alarms, load as load_baseline
 from backtest_50sma import (
     audit_series,
     crossings,
@@ -58,6 +59,9 @@ def main() -> int:
     anchors: list[str] = []
     status_rows: list[str] = []
     fetch_failures: list[str] = []
+    baseline = load_baseline()
+    sealed_month_end = baseline.get("month_end", {})
+    all_alarms: list[str] = []
 
     lines = [
         "# 20-month SMA episode ledger — 9 ETFs (post-50m-recovery, rolling)",
@@ -74,6 +78,11 @@ def main() -> int:
         "full window from 2018-01-01.",
         "",
     ]
+    if all_alarms:
+        lines.append(f"**DRIFT ALARM — {len(all_alarms)} sealed baseline violation(s); treat all numbers below as untrusted:**")
+        lines.append("")
+        lines.extend(f"- {a}" for a in all_alarms)
+        lines.append("")
 
     for ticker in ETF_TICKERS:
         try:
@@ -92,6 +101,9 @@ def main() -> int:
         series, autopsy = build_monthly_series(daily, monthly)
         s_dates = [d for d, _ in series]
         s_closes = [c for _, c in series]
+        sealed = sealed_month_end.get(ticker, {})
+        alarms = drift_alarms(ticker, series, sealed)
+        all_alarms.extend(alarms)
         audit = audit_series(d_dates, "daily", 15) + audit_series(
             s_dates, "month-end series", 45
         )
@@ -141,6 +153,12 @@ def main() -> int:
             lines.append("- audit: daily and month-end series clean (monotonic, no gaps)")
         for line in autopsy:
             lines.append(f"- autopsy: {line}")
+        if sealed:
+            lines.append(
+                f"- drift-guard: {len(sealed)} sealed baseline bars, {len(alarms)} alarm(s)"
+            )
+        else:
+            lines.append("- drift-guard: no sealed baseline for this ticker yet")
         lines.append(f"- cross-source coverage: {coverage}")
         lines.append(f"- 50m recovery anchor: {anchors[-1]}")
         lines.append("")
@@ -153,7 +171,7 @@ def main() -> int:
             lines.append("# | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
             lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
             for n, e in enumerate(m_keep, 1):
-                lines.append(f"{n} | {row_body(e, last_daily_date, refs)}")
+                lines.append(f"{n} | {row_body(e, last_daily_date, refs, sealed)}")
         else:
             lines.append(
                 f"No month-end close slid below the 20m SMA on or after {CUTOFF.isoformat()}."
@@ -161,13 +179,13 @@ def main() -> int:
         lines.append("")
 
         for e in m_keep:
-            consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
         for e in m_noise:
-            consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
         for e in m_post:
-            post.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            post.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
         for e in m_post_noise:
-            post_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            post_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
 
         fwd = [
             e for e in m_keep
@@ -176,7 +194,7 @@ def main() -> int:
             or (e["exit_date"] is None and e["date"] < FORWARD_START)
         ]
         for e in fwd:
-            forward.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            forward.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
 
         sma20 = monthly_sma20_completed(s_closes)
         sma50 = monthly_sma_completed_window(s_closes, 50)
@@ -327,6 +345,9 @@ def main() -> int:
         f"20m ETFs: {len(consolidated)} alerts full window, {len(post)} post-recovery, "
         f"{len(consolidated_noise)} noise, {len(fetch_failures)} fetch failures"
     )
+    if all_alarms:
+        print(f"DRIFT ALARM: {len(all_alarms)} sealed baseline violation(s)")
+        return 1
     return 0
 
 

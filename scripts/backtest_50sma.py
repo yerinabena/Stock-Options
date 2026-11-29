@@ -26,6 +26,7 @@ import urllib.request
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
+from drift_guard import drift_alarms, load as load_baseline, verify_ref
 from etf_sma_monitor import (
     DENOISE_MIN_BARS_BELOW,
     DENOISE_MIN_BARS_BELOW_DAILY,
@@ -201,15 +202,18 @@ def monthly_sma_completed_window(closes: list[float], window: int = WINDOW) -> f
     return sum(closes[-(window + 1) : -1]) / window
 
 
-def verify_event(event, ref_closes: dict[date, float], monthly: bool = False) -> str:
+def verify_event(event, ref_closes: dict[date, float], monthly: bool = False, sealed_map: dict | None = None) -> str:
+    sealed_map = sealed_map or {}
+    ref = None
     if monthly:
         month = event["date"].strftime("%Y-%m")
         same_month = [d for d in ref_closes if d.strftime("%Y-%m") == month]
-        ref = ref_closes[max(same_month)] if same_month else None
+        if same_month:
+            ref = ref_closes[max(same_month)]
     else:
         ref = ref_closes.get(event["date"])
     if ref is None:
-        return "no cross-source bar"
+        return verify_ref(event["date"], event["close"], {}, sealed_map)
     deviation = abs(event["close"] - ref) / ref
     flag = " OK" if deviation <= MAX_CROSS_SOURCE_DEVIATION else f" MISMATCH {deviation:.2%}"
     return f"ref {ref:.2f}{flag}"
@@ -268,6 +272,10 @@ def anchor_check(monthly, ticker: str) -> tuple[list[str], list[dict]]:
 def main() -> int:
     today = date.today()
     cutoff = date(2018, 1, 1)
+    baseline = load_baseline()
+    sealed_yahoo_monthly = baseline.get("yahoo_monthly", {})
+    sealed_daily = baseline.get("daily", {})
+    baseline_alarms: list[str] = []
     lines = [
         "# 50-SMA Crossing Backtest 2018-to-date — Forensic Edition",
         "",
@@ -312,6 +320,18 @@ def main() -> int:
         d_closes = [c for _, c in daily]
         m_dates = [d for d, _ in monthly]
         m_closes = [c for _, c in monthly]
+        sealed = sealed_yahoo_monthly.get(ticker, {})
+        sealed_d = sealed_daily.get(ticker, {})
+        baseline_alarms.extend(drift_alarms(ticker, monthly, sealed))
+        baseline_alarms.extend(drift_alarms(ticker, daily, sealed_d, flag_missing=False))
+        if sealed:
+            found = sum(1 for a in baseline_alarms if a.startswith(ticker))
+            lines.append(
+                f"- drift-guard: {len(sealed)} sealed baseline bars, "
+                f"{found} alarm(s) on this ticker"
+            )
+        else:
+            lines.append("- drift-guard: no sealed baseline for this ticker yet")
 
         problems = audit_series(d_dates, "daily", 15) + audit_series(m_dates, "monthly", 45)
         lines.extend(f"- audit: {p}" for p in problems)
@@ -385,7 +405,7 @@ def main() -> int:
             body = (
                 f"{cross_actual.strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
                 f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
-                f"{deepest} | {verify_event(e, stooq, monthly=True)}"
+                f"{deepest} | {verify_event(e, stooq, monthly=True, sealed_map=sealed)}"
             )
             return body, cross_actual, exit_actual
 
@@ -497,7 +517,7 @@ def main() -> int:
             below = e["below_days"] if e["below_days"] is not None else "ongoing"
             lines.append(
                 f"{e['date'].strftime('%a')} | {e['date'].isoformat()} | {e['close']:.2f} | "
-                f"{e['sma']:.2f} | {gap:+.2%} | {below} | {verify_event(e, stooq)}"
+                f"{e['sma']:.2f} | {gap:+.2%} | {below} | {verify_event(e, stooq, sealed_map=sealed_d)}"
             )
         lines.append("")
 
@@ -531,7 +551,7 @@ def main() -> int:
                 lines.append(
                     f"{n} | {e['date'].strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
                     f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
-                    f"{deepest} | {verify_event(e, stooq)}"
+                    f"{deepest} | {verify_event(e, stooq, sealed_map=sealed_d)}"
                 )
         else:
             lines.append("No verified alert episode since 2024-01-01.")
@@ -786,7 +806,7 @@ def main() -> int:
     total_alert_m = sum(t[4] for t in daily_totals)
     completed_anchors = list(ALL_ANCHOR_VERDICTS)
     anchors_match = all(v["match"] for v in completed_anchors)
-    drift_alarm = not (selftest_ok and anchors_match)
+    drift_alarm = not (selftest_ok and anchors_match) or bool(baseline_alarms)
 
     lines.append("## Validation (self-checks at run time)")
     lines.append("")
@@ -821,8 +841,13 @@ def main() -> int:
         f"MONTHLY_LEDGER_START_2024={MONTHLY_LEDGER_START_2024.isoformat()}"
     )
     lines.append("")
+    if baseline_alarms:
+        lines.append(f"**DRIFT ALARM — {len(baseline_alarms)} sealed baseline violation(s); treat all numbers below as untrusted:**")
+        lines.append("")
+        lines.extend(f"- {a}" for a in baseline_alarms)
+        lines.append("")
     if drift_alarm:
-        lines.append("**DRIFT ALARM: selftest or TradingView anchor check FAILED — results are NOT validated.**")
+        lines.append("**DRIFT ALARM: selftest, TradingView anchor or sealed-baseline check FAILED — results are NOT validated.**")
     lines.append("")
     with open("backtest_results.md", "w") as handle:
         handle.write("\n".join(lines))

@@ -1,0 +1,84 @@
+"""Seal the validated month-end closes into the drift-guard baseline.
+
+Builds, for every monitored ticker (9 ETFs + 18 stocks), the two series the
+ledgers are derived from and seals them append-only into
+data/baseline/month_end_closes.json:
+
+  month_end    — the authoritative month-end close series (daily-derived where
+                 daily coverage exists, Yahoo monthly bars before that) used by
+                 both 20-month ledgers and the joint-recovery anchor.
+  yahoo_monthly — the raw Yahoo monthly bars used by the 50-month ETF ledger.
+
+Default behaviour is append-only: existing sealed values are immutable; a
+differing live value aborts with a DRIFT ALARM unless --reseal is passed
+explicitly (every reseal is recorded in the snapshot metadata).
+"""
+
+import argparse
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+from backtest_20sma import STOCKS, build_monthly_series
+from backtest_50sma import fetch_stockanalysis_closes
+from datetime import date, timedelta
+from drift_guard import completed_months, drift_alarms, load, new_bars, seal_series
+from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES, fetch_yahoo_closes
+
+
+def build(ticker: str) -> tuple[list, list, list, list[str]]:
+    daily = fetch_yahoo_closes(ticker, "1d", "10y")
+    monthly = fetch_yahoo_closes(ticker, "1mo", "max")
+    series, autopsy = build_monthly_series(daily, monthly)
+    daily_done = [(d, c) for d, c in daily if d < date.today().replace(day=1)]
+    return completed_months(series), completed_months(monthly), daily_done, autopsy
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reseal", action="store_true", help="override immutable sealed values")
+    args = parser.parse_args()
+
+    all_tickers = list(ETF_TICKERS) + [s for s in STOCKS if s not in ETF_TICKERS]
+    sealed = load()
+    abort = False
+    for ticker in all_tickers:
+        try:
+            series, monthly, daily_done, autopsy = build(ticker)
+        except Exception as error:
+            print(f"{ticker}: FETCH FAILED ({error}) — nothing sealed for it")
+            abort = True
+            continue
+        refs, _ = fetch_stockanalysis_closes(ticker, date.today() - timedelta(days=365 * 12))
+        covered = sum(1 for d, _ in series if d in refs)
+        for kind, source in (
+            ("month_end", series),
+            ("yahoo_monthly", monthly),
+            ("daily", daily_done),
+        ):
+            alarms = drift_alarms(ticker, source, sealed.get(kind, {}).get(ticker, {}))
+            if alarms:
+                for alarm in alarms:
+                    print(f"DRIFT ALARM: {alarm}")
+                abort = True
+            added = new_bars(source, sealed.get(kind, {}).get(ticker, {}))
+            notes = seal_series(kind, ticker, source, reseal=args.reseal)
+            for note in notes:
+                print(f"seal: {note}")
+            print(
+                f"{kind}/{ticker}: {len(source)} bars, {len(added)} new, "
+                f"{covered}/{len(series)} cross-checked vs stockanalysis"
+            )
+        if autopsy:
+            for line in autopsy:
+                print(f"autopsy: {ticker}: {line}")
+    if abort:
+        print("DRIFT ALARMS ABOVE — investigate before trusting any ledger; new bars were appended, existing sealed values untouched")
+        return 1
+    print("seal complete (append-only)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

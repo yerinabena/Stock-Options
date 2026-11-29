@@ -54,11 +54,23 @@ Setup: merge/land this on `main` and enable Actions. That is all.
 - The weekly digest email doubles as a dead-man's switch: no email means the monitor
   is not running.
 
+## Drift guard (sealed baseline)
+
+All ledgers and the weekly monitor are protected against silent data drift by a
+sealed, append-only baseline (`data/baseline/month_end_closes.json`): every run
+re-verifies every fetched bar against the sealed values, a change or coverage
+loss is a fail-closed DRIFT ALARM (results flagged invalid, signals suppressed,
+non-zero exit), and sealed values can only be changed by an explicit
+`python scripts/seal_baseline.py --reseal`, which is recorded in an audit
+trail. See `docs/drift-guard.md`.
+
 ## Layout
 
 - `apps/worker/src/worker/workflows/etf_sma_monitor.py` — the workflow
 - `apps/worker/tests/test_etf_sma_monitor.py` — logic and workflow tests
 - `deploy/docker/Dockerfile.worker` — worker image for the managed deployment
+- `scripts/drift_guard.py` + `data/baseline/month_end_closes.json` — sealed anti-drift baseline
+- `scripts/seal_baseline.py` — append-only seal step (CI runs it before backtests)
 - `docs/weekly-task-runbook.md` — Vibe scheduled task alternative when managed
   deployments are unavailable (paste-ready weekly prompt)
 
