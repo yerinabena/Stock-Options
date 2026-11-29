@@ -3,7 +3,8 @@
 Generated 2026-11-29; window 2018-01-01 to 2026-11-29.
 Primary focus per instruction: the 50-month SMA episode ledger, saved on every run.
 Alert rule: depth <= -1% OR below for 2+ month-end closes (completed-months SMA convention,
-verified against TradingView screenshots to <= 0.06%).
+verified against TradingView screenshots to <= 0.06%). Windows: full 2018-01-01
+to date, plus a dedicated 2023-01-01 to date ledger.
 
 ## Current 50-month status
 
@@ -20,7 +21,7 @@ SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32%
 
 ## XLP — Consumer Staples Select Sector SPDR Fund
 
-### 50-month SMA episode ledger (PRIMARY FOCUS): 4 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 4 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -29,54 +30,93 @@ SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32%
 3 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | no cross-source bar
 4 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
 
+### 50-month SMA episode ledger 2023-01-01 to date: 1 verified alert(s)
+
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
+
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
-### 50-month SMA episode ledger (PRIMARY FOCUS): 1 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | no cross-source bar
 
+### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2023-01-01.
+
 ## SOXX — iShares Semiconductor ETF
 
-### 50-month SMA episode ledger (PRIMARY FOCUS): 0 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
 
 No verified monthly alert in the window.
 
+### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2023-01-01.
+
 ## QQQ — Invesco QQQ Trust
 
-### 50-month SMA episode ledger (PRIMARY FOCUS): 1 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
 
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
+
+### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2023-01-01.
+
+Boundary episode(s) — slid below before 2023-01-01, recovered inside the window:
 # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
 
 ## ACWI — iShares MSCI ACWI ETF
 
-### 50-month SMA episode ledger (PRIMARY FOCUS): 2 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 2 verified alert(s); 0 noise episode(s) excluded
 
 # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | no cross-source bar
 2 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
 
+### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2023-01-01.
+
 ## VTI — Vanguard Total Stock Market ETF
 
-### 50-month SMA episode ledger (PRIMARY FOCUS): 1 verified alert(s); 1 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 1 noise episode(s) excluded
 
 # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | no cross-source bar
 
+### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2023-01-01.
+
 ## XLK — Technology Select Sector SPDR Fund
 
-### 50-month SMA episode ledger (PRIMARY FOCUS): 0 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
 
 No verified monthly alert in the window.
+
+### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2023-01-01.
 
 ## SPYM — SPDR Portfolio S&P 500 ETF
 
-### 50-month SMA episode ledger (PRIMARY FOCUS): 0 verified alert(s); 1 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 1 noise episode(s) excluded
 
 No verified monthly alert in the window.
+
+### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2023-01-01.
 
