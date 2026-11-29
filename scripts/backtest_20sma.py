@@ -27,6 +27,7 @@ from backtest_50sma import (
     monthly_sma_completed_window,
     qualifies,
 )
+from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES
 
 WINDOW = 20
 CUTOFF = date(2018, 1, 1)
@@ -147,6 +148,48 @@ def monthly_sma20_completed(closes: list[float]) -> float | None:
     if len(closes) < WINDOW + 1:
         return None
     return fmean(closes[-(WINDOW + 1) : -1])
+
+
+def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
+    """Date when ALL 9 ETFs had recovered from their 50m SMA episodes.
+
+    Per ETF the anchor is the latest recovery among all its 50m episodes
+    (verified + noise), computed on the same clean daily-derived month-end
+    series as the ledgers. Returns (None, notes) if any ETF fetch fails or
+    still has an ongoing 50m episode — the caller then falls back to the
+    full window and says so explicitly.
+    """
+    notes: list[str] = []
+    recoveries: list[date] = []
+    for ticker in ETF_TICKERS:
+        try:
+            monthly = fetch_yahoo_closes(ticker, "1mo", "max")
+            daily = fetch_yahoo_closes(ticker, "1d", "10y")
+        except Exception as error:
+            notes.append(f"{ticker}: fetch failed ({error}) — anchor not established")
+            return None, notes
+        series, _ = build_monthly_series(daily, monthly)
+        s_dates = [d for d, _ in series]
+        s_closes = [c for _, c in series]
+        events = crossings(
+            s_dates, s_closes, CUTOFF, last_index=len(s_closes) - 1, window=50
+        )
+        if any(e["exit_date"] is None for e in events):
+            notes.append(f"{ticker}: 50m episode ONGOING — joint recovery NOT done")
+            return None, notes
+        rec = [e["exit_date"] for e in events]
+        last = max(rec) if rec else CUTOFF
+        notes.append(
+            f"{ticker}: 50m episodes since 2018-01-01 = {len(events)}; last "
+            f"recovery = {last.strftime('%a %Y-%m-%d') if rec else 'never breached (full window from start)'}"
+        )
+        recoveries.append(last)
+    joint = max(recoveries)
+    notes.append(
+        f"joint anchor = {joint.strftime('%a %Y-%m-%d')} (latest recovery across all "
+        f"{len(ETF_TICKERS)} ETFs — all recovered, stocks ledger counted from here)"
+    )
+    return joint, notes
 
 
 def verify_monthly(event, refs: dict[date, float]) -> str:
@@ -343,6 +386,50 @@ def main() -> int:
         t for t in consolidated
         if t[0] < FORWARD_START and t[1] is None
     )
+
+    anchor, anchor_notes = etf_joint_recovery_anchor()
+    anchor_label = (
+        anchor.strftime("%a %Y-%m-%d") if anchor is not None else "NOT ESTABLISHED"
+    )
+    stocks_post = [t for t in consolidated if anchor is not None and t[0] > anchor]
+    stocks_post_noise = [
+        t for t in consolidated_noise if anchor is not None and t[0] > anchor
+    ]
+
+    lines.append(
+        "## All stocks — consolidated 20-month SMA episode ledger "
+        "(after the 50m recovery of all 9 ETFs → 2026-11-29)"
+    )
+    lines.append("")
+    if anchor is None:
+        lines.append(
+            "GATE NOT SATISFIED: the joint 50m recovery of all 9 ETFs could not be "
+            "established — see notes below. No post-recovery stocks ledger is issued."
+        )
+        lines.append("")
+    else:
+        lines.append(HEADER)
+        lines.append(SEP)
+        if stocks_post:
+            for n, (_, _, row_ticker, body) in enumerate(
+                sorted(stocks_post, key=lambda t: (t[0], t[2])), 1
+            ):
+                lines.append(f"{row_ticker} | {n} | {body}")
+        else:
+            lines.append(
+                f"No stock month-end close slid below its 20m SMA after {anchor_label}."
+            )
+        lines.append("")
+        lines.append(
+            f"Post-recovery consolidated: {len(stocks_post)} verified alerts, "
+            f"{len(stocks_post_noise)} noise episode(s) excluded after {anchor_label}."
+        )
+        lines.append("")
+    lines.append("Anchor derivation (50m episodes per ETF, clean daily-derived series):")
+    lines.append("")
+    lines.extend(f"- {note}" for note in anchor_notes)
+    lines.append("")
+
     lines.append("## Consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)")
     lines.append("")
     lines.append(HEADER)
