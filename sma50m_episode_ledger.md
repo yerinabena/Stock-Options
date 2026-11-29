@@ -4,7 +4,7 @@ Generated 2026-11-29; window 2018-01-01 to 2026-11-29.
 Primary focus per instruction: the 50-month SMA episode ledger, saved on every run.
 Alert rule: depth <= -1% OR below for 2+ month-end closes (completed-months SMA convention,
 verified against TradingView screenshots to <= 0.06%). Windows: full 2018-01-01
-to date, plus dedicated 2023-01-01 and 2024-01-01 to date ledgers.
+to date, plus dedicated 2023-01-01, 2024-01-01 and a rolling 2026-11-29 (no end date) ledger.
 
 ## Current 50-month status
 
@@ -45,6 +45,10 @@ No month-end close slid below the 50m SMA on or after 2024-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +0.55% on Fri 2025-10-31 — a positive gap means the close stayed above the line._
 
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
+
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
@@ -65,6 +69,10 @@ No month-end close slid below the 50m SMA on or after 2024-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +8.68% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
 
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
+
 ## SOXX — iShares Semiconductor ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
@@ -82,6 +90,10 @@ _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +7.92%
 No month-end close slid below the 50m SMA on or after 2024-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +7.92% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
 
 ## QQQ — Invesco QQQ Trust
 
@@ -108,6 +120,10 @@ No month-end close slid below the 50m SMA on or after 2024-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +23.75% on Mon 2025-03-31 — a positive gap means the close stayed above the line._
 
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
+
 ## ACWI — iShares MSCI ACWI ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 2 verified alert(s); 0 noise episode(s) excluded
@@ -129,6 +145,10 @@ No month-end close slid below the 50m SMA on or after 2024-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +13.12% on Wed 2024-01-31 — a positive gap means the close stayed above the line._
 
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
+
 ## VTI — Vanguard Total Stock Market ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 1 noise episode(s) excluded
@@ -149,6 +169,10 @@ No month-end close slid below the 50m SMA on or after 2024-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +17.00% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
 
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
+
 ## XLK — Technology Select Sector SPDR Fund
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
@@ -167,6 +191,10 @@ No month-end close slid below the 50m SMA on or after 2024-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +20.62% on Mon 2025-03-31 — a positive gap means the close stayed above the line._
 
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
+
 ## SPYM — SPDR Portfolio S&P 500 ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 1 noise episode(s) excluded
@@ -184,6 +212,10 @@ _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +8.21%
 No month-end close slid below the 50m SMA on or after 2024-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +19.13% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
 
 ## XLV — Health Care Select Sector SPDR Fund
 
@@ -209,7 +241,11 @@ _Closest approach of any month-end close to the 50m SMA since 2023-01-01: -4.21%
 
 _Closest approach of any month-end close to the 50m SMA since 2024-01-01: -4.21% on Thu 2025-07-31 — a positive gap means the close stayed above the line._
 
-## All 8 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
+
+## All 9 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)
 
 Ticker | # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -224,7 +260,7 @@ QQQ | 8 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-
 XLP | 9 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
 XLV | 10 | Fri 2025-05-30 | 132.64 | 135.75 | -2.29% | 3 | 91 days | Fri 2025-08-29 (recovered +0.77% above SMA) | -4.21% on Thu 2025-07-31 | ref 132.64 OK
 
-Consolidated: 10 verified alerts across all 8 ETFs, 2 noise episode(s) excluded by the de-noise rule (monthly: depth <= -1% OR below for 2+ month-ends).
+Consolidated: 10 verified alerts across all 9 ETFs, 2 noise episode(s) excluded by the de-noise rule (monthly: depth <= -1% OR below for 2+ month-ends).
 
 Noise episodes excluded (no alert fired):
 
@@ -233,3 +269,10 @@ Ticker | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months 
 SPYM | — | Tue 2020-03-31 | 30.25 | 30.45 | -0.65% | 1 | 30 days | Thu 2020-04-30 (recovered +11.20% above SMA) | -0.65% on Tue 2020-03-31 | no cross-source bar
 VTI | — | Fri 2022-09-30 | 179.47 | 179.60 | -0.07% | 1 | 31 days | Mon 2022-10-31 (recovered +7.51% above SMA) | -0.07% on Fri 2022-09-30 | ref 179.47 OK
 
+## Consolidated 50-month SMA episode ledger (2026-11-29 → rolling, no end date)
+
+Window opens Sun 2026-11-29 and never closes; the first month-end captured is Mon 2026-11-30. Every future run appends any new episode here; boundary and ongoing episodes that began earlier but are live inside the window are listed too.
+
+Ticker | # | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+No 50-month SMA episode has begun on or after 2026-11-29. All 9 ETFs closed above their 50-month SMA; tightest current margin +17.74%. This table fills automatically the moment any month-end close crosses below.
