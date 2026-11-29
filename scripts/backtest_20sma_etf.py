@@ -215,6 +215,10 @@ def main() -> int:
             failed,
             warnings,
             caveat200,
+            sma20,
+            sma50,
+            sma200,
+            None,
         )
         if sma20 is None:
             status_rows.append(
@@ -272,7 +276,7 @@ def main() -> int:
     forward = [t for t in forward if t[2] in passing]
 
     removed_lines: list[str] = []
-    emit_removed_section(removed_lines, removed, passing, rule_detail)
+    emit_removed_section(removed_lines, removed, passing, rule_detail, universe=list(ETF_TICKERS))
     lines.extend(removed_lines)
 
     emit_consolidated(

@@ -270,6 +270,20 @@ def rising_check(series: list[tuple[date, float]]) -> tuple[bool | None, str]:
     return False, f"last 2 monthly bars not both green ({chg2:+.2%} then {chg1:+.2%})"
 
 
+def rising_changes(
+    series: list[tuple[date, float]],
+) -> tuple[float, float] | None:
+    """Percent changes of the last 2 completed monthly bars (m-1 then last)."""
+    comp = completed_months(series)
+    closes = [c for _, c in comp]
+    if len(closes) < 3:
+        return None
+    return (
+        (closes[-2] - closes[-3]) / closes[-3],
+        (closes[-1] - closes[-2]) / closes[-2],
+    )
+
+
 def rule_gate(
     sma20: float | None,
     sma50: float | None,

@@ -20,8 +20,17 @@ XLV | Fri 2026-11-27 | 184.20 | 150.98 | +22.00% | 143.44 | yes | yes | yes | 91
 
 Pass rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of the 20m > 50m > 200m stack, AND the last 2 completed monthly bars must be rising (green). A ticker failing either is REMOVED from every consolidated table below until it passes again; its per-ticker section keeps the full history. SMA-ordering deviations (20m/50m vs 200m) are reported as warnings but do not remove a ticker whose price is above all three.
 
-Ticker | As of | Close | Failed conditions
---- | --- | --- | ---
+Ticker | As of | Close | 20m SMA | 50m SMA | 200m SMA | Price vs stack | Last 2 bars | Verdict
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+XLP | Fri 2026-11-27 | 92.68 | 82.27 | 78.20 | 56.94 | above all 3 | — | PASS
+RSP | Fri 2026-11-27 | 218.38 | 195.71 | 172.88 | 108.63 | above all 3 | — | PASS
+SOXX | Fri 2026-11-27 | 134.07 | 120.52 | 84.67 | 34.76 | above all 3 | — | PASS
+QQQ | Fri 2026-11-27 | 650.99 | 619.87 | 486.91 | 234.27 | above all 3 | — | PASS
+ACWI | Fri 2026-11-27 | 150.58 | 142.09 | 118.07 | 77.81 | above all 3 | — | PASS
+VTI | Fri 2026-11-27 | 359.40 | 334.74 | 277.31 | 160.99 | above all 3 | — | PASS
+XLK | Fri 2026-11-27 | 160.15 | 149.25 | 115.04 | 52.40 | above all 3 | — | PASS
+SPYM | Fri 2026-11-27 | 85.75 | 79.97 | 65.95 | 37.48 | above all 3 | — | PASS
+XLV | Fri 2026-11-27 | 184.20 | 150.98 | 143.44 | 91.32 | above all 3 | — | PASS
 
 Passing (included in all consolidated tables): XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV.
 

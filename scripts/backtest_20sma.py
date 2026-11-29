@@ -38,6 +38,7 @@ from sma_common import (
     month_end_map,
     monthly_sma20_completed,
     rising_check,
+    rising_changes,
     rule_gate,
 )
 
@@ -57,7 +58,8 @@ def emit_removed_section(
     out: list[str],
     removed: list[str],
     passing: list[str],
-    rule_detail: dict[str, tuple[str, str, list[str], list[str], bool]],
+    rule_detail: dict[str, tuple],
+    universe: list[str] | None = None,
 ) -> None:
     out.append(
         "## Removed from analysis \u2014 FAILED the pass rule "
@@ -74,13 +76,33 @@ def emit_removed_section(
         "but do not remove a ticker whose price is above all three."
     )
     out.append("")
-    out.append("Ticker | As of | Close | Failed conditions")
-    out.append("--- | --- | --- | ---")
-    for ticker in removed:
-        as_of, close_txt, failed, _, _ = rule_detail.get(
-            ticker, ("\u2014", "\u2014", ["no data \u2014 excluded (fail-closed)"])
+    out.append("Ticker | As of | Close | 20m SMA | 50m SMA | 200m SMA | Price vs stack | Last 2 bars | Verdict")
+    out.append("--- | --- | --- | --- | --- | --- | --- | --- | ---")
+    for ticker in universe if universe is not None else passing + removed:
+        detail = rule_detail.get(ticker)
+        if detail is None:
+            out.append(f"{ticker} | \u2014 | \u2014 | n/a | n/a | n/a | n/a | n/a | FAIL: no data \u2014 excluded (fail-closed)")
+            continue
+        as_of, close_txt, failed, _, caveat200, sma20, sma50, sma200, changes = detail
+        if sma20 is None:
+            stack = "n/a (insufficient history)"
+        else:
+            below = [c for c in failed if c.startswith("price below")]
+            if below:
+                stack = "below " + ", ".join(
+                    c.replace("price below ", "").replace(" SMA", "") for c in below
+                )
+            elif caveat200:
+                stack = "above 20m and 50m (no 200m yet)"
+            else:
+                stack = "above all 3"
+        bars = "\u2014" if changes is None else f"{changes[0]:+.2%} then {changes[1]:+.2%}"
+        verdict = "PASS" if not failed else "FAIL: " + "; ".join(failed)
+        fmt = lambda v: f"{v:.2f}" if v is not None else "n/a"
+        out.append(
+            f"{ticker} | {as_of} | {close_txt} | {fmt(sma20)} | {fmt(sma50)} | {fmt(sma200)} | "
+            f"{stack} | {bars} | {verdict}"
         )
-        out.append(f"{ticker} | {as_of} | {close_txt} | {'; '.join(failed)}")
     out.append("")
     warned = [
         (t, rule_detail[t][3]) for t in passing
@@ -348,6 +370,10 @@ def main() -> int:
             failed,
             warnings,
             caveat200,
+            sma20,
+            sma50,
+            sma200,
+            rising_changes(series),
         )
         if sma20 is None:
             status_rows.append(
@@ -387,7 +413,7 @@ def main() -> int:
     consolidated_50 = [t for t in consolidated_50 if t[2] in passing]
 
     removed_lines: list[str] = []
-    emit_removed_section(removed_lines, removed, passing, rule_detail)
+    emit_removed_section(removed_lines, removed, passing, rule_detail, universe=list(STOCKS))
     lines.extend(removed_lines)
 
     lines.append("## Consolidated 20-month SMA episode ledger (2018-01-01 to date)")

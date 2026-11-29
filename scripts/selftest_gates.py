@@ -75,6 +75,22 @@ def test_rising_check() -> None:
     assert rising2_short is None and "insufficient" in note_short
 
 
+def test_rising_changes() -> None:
+    from sma_common import rising_changes
+
+    utc_today = datetime.now(timezone.utc).date()
+    series = [
+        (utc_today - timedelta(days=30 * (4 - i)), 40.0 + 10.0 * i)
+        for i in range(4)
+    ] + [(utc_today, 100.0)]
+    comp = completed_months(series)
+    cc = [c for _, c in comp]
+    expected = ((cc[-2] - cc[-3]) / cc[-3], (cc[-1] - cc[-2]) / cc[-2])
+    changes = rising_changes(series)
+    assert changes == expected, (changes, expected)
+    assert rising_changes([(utc_today - timedelta(days=30), 1.0), (utc_today, 1.1)]) is None
+
+
 def test_sma_conventions() -> None:
     assert monthly_sma_completed_window([float(i) for i in range(60)], 50) == 33.5
     assert monthly_sma_completed([float(i) for i in range(60)]) == 33.5
@@ -216,6 +232,7 @@ def test_seal_series_append_only() -> None:
 def main() -> int:
     test_rule_gate()
     test_rising_check()
+    test_rising_changes()
     test_sma_conventions()
     test_completed_months()
     test_crossings_and_denoise()

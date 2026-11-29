@@ -6,23 +6,26 @@ Generated 2026-11-29; window 2018-01-01 to date. Crossing = month-end close fall
 
 Pass rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of the 20m > 50m > 200m stack, AND the last 2 completed monthly bars must be rising (green). A ticker failing either is REMOVED from every consolidated table below until it passes again; its per-ticker section keeps the full history. SMA-ordering deviations (20m/50m vs 200m) are reported as warnings but do not remove a ticker whose price is above all three.
 
-Ticker | As of | Close | Failed conditions
---- | --- | --- | ---
-AMAT | Fri 2026-11-27 | 322.04 | last 2 monthly bars not both green (+11.56% then -23.72%)
-AMD | Fri 2026-11-27 | 424.54 | last 2 monthly bars not both green (+29.96% then -17.48%)
-ANET | Fri 2026-11-27 | 174.73 | last 2 monthly bars not both green (+4.04% then -17.06%)
-AVGO | Fri 2026-11-27 | 312.34 | price below 20m SMA; last 2 monthly bars not both green (-5.17% then -7.15%)
-CRWD | Fri 2026-11-27 | 217.20 | last 2 monthly bars not both green (+14.61% then -5.41%)
-CSCO | Fri 2026-11-27 | 97.04 | last 2 monthly bars not both green (-2.59% then -2.90%)
-DELL | Fri 2026-11-27 | 316.96 | last 2 monthly bars not both green (+17.97% then -21.13%)
-IBM | Fri 2026-11-27 | 248.08 | price below 20m SMA; last 2 monthly bars not both green (-5.96% then +17.22%)
-LRCX | Fri 2026-11-27 | 192.69 | price below 20m SMA; last 2 monthly bars not both green (+8.96% then -27.21%)
-MU | Fri 2026-11-27 | 646.95 | last 2 monthly bars not both green (+11.10% then -16.93%)
-NVDA | Fri 2026-11-27 | 150.49 | price below 20m SMA; last 2 monthly bars not both green (+3.44% then -10.39%)
-ORCL | Fri 2026-11-27 | 107.13 | price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-7.93% then -4.83%)
-PLTR | Fri 2026-11-27 | 172.17 | last 2 monthly bars not both green (+0.36% then -1.57%)
-SKHY | Fri 2026-11-27 | 119.50 | insufficient history (< 21 monthly bars)
-TSM | Fri 2026-11-27 | 353.34 | last 2 monthly bars not both green (+9.84% then -10.97%)
+Ticker | As of | Close | 20m SMA | 50m SMA | 200m SMA | Price vs stack | Last 2 bars | Verdict
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+AAPL | Fri 2026-11-27 | 358.54 | 265.48 | 219.42 | 87.42 | above all 3 | +5.10% then +3.49% | PASS
+AMAT | Fri 2026-11-27 | 322.04 | 319.75 | 221.83 | 87.42 | above all 3 | +11.56% then -23.72% | FAIL: last 2 monthly bars not both green (+11.56% then -23.72%)
+AMD | Fri 2026-11-27 | 424.54 | 289.83 | 188.58 | 69.69 | above all 3 | +29.96% then -17.48% | FAIL: last 2 monthly bars not both green (+29.96% then -17.48%)
+ANET | Fri 2026-11-27 | 174.73 | 141.11 | 93.88 | n/a | above 20m and 50m (no 200m yet) | +4.04% then -17.06% | FAIL: last 2 monthly bars not both green (+4.04% then -17.06%)
+AVGO | Fri 2026-11-27 | 312.34 | 327.83 | 200.18 | 64.76 | below 20m | -5.17% then -7.15% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-5.17% then -7.15%)
+CRWD | Fri 2026-11-27 | 217.20 | 144.29 | 92.67 | n/a | above 20m and 50m (no 200m yet) | +14.61% then -5.41% | FAIL: last 2 monthly bars not both green (+14.61% then -5.41%)
+CSCO | Fri 2026-11-27 | 97.04 | 84.39 | 64.45 | 41.10 | above all 3 | -2.59% then -2.90% | FAIL: last 2 monthly bars not both green (-2.59% then -2.90%)
+DELL | Fri 2026-11-27 | 316.96 | 227.31 | 139.59 | n/a | above 20m and 50m (no 200m yet) | +17.97% then -21.13% | FAIL: last 2 monthly bars not both green (+17.97% then -21.13%)
+IBM | Fri 2026-11-27 | 248.08 | 263.49 | 206.84 | 143.83 | below 20m | -5.96% then +17.22% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-5.96% then +17.22%)
+LRCX | Fri 2026-11-27 | 192.69 | 199.43 | 121.90 | 43.04 | below 20m | +8.96% then -27.21% | FAIL: price below 20m SMA; last 2 monthly bars not both green (+8.96% then -27.21%)
+MSFT | Fri 2026-11-27 | 492.85 | 460.55 | 396.36 | 170.23 | above all 3 | +1.11% then +1.76% | PASS
+MU | Fri 2026-11-27 | 646.95 | 453.09 | 230.51 | 83.18 | above all 3 | +11.10% then -16.93% | FAIL: last 2 monthly bars not both green (+11.10% then -16.93%)
+NVDA | Fri 2026-11-27 | 150.49 | 181.16 | 113.88 | 32.16 | below 20m | +3.44% then -10.39% | FAIL: price below 20m SMA; last 2 monthly bars not both green (+3.44% then -10.39%)
+ORCL | Fri 2026-11-27 | 107.13 | 181.15 | 144.24 | 65.25 | below 20m, 50m | -7.93% then -4.83% | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-7.93% then -4.83%)
+PLTR | Fri 2026-11-27 | 172.17 | 151.90 | 76.28 | n/a | above 20m and 50m (no 200m yet) | +0.36% then -1.57% | FAIL: last 2 monthly bars not both green (+0.36% then -1.57%)
+SKHY | Fri 2026-11-27 | 119.50 | n/a | n/a | n/a | n/a (insufficient history) | +11.89% then -18.97% | FAIL: insufficient history (< 21 monthly bars)
+TSM | Fri 2026-11-27 | 353.34 | 320.86 | 202.84 | 80.63 | above all 3 | +9.84% then -10.97% | FAIL: last 2 monthly bars not both green (+9.84% then -10.97%)
+TXN | Fri 2026-11-27 | 281.85 | 221.25 | 195.57 | 107.26 | above all 3 | +7.35% then +7.41% | PASS
 
 Passing (included in all consolidated tables): AAPL, MSFT, TXN.
 
