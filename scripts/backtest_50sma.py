@@ -447,10 +447,15 @@ def main() -> int:
         f"- reconciliation: daily {total_alert_d} alerts + {total_raw_d - total_alert_d} noise = {total_raw_d} raw; "
         f"monthly {total_alert_m} alerts + {total_raw_m - total_alert_m} noise = {total_raw_m} raw"
     )
-    anchor_text = "; ".join(
-        f"{v['ticker']} {v['label']} {v['deviation']:.3%}{' MATCH' if v['match'] else ' DRIFT'}"
-        for v in completed_anchors
-    ) or "no anchors configured"
+    def anchor_verdict_text(v: dict) -> str:
+        expect = TV_ANCHORS[v["ticker"]][v["label"]]["expect"]
+        if not v["match"]:
+            return f"{v['ticker']} {v['label']} {v['deviation']:.3%} VIOLATION"
+        if expect == "mismatch":
+            return f"{v['ticker']} {v['label']} {v['deviation']:.3%} negative-control PASS"
+        return f"{v['ticker']} {v['label']} {v['deviation']:.3%} MATCH"
+
+    anchor_text = "; ".join(anchor_verdict_text(v) for v in completed_anchors) or "no anchors configured"
     lines.append(f"- TradingView anchors (completed months): {anchor_text}")
     lines.append(
         f"- cross-source: {verified_ok} verified OK, {mismatches} mismatches, {unverified} unverified "
