@@ -29,6 +29,7 @@ jobs:
         run: |
           git config user.name "sma-backtest"
           git config user.email "actions@github.com"
+          git pull --rebase origin main
           git add backtest_results.md
           git diff --cached --quiet || git commit -m "Backtest results: 5y 50-SMA crossings"
           git push

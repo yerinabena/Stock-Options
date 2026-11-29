@@ -92,6 +92,62 @@ def sma_series(closes: list[float], window: int = SMA_WINDOW) -> list[float | No
     return out
 
 
+def monthly_sma_completed(closes: list[float]) -> float | None:
+    """50-month SMA over COMPLETED months, matching TradingView's label.
+
+    Yahoo's monthly series ends with the live (partial) month bar whose close is
+    the current price. The verified TradingView convention (validated against
+    the user's screenshots: XLP 78.71, QQQ 494.54, both within 0.06%) computes
+    the SMA from the last 50 completed month-end closes, excluding the live
+    month.
+    """
+    if len(closes) < SMA_WINDOW + 1:
+        return None
+    return statistics.fmean(closes[-SMA_WINDOW - 1 : -1])
+
+
+def monthly_fresh_cross(
+    closes: list[float],
+    max_age: int = FRESH_WINDOW_MONTHLY,
+    min_gap: float = DENOISE_MIN_GAP,
+    min_bars: int = DENOISE_MIN_BARS_BELOW,
+) -> bool:
+    """De-noised monthly downside crossing under the completed-months SMA.
+
+    Historical bars use the standard rolling SMA (each completed bar includes
+    itself, as TradingView plots it); the live month is compared against the
+    SMA of the 50 completed months. The crossing must have started within
+    `max_age` months, the prior bar must have been at or above its SMA, and the
+    event must be deep or persistent to count.
+    """
+    n = len(closes)
+    if n < SMA_WINDOW + 1:
+        return False
+    smas: list[float | None] = [None] * n
+    running = 0.0
+    for i, close in enumerate(closes):
+        running += close
+        if i >= SMA_WINDOW:
+            running -= closes[i - SMA_WINDOW]
+        if i >= SMA_WINDOW - 1 and i < n - 1:
+            smas[i] = running / SMA_WINDOW
+    smas[n - 1] = statistics.fmean(closes[n - SMA_WINDOW - 1 : n - 1])
+    streak = 0
+    i = n - 1
+    while i >= 0 and smas[i] is not None and closes[i] < smas[i]:
+        streak += 1
+        i -= 1
+    if streak == 0 or streak > max_age:
+        return False
+    prev = n - streak - 1
+    if prev < SMA_WINDOW - 1 or smas[prev] is None:
+        return False
+    if closes[prev] < smas[prev]:
+        return False
+    gap = (closes[-1] - smas[-1]) / smas[-1]
+    return gap <= -min_gap or streak >= min_bars
+
+
 def fresh_cross(
     closes: list[float],
     max_age: int,
@@ -167,7 +223,7 @@ def evaluate_ticker(
     daily_closes = [c for _, c in daily]
     monthly_closes = [c for _, c in monthly]
     sma50d = sma(daily_closes[-SMA_WINDOW:]) if len(daily_closes) >= SMA_WINDOW else None
-    sma50m = sma(monthly_closes[-SMA_WINDOW:]) if len(monthly_closes) >= SMA_WINDOW else None
+    sma50m = monthly_sma_completed(monthly_closes)
     below_d = bool(sma50d is not None and close < sma50d)
     below_m = bool(sma50m is not None and close < sma50m)
 
@@ -176,7 +232,7 @@ def evaluate_ticker(
     if len(daily_closes) >= MIN_HISTORY:
         fresh_d = fresh_cross(daily_closes, FRESH_WINDOW_DAILY)
     if len(monthly_closes) >= MIN_HISTORY:
-        fresh_m = fresh_cross(monthly_closes, FRESH_WINDOW_MONTHLY)
+        fresh_m = monthly_fresh_cross(monthly_closes)
 
     fresh = (fresh_d or fresh_m) and not issues
     return {

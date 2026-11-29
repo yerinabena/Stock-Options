@@ -220,6 +220,43 @@ def _sma_series(closes: list[float]) -> list[float | None]:
     return out
 
 
+def _monthly_sma_completed(closes: list[float]) -> float | None:
+    """50-month SMA over completed months, matching TradingView's label."""
+    if len(closes) < SMA_WINDOW + 1:
+        return None
+    return sum(closes[-(SMA_WINDOW + 1) : -1]) / SMA_WINDOW
+
+
+def _monthly_fresh_cross(closes: list[float], max_age: int) -> bool:
+    """De-noised monthly crossing under the completed-months SMA convention."""
+    n = len(closes)
+    if n < SMA_WINDOW + 1:
+        return False
+    smas: list[float | None] = [None] * n
+    running = 0.0
+    for i, close in enumerate(closes):
+        running += close
+        if i >= SMA_WINDOW:
+            running -= closes[i - SMA_WINDOW]
+        if i >= SMA_WINDOW - 1 and i < n - 1:
+            smas[i] = running / SMA_WINDOW
+    smas[n - 1] = sum(closes[n - SMA_WINDOW - 1 : n - 1]) / SMA_WINDOW
+    streak = 0
+    i = n - 1
+    while i >= 0 and smas[i] is not None and closes[i] < smas[i]:
+        streak += 1
+        i -= 1
+    if streak == 0 or streak > max_age:
+        return False
+    prev = n - streak - 1
+    if prev < SMA_WINDOW - 1 or smas[prev] is None:
+        return False
+    if closes[prev] < smas[prev]:
+        return False
+    gap = (closes[-1] - smas[-1]) / smas[-1]
+    return gap <= -DENOISE_MIN_GAP or streak >= DENOISE_MIN_BARS_BELOW
+
+
 def _fresh_cross(closes: list[float], max_age: int) -> bool:
     """De-noised fresh downside crossing that still holds.
 
@@ -290,9 +327,9 @@ def evaluate_ticker(data: TickerMarketData, now: datetime) -> TickerEvaluation:
 
     if len(data.monthly.closes) >= MIN_HISTORY and _strictly_increasing(monthly_dates):
         closes = data.monthly.closes
-        evaluation.sma50_month = _sma(closes[-SMA_WINDOW:])
+        evaluation.sma50_month = _monthly_sma_completed(closes)
         evaluation.monthly_below = closes[-1] < evaluation.sma50_month
-        evaluation.monthly_fresh_cross = _fresh_cross(closes, FRESH_WINDOW_MONTHLY)
+        evaluation.monthly_fresh_cross = _monthly_fresh_cross(closes, FRESH_WINDOW_MONTHLY)
 
     return evaluation
 

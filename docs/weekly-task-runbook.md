@@ -55,7 +55,9 @@ DATA-QUALITY GUARDS (violations are reported as issues, never converted into sig
 
 COMPUTATION:
 - sma50d = mean of the last 50 daily closes. below_50d = latest close < sma50d.
-- sma50m = mean of the last 50 month-end closes. below_50m = latest close < sma50m.
+- sma50m = mean of the last 50 COMPLETED month-end closes (exclude the live partial month —
+  this convention was verified against the user's TradingView screenshots: XLP 78.71 and
+  QQQ 494.54 both match within 0.06%). below_50m = latest close < sma50m.
 - De-noised fresh crossing (only this triggers an alert line, standing-below is reported as
   status only): the below-SMA streak must have started within the last 8 trading days (2
   month-ends for the monthly series), the bar before the streak must have been at or above
