@@ -1,4 +1,4 @@
-"""5-year backtest with forensic audit: 50-day / 50-month SMA crossings.
+"""2018-to-date backtest with forensic audit: 50-day / 50-month SMA crossings.
 
 Verification layers:
 1. Data integrity audit on Yahoo bars: duplicates, non-monotonic dates, calendar
@@ -47,7 +47,7 @@ TV_ANCHORS = {
 
 
 def fetch_stockanalysis_closes(ticker: str) -> dict[date, float]:
-    url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range=5Y"
+    url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range=MAX"
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=60) as response:
         payload = json.load(response)
@@ -155,13 +155,13 @@ def anchor_check(monthly, ticker: str) -> list[str]:
 
 def main() -> int:
     today = date.today()
-    cutoff = today - timedelta(days=5 * 365)
+    cutoff = date(2018, 1, 1)
     lines = [
         "# 5-Year 50-SMA Crossing Backtest — Forensic Edition",
         "",
         f"Window: {cutoff.isoformat()} to {today.isoformat()}.",
         "Crossing = close falls below its 50 SMA after being at or above it the prior bar.",
-        "Alert = de-noised crossing: depth <= -1% OR below for 2+ bars. Data: Yahoo daily (5y)",
+        "Alert = de-noised crossing: depth <= -1% OR below for 2+ bars. Data: Yahoo daily (max)",
         "and monthly (15y); every event verified against stockanalysis.com full daily history.",
         "",
         "## TradingView anchor verification (user's screenshots)",
@@ -172,8 +172,8 @@ def main() -> int:
         lines.append(f"## {ticker} — {TICKER_NAMES[ticker]}")
         lines.append("")
         try:
-            daily = fetch_yahoo_closes(ticker, "1d", "5y")
-            monthly = fetch_yahoo_closes(ticker, "1mo", "15y")
+            daily = fetch_yahoo_closes(ticker, "1d", "max")
+            monthly = fetch_yahoo_closes(ticker, "1mo", "max")
         except Exception as error:
             lines.append(f"FETCH FAILED: {error}")
             lines.append("")
@@ -256,8 +256,8 @@ def main() -> int:
     lines.append("--- | --- | --- | --- | --- | --- | --- | ---")
     for ticker in ETF_TICKERS:
         try:
-            daily = fetch_yahoo_closes(ticker, "1d", "5y")
-            monthly = fetch_yahoo_closes(ticker, "1mo", "15y")
+            daily = fetch_yahoo_closes(ticker, "1d", "max")
+            monthly = fetch_yahoo_closes(ticker, "1mo", "max")
         except Exception as error:
             lines.append(f"{ticker} | FETCH FAILED: {error}")
             continue

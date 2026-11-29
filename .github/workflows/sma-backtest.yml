@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run 5-year 50-SMA backtest
+      - name: Run 2018-to-date 50-SMA backtest
         run: python scripts/backtest_50sma.py
       - name: Commit results
         run: |
@@ -31,5 +31,5 @@ jobs:
           git config user.email "actions@github.com"
           git pull --rebase --autostash origin main
           git add backtest_results.md
-          git diff --cached --quiet || git commit -m "Backtest results: 5y 50-SMA crossings"
+          git diff --cached --quiet || git commit -m "Backtest results: 2018-to-date 50-SMA crossings"
           git push
