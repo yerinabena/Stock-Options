@@ -21,6 +21,10 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 5 | Wed 2022-11-30 | 148.03 | 152.10 | -2.67% | 4 | 121 days | Fri 2023-03-31 (recovered +6.75% above SMA) | -14.53% on Fri 2022-12-30 | ref 148.03 OK
 6 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08-29 (recovered +8.84% above SMA) | -3.76% on Fri 2025-05-30 | ref 200.85 OK
 
+### 50-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
+
+No month-end close slid below the 50m SMA on or after 2018-01-01.
+
 ## AMAT — Applied Materials Inc.
 
 - audit: month-end series: 128 calendar gaps > 45d (e.g. 1984-12-01 -> 1985-03-01)
@@ -40,6 +44,10 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 6 | Thu 2025-07-31 | 180.06 | 183.43 | -1.83% | 2 | 61 days | Tue 2025-09-30 (recovered +10.44% above SMA) | -12.33% on Fri 2025-08-29 | ref 180.06 OK
 7 | Fri 2026-11-27 | 322.04 | 328.60 | -2.00% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -2.00% on Fri 2026-11-27 | ref 322.04 OK
 
+### 50-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s); 2 noise episode(s) excluded
+
+No month-end close slid below the 50m SMA on or after 2018-01-01.
+
 ## AMD — Advanced Micro Devices Inc.
 
 - audit: month-end series: 128 calendar gaps > 45d (e.g. 1984-12-01 -> 1985-03-01)
@@ -55,6 +63,14 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 2 | Fri 2022-04-29 | 85.52 | 101.03 | -15.36% | 11 | 336 days | Fri 2023-03-31 (recovered +0.84% above SMA) | -39.64% on Mon 2022-10-31 | ref 85.52 OK
 3 | Fri 2023-04-28 | 89.37 | 96.12 | -7.02% | 1 | 33 days | Wed 2023-05-31 (recovered +22.01% above SMA) | -7.02% on Fri 2023-04-28 | ref 89.37 OK
 4 | Fri 2024-11-29 | 137.18 | 138.90 | -1.24% | 7 | 213 days | Mon 2025-06-30 (recovered +0.48% above SMA) | -29.79% on Wed 2025-04-30 | ref 137.18 OK
+
+### 50-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2022-09-30 | 63.36 | 67.79 | -6.53% | 2 | 61 days | Wed 2022-11-30 (recovered +11.82% above SMA) | -12.30% on Mon 2022-10-31 | ref 63.36 OK
+2 | Fri 2022-12-30 | 64.77 | 70.35 | -7.94% | 1 | 32 days | Tue 2023-01-31 (recovered +5.21% above SMA) | -7.94% on Fri 2022-12-30 | ref 64.77 OK
+3 | Fri 2025-02-28 | 99.86 | 113.38 | -11.92% | 4 | 122 days | Mon 2025-06-30 (recovered +22.51% above SMA) | -14.59% on Wed 2025-04-30 | ref 99.86 OK
 
 ## ANET — Arista Networks Inc.
 
@@ -73,6 +89,12 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 3 | Fri 2019-08-30 | 14.16 | 16.27 | -12.93% | 11 | 336 days | Fri 2020-07-31 (recovered +9.02% above SMA) | -23.23% on Fri 2019-11-29 | ref 14.16 OK (sealed)
 4 | Mon 2020-08-31 | 13.97 | 14.93 | -6.47% | 3 | 91 days | Mon 2020-11-30 (recovered +16.43% above SMA) | -13.24% on Wed 2020-09-30 | ref 13.97 OK (sealed)
 5 | Thu 2022-06-30 | 23.43 | 24.48 | -4.25% | 1 | 29 days | Fri 2022-07-29 (recovered +16.22% above SMA) | -4.25% on Thu 2022-06-30 | ref 23.43 OK
+
+### 50-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Wed 2020-09-30 | 12.93 | 13.08 | -1.15% | 2 | 61 days | Mon 2020-11-30 (recovered +25.54% above SMA) | -1.42% on Fri 2020-10-30 | ref 12.93 OK (sealed)
 
 ## AVGO — Broadcom Inc.
 
@@ -93,6 +115,10 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 5 | Wed 2022-08-31 | 49.91 | 52.33 | -4.62% | 3 | 91 days | Wed 2022-11-30 (recovered +4.49% above SMA) | -15.10% on Fri 2022-09-30 | ref 49.91 OK
 6 | Fri 2026-10-30 | 326.08 | 327.83 | -0.53% | 2 | 28 days so far | ONGOING as of Fri 2026-11-27 | -6.78% on Fri 2026-11-27 | ref 326.08 OK
 
+### 50-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
+
+No month-end close slid below the 50m SMA on or after 2018-01-01.
+
 ## CRWD — CrowdStrike Holdings Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
@@ -108,6 +134,10 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 1 | Mon 2022-01-31 | 45.16 | 49.08 | -7.99% | 2 | 59 days | Thu 2022-03-31 (recovered +9.83% above SMA) | -7.99% on Mon 2022-01-31 | ref 45.16 OK
 2 | Fri 2022-04-29 | 49.69 | 52.60 | -5.54% | 15 | 458 days | Mon 2023-07-31 (recovered +0.95% above SMA) | -47.39% on Fri 2022-12-30 | ref 49.69 OK
 3 | Fri 2026-02-27 | 93.00 | 100.34 | -7.32% | 2 | 62 days | Thu 2026-04-30 (recovered +6.71% above SMA) | -7.32% on Fri 2026-02-27 | ref 93.00 OK
+
+### 50-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
+
+No month-end close slid below the 50m SMA on or after 2018-01-01.
 
 ## CSCO — Cisco Systems Inc.
 
@@ -128,6 +158,17 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 5 | Thu 2024-02-29 | 48.37 | 49.18 | -1.65% | 1 | 28 days | Thu 2024-03-28 (recovered +1.01% above SMA) | -1.65% on Thu 2024-02-29 | ref 48.37 OK
 6 | Tue 2024-04-30 | 46.98 | 49.52 | -5.13% | 4 | 122 days | Fri 2024-08-30 (recovered +1.01% above SMA) | -6.71% on Fri 2024-05-31 | ref 46.98 OK
 
+### 50-month SMA episode ledger 2018-01-01 to date: 6 verified alert(s); 3 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2020-03-31 | 39.31 | 39.90 | -1.49% | 1 | 30 days | Thu 2020-04-30 (recovered +5.35% above SMA) | -1.49% on Tue 2020-03-31 | ref 39.31 OK (sealed)
+2 | Wed 2020-09-30 | 39.39 | 41.81 | -5.78% | 2 | 61 days | Mon 2020-11-30 (recovered +2.13% above SMA) | -14.31% on Fri 2020-10-30 | ref 39.39 OK (sealed)
+3 | Tue 2022-05-31 | 45.05 | 48.61 | -7.32% | 6 | 183 days | Wed 2022-11-30 (recovered +2.32% above SMA) | -17.73% on Fri 2022-09-30 | ref 45.05 OK
+4 | Fri 2022-12-30 | 47.64 | 48.63 | -2.04% | 1 | 32 days | Tue 2023-01-31 (recovered +0.05% above SMA) | -2.04% on Fri 2022-12-30 | ref 47.64 OK
+5 | Fri 2023-04-28 | 47.25 | 48.76 | -3.09% | 1 | 33 days | Wed 2023-05-31 (recovered +2.05% above SMA) | -3.09% on Fri 2023-04-28 | ref 47.25 OK
+6 | Tue 2024-04-30 | 46.98 | 49.08 | -4.27% | 4 | 122 days | Fri 2024-08-30 (recovered +2.28% above SMA) | -5.53% on Fri 2024-05-31 | ref 46.98 OK
+
 ## DELL — Dell Technologies Inc.
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
@@ -144,6 +185,12 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 2 | Thu 2022-06-30 | 46.21 | 48.29 | -4.31% | 12 | 365 days | Fri 2023-06-30 (recovered +17.81% above SMA) | -29.85% on Fri 2022-09-30 | ref 46.21 OK
 3 | Mon 2025-03-31 | 91.15 | 102.50 | -11.07% | 2 | 60 days | Fri 2025-05-30 (recovered +4.59% above SMA) | -12.00% on Wed 2025-04-30 | ref 91.15 OK
 4 | Fri 2026-01-30 | 114.44 | 120.38 | -4.93% | 1 | 28 days | Fri 2026-02-27 (recovered +22.50% above SMA) | -4.93% on Fri 2026-01-30 | ref 114.44 OK
+
+### 50-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2022-09-30 | 34.17 | 36.35 | -6.01% | 1 | 31 days | Mon 2022-10-31 (recovered +4.97% above SMA) | -6.01% on Fri 2022-09-30 | ref 34.17 OK
 
 ## IBM — International Business Machines Corp.
 
@@ -167,6 +214,16 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 9 | Fri 2026-02-27 | 240.21 | 252.98 | -5.05% | 3 | 91 days | Fri 2026-05-29 (recovered +14.20% above SMA) | -10.10% on Thu 2026-04-30 | ref 240.21 OK
 10 | Fri 2026-07-31 | 223.65 | 264.31 | -15.38% | 5 | 119 days so far | ONGOING as of Fri 2026-11-27 | -16.45% on Wed 2026-09-30 | ref 223.65 OK
 
+### 50-month SMA episode ledger 2018-01-01 to date: 5 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Wed 2018-02-28 | 148.98 | 152.09 | -2.05% | 38 | 1157 days | Fri 2021-04-30 (recovered +3.13% above SMA) | -30.21% on Mon 2018-12-31 | ref 148.98 OK (sealed)
+2 | Fri 2021-10-29 | 119.60 | 129.74 | -7.82% | 2 | 63 days | Fri 2021-12-31 (recovered +3.58% above SMA) | -9.44% on Tue 2021-11-30 | ref 119.60 OK (sealed)
+3 | Mon 2022-02-28 | 122.51 | 128.28 | -4.50% | 1 | 31 days | Thu 2022-03-31 (recovered +1.77% above SMA) | -4.50% on Mon 2022-02-28 | ref 122.51 OK
+4 | Fri 2022-09-30 | 118.81 | 126.73 | -6.25% | 1 | 31 days | Mon 2022-10-31 (recovered +9.15% above SMA) | -6.25% on Fri 2022-09-30 | ref 118.81 OK
+5 | Fri 2023-04-28 | 126.41 | 128.06 | -1.29% | 1 | 33 days | Wed 2023-05-31 (recovered +0.51% above SMA) | -1.29% on Fri 2023-04-28 | ref 126.41 OK
+
 ## LRCX — Lam Research Corp.
 
 - audit: month-end series: 130 calendar gaps > 45d (e.g. 1984-05-01 -> 1984-08-01)
@@ -186,6 +243,12 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 5 | Fri 2025-02-28 | 76.74 | 80.51 | -4.69% | 4 | 122 days | Mon 2025-06-30 (recovered +16.63% above SMA) | -11.11% on Wed 2025-04-30 | ref 76.74 OK
 6 | Fri 2026-11-27 | 192.69 | 205.43 | -6.20% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -6.20% on Fri 2026-11-27 | ref 192.69 OK
 
+### 50-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2022-09-30 | 36.60 | 38.16 | -4.08% | 1 | 31 days | Mon 2022-10-31 (recovered +4.81% above SMA) | -4.08% on Fri 2022-09-30 | ref 36.60 OK
+
 ## MSFT — Microsoft Corp.
 
 - audit: month-end series: 123 calendar gaps > 45d (e.g. 1986-03-01 -> 1986-06-01)
@@ -202,6 +265,12 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 3 | Mon 2025-03-31 | 375.39 | 396.22 | -5.26% | 2 | 60 days | Fri 2025-05-30 (recovered +13.16% above SMA) | -5.26% on Mon 2025-03-31 | ref 375.39 OK
 4 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
 5 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
+
+### 50-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s); 1 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2026-06-30 | 373.02 | 377.64 | -1.22% | 1 | 31 days | Fri 2026-07-31 (recovered +21.82% above SMA) | -1.22% on Tue 2026-06-30 | ref 373.02 OK
 
 ## MU — Micron Technology Inc.
 
@@ -221,6 +290,15 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 5 | Fri 2023-06-30 | 63.11 | 66.39 | -4.94% | 1 | 31 days | Mon 2023-07-31 (recovered +8.56% above SMA) | -4.94% on Fri 2023-06-30 | ref 63.11 OK
 6 | Tue 2024-12-31 | 84.16 | 91.21 | -7.73% | 6 | 181 days | Mon 2025-06-30 (recovered +24.30% above SMA) | -19.01% on Wed 2025-04-30 | ref 84.16 OK
 
+### 50-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Thu 2022-06-30 | 55.28 | 58.79 | -5.96% | 1 | 29 days | Fri 2022-07-29 (recovered +5.08% above SMA) | -5.96% on Thu 2022-06-30 | ref 55.28 OK
+2 | Wed 2022-08-31 | 56.53 | 58.95 | -4.11% | 5 | 153 days | Tue 2023-01-31 (recovered +0.74% above SMA) | -15.89% on Fri 2022-12-30 | ref 56.53 OK
+3 | Tue 2023-02-28 | 57.82 | 60.38 | -4.24% | 2 | 59 days | Fri 2023-04-28 (recovered +5.00% above SMA) | -4.24% on Tue 2023-02-28 | ref 57.82 OK
+4 | Wed 2025-04-30 | 76.95 | 80.09 | -3.91% | 1 | 30 days | Fri 2025-05-30 (recovered +17.77% above SMA) | -3.91% on Wed 2025-04-30 | ref 76.95 OK
+
 ## NVDA — NVIDIA Corp.
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
@@ -236,6 +314,12 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 1 | Fri 2018-11-30 | 4.09 | 5.15 | -20.65% | 11 | 335 days | Thu 2019-10-31 (recovered +2.31% above SMA) | -35.64% on Mon 2018-12-31 | ref 4.09 OK (sealed)
 2 | Fri 2022-04-29 | 18.55 | 19.44 | -4.59% | 10 | 305 days | Tue 2023-02-28 (recovered +12.71% above SMA) | -39.68% on Fri 2022-09-30 | ref 18.55 OK
 3 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -17.88% on Fri 2026-11-27 | ref 150.49 OK
+
+### 50-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2022-09-30 | 12.14 | 12.33 | -1.58% | 1 | 31 days | Mon 2022-10-31 (recovered +8.29% above SMA) | -1.58% on Fri 2022-09-30 | ref 12.14 OK
 
 ## ORCL — Oracle Corp.
 
@@ -255,6 +339,14 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 5 | Fri 2026-01-30 | 164.58 | 184.88 | -10.98% | 4 | 119 days | Fri 2026-05-29 (recovered +19.30% above SMA) | -21.44% on Fri 2026-02-27 | ref 164.58 OK
 6 | Tue 2026-06-30 | 146.55 | 188.19 | -22.12% | 6 | 150 days so far | ONGOING as of Fri 2026-11-27 | -40.32% on Fri 2026-11-27 | ref 146.55 OK
 
+### 50-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2022-09-30 | 61.07 | 63.70 | -4.13% | 1 | 31 days | Mon 2022-10-31 (recovered +21.44% above SMA) | -4.13% on Fri 2022-09-30 | ref 61.07 OK
+2 | Fri 2026-07-31 | 129.87 | 140.33 | -7.45% | 1 | 31 days | Mon 2026-08-31 (recovered +5.08% above SMA) | -7.45% on Fri 2026-07-31 | ref 129.87 OK
+3 | Wed 2026-09-30 | 137.30 | 143.11 | -4.06% | 3 | 58 days so far | ONGOING as of Fri 2026-11-27 | -26.20% on Fri 2026-11-27 | ref 137.30 OK
+
 ## PLTR — Palantir Technologies Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
@@ -269,6 +361,10 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Tue 2026-06-30 | 116.67 | 133.38 | -12.53% | 2 | 62 days | Mon 2026-08-31 (recovered +31.52% above SMA) | -12.53% on Tue 2026-06-30 | ref 116.67 OK
 
+### 50-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
+
+No month-end close slid below the 50m SMA on or after 2018-01-01.
+
 ## SKHY — SKHY (as provided by user)
 
 - audit: daily and month-end series clean (monotonic, no gaps)
@@ -280,6 +376,10 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 ### 20-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
 
 No month-end close slid below the 20m SMA on or after 2018-01-01.
+
+### 50-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
+
+Insufficient history for the 50m SMA (5 monthly bars; need 51+).
 
 ## TSM — Taiwan Semiconductor Manufacturing ADR
 
@@ -297,6 +397,14 @@ No month-end close slid below the 20m SMA on or after 2018-01-01.
 2 | Fri 2019-05-31 | 38.35 | 40.45 | -5.20% | 2 | 61 days | Wed 2019-07-31 (recovered +5.40% above SMA) | -5.20% on Fri 2019-05-31 | ref 38.35 OK (sealed)
 3 | Mon 2022-02-28 | 107.01 | 108.86 | -1.70% | 15 | 457 days | Wed 2023-05-31 (recovered +5.43% above SMA) | -40.73% on Mon 2022-10-31 | ref 107.01 OK
 4 | Fri 2023-09-29 | 86.90 | 88.85 | -2.19% | 2 | 62 days | Thu 2023-11-30 (recovered +11.26% above SMA) | -2.19% on Fri 2023-09-29 | ref 86.90 OK
+
+### 50-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2022-09-30 | 68.56 | 76.83 | -10.77% | 2 | 61 days | Wed 2022-11-30 (recovered +6.43% above SMA) | -20.26% on Mon 2022-10-31 | ref 68.56 OK
+2 | Fri 2022-12-30 | 74.49 | 78.69 | -5.34% | 1 | 32 days | Tue 2023-01-31 (recovered +16.21% above SMA) | -5.34% on Fri 2022-12-30 | ref 74.49 OK
+3 | Fri 2023-09-29 | 86.90 | 88.30 | -1.58% | 2 | 62 days | Thu 2023-11-30 (recovered +7.90% above SMA) | -3.21% on Tue 2023-10-31 | ref 86.90 OK
 
 ## TXN — Texas Instruments Inc.
 
@@ -321,6 +429,15 @@ No month-end close slid below the 20m SMA on or after 2018-01-01.
 10 | Mon 2025-03-31 | 179.70 | 181.83 | -1.17% | 2 | 60 days | Fri 2025-05-30 (recovered +0.13% above SMA) | -11.78% on Wed 2025-04-30 | ref 179.70 OK
 11 | Thu 2025-07-31 | 181.06 | 187.32 | -3.34% | 1 | 29 days | Fri 2025-08-29 (recovered +7.18% above SMA) | -3.34% on Thu 2025-07-31 | ref 181.06 OK
 12 | Tue 2025-09-30 | 183.73 | 190.10 | -3.35% | 4 | 122 days | Fri 2026-01-30 (recovered +13.21% above SMA) | -14.93% on Fri 2025-10-31 | ref 183.73 OK
+
+### 50-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s); 0 noise episode(s) excluded
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2023-09-29 | 159.01 | 160.63 | -1.01% | 3 | 91 days | Fri 2023-12-29 (recovered +4.89% above SMA) | -11.79% on Tue 2023-10-31 | ref 159.01 OK
+2 | Wed 2024-01-31 | 160.12 | 163.32 | -1.96% | 1 | 29 days | Thu 2024-02-29 (recovered +1.97% above SMA) | -1.96% on Wed 2024-01-31 | ref 160.12 OK
+3 | Wed 2025-04-30 | 160.05 | 179.30 | -10.74% | 1 | 30 days | Fri 2025-05-30 (recovered +2.05% above SMA) | -10.74% on Wed 2025-04-30 | ref 160.05 OK
+4 | Fri 2025-10-31 | 161.46 | 179.02 | -9.81% | 3 | 91 days | Fri 2026-01-30 (recovered +20.60% above SMA) | -9.81% on Fri 2025-10-31 | ref 161.46 OK
 
 ## Consolidated 20-month SMA episode ledger (2018-01-01 to date)
 
@@ -490,6 +607,57 @@ Anchor derivation (50m episodes per ETF, clean daily-derived series):
 - SPYM: 50m episodes since 2018-01-01 = 1; last recovery = Thu 2020-04-30
 - XLV: 50m episodes since 2018-01-01 = 1; last recovery = Fri 2025-08-29
 - joint anchor = Fri 2025-08-29 (latest recovery across all 9 ETFs — all recovered, stocks ledger counted from here)
+
+## Consolidated 50-month SMA episode ledger — all stocks (2018-01-01 to date)
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+IBM | 1 | Wed 2018-02-28 | 148.98 | 152.09 | -2.05% | 38 | 1157 days | Fri 2021-04-30 (recovered +3.13% above SMA) | -30.21% on Mon 2018-12-31 | ref 148.98 OK (sealed)
+CSCO | 2 | Tue 2020-03-31 | 39.31 | 39.90 | -1.49% | 1 | 30 days | Thu 2020-04-30 (recovered +5.35% above SMA) | -1.49% on Tue 2020-03-31 | ref 39.31 OK (sealed)
+ANET | 3 | Wed 2020-09-30 | 12.93 | 13.08 | -1.15% | 2 | 61 days | Mon 2020-11-30 (recovered +25.54% above SMA) | -1.42% on Fri 2020-10-30 | ref 12.93 OK (sealed)
+CSCO | 4 | Wed 2020-09-30 | 39.39 | 41.81 | -5.78% | 2 | 61 days | Mon 2020-11-30 (recovered +2.13% above SMA) | -14.31% on Fri 2020-10-30 | ref 39.39 OK (sealed)
+IBM | 5 | Fri 2021-10-29 | 119.60 | 129.74 | -7.82% | 2 | 63 days | Fri 2021-12-31 (recovered +3.58% above SMA) | -9.44% on Tue 2021-11-30 | ref 119.60 OK (sealed)
+IBM | 6 | Mon 2022-02-28 | 122.51 | 128.28 | -4.50% | 1 | 31 days | Thu 2022-03-31 (recovered +1.77% above SMA) | -4.50% on Mon 2022-02-28 | ref 122.51 OK
+CSCO | 7 | Tue 2022-05-31 | 45.05 | 48.61 | -7.32% | 6 | 183 days | Wed 2022-11-30 (recovered +2.32% above SMA) | -17.73% on Fri 2022-09-30 | ref 45.05 OK
+MU | 8 | Thu 2022-06-30 | 55.28 | 58.79 | -5.96% | 1 | 29 days | Fri 2022-07-29 (recovered +5.08% above SMA) | -5.96% on Thu 2022-06-30 | ref 55.28 OK
+MU | 9 | Wed 2022-08-31 | 56.53 | 58.95 | -4.11% | 5 | 153 days | Tue 2023-01-31 (recovered +0.74% above SMA) | -15.89% on Fri 2022-12-30 | ref 56.53 OK
+AMD | 10 | Fri 2022-09-30 | 63.36 | 67.79 | -6.53% | 2 | 61 days | Wed 2022-11-30 (recovered +11.82% above SMA) | -12.30% on Mon 2022-10-31 | ref 63.36 OK
+DELL | 11 | Fri 2022-09-30 | 34.17 | 36.35 | -6.01% | 1 | 31 days | Mon 2022-10-31 (recovered +4.97% above SMA) | -6.01% on Fri 2022-09-30 | ref 34.17 OK
+IBM | 12 | Fri 2022-09-30 | 118.81 | 126.73 | -6.25% | 1 | 31 days | Mon 2022-10-31 (recovered +9.15% above SMA) | -6.25% on Fri 2022-09-30 | ref 118.81 OK
+LRCX | 13 | Fri 2022-09-30 | 36.60 | 38.16 | -4.08% | 1 | 31 days | Mon 2022-10-31 (recovered +4.81% above SMA) | -4.08% on Fri 2022-09-30 | ref 36.60 OK
+NVDA | 14 | Fri 2022-09-30 | 12.14 | 12.33 | -1.58% | 1 | 31 days | Mon 2022-10-31 (recovered +8.29% above SMA) | -1.58% on Fri 2022-09-30 | ref 12.14 OK
+ORCL | 15 | Fri 2022-09-30 | 61.07 | 63.70 | -4.13% | 1 | 31 days | Mon 2022-10-31 (recovered +21.44% above SMA) | -4.13% on Fri 2022-09-30 | ref 61.07 OK
+TSM | 16 | Fri 2022-09-30 | 68.56 | 76.83 | -10.77% | 2 | 61 days | Wed 2022-11-30 (recovered +6.43% above SMA) | -20.26% on Mon 2022-10-31 | ref 68.56 OK
+AMD | 17 | Fri 2022-12-30 | 64.77 | 70.35 | -7.94% | 1 | 32 days | Tue 2023-01-31 (recovered +5.21% above SMA) | -7.94% on Fri 2022-12-30 | ref 64.77 OK
+CSCO | 18 | Fri 2022-12-30 | 47.64 | 48.63 | -2.04% | 1 | 32 days | Tue 2023-01-31 (recovered +0.05% above SMA) | -2.04% on Fri 2022-12-30 | ref 47.64 OK
+TSM | 19 | Fri 2022-12-30 | 74.49 | 78.69 | -5.34% | 1 | 32 days | Tue 2023-01-31 (recovered +16.21% above SMA) | -5.34% on Fri 2022-12-30 | ref 74.49 OK
+MU | 20 | Tue 2023-02-28 | 57.82 | 60.38 | -4.24% | 2 | 59 days | Fri 2023-04-28 (recovered +5.00% above SMA) | -4.24% on Tue 2023-02-28 | ref 57.82 OK
+CSCO | 21 | Fri 2023-04-28 | 47.25 | 48.76 | -3.09% | 1 | 33 days | Wed 2023-05-31 (recovered +2.05% above SMA) | -3.09% on Fri 2023-04-28 | ref 47.25 OK
+IBM | 22 | Fri 2023-04-28 | 126.41 | 128.06 | -1.29% | 1 | 33 days | Wed 2023-05-31 (recovered +0.51% above SMA) | -1.29% on Fri 2023-04-28 | ref 126.41 OK
+TSM | 23 | Fri 2023-09-29 | 86.90 | 88.30 | -1.58% | 2 | 62 days | Thu 2023-11-30 (recovered +7.90% above SMA) | -3.21% on Tue 2023-10-31 | ref 86.90 OK
+TXN | 24 | Fri 2023-09-29 | 159.01 | 160.63 | -1.01% | 3 | 91 days | Fri 2023-12-29 (recovered +4.89% above SMA) | -11.79% on Tue 2023-10-31 | ref 159.01 OK
+TXN | 25 | Wed 2024-01-31 | 160.12 | 163.32 | -1.96% | 1 | 29 days | Thu 2024-02-29 (recovered +1.97% above SMA) | -1.96% on Wed 2024-01-31 | ref 160.12 OK
+CSCO | 26 | Tue 2024-04-30 | 46.98 | 49.08 | -4.27% | 4 | 122 days | Fri 2024-08-30 (recovered +2.28% above SMA) | -5.53% on Fri 2024-05-31 | ref 46.98 OK
+AMD | 27 | Fri 2025-02-28 | 99.86 | 113.38 | -11.92% | 4 | 122 days | Mon 2025-06-30 (recovered +22.51% above SMA) | -14.59% on Wed 2025-04-30 | ref 99.86 OK
+MU | 28 | Wed 2025-04-30 | 76.95 | 80.09 | -3.91% | 1 | 30 days | Fri 2025-05-30 (recovered +17.77% above SMA) | -3.91% on Wed 2025-04-30 | ref 76.95 OK
+TXN | 29 | Wed 2025-04-30 | 160.05 | 179.30 | -10.74% | 1 | 30 days | Fri 2025-05-30 (recovered +2.05% above SMA) | -10.74% on Wed 2025-04-30 | ref 160.05 OK
+TXN | 30 | Fri 2025-10-31 | 161.46 | 179.02 | -9.81% | 3 | 91 days | Fri 2026-01-30 (recovered +20.60% above SMA) | -9.81% on Fri 2025-10-31 | ref 161.46 OK
+MSFT | 31 | Tue 2026-06-30 | 373.02 | 377.64 | -1.22% | 1 | 31 days | Fri 2026-07-31 (recovered +21.82% above SMA) | -1.22% on Tue 2026-06-30 | ref 373.02 OK
+ORCL | 32 | Fri 2026-07-31 | 129.87 | 140.33 | -7.45% | 1 | 31 days | Mon 2026-08-31 (recovered +5.08% above SMA) | -7.45% on Fri 2026-07-31 | ref 129.87 OK
+ORCL | 33 | Wed 2026-09-30 | 137.30 | 143.11 | -4.06% | 3 | 58 days so far | ONGOING as of Fri 2026-11-27 | -26.20% on Fri 2026-11-27 | ref 137.30 OK
+
+Consolidated 50m: 33 verified alerts across 18 stocks, 6 noise episode(s) excluded.
+
+## All stocks — recovery for consolidated 50-month SMA episode ledger (after the 50m recovery of all 9 ETFs → 2018-01-01 to date)
+
+Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+TXN | 1 | Fri 2025-10-31 | 161.46 | 179.02 | -9.81% | 3 | 91 days | Fri 2026-01-30 (recovered +20.60% above SMA) | -9.81% on Fri 2025-10-31 | ref 161.46 OK
+MSFT | 2 | Tue 2026-06-30 | 373.02 | 377.64 | -1.22% | 1 | 31 days | Fri 2026-07-31 (recovered +21.82% above SMA) | -1.22% on Tue 2026-06-30 | ref 373.02 OK
+ORCL | 3 | Fri 2026-07-31 | 129.87 | 140.33 | -7.45% | 1 | 31 days | Mon 2026-08-31 (recovered +5.08% above SMA) | -7.45% on Fri 2026-07-31 | ref 129.87 OK
+ORCL | 4 | Wed 2026-09-30 | 137.30 | 143.11 | -4.06% | 3 | 58 days so far | ONGOING as of Fri 2026-11-27 | -26.20% on Fri 2026-11-27 | ref 137.30 OK
+
+Post-recovery 50m consolidated: 4 verified alerts, 1 noise episode(s) excluded after Fri 2025-08-29.
 
 ## Consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)
 

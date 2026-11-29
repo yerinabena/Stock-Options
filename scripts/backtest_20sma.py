@@ -65,6 +65,8 @@ STOCK_NAMES = {
 
 HEADER = "Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
 SEP = "--- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
+HEADER_50 = "Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
+SEP_50 = "--- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
 NOISE_HEADER = "Ticker | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
 NOISE_SEP = "--- | --- | --- | --- | --- | --- | --- | --- | ---"
 
@@ -223,8 +225,8 @@ def row_body(e, last_daily_date, refs, sealed_map: dict | None = None) -> str:
     )
 
 
-def render_rows(target: list, refs, last_daily_date, out: list[str], sealed_map: dict | None = None) -> None:
-    out.append("# | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
+def render_rows(target: list, refs, last_daily_date, out: list[str], sealed_map: dict | None = None, header: str = "# | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source") -> None:
+    out.append(header)
     out.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
     for n, e in enumerate(target, 1):
         out.append(f"{n} | {row_body(e, last_daily_date, refs, sealed_map)}")
@@ -257,6 +259,8 @@ def main() -> int:
     ])
     consolidated: list[tuple] = []
     consolidated_noise: list[tuple] = []
+    consolidated_50: list[tuple] = []
+    consolidated_50_noise: list[tuple] = []
     status_rows: list[str] = []
     fetch_failures: list[str] = []
 
@@ -301,6 +305,15 @@ def main() -> int:
         ]
         m_noise = [e for e in events if e not in m_keep]
 
+        events50 = crossings(
+            s_dates, s_closes, CUTOFF, last_index=len(s_closes) - 1, window=50
+        )
+        keep50 = [
+            e for e in events50
+            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+        ]
+        noise50 = [e for e in events50 if e not in keep50]
+
         lines.append(f"## {ticker} — {STOCK_NAMES[ticker]}")
         lines.append("")
         if audit:
@@ -335,6 +348,28 @@ def main() -> int:
             consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
         for e in m_noise:
             consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
+
+        lines.append(
+            f"### 50-month SMA episode ledger {CUTOFF.isoformat()} to date: "
+            f"{len(keep50)} verified alert(s); {len(noise50)} noise episode(s) excluded"
+        )
+        lines.append("")
+        if len(s_closes) < 51:
+            lines.append(
+                f"Insufficient history for the 50m SMA ({len(s_closes)} monthly bars; need 51+)."
+            )
+        elif keep50:
+            render_rows(keep50, refs, last_daily_date, lines, sealed, header=HEADER_50)
+        else:
+            lines.append(
+                f"No month-end close slid below the 50m SMA on or after {CUTOFF.isoformat()}."
+            )
+        lines.append("")
+
+        for e in keep50:
+            consolidated_50.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
+        for e in noise50:
+            consolidated_50_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
 
         sma20 = monthly_sma20_completed(s_closes)
         sma50 = monthly_sma_completed_window(s_closes, 50)
@@ -455,6 +490,65 @@ def main() -> int:
     lines.extend(f"- {note}" for note in anchor_notes)
     lines.append("")
 
+    lines.append(
+        "## Consolidated 50-month SMA episode ledger \u2014 all stocks "
+        "(2018-01-01 to date)"
+    )
+    lines.append("")
+    lines.append(HEADER_50)
+    lines.append(SEP_50)
+    if consolidated_50:
+        for n, (_, _, row_ticker, body) in enumerate(
+            sorted(consolidated_50, key=lambda t: (t[0], t[2])), 1
+        ):
+            lines.append(f"{row_ticker} | {n} | {body}")
+    else:
+        lines.append(
+            f"No stock month-end close slid below its 50m SMA on or after {CUTOFF.isoformat()}."
+        )
+    lines.append("")
+    lines.append(
+        f"Consolidated 50m: {len(consolidated_50)} verified alerts across "
+        f"{len(STOCKS)} stocks, {len(consolidated_50_noise)} noise episode(s) excluded."
+    )
+    lines.append("")
+
+    stocks_50_post = [
+        t for t in consolidated_50 if anchor is not None and t[0] > anchor
+    ]
+    stocks_50_post_noise = [
+        t for t in consolidated_50_noise if anchor is not None and t[0] > anchor
+    ]
+    lines.append(
+        "## All stocks \u2014 recovery for consolidated 50-month SMA episode ledger "
+        "(after the 50m recovery of all 9 ETFs \u2192 2018-01-01 to date)"
+    )
+    lines.append("")
+    if anchor is None:
+        lines.append(
+            "GATE NOT SATISFIED: the joint 50m recovery of all 9 ETFs could not be "
+            "established \u2014 see notes above. No post-recovery 50m stocks ledger is issued."
+        )
+        lines.append("")
+    else:
+        lines.append(HEADER_50)
+        lines.append(SEP_50)
+        if stocks_50_post:
+            for n, (_, _, row_ticker, body) in enumerate(
+                sorted(stocks_50_post, key=lambda t: (t[0], t[2])), 1
+            ):
+                lines.append(f"{row_ticker} | {n} | {body}")
+        else:
+            lines.append(
+                f"No stock month-end close slid below its 50m SMA after {anchor_label}."
+            )
+        lines.append("")
+        lines.append(
+            f"Post-recovery 50m consolidated: {len(stocks_50_post)} verified alerts, "
+            f"{len(stocks_50_post_noise)} noise episode(s) excluded after {anchor_label}."
+        )
+        lines.append("")
+
     lines.append("## Consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)")
     lines.append("")
     lines.append(HEADER)
@@ -545,6 +639,23 @@ def main() -> int:
     artifact.extend(
         lines[lines.index("## Consolidated 20-month SMA episode ledger (2024-01-01 to date)"):]
     )
+    ledger_50 = [
+        "# 50-month SMA episode ledger \u2014 all stocks (saved artifact)",
+        "",
+        f"Generated {today.isoformat()}; window {CUTOFF.isoformat()} to date. "
+        "Crossing = month-end close falls below its 50-month SMA after being at or "
+        "above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below "
+        "for 2+ month-ends. Month-end closes derived from the validated Yahoo daily "
+        "series; drift-guard sealed baseline verification throughout.",
+        "",
+    ]
+    ledger_50.extend(
+        lines[lines.index("## Consolidated 50-month SMA episode ledger \u2014 all stocks (2018-01-01 to date)"):
+              lines.index("## Consolidated 20-month SMA episode ledger (2026-11-29 \u2192 rolling, no end date)")]
+    )
+    with open("sma50m_stocks_episode_ledger.md", "w") as handle:
+        handle.write("\n".join(ledger_50) + "\n")
+
     with open("sma20m_stocks_episode_ledger.md", "w") as handle:
         handle.write("\n".join(artifact) + "\n")
 
