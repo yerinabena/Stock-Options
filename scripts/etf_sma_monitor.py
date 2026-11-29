@@ -34,6 +34,7 @@ TICKER_NAMES = {
     "XLV": "Health Care Select Sector SPDR Fund",
 }
 SMA_WINDOW = 50
+SMA20_MONTH_WINDOW = 20
 MIN_HISTORY = 51
 MAX_DAILY_AGE_DAYS = 5
 MAX_MONTHLY_AGE_DAYS = 45
@@ -112,32 +113,40 @@ def monthly_sma_completed(closes: list[float]) -> float | None:
     return statistics.fmean(closes[-SMA_WINDOW - 1 : -1])
 
 
+def monthly_sma20_completed(closes: list[float]) -> float | None:
+    """20-month SMA over completed months (same convention as the 50-month)."""
+    if len(closes) < SMA20_MONTH_WINDOW + 1:
+        return None
+    return statistics.fmean(closes[-SMA20_MONTH_WINDOW - 1 : -1])
+
+
 def monthly_fresh_cross(
     closes: list[float],
     max_age: int = FRESH_WINDOW_MONTHLY,
     min_gap: float = DENOISE_MIN_GAP,
     min_bars: int = DENOISE_MIN_BARS_BELOW,
+    window: int = SMA_WINDOW,
 ) -> bool:
     """De-noised monthly downside crossing under the completed-months SMA.
 
     Historical bars use the standard rolling SMA (each completed bar includes
     itself, as TradingView plots it); the live month is compared against the
-    SMA of the 50 completed months. The crossing must have started within
+    SMA of the `window` completed months. The crossing must have started within
     `max_age` months, the prior bar must have been at or above its SMA, and the
     event must be deep or persistent to count.
     """
     n = len(closes)
-    if n < SMA_WINDOW + 1:
+    if n < window + 1:
         return False
     smas: list[float | None] = [None] * n
     running = 0.0
     for i, close in enumerate(closes):
         running += close
-        if i >= SMA_WINDOW:
-            running -= closes[i - SMA_WINDOW]
-        if i >= SMA_WINDOW - 1 and i < n - 1:
-            smas[i] = running / SMA_WINDOW
-    smas[n - 1] = statistics.fmean(closes[n - SMA_WINDOW - 1 : n - 1])
+        if i >= window:
+            running -= closes[i - window]
+        if i >= window - 1 and i < n - 1:
+            smas[i] = running / window
+    smas[n - 1] = statistics.fmean(closes[n - window - 1 : n - 1])
     streak = 0
     i = n - 1
     while i >= 0 and smas[i] is not None and closes[i] < smas[i]:
@@ -146,7 +155,7 @@ def monthly_fresh_cross(
     if streak == 0 or streak > max_age:
         return False
     prev = n - streak - 1
-    if prev < SMA_WINDOW - 1 or smas[prev] is None:
+    if prev < window - 1 or smas[prev] is None:
         return False
     if closes[prev] < smas[prev]:
         return False
@@ -242,27 +251,37 @@ def evaluate_ticker(
     monthly_closes = [c for _, c in monthly]
     sma50d = sma(daily_closes[-SMA_WINDOW:]) if len(daily_closes) >= SMA_WINDOW else None
     sma50m = monthly_sma_completed(monthly_closes)
+    sma20m = monthly_sma20_completed(monthly_closes)
     below_d = bool(sma50d is not None and close < sma50d)
     below_m = bool(sma50m is not None and close < sma50m)
+    below_m20 = bool(sma20m is not None and close < sma20m)
+    aligned = bool(sma50m is not None and sma20m is not None and sma50m < sma20m)
 
     fresh_d = False
     fresh_m = False
+    fresh_m20 = False
     if len(daily_closes) >= MIN_HISTORY:
         fresh_d = fresh_cross(daily_closes, FRESH_WINDOW_DAILY, daily_dates)
     if len(monthly_closes) >= MIN_HISTORY:
         fresh_m = monthly_fresh_cross(monthly_closes)
+    if len(monthly_closes) >= SMA20_MONTH_WINDOW + 1:
+        fresh_m20 = monthly_fresh_cross(monthly_closes, window=SMA20_MONTH_WINDOW)
 
-    fresh = (fresh_d or fresh_m) and not issues
+    fresh = (fresh_d or fresh_m or fresh_m20) and not issues
     return {
         "ticker": ticker,
         "close": close,
         "close_date": daily[-1][0] if daily else None,
         "sma50d": sma50d,
         "sma50m": sma50m,
+        "sma20m": sma20m,
         "below_d": below_d,
         "below_m": below_m,
+        "below_m20": below_m20,
+        "aligned": aligned,
         "fresh_d": fresh_d,
         "fresh_m": fresh_m,
+        "fresh_m20": fresh_m20,
         "fresh": fresh,
         "issues": issues,
     }
@@ -279,7 +298,7 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
     fresh = [e for e in evaluations if e["fresh"]]
     with_issues = [e for e in evaluations if e["issues"]]
     if fresh:
-        subject = "ETF weekly alert: " + ", ".join(e["ticker"] for e in fresh) + " below 50 SMA"
+        subject = "ETF weekly alert: " + ", ".join(e["ticker"] for e in fresh) + " SMA breach"
     elif with_issues:
         subject = (
             "ETF weekly check: data-quality issue on "
@@ -290,14 +309,22 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
 
     lines = ["ETF 50-SMA weekly monitor", ""]
     lines.append(
-        "Ticker | Close (date) | 50m SMA | <50m | Fresh cross | Issues"
+        "Ticker | Close (date) | 20m SMA | <20m | 50m SMA | <50m | 50m<20m | Fresh cross | Issues"
     )
-    lines.append("--- | --- | --- | --- | --- | ---")
+    lines.append("--- | --- | --- | --- | --- | --- | --- | --- | ---")
     for e in evaluations:
         close_date = e["close_date"].isoformat() if e["close_date"] else "n/a"
+        sma20 = f"{e['sma20m']:.2f}" if e["sma20m"] is not None else "n/a"
+        sma50 = f"{e['sma50m']:.2f}" if e["sma50m"] is not None else "n/a"
+        alignment = (
+            ("yes" if e["aligned"] else "NO — 50m ABOVE 20m")
+            if (e["sma20m"] is not None and e["sma50m"] is not None)
+            else "n/a"
+        )
         lines.append(
-            f"{e['ticker']} | {e['close']:.2f} ({close_date}) | "
-            f"{e['sma50m']:.2f} | {'YES' if e['below_m'] else 'no'} | "
+            f"{e['ticker']} | {e['close']:.2f} ({close_date}) | {sma20} | "
+            f"{'YES' if e['below_m20'] else 'no'} | {sma50} | "
+            f"{'YES' if e['below_m'] else 'no'} | {alignment} | "
             f"{'YES' if e['fresh'] else 'no'} | {', '.join(e['issues']) or '-'}"
         )
     lines.append("")
@@ -305,13 +332,21 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
         lines.append(
             "FRESH CROSSINGS: "
             + ", ".join(
-                f"{e['ticker']} (50d: {e['close']:.2f} vs {e['sma50d']:.2f}; "
-                f"50m: {e['close']:.2f} vs {e['sma50m']:.2f})"
+                f"{e['ticker']} (20m: {e['close']:.2f} vs {e['sma20m']:.2f}; "
+                f"50m: {e['close']:.2f} vs {e['sma50m']:.2f}; "
+                f"50d: {e['close']:.2f} vs {e['sma50d']:.2f})"
                 for e in fresh
             )
         )
     else:
         lines.append("No fresh crossings this week.")
+    misaligned = [e["ticker"] for e in evaluations if e["sma20m"] is not None and e["sma50m"] is not None and not e["aligned"]]
+    if misaligned:
+        lines.append("")
+        lines.append(
+            "ALIGNMENT BREACH (50-month SMA is ABOVE the 20-month SMA — rule requires 50m < 20m): "
+            + ", ".join(misaligned)
+        )
     if with_issues:
         lines.append("")
         lines.append("Data-quality issues (excluded from signals):")
@@ -434,6 +469,17 @@ def selftest() -> int:
     assert not shortspan["fresh_d"], "4 bars with a 3-day span must not alert"
     persistent = evaluate_ticker("TEST6", persistent_cross, monthly, day, {day: 99.2})
     assert persistent["fresh_d"], "4+ bars over a 4+ day span must alert"
+    assert persistent["fresh_m20"], "fresh deep 20m crossing must alert"
+    assert not persistent["below_m20"], "daily close above the 20m SMA must not be flagged"
+    assert not persistent["aligned"], "flat 40s SMAs must not count as 50m < 20m"
+    rising = series([100.0] * 58)
+    rising_monthly = [
+        (day - timedelta(days=30 * (50 - i)), 40.0 + i) for i in range(50)
+    ] + [(day, 90.0 + 50)]
+    bull = evaluate_ticker("TEST7", rising, rising_monthly, day, {day: 100.0})
+    assert bull["aligned"], "rising market must keep the 50m SMA below the 20m SMA"
+    assert not bull["below_m20"], "price 100 above the 20m SMA must not be flagged"
+    assert not bull["fresh"], "no crossing in a clean uptrend"
     subject, _ = compose_email([persistent, standing])
     assert subject.startswith("ETF weekly alert:"), subject
     subject2, _ = compose_email([standing])
@@ -467,10 +513,14 @@ def main() -> int:
                     "close_date": None,
                     "sma50d": None,
                     "sma50m": None,
+                    "sma20m": None,
                     "below_d": False,
                     "below_m": False,
+                    "below_m20": False,
+                    "aligned": False,
                     "fresh_d": False,
                     "fresh_m": False,
+                    "fresh_m20": False,
                     "fresh": False,
                     "issues": [f"fetch failed: {error}"],
                 }

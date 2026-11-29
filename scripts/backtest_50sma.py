@@ -458,9 +458,19 @@ def main() -> int:
         monthly_ledger_lines.extend([f"## {ticker} — {TICKER_NAMES[ticker]}", ""] + m_lines)
         m_close = m_closes[-1]
         m_sma_comp = monthly_sma_completed(m_closes)
+        m_sma20_comp = monthly_sma_completed_window(m_closes, 20)
+        if m_sma20_comp is None:
+            above20_txt, align20_txt = "n/a", "n/a"
+        else:
+            above20_txt = "yes" if m_close > m_sma20_comp else "NO — BELOW 20m"
+            align20_txt = (
+                "yes" if m_sma_comp < m_sma20_comp else "NO — 50m ABOVE 20m"
+            )
         monthly_status_lines.append(
             f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {m_close:.2f} | "
-            f"{m_sma_comp:.2f} | {(m_close - m_sma_comp) / m_sma_comp:+.2%}"
+            f"{m_sma_comp:.2f} | {(m_close - m_sma_comp) / m_sma_comp:+.2%} | "
+            + (f"{m_sma20_comp:.2f}" if m_sma20_comp is not None else "n/a")
+            + f" | {above20_txt} | {align20_txt}"
         )
 
         lines.append(f"### 50-day SMA alerts (de-noised): {len(d_keep)} of {len(daily_events)} raw")
@@ -609,7 +619,7 @@ def main() -> int:
         for row in monthly_status_lines:
             parts = [p.strip() for p in row.split("|")]
             try:
-                status_gaps.append(float(parts[-1].rstrip("%")) / 100)
+                status_gaps.append(float(parts[4].rstrip("%")) / 100)
             except (ValueError, IndexError):
                 continue
         if status_gaps:
@@ -636,8 +646,14 @@ def main() -> int:
 
     lines.append("## Current status (fresh data at run time)")
     lines.append("")
-    lines.append("Ticker | As of | Close | 50m SMA | Gap now | Cross-source")
-    lines.append("--- | --- | --- | --- | --- | ---")
+    lines.append(
+        "Rule check per ticker: price must be ABOVE the 20-month SMA, and the "
+        "50-month SMA must be BELOW the 20-month SMA (bullish alignment)."
+    )
+    lines.append("")
+    lines.append("Ticker | As of | Close | 50m SMA | Gap now | 20m SMA | Price>20m | 50m<20m | Cross-source")
+    lines.append("--- | --- | --- | --- | --- | --- | --- | --- | ---")
+    status_align: list[tuple[str, bool, bool]] = []
     for ticker in ETF_TICKERS:
         try:
             daily = fetch_yahoo_closes(ticker, "1d", "10y")
@@ -649,6 +665,7 @@ def main() -> int:
         d_closes = [c for _, c in daily]
         m_closes = [c for _, c in monthly]
         sma50m = monthly_sma_completed(m_closes)
+        sma20m = monthly_sma_completed_window(m_closes, 20)
         close = d_closes[-1]
         ref = "n/a"
         try:
@@ -659,9 +676,34 @@ def main() -> int:
                 ref = f"{r:.2f} ({deviation:.2%})"
         except Exception:
             pass
+        if sma20m is None:
+            above20_txt, align_txt = "n/a", "n/a"
+            above20 = align = None
+        else:
+            above20 = close > sma20m
+            above20_txt = "yes" if above20 else "NO — BELOW 20m"
+            if sma50m is None:
+                align_txt, align = "n/a", None
+            else:
+                align = sma50m < sma20m
+                align_txt = "yes" if align else "NO — 50m ABOVE 20m"
+        status_align.append((ticker, bool(above20), bool(align)))
         lines.append(
             f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {close:.2f} | "
-            f"{sma50m:.2f} | {(close - sma50m) / sma50m:+.2%} | {ref}"
+            f"{sma50m:.2f} | {(close - sma50m) / sma50m:+.2%} | {sma20m:.2f} | "
+            f"{above20_txt} | {align_txt} | {ref}"
+        )
+    breaches = [t for t, a, g in status_align if not a or not g]
+    lines.append("")
+    if breaches:
+        lines.append(
+            "**RULE BREACH: " + ", ".join(breaches) + " — price not above the 20m SMA "
+            "and/or 50m SMA not below the 20m SMA.**"
+        )
+    else:
+        lines.append(
+            "Rule check: all " + str(len(status_align)) + " ETFs hold price above the "
+            "20m SMA with the 50m SMA below the 20m SMA."
         )
     lines.append("")
     lines.append("## Summary")
@@ -683,10 +725,10 @@ def main() -> int:
         + MONTHLY_LEDGER_START_2024.isoformat() + " and a rolling "
         + FORWARD_LEDGER_START.isoformat() + " (no end date) ledger.",
         "",
-        "## Current 50-month status",
+        "## Current 50-month status (with 20m rule check: price above 20m, 50m below 20m)",
         "",
-        "Ticker | As of | Close | 50m SMA (completed) | Gap now",
-        "--- | --- | --- | --- | ---",
+        "Ticker | As of | Close | 50m SMA (completed) | Gap now | 20m SMA | Price>20m | 50m<20m",
+        "--- | --- | --- | --- | --- | --- | --- | ---",
         *monthly_status_lines,
         "",
     ]

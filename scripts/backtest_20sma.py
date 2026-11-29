@@ -24,6 +24,7 @@ from backtest_50sma import (
     crossings,
     fetch_stockanalysis_closes,
     fetch_yahoo_closes,
+    monthly_sma_completed_window,
     qualifies,
 )
 
@@ -282,15 +283,25 @@ def main() -> int:
             consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
 
         sma20 = monthly_sma20_completed(s_closes)
+        sma50 = monthly_sma_completed_window(s_closes, 50)
         if sma20 is None:
             status_rows.append(
                 f"{ticker} | {last_daily_date.strftime('%a %Y-%m-%d')} | {d_closes[-1]:.2f} | "
-                f"insufficient history (< {WINDOW + 1} monthly bars) | -"
+                f"insufficient history (< {WINDOW + 1} monthly bars) | - | "
+                + (f"{sma50:.2f}" if sma50 is not None else f"insufficient history (< 51 monthly bars)")
+                + " | n/a | n/a"
             )
         else:
+            above20 = d_closes[-1] > sma20
+            if sma50 is None:
+                align_txt = "n/a"
+            else:
+                align_txt = "yes" if sma50 < sma20 else "NO — 50m ABOVE 20m"
             status_rows.append(
                 f"{ticker} | {last_daily_date.strftime('%a %Y-%m-%d')} | {d_closes[-1]:.2f} | "
-                f"{sma20:.2f} | {(d_closes[-1] - sma20) / sma20:+.2%}"
+                f"{sma20:.2f} | {(d_closes[-1] - sma20) / sma20:+.2%} | "
+                + (f"{sma50:.2f}" if sma50 is not None else "insufficient history (< 51 monthly bars)")
+                + f" | {'yes' if above20 else 'NO — BELOW 20m'} | {align_txt}"
             )
 
     lines.append("## Consolidated 20-month SMA episode ledger (2018-01-01 to date)")
@@ -350,8 +361,13 @@ def main() -> int:
 
     lines.append("## Current 20-month status (completed months, fresh data at run time)")
     lines.append("")
-    lines.append("Ticker | As of | Close | 20m SMA | Gap now")
-    lines.append("--- | --- | --- | --- | ---")
+    lines.append(
+        "Rule check per ticker: price must be ABOVE the 20-month SMA, and the "
+        "50-month SMA must be BELOW the 20-month SMA (bullish alignment)."
+    )
+    lines.append("")
+    lines.append("Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | 50m<20m")
+    lines.append("--- | --- | --- | --- | --- | --- | --- | ---")
     lines.extend(status_rows)
     lines.append("")
 
@@ -381,10 +397,10 @@ def main() -> int:
         "Same format and de-noise rules as the 50-month ETF ledger. Month-end "
         "closes derived from the validated Yahoo daily series.",
         "",
-        "## Current 20-month status",
+        "## Current 20-month status (with rule check: price above 20m, 50m below 20m)",
         "",
-        "Ticker | As of | Close | 20m SMA | Gap now",
-        "--- | --- | --- | --- | ---",
+        "Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | 50m<20m",
+        "--- | --- | --- | --- | --- | --- | --- | ---",
         *status_rows,
         "",
     ]

@@ -33,6 +33,7 @@ gmail = connector("gmail", run_as="deployment")
 ALERT_RECIPIENTS = ["yerinabena@gmail.com"]
 ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM", "XLV")
 SMA_WINDOW = 50
+SMA20_MONTH_WINDOW = 20
 MIN_HISTORY = SMA_WINDOW + 1
 MAX_DAILY_AGE_DAYS = 5
 MAX_MONTHLY_AGE_DAYS = 45
@@ -84,8 +85,12 @@ class TickerEvaluation(pydantic.BaseModel):
     price: float
     sma50_day: float | None = None
     sma50_month: float | None = None
+    sma20_month: float | None = None
     daily_below: bool = False
     monthly_below: bool = False
+    monthly20_below: bool = False
+    monthly20_fresh_cross: bool = False
+    aligned: bool = False
     daily_fresh_cross: bool = False
     monthly_fresh_cross: bool = False
     cross_check_available: bool = False
@@ -97,7 +102,7 @@ class TickerEvaluation(pydantic.BaseModel):
 
     @property
     def fresh_cross(self) -> bool:
-        return self.daily_fresh_cross or self.monthly_fresh_cross
+        return self.daily_fresh_cross or self.monthly_fresh_cross or self.monthly20_fresh_cross
 
 
 class EtfMonitorOutput(pydantic.BaseModel):
@@ -231,20 +236,27 @@ def _monthly_sma_completed(closes: list[float]) -> float | None:
     return sum(closes[-(SMA_WINDOW + 1) : -1]) / SMA_WINDOW
 
 
-def _monthly_fresh_cross(closes: list[float], max_age: int) -> bool:
+def _monthly_sma20_completed(closes: list[float]) -> float | None:
+    """20-month SMA over completed months (same convention as the 50-month)."""
+    if len(closes) < SMA20_MONTH_WINDOW + 1:
+        return None
+    return sum(closes[-(SMA20_MONTH_WINDOW + 1) : -1]) / SMA20_MONTH_WINDOW
+
+
+def _monthly_fresh_cross(closes: list[float], max_age: int, window: int = SMA_WINDOW) -> bool:
     """De-noised monthly crossing under the completed-months SMA convention."""
     n = len(closes)
-    if n < SMA_WINDOW + 1:
+    if n < window + 1:
         return False
     smas: list[float | None] = [None] * n
     running = 0.0
     for i, close in enumerate(closes):
         running += close
-        if i >= SMA_WINDOW:
-            running -= closes[i - SMA_WINDOW]
-        if i >= SMA_WINDOW - 1 and i < n - 1:
-            smas[i] = running / SMA_WINDOW
-    smas[n - 1] = sum(closes[n - SMA_WINDOW - 1 : n - 1]) / SMA_WINDOW
+        if i >= window:
+            running -= closes[i - window]
+        if i >= window - 1 and i < n - 1:
+            smas[i] = running / window
+    smas[n - 1] = sum(closes[n - window - 1 : n - 1]) / window
     streak = 0
     i = n - 1
     while i >= 0 and smas[i] is not None and closes[i] < smas[i]:
@@ -253,7 +265,7 @@ def _monthly_fresh_cross(closes: list[float], max_age: int) -> bool:
     if streak == 0 or streak > max_age:
         return False
     prev = n - streak - 1
-    if prev < SMA_WINDOW - 1 or smas[prev] is None:
+    if prev < window - 1 or smas[prev] is None:
         return False
     if closes[prev] < smas[prev]:
         return False
@@ -338,15 +350,33 @@ def evaluate_ticker(data: TickerMarketData, now: datetime) -> TickerEvaluation:
         evaluation.monthly_below = closes[-1] < evaluation.sma50_month
         evaluation.monthly_fresh_cross = _monthly_fresh_cross(closes, FRESH_WINDOW_MONTHLY)
 
+    if len(data.monthly.closes) >= SMA20_MONTH_WINDOW + 1 and _strictly_increasing(monthly_dates):
+        closes = data.monthly.closes
+        evaluation.sma20_month = _monthly_sma20_completed(closes)
+        evaluation.monthly20_below = closes[-1] < evaluation.sma20_month
+        evaluation.monthly20_fresh_cross = _monthly_fresh_cross(
+            closes, FRESH_WINDOW_MONTHLY, window=SMA20_MONTH_WINDOW
+        )
+
+    if evaluation.sma50_month is not None and evaluation.sma20_month is not None:
+        evaluation.aligned = evaluation.sma50_month < evaluation.sma20_month
+
     return evaluation
 
 
 def _format_row(evaluation: TickerEvaluation) -> str:
     sma_day = f"{evaluation.sma50_day:.2f}" if evaluation.sma50_day is not None else "n/a"
     sma_month = f"{evaluation.sma50_month:.2f}" if evaluation.sma50_month is not None else "n/a"
+    sma20 = f"{evaluation.sma20_month:.2f}" if evaluation.sma20_month is not None else "n/a"
+    alignment = (
+        ("50m<20m" if evaluation.aligned else "50m>20m BREACH")
+        if (evaluation.sma20_month is not None and evaluation.sma50_month is not None)
+        else "n/a"
+    )
     return (
-        f"{evaluation.ticker:<6} price {evaluation.price:>9.2f} | 50d SMA {sma_day:>9} | "
-        f"50m SMA {sma_month:>9} ({'BELOW' if evaluation.monthly_below else 'above'})"
+        f"{evaluation.ticker:<6} price {evaluation.price:>9.2f} | 20m SMA {sma20:>9} "
+        f"({'BELOW' if evaluation.monthly20_below else 'above'}) | 50d SMA {sma_day:>9} | "
+        f"50m SMA {sma_month:>9} ({'BELOW' if evaluation.monthly_below else 'above'}) | {alignment}"
     )
 
 
@@ -362,26 +392,50 @@ def _signal_lines(evaluation: TickerEvaluation) -> list[str]:
             f"- {evaluation.ticker}: price {evaluation.price:.2f} crossed below its 50-month SMA "
             f"{evaluation.sma50_month:.2f}"
         )
+    if evaluation.monthly20_fresh_cross:
+        lines.append(
+            f"- {evaluation.ticker}: price {evaluation.price:.2f} crossed below its 20-month SMA "
+            f"{evaluation.sma20_month:.2f}"
+        )
+    if (
+        evaluation.sma20_month is not None
+        and evaluation.sma50_month is not None
+        and not evaluation.aligned
+    ):
+        lines.append(
+            f"- {evaluation.ticker}: ALIGNMENT BREACH — 50-month SMA {evaluation.sma50_month:.2f} "
+            f"is above the 20-month SMA {evaluation.sma20_month:.2f} (rule: 50m < 20m)"
+        )
     return lines
 
 
 def _html_table(rows: list[TickerEvaluation]) -> str:
-    header = "<tr><th>Ticker</th><th>Price</th><th>50-day SMA</th><th>50-month SMA</th><th>Signals</th></tr>"
+    header = "<tr><th>Ticker</th><th>Price</th><th>20-month SMA</th><th>50-day SMA</th><th>50-month SMA</th><th>50m<20m</th><th>Signals</th></tr>"
     body_rows = []
     for row in rows:
         sma_day = f"{row.sma50_day:.2f}" if row.sma50_day is not None else "n/a"
         sma_month = f"{row.sma50_month:.2f}" if row.sma50_month is not None else "n/a"
+        sma20 = f"{row.sma20_month:.2f}" if row.sma20_month is not None else "n/a"
+        alignment = (
+            ("yes" if row.aligned else "NO")
+            if (row.sma20_month is not None and row.sma50_month is not None)
+            else "n/a"
+        )
         signals = []
         if row.daily_below:
             signals.append("below 50-day")
         if row.monthly_below:
             signals.append("below 50-month")
+        if row.monthly20_below:
+            signals.append("below 20-month")
+        if not row.aligned and row.sma20_month is not None and row.sma50_month is not None:
+            signals.append("50m>20m BREACH")
         if row.fresh_cross:
             signals.append("NEW CROSSING")
         signal_text = ", ".join(signals) if signals else "OK"
         body_rows.append(
-            f"<tr><td>{row.ticker}</td><td>{row.price:.2f}</td><td>{sma_day}</td>"
-            f"<td>{sma_month}</td><td>{signal_text}</td></tr>"
+            f"<tr><td>{row.ticker}</td><td>{row.price:.2f}</td><td>{sma20}</td>"
+            f"<td>{sma_day}</td><td>{sma_month}</td><td>{alignment}</td><td>{signal_text}</td></tr>"
         )
     return f"<table border='1' cellpadding='4' cellspacing='0'>{''.join([header, *body_rows])}</table>"
 
@@ -399,7 +453,7 @@ def compose_email(
         subject = f"[ETF monitor verification] {len(alerts)} alert(s), {len(issues)} data issue(s)"
     elif alerts:
         tickers = ", ".join(e.ticker for e in alerts)
-        subject = f"ETF weekly alert: {tickers} below 50 SMA"
+        subject = f"ETF weekly alert: {tickers} SMA breach"
     elif issues:
         tickers = ", ".join(e.ticker for e in issues)
         subject = f"ETF weekly check: data-quality issue on {tickers}"
