@@ -31,8 +31,10 @@ from backtest_20sma import (
     SEP,
     WINDOW,
     build_monthly_series,
+    emit_removed_section,
     monthly_sma20_completed,
     row_body,
+    rule_gate,
 )
 from drift_guard import drift_alarms, load as load_baseline
 from backtest_50sma import (
@@ -59,6 +61,8 @@ def main() -> int:
     anchors: list[str] = []
     status_rows: list[str] = []
     fetch_failures: list[str] = []
+    rule_status: dict[str, list[str]] = {}
+    rule_detail: dict[str, tuple[str, str, list[str], bool]] = {}
     baseline = load_baseline()
     sealed_month_end = baseline.get("month_end", {})
     all_alarms: list[str] = []
@@ -90,6 +94,7 @@ def main() -> int:
             daily = fetch_yahoo_closes(ticker, "1d", "10y")
         except Exception as error:
             fetch_failures.append(f"{ticker}: {error}")
+            rule_status[ticker] = [f"fetch failed: {error}"]
             lines.append(f"## {ticker} — {TICKER_NAMES[ticker]}")
             lines.append("")
             lines.append(f"FETCH FAILED: {error}")
@@ -200,6 +205,14 @@ def main() -> int:
         sma50 = monthly_sma_completed_window(s_closes, 50)
         sma200 = monthly_sma_completed_window(s_closes, 200)
         close = d_closes[-1]
+        failed, caveat200 = rule_gate(sma20, sma50, sma200, close)
+        rule_status[ticker] = failed
+        rule_detail[ticker] = (
+            last_daily_date.strftime("%a %Y-%m-%d"),
+            f"{close:.2f}",
+            failed,
+            caveat200,
+        )
         if sma20 is None:
             status_rows.append(
                 f"{ticker} | {last_daily_date.strftime('%a %Y-%m-%d')} | {close:.2f} | "
@@ -249,14 +262,25 @@ def main() -> int:
             )
         lines.append("")
 
+    removed = [t for t in ETF_TICKERS if rule_status.get(t)]
+    passing = [t for t in ETF_TICKERS if not rule_status.get(t)]
+    consolidated = [t for t in consolidated if t[2] in passing]
+    post = [t for t in post if t[2] in passing]
+    forward = [t for t in forward if t[2] in passing]
+
+    removed_lines: list[str] = []
+    emit_removed_section(removed_lines, removed, passing, rule_detail)
+    lines.extend(removed_lines)
+
     emit_consolidated(
         "## All 9 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)",
         consolidated,
     )
     lines.append(
-        f"Consolidated: {len(consolidated)} verified alerts across {len(ETF_TICKERS)} ETFs, "
-        f"{len(consolidated_noise)} noise episode(s) excluded (monthly de-noise: depth <= -1% "
-        "OR below for 2+ month-ends)."
+        f"Consolidated: {len(consolidated)} verified alerts across {len(passing)} of "
+        f"{len(ETF_TICKERS)} ETFs ({len(removed)} removed — failed the 20m > 50m > 200m "
+        f"rule, see removal section), {len(consolidated_noise)} noise episode(s) excluded "
+        "(monthly de-noise: depth <= -1% OR below for 2+ month-ends)."
     )
     lines.append("")
     lines.append("Post-50m-recovery anchors (from the consolidated 50m ledger):")
@@ -269,7 +293,8 @@ def main() -> int:
     )
     lines.append(
         f"Post-recovery consolidated: {len(post)} verified alerts, "
-        f"{len(post_noise)} noise episode(s) excluded after the anchors above."
+        f"{len(post_noise)} noise episode(s) excluded after the anchors above; "
+        f"{len(removed)} ETFs removed by the 20m > 50m > 200m rule gate."
     )
     lines.append("")
     emit_consolidated(
@@ -328,9 +353,10 @@ def main() -> int:
         "## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)",
         "",
         "Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m",
-        "--- | --- | --- | --- | --- | --- | --- | ---",
+        "--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---",
         *status_rows,
         "",
+        *removed_lines,
         "## Post-50m-recovery anchors",
         "",
         *anchors,

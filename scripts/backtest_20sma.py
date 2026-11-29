@@ -153,6 +153,81 @@ def monthly_sma20_completed(closes: list[float]) -> float | None:
     return fmean(closes[-(WINDOW + 1) : -1])
 
 
+def rule_gate(
+    sma20: float | None,
+    sma50: float | None,
+    sma200: float | None,
+    close: float,
+) -> tuple[list[str], bool]:
+    """Evaluate the 20m > 50m > 200m rule for one ticker.
+
+    Returns (failed_conditions, caveat_200_missing). Price must be ABOVE all
+    three SMAs and the stack must be ordered 20m > 50m > 200m. Insufficient
+    20m or 50m history fails; a missing 200m SMA (young listing) passes with
+    a caveat instead of failing.
+    """
+    failed: list[str] = []
+    if sma20 is None:
+        return [f"insufficient history (< {WINDOW + 1} monthly bars)"], False
+    if not (close > sma20):
+        failed.append("price below 20m SMA")
+    if sma50 is None:
+        failed.append("insufficient history for 50m SMA (< 51 monthly bars)")
+    else:
+        if not (close > sma50):
+            failed.append("price below 50m SMA")
+        if not (sma20 > sma50):
+            failed.append("20m SMA below 50m SMA")
+    if sma200 is None:
+        return failed, True
+    if not (close > sma200):
+        failed.append("price below 200m SMA")
+    if not (sma20 > sma200):
+        failed.append("20m SMA below 200m SMA")
+    if sma50 is not None and not (sma50 > sma200):
+        failed.append("50m SMA below 200m SMA")
+    return failed, False
+
+
+def emit_removed_section(
+    out: list[str],
+    removed: list[str],
+    passing: list[str],
+    rule_detail: dict[str, tuple[str, str, list[str], bool]],
+) -> None:
+    out.append("## Removed from analysis \u2014 FAILED the 20m > 50m > 200m rule")
+    out.append("")
+    out.append(
+        "Rule: the price must be ABOVE all three of the 20-month, 50-month and "
+        "200-month SMAs, with the stack ordered 20m > 50m > 200m. Tickers that "
+        "currently FAIL are excluded from every consolidated table below until "
+        "the rule holds again; their per-ticker sections keep the full history."
+    )
+    out.append("")
+    out.append("Ticker | As of | Close | Failed conditions")
+    out.append("--- | --- | --- | ---")
+    for ticker in removed:
+        as_of, close_txt, failed, _ = rule_detail.get(
+            ticker, ("\u2014", "\u2014", ["no data \u2014 excluded (fail-closed)"])
+        )
+        out.append(f"{ticker} | {as_of} | {close_txt} | {'; '.join(failed)}")
+    out.append("")
+    caveat = [
+        t for t in passing
+        if rule_detail.get(t) and rule_detail[t][3]
+    ]
+    if caveat:
+        out.append(
+            f"Passing with caveat (200m SMA not yet defined — young listing, "
+            f"included on price > 20m > 50m): {', '.join(caveat)}."
+        )
+    else:
+        out.append(
+            f"Passing (included in all consolidated tables): {', '.join(passing)}."
+        )
+    out.append("")
+
+
 def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
     """Date when ALL 9 ETFs had recovered from their 50m SMA episodes.
 
@@ -263,6 +338,8 @@ def main() -> int:
     consolidated_50_noise: list[tuple] = []
     status_rows: list[str] = []
     fetch_failures: list[str] = []
+    rule_status: dict[str, list[str]] = {}
+    rule_detail: dict[str, tuple[str, str, list[str], bool]] = {}
 
     for ticker in STOCKS:
         try:
@@ -270,6 +347,7 @@ def main() -> int:
             daily = fetch_yahoo_closes(ticker, "1d", "10y")
         except Exception as error:
             fetch_failures.append(f"{ticker}: {error}")
+            rule_status[ticker] = [f"fetch failed: {error}"]
             lines.append(f"## {ticker} — {STOCK_NAMES[ticker]}")
             lines.append("")
             lines.append(f"FETCH FAILED: {error}")
@@ -375,6 +453,14 @@ def main() -> int:
         sma50 = monthly_sma_completed_window(s_closes, 50)
         sma200 = monthly_sma_completed_window(s_closes, 200)
         close = d_closes[-1]
+        failed, caveat200 = rule_gate(sma20, sma50, sma200, close)
+        rule_status[ticker] = failed
+        rule_detail[ticker] = (
+            last_daily_date.strftime("%a %Y-%m-%d"),
+            f"{close:.2f}",
+            failed,
+            caveat200,
+        )
         if sma20 is None:
             status_rows.append(
                 f"{ticker} | {last_daily_date.strftime('%a %Y-%m-%d')} | {close:.2f} | "
@@ -407,6 +493,15 @@ def main() -> int:
                 + f" | {above200_txt} | {b200_20_txt} | {b200_50_txt}"
             )
 
+    removed = [t for t in STOCKS if rule_status.get(t)]
+    passing = [t for t in STOCKS if not rule_status.get(t)]
+    consolidated = [t for t in consolidated if t[2] in passing]
+    consolidated_50 = [t for t in consolidated_50 if t[2] in passing]
+
+    removed_lines: list[str] = []
+    emit_removed_section(removed_lines, removed, passing, rule_detail)
+    lines.extend(removed_lines)
+
     lines.append("## Consolidated 20-month SMA episode ledger (2018-01-01 to date)")
     lines.append("")
     lines.append(HEADER)
@@ -417,8 +512,11 @@ def main() -> int:
         lines.append(f"{row_ticker} | {n} | {body}")
     lines.append("")
     lines.append(
-        f"Consolidated: {len(consolidated)} verified alerts across {len(STOCKS)} stocks, "
-        f"{len(consolidated_noise)} noise episode(s) excluded."
+        f"Consolidated: {len(consolidated)} verified alerts across {len(passing)} of "
+        f"{len(STOCKS)} stocks ({len(removed)} removed — failed the "
+        f"20m > 50m > 200m rule, see removal section), "
+        f"{len(consolidated_noise)} noise episode(s) excluded (noise table "
+        "unfiltered, informational)."
     )
     lines.append("")
 
@@ -482,7 +580,8 @@ def main() -> int:
         lines.append("")
         lines.append(
             f"Post-recovery consolidated: {len(stocks_post)} verified alerts, "
-            f"{len(stocks_post_noise)} noise episode(s) excluded after {anchor_label}."
+            f"{len(stocks_post_noise)} noise episode(s) excluded after {anchor_label}; "
+            f"{len(removed)} tickers removed by the 20m > 50m > 200m rule gate."
         )
         lines.append("")
     lines.append("Anchor derivation (50m episodes per ETF, clean daily-derived series):")
@@ -509,7 +608,9 @@ def main() -> int:
     lines.append("")
     lines.append(
         f"Consolidated 50m: {len(consolidated_50)} verified alerts across "
-        f"{len(STOCKS)} stocks, {len(consolidated_50_noise)} noise episode(s) excluded."
+        f"{len(passing)} of {len(STOCKS)} stocks ({len(removed)} removed — failed "
+        f"the 20m > 50m > 200m rule), {len(consolidated_50_noise)} noise episode(s) "
+        "excluded (noise table unfiltered, informational)."
     )
     lines.append("")
     if consolidated_50_noise:
@@ -553,7 +654,8 @@ def main() -> int:
         lines.append("")
         lines.append(
             f"Post-recovery 50m consolidated: {len(stocks_50_post)} verified alerts, "
-            f"{len(stocks_50_post_noise)} noise episode(s) excluded after {anchor_label}."
+            f"{len(stocks_50_post_noise)} noise episode(s) excluded after {anchor_label}; "
+            f"{len(removed)} tickers removed by the 20m > 50m > 200m rule gate."
         )
         lines.append("")
 
@@ -631,9 +733,10 @@ def main() -> int:
         "## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)",
         "",
         "Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m",
-        "--- | --- | --- | --- | --- | --- | --- | ---",
+        "--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---",
         *status_rows,
         "",
+        *removed_lines,
     ]
     artifact.append("## Consolidated ledger (2018-01-01 to date)")
     artifact.append("")
@@ -656,6 +759,7 @@ def main() -> int:
         "for 2+ month-ends. Month-end closes derived from the validated Yahoo daily "
         "series; drift-guard sealed baseline verification throughout.",
         "",
+        *removed_lines,
     ]
     ledger_50.extend(
         lines[lines.index("## Consolidated 50-month SMA episode ledger \u2014 all stocks (2018-01-01 to date)"):

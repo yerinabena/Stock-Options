@@ -178,6 +178,15 @@ full window from 2018-01-01.
 6 | Tue 2024-12-31 | 137.57 | 140.22 | -1.89% | 1 | 31 days | Fri 2025-01-31 (recovered +4.04% above SMA) | -1.89% on Tue 2024-12-31 | ref 137.57 OK
 7 | Wed 2025-04-30 | 140.47 | 142.93 | -1.72% | 6 | 184 days | Fri 2025-10-31 (recovered +0.48% above SMA) | -9.17% on Thu 2025-07-31 | ref 140.47 OK
 
+## Removed from analysis — FAILED the 20m > 50m > 200m rule
+
+Rule: the price must be ABOVE all three of the 20-month, 50-month and 200-month SMAs, with the stack ordered 20m > 50m > 200m. Tickers that currently FAIL are excluded from every consolidated table below until the rule holds again; their per-ticker sections keep the full history.
+
+Ticker | As of | Close | Failed conditions
+--- | --- | --- | ---
+
+Passing (included in all consolidated tables): XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV.
+
 ## All 9 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
@@ -224,7 +233,7 @@ XLV | 39 | Wed 2025-04-30 | 140.47 | 142.93 | -1.72% | 6 | 184 days | Fri 2025-1
 XLP | 40 | Tue 2025-09-30 | 78.37 | 79.69 | -1.66% | 4 | 122 days | Fri 2026-01-30 (recovered +3.93% above SMA) | -4.39% on Fri 2025-10-31 | ref 78.37 OK
 XLP | 41 | Wed 2026-09-30 | 80.60 | 81.95 | -1.65% | 1 | 30 days | Fri 2026-10-30 (recovered +8.69% above SMA) | -1.65% on Wed 2026-09-30 | ref 80.60 OK
 
-Consolidated: 41 verified alerts across 9 ETFs, 3 noise episode(s) excluded (monthly de-noise: depth <= -1% OR below for 2+ month-ends).
+Consolidated: 41 verified alerts across 9 of 9 ETFs (0 removed — failed the 20m > 50m > 200m rule, see removal section), 3 noise episode(s) excluded (monthly de-noise: depth <= -1% OR below for 2+ month-ends).
 
 Post-50m-recovery anchors (from the consolidated 50m ledger):
 
@@ -256,7 +265,7 @@ SOXX | 11 | Mon 2025-03-31 | 62.72 | 68.89 | -8.95% | 3 | 91 days | Mon 2025-06-
 XLP | 12 | Tue 2025-09-30 | 78.37 | 79.69 | -1.66% | 4 | 122 days | Fri 2026-01-30 (recovered +3.93% above SMA) | -4.39% on Fri 2025-10-31 | ref 78.37 OK
 XLP | 13 | Wed 2026-09-30 | 80.60 | 81.95 | -1.65% | 1 | 30 days | Fri 2026-10-30 (recovered +8.69% above SMA) | -1.65% on Wed 2026-09-30 | ref 80.60 OK
 
-Post-recovery consolidated: 13 verified alerts, 2 noise episode(s) excluded after the anchors above.
+Post-recovery consolidated: 13 verified alerts, 2 noise episode(s) excluded after the anchors above; 0 ETFs removed by the 20m > 50m > 200m rule gate.
 
 ## All 9 ETFs — consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)
 
