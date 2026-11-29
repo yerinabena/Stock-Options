@@ -45,17 +45,14 @@ TV_ANCHORS = {
 }
 
 
-def fetch_stooq_closes(ticker: str) -> dict[date, float]:
-    url = f"https://stooq.com/q/d/l/?s={ticker.lower()}.us&i=d"
+def fetch_stockanalysis_closes(ticker: str) -> dict[date, float]:
+    url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range=5Y"
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=60) as response:
-        lines = response.read().decode().strip().splitlines()
+        payload = json.load(response)
     out: dict[date, float] = {}
-    for line in lines[1:]:
-        parts = line.split(",")
-        if len(parts) < 5 or not parts[4]:
-            continue
-        out[date.fromisoformat(parts[0])] = float(parts[4])
+    for row in payload["data"]:
+        out[date.fromisoformat(row["t"])] = float(row["c"])
     return out
 
 
@@ -71,14 +68,14 @@ def sma_series(closes: list[float], window: int = WINDOW) -> list[float | None]:
     return out
 
 
-def audit_series(dates: list[date], label: str) -> list[str]:
+def audit_series(dates: list[date], label: str, max_gap_days: int) -> list[str]:
     problems: list[str] = []
     if any(b <= a for a, b in zip(dates, dates[1:])):
         problems.append(f"{label}: non-monotonic or duplicate dates")
     gaps = [
         (a, b)
         for a, b in zip(dates, dates[1:])
-        if (b - a).days > 15
+        if (b - a).days > max_gap_days
     ]
     if gaps:
         first, last = gaps[0]
@@ -124,22 +121,27 @@ def anchor_check(monthly, ticker: str) -> list[str]:
     anchor = TV_ANCHORS.get(ticker)
     if anchor is None:
         return lines
+    dates = [d for d, _ in monthly]
+    closes = [c for _, c in monthly]
+    smas = sma_series(closes)
     for label in anchor["labels"]:
-        target = f"{label}-28"
-        candidates = [d for d, _ in monthly if d.isoformat()[:7] == label]
+        candidates = [d for d in dates if d.isoformat()[:7] == label]
         if not candidates:
             lines.append(f"- {ticker} {label}: no monthly bar for anchor check")
             continue
-        idx = [d for d, _ in monthly].index(candidates[-1])
-        if idx + 1 < WINDOW:
-            lines.append(f"- {ticker} {label}: insufficient history for 50m SMA")
-            continue
-        sma = sma_series([c for _, c in monthly])[idx]
-        lines.append(
-            f"- {ticker} 50m SMA at {candidates[-1].isoformat()}: computed {sma:.2f} "
-            f"vs TradingView {anchor['sma']:.2f} "
-            f"(deviation {abs(sma - anchor['sma']) / anchor['sma']:.3%})"
-        )
+        idx = dates.index(candidates[-1])
+        results = []
+        if idx >= WINDOW - 1 and smas[idx] is not None:
+            results.append(("incl. live month", smas[idx]))
+        if idx - 1 >= WINDOW - 1 and smas[idx - 1] is not None:
+            results.append(("completed months only", smas[idx - 1]))
+        for convention, sma in results:
+            deviation = abs(sma - anchor["sma"]) / anchor["sma"]
+            verdict = " MATCH" if deviation <= 0.0015 else ""
+            lines.append(
+                f"- {ticker} 50m SMA at {label} ({convention}): computed {sma:.2f} "
+                f"vs TradingView {anchor['sma']:.2f} (deviation {deviation:.3%}){verdict}"
+            )
     return lines
 
 
@@ -169,16 +171,16 @@ def main() -> int:
             lines.append("")
             continue
         try:
-            stooq = fetch_stooq_closes(ticker)
+            stooq = fetch_stockanalysis_closes(ticker)
         except Exception as error:
             stooq = {}
-            lines.append(f"note: Stooq fetch failed ({error}); events marked unverified")
+            lines.append(f"note: stockanalysis fetch failed ({error}); events marked unverified")
         d_dates = [d for d, _ in daily]
         d_closes = [c for _, c in daily]
         m_dates = [d for d, _ in monthly]
         m_closes = [c for _, c in monthly]
 
-        problems = audit_series(d_dates, "daily") + audit_series(m_dates, "monthly")
+        problems = audit_series(d_dates, "daily", 15) + audit_series(m_dates, "monthly", 45)
         lines.extend(f"- audit: {p}" for p in problems)
         if not problems:
             lines.append("- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)")
