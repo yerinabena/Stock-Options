@@ -47,7 +47,7 @@ TV_ANCHORS = {
 
 
 def fetch_stockanalysis_closes(ticker: str) -> dict[date, float]:
-    url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range=MAX"
+    url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range=10Y"
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=60) as response:
         payload = json.load(response)
@@ -157,7 +157,7 @@ def main() -> int:
     today = date.today()
     cutoff = date(2018, 1, 1)
     lines = [
-        "# 5-Year 50-SMA Crossing Backtest — Forensic Edition",
+        "# 50-SMA Crossing Backtest 2018-to-date — Forensic Edition",
         "",
         f"Window: {cutoff.isoformat()} to {today.isoformat()}.",
         "Crossing = close falls below its 50 SMA after being at or above it the prior bar.",
@@ -172,7 +172,7 @@ def main() -> int:
         lines.append(f"## {ticker} — {TICKER_NAMES[ticker]}")
         lines.append("")
         try:
-            daily = fetch_yahoo_closes(ticker, "1d", "max")
+            daily = fetch_yahoo_closes(ticker, "1d", "10y")
             monthly = fetch_yahoo_closes(ticker, "1mo", "max")
         except Exception as error:
             lines.append(f"FETCH FAILED: {error}")
@@ -256,7 +256,7 @@ def main() -> int:
     lines.append("--- | --- | --- | --- | --- | --- | --- | ---")
     for ticker in ETF_TICKERS:
         try:
-            daily = fetch_yahoo_closes(ticker, "1d", "max")
+            daily = fetch_yahoo_closes(ticker, "1d", "10y")
             monthly = fetch_yahoo_closes(ticker, "1mo", "max")
         except Exception as error:
             lines.append(f"{ticker} | FETCH FAILED: {error}")
