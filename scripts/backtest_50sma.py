@@ -47,6 +47,7 @@ from etf_sma_monitor import (
 WINDOW = 50
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 LEDGER_START = date(2024, 1, 1)
+MONTHLY_LEDGER_START = date(2023, 1, 1)
 AUTOPSY_RECENT_BARS = 40
 ANCHOR_MATCH_MAX_DEVIATION = 0.0015
 
@@ -326,14 +327,15 @@ def main() -> int:
 
         m_lines: list[str] = []
         m_lines.append(
-            f"### 50-month SMA episode ledger (PRIMARY FOCUS): {len(m_keep)} verified alert(s); "
-            f"{len(m_noise)} noise episode(s) excluded"
+            f"### 50-month SMA episode ledger (PRIMARY FOCUS), {cutoff.isoformat()} to date: "
+            f"{len(m_keep)} verified alert(s); {len(m_noise)} noise episode(s) excluded"
         )
         m_lines.append("")
-        if m_keep:
-            m_lines.append("# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
-            m_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
-            for n, e in enumerate(m_keep, 1):
+
+        def render_monthly_rows(target: list, out: list[str]) -> None:
+            out.append("# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
+            out.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
+            for n, e in enumerate(target, 1):
                 gap = (e["close"] - e["sma"]) / e["sma"]
                 cross_actual = actual_month_day(e["date"])
                 if e["exit_date"] is not None:
@@ -352,13 +354,43 @@ def main() -> int:
                     else "n/a"
                 )
                 below = e["below_days"] if e["below_days"] is not None else "?"
-                m_lines.append(
+                out.append(
                     f"{n} | {cross_actual.strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
                     f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
                     f"{deepest} | {verify_event(e, stooq, monthly=True)}"
                 )
+
+        if m_keep:
+            render_monthly_rows(m_keep, m_lines)
         else:
             m_lines.append("No verified monthly alert in the window.")
+        m_lines.append("")
+
+        monthly_ledger_2023 = [e for e in m_keep if e["date"] >= MONTHLY_LEDGER_START]
+        boundary_2023 = [
+            e for e in m_keep
+            if e["date"] < MONTHLY_LEDGER_START
+            and e["exit_date"] is not None
+            and e["exit_date"] >= MONTHLY_LEDGER_START
+        ]
+        m_lines.append(
+            f"### 50-month SMA episode ledger {MONTHLY_LEDGER_START.isoformat()} to date: "
+            f"{len(monthly_ledger_2023)} verified alert(s)"
+        )
+        m_lines.append("")
+        if monthly_ledger_2023:
+            render_monthly_rows(monthly_ledger_2023, m_lines)
+        else:
+            m_lines.append(
+                f"No month-end close slid below the 50m SMA on or after {MONTHLY_LEDGER_START.isoformat()}."
+            )
+        if boundary_2023:
+            m_lines.append("")
+            m_lines.append(
+                "Boundary episode(s) — slid below before "
+                f"{MONTHLY_LEDGER_START.isoformat()}, recovered inside the window:"
+            )
+            render_monthly_rows(boundary_2023, m_lines)
         m_lines.append("")
         lines.extend(m_lines)
         monthly_ledger_lines.extend([f"## {ticker} — {TICKER_NAMES[ticker]}", ""] + m_lines)
@@ -510,7 +542,8 @@ def main() -> int:
         f"Generated {today.isoformat()}; window {cutoff.isoformat()} to {today.isoformat()}.",
         "Primary focus per instruction: the 50-month SMA episode ledger, saved on every run.",
         "Alert rule: depth <= -1% OR below for 2+ month-end closes (completed-months SMA convention,",
-        "verified against TradingView screenshots to <= 0.06%).",
+        "verified against TradingView screenshots to <= 0.06%). Windows: full " + cutoff.isoformat(),
+        "to date, plus a dedicated " + MONTHLY_LEDGER_START.isoformat() + " to date ledger.",
         "",
         "## Current 50-month status",
         "",
@@ -564,7 +597,8 @@ def main() -> int:
         f"DENOISE_MIN_BARS_BELOW_DAILY={DENOISE_MIN_BARS_BELOW_DAILY}, DENOISE_MIN_SPAN_DAYS={DENOISE_MIN_SPAN_DAYS}, "
         f"FRESH_WINDOW_DAILY={FRESH_WINDOW_DAILY}, "
         f"FRESH_WINDOW_MONTHLY={FRESH_WINDOW_MONTHLY}, MAX_CROSS_SOURCE_DEVIATION={MAX_CROSS_SOURCE_DEVIATION:.1%}, "
-        f"ANCHOR_MATCH_MAX_DEVIATION={ANCHOR_MATCH_MAX_DEVIATION:.2%}"
+        f"ANCHOR_MATCH_MAX_DEVIATION={ANCHOR_MATCH_MAX_DEVIATION:.2%}, "
+        f"MONTHLY_LEDGER_START={MONTHLY_LEDGER_START.isoformat()}"
     )
     lines.append("")
     if drift_alarm:
