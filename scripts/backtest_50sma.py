@@ -107,13 +107,18 @@ def qualifies(event, bars_elapsed: int) -> bool:
     return gap <= -DENOISE_MIN_GAP or bars_elapsed >= DENOISE_MIN_BARS_BELOW
 
 
-def verify_event(event, stooq: dict[date, float]) -> str:
-    ref = stooq.get(event["date"])
+def verify_event(event, ref_closes: dict[date, float], monthly: bool = False) -> str:
+    if monthly:
+        month = event["date"].strftime("%Y-%m")
+        same_month = [d for d in ref_closes if d.strftime("%Y-%m") == month]
+        ref = ref_closes[max(same_month)] if same_month else None
+    else:
+        ref = ref_closes.get(event["date"])
     if ref is None:
         return "no cross-source bar"
     deviation = abs(event["close"] - ref) / ref
     flag = " OK" if deviation <= MAX_CROSS_SOURCE_DEVIATION else f" MISMATCH {deviation:.2%}"
-    return f"stooq {ref:.2f}{flag}"
+    return f"ref {ref:.2f}{flag}"
 
 
 def anchor_check(monthly, ticker: str) -> list[str]:
@@ -225,7 +230,7 @@ def main() -> int:
                 below = e["below_days"] if e["below_days"] is not None else "ongoing"
                 lines.append(
                     f"{e['date'].strftime('%a')} | {e['date'].isoformat()} | {e['close']:.2f} | "
-                    f"{e['sma']:.2f} | {gap:+.2%} | {below} | {verify_event(e, stooq)}"
+                    f"{e['sma']:.2f} | {gap:+.2%} | {below} | {verify_event(e, stooq, monthly=True)}"
                 )
         else:
             lines.append("None in the window.")
