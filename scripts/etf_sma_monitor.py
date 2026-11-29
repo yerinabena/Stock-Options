@@ -249,7 +249,10 @@ def selftest() -> int:
 def main() -> int:
     if "--selftest" in sys.argv:
         return selftest()
-    if not os.environ.get("GMAIL_ADDRESS") or not os.environ.get("GMAIL_APP_PASSWORD"):
+    dry_run = bool(os.environ.get("DRY_RUN"))
+    if not dry_run and (
+        not os.environ.get("GMAIL_ADDRESS") or not os.environ.get("GMAIL_APP_PASSWORD")
+    ):
         print("GMAIL_ADDRESS and GMAIL_APP_PASSWORD must be set as repo secrets.")
         return 1
     today = datetime.now(timezone.utc).date()
@@ -278,7 +281,7 @@ def main() -> int:
             evaluate_ticker(ticker, data["daily"], data["monthly"], today, data["stooq_close"])
         )
     subject, body = compose_email(evaluations)
-    if os.environ.get("DRY_RUN"):
+    if dry_run:
         print(f"DRY RUN — would send to {os.environ.get('RECIPIENT', 'self')}")
         print(subject)
         print(body)
