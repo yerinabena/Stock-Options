@@ -7,6 +7,7 @@ on:
       - ".github/workflows/sma-backtest.yml"
       - "scripts/backtest_50sma.py"
       - "scripts/backtest_20sma.py"
+      - "scripts/backtest_20sma_etf.py"
 
 permissions:
   contents: write
@@ -30,6 +31,8 @@ jobs:
         run: python scripts/backtest_50sma.py
       - name: Run 20-month SMA stock ledgers
         run: python scripts/backtest_20sma.py
+      - name: Run 20-month SMA ETF ledger (post-50m-recovery)
+        run: python scripts/backtest_20sma_etf.py
       - name: Upload report artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -40,12 +43,14 @@ jobs:
             sma50m_episode_ledger.md
             backtest_20sma_results.md
             sma20m_stocks_episode_ledger.md
+            backtest_20sma_etf_results.md
+            sma20m_etf_episode_ledger.md
           if-no-files-found: ignore
       - name: Commit results
         if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "sma-backtest"
           git config user.email "actions@github.com"
-          git add backtest_results.md sma50m_episode_ledger.md backtest_20sma_results.md sma20m_stocks_episode_ledger.md
+          git add backtest_results.md sma50m_episode_ledger.md backtest_20sma_results.md sma20m_stocks_episode_ledger.md backtest_20sma_etf_results.md sma20m_etf_episode_ledger.md
           git diff --cached --quiet || git commit -m "Backtest results: 2018-to-date 50-SMA crossings"
           git push origin HEAD:main || (git pull --rebase --autostash origin main && git push origin HEAD:main)
