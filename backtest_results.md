@@ -33,6 +33,12 @@ monthly (max); every event verified against stockanalysis.com full daily history
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: -1.52% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
 
+### 50-month SMA episode ledger 2024-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2024-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: +0.55% on Fri 2025-10-31 — a positive gap means the close stayed above the line._
+
 ### 50-day SMA alerts (de-noised): 38 of 79 raw
 
 Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check
@@ -153,6 +159,12 @@ Mon 2026-10-12 | 84.41 | 84.01 | +0.47% | no | 84.41 | +0.000%
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +1.11% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2024-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2024-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: +8.68% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 38 of 70 raw
 
@@ -281,6 +293,12 @@ No verified monthly alert in the window.
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +7.92% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2024-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2024-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: +7.92% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 39 of 80 raw
 
@@ -414,6 +432,12 @@ Boundary episode(s) — slid below before 2023-01-01, recovered inside the windo
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +6.16% on Tue 2023-02-28 — a positive gap means the close stayed above the line._
 
+### 50-month SMA episode ledger 2024-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2024-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: +23.75% on Mon 2025-03-31 — a positive gap means the close stayed above the line._
+
 ### 50-day SMA alerts (de-noised): 34 of 69 raw
 
 Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check
@@ -535,6 +559,12 @@ Fri 2026-11-27 | 650.99 | 705.73 | -7.76% | YES | 650.99 | -0.000%
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +1.47% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2024-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2024-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: +13.12% on Wed 2024-01-31 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 39 of 77 raw
 
@@ -672,6 +702,12 @@ Fri 2026-11-27 | 150.58 | 156.84 | -3.99% | YES | 150.58 | +0.000%
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +5.44% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2024-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2024-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: +17.00% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 34 of 71 raw
 
@@ -811,6 +847,12 @@ No month-end close slid below the 50m SMA on or after 2023-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +14.84% on Tue 2023-02-28 — a positive gap means the close stayed above the line._
 
+### 50-month SMA episode ledger 2024-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2024-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: +20.62% on Mon 2025-03-31 — a positive gap means the close stayed above the line._
+
 ### 50-day SMA alerts (de-noised): 33 of 80 raw
 
 Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check
@@ -929,6 +971,12 @@ No verified monthly alert in the window.
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +8.21% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2024-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2024-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: +19.13% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 32 of 74 raw
 
@@ -1065,5 +1113,5 @@ SPYM | 74 | 32 | 1 | 0 | 43
 - reconciliation: daily 287 alerts + 313 noise = 600 raw; monthly 9 alerts + 2 noise = 11 raw
 - TradingView anchors (completed months): XLP 2026-11 0.005% MATCH; RSP 2026-11 0.001% MATCH; SOXX 2026-11 0.002% MATCH; QQQ 2026-11 0.009% MATCH; QQQ 2025-11 17.285% negative-control PASS; XLK 2026-11 0.002% MATCH
 - cross-source: 267 verified OK, 0 mismatches, 124 unverified (pre-cap rows beyond the stockanalysis.com 5-year history limit)
-- parameters in force: SMA_WINDOW=50, MIN_HISTORY=51, DENOISE_MIN_GAP=1%, DENOISE_MIN_BARS_BELOW=2 (monthly), DENOISE_MIN_BARS_BELOW_DAILY=4, DENOISE_MIN_SPAN_DAYS=4, FRESH_WINDOW_DAILY=8, FRESH_WINDOW_MONTHLY=2, MAX_CROSS_SOURCE_DEVIATION=0.5%, ANCHOR_MATCH_MAX_DEVIATION=0.15%, MONTHLY_LEDGER_START=2023-01-01
+- parameters in force: SMA_WINDOW=50, MIN_HISTORY=51, DENOISE_MIN_GAP=1%, DENOISE_MIN_BARS_BELOW=2 (monthly), DENOISE_MIN_BARS_BELOW_DAILY=4, DENOISE_MIN_SPAN_DAYS=4, FRESH_WINDOW_DAILY=8, FRESH_WINDOW_MONTHLY=2, MAX_CROSS_SOURCE_DEVIATION=0.5%, ANCHOR_MATCH_MAX_DEVIATION=0.15%, MONTHLY_LEDGER_START=2023-01-01, MONTHLY_LEDGER_START_2024=2024-01-01
 
