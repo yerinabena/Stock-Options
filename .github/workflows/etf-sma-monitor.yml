@@ -30,5 +30,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT: ${{ secrets.GMAIL_ADDRESS }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: python scripts/etf_sma_monitor.py

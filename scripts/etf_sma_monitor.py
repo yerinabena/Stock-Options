@@ -486,9 +486,15 @@ def main() -> int:
         print(subject)
         print(body)
         return 0
+    delivered = False
+    if has_gmail:
+        send_email(subject, body)
+        print("emailed digest to " + os.environ.get("RECIPIENT", os.environ["GMAIL_ADDRESS"]))
+        delivered = True
     if has_github:
         deliver_github(subject, body)
-    else:
+        delivered = True
+    if not delivered:
         send_email(subject, body)
     print(f"delivered: {subject}")
     return 0
