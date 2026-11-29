@@ -16,9 +16,9 @@ XLK | Fri 2026-11-27 | 160.15 | 149.25 | +7.31% | 115.04 | yes | yes | yes | 52.
 SPYM | Fri 2026-11-27 | 85.75 | 79.97 | +7.22% | 65.95 | yes | yes | yes | 37.48 | yes | yes | yes
 XLV | Fri 2026-11-27 | 184.20 | 150.98 | +22.00% | 143.44 | yes | yes | yes | 91.32 | yes | yes | yes
 
-## Removed from analysis — FAILED the 20m > 50m > 200m rule
+## Removed from analysis — FAILED the pass rule (price above 20m > 50m > 200m + last 2 monthly bars green)
 
-Rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of the 20m > 50m > 200m stack. A ticker whose price is below any of them is REMOVED from every consolidated table below until the price is back above the stack; its per-ticker section keeps the full history. SMA-ordering deviations (20m/50m vs 200m) are reported as warnings but do not remove a ticker whose price is above all three.
+Pass rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of the 20m > 50m > 200m stack, AND the last 2 completed monthly bars must be rising (green). A ticker failing either is REMOVED from every consolidated table below until it passes again; its per-ticker section keeps the full history. SMA-ordering deviations (20m/50m vs 200m) are reported as warnings but do not remove a ticker whose price is above all three.
 
 Ticker | As of | Close | Failed conditions
 --- | --- | --- | ---

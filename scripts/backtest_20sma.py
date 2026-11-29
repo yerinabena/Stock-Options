@@ -185,18 +185,20 @@ def rule_gate(
     sma50: float | None,
     sma200: float | None,
     close: float,
-    rising2: bool | None,
-    rising_note: str,
+    rising2: bool | None = True,
+    rising_note: str = "",
 ) -> tuple[list[str], list[str], bool]:
-    """Evaluate the full pass rule for one ticker.
+    """Evaluate the pass rule for one ticker.
 
     The removal trigger is the PRICE: it must be ABOVE the 20m, 50m and 200m
-    SMAs of the 20m > 50m > 200m stack, AND the last 2 completed monthly bars
-    must be rising (green). Failing either (or insufficient history) removes
-    the ticker from the consolidated analysis. SMA-vs-SMA ordering violations
-    (20m below 50m, 20m/50m below 200m) are warnings only — they do not
-    remove a ticker whose price is above all three SMAs. A missing 200m SMA
-    (young listing) passes with a caveat instead of failing.
+    SMAs of the 20m > 50m > 200m stack. The stocks ledgers additionally pass
+    rising2/rising_note from rising_check(): the last 2 completed monthly
+    bars must be rising (green). Failing either (or insufficient history)
+    removes the ticker from the consolidated analysis. SMA-vs-SMA ordering
+    violations (20m below 50m, 20m/50m below 200m) are warnings only — they
+    do not remove a ticker whose price is above all three SMAs. A missing
+    200m SMA (young listing) passes with a caveat instead of failing.
+    Callers that omit rising2 get the price-only gate (ETF ledgers).
 
     Returns (failed_conditions, ordering_warnings, caveat_200_missing).
     """

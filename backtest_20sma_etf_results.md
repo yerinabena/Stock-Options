@@ -178,9 +178,9 @@ full window from 2018-01-01.
 6 | Tue 2024-12-31 | 137.57 | 140.22 | -1.89% | 1 | 31 days | Fri 2025-01-31 (recovered +4.04% above SMA) | -1.89% on Tue 2024-12-31 | ref 137.57 OK
 7 | Wed 2025-04-30 | 140.47 | 142.93 | -1.72% | 6 | 184 days | Fri 2025-10-31 (recovered +0.48% above SMA) | -9.17% on Thu 2025-07-31 | ref 140.47 OK
 
-## Removed from analysis — FAILED the 20m > 50m > 200m rule
+## Removed from analysis — FAILED the pass rule (price above 20m > 50m > 200m + last 2 monthly bars green)
 
-Rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of the 20m > 50m > 200m stack. A ticker whose price is below any of them is REMOVED from every consolidated table below until the price is back above the stack; its per-ticker section keeps the full history. SMA-ordering deviations (20m/50m vs 200m) are reported as warnings but do not remove a ticker whose price is above all three.
+Pass rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of the 20m > 50m > 200m stack, AND the last 2 completed monthly bars must be rising (green). A ticker failing either is REMOVED from every consolidated table below until it passes again; its per-ticker section keeps the full history. SMA-ordering deviations (20m/50m vs 200m) are reported as warnings but do not remove a ticker whose price is above all three.
 
 Ticker | As of | Close | Failed conditions
 --- | --- | --- | ---
