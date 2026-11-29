@@ -26,7 +26,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Sync with main
-        run: git pull --rebase --autostash origin main
+        run: |
+          git fetch --unshallow origin main 2>/dev/null || true
+          git pull --rebase --autostash origin main || echo "::warning::sync with main failed — continuing with the checked-out tree"
       - name: Seal new bars into the drift-guard baseline (append-only)
         run: python scripts/seal_baseline.py
       - name: Run 2018-to-date 50-SMA backtest
