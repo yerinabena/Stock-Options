@@ -57,10 +57,26 @@ def _market_data(
 
 class TestEvaluateTicker:
     def test_fresh_daily_cross_fires(self) -> None:
-        closes = [100.0] * 58 + [95.0]
+        closes = [100.0] * 54 + [99.9, 99.5, 99.4, 99.3, 99.2]
         evaluation = evaluate_ticker(_market_data(_history(closes)), NOW)
         assert evaluation.daily_below is True
         assert evaluation.daily_fresh_cross is True
+
+    def test_deep_one_bar_cross_is_noise(self) -> None:
+        closes = [100.0] * 58 + [95.0]
+        evaluation = evaluate_ticker(_market_data(_history(closes)), NOW)
+        assert evaluation.daily_below is True
+        assert evaluation.daily_fresh_cross is False
+
+    def test_two_bar_cross_is_noise(self) -> None:
+        closes = [100.0] * 57 + [99.5, 99.4]
+        evaluation = evaluate_ticker(_market_data(_history(closes)), NOW)
+        assert evaluation.daily_fresh_cross is False
+
+    def test_four_bars_short_span_is_noise(self) -> None:
+        closes = [100.0] * 55 + [99.5, 99.4, 99.3, 99.2]
+        evaluation = evaluate_ticker(_market_data(_history(closes)), NOW)
+        assert evaluation.daily_fresh_cross is False
 
     def test_standing_below_does_not_realert(self) -> None:
         closes = [100.0] * 10 + [100 - 0.2 * i for i in range(1, 51)]
@@ -69,7 +85,7 @@ class TestEvaluateTicker:
         assert evaluation.daily_fresh_cross is False
 
     def test_recovery_then_recross_alerts_again(self) -> None:
-        closes = [100.0] * 57 + [110.0, 105.0, 92.0]
+        closes = [100.0] * 54 + [110.0, 99.6, 99.5, 99.4, 99.3, 99.2]
         evaluation = evaluate_ticker(_market_data(_history(closes)), NOW)
         assert evaluation.daily_fresh_cross is True
 

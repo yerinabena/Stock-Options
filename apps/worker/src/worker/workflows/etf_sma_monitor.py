@@ -41,6 +41,8 @@ FRESH_WINDOW_DAILY = 8
 FRESH_WINDOW_MONTHLY = 2
 DENOISE_MIN_GAP = 0.01
 DENOISE_MIN_BARS_BELOW = 2
+DENOISE_MIN_BARS_BELOW_DAILY = 4
+DENOISE_MIN_SPAN_DAYS = 4
 MARKET_TIMEZONE = ZoneInfo("America/New_York")
 
 YAHOO_HOSTS = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
@@ -259,13 +261,14 @@ def _monthly_fresh_cross(closes: list[float], max_age: int) -> bool:
     return gap <= -DENOISE_MIN_GAP or streak >= DENOISE_MIN_BARS_BELOW
 
 
-def _fresh_cross(closes: list[float], max_age: int) -> bool:
+def _fresh_cross(closes: list[float], max_age: int, dates: list[date]) -> bool:
     """De-noised fresh downside crossing that still holds.
 
     The below-SMA streak must have started within `max_age` bars with the prior
-    bar at or above its SMA, and the event must be either deep (latest close at
-    least DENOISE_MIN_GAP below the SMA) or persistent (below for at least
-    DENOISE_MIN_BARS_BELOW consecutive bars). Shallow one-bar wiggles are noise.
+    bar at or above its SMA, and the episode must have lasted at least
+    DENOISE_MIN_BARS_BELOW_DAILY consecutive bars below AND span at least
+    DENOISE_MIN_SPAN_DAYS calendar days. Shorter episodes are noise regardless
+    of depth.
     """
     smas = _sma_series(closes)
     n = len(closes)
@@ -281,8 +284,10 @@ def _fresh_cross(closes: list[float], max_age: int) -> bool:
         return False
     if closes[prev] < smas[prev]:
         return False
-    gap = (closes[-1] - smas[-1]) / smas[-1]
-    return gap <= -DENOISE_MIN_GAP or streak >= DENOISE_MIN_BARS_BELOW
+    if streak < DENOISE_MIN_BARS_BELOW_DAILY:
+        return False
+    span_days = (dates[-1] - dates[n - streak]).days
+    return span_days >= DENOISE_MIN_SPAN_DAYS
 
 
 def _strictly_increasing(dates: list[date]) -> bool:
@@ -325,7 +330,7 @@ def evaluate_ticker(data: TickerMarketData, now: datetime) -> TickerEvaluation:
         closes = data.daily.closes
         evaluation.sma50_day = _sma(closes[-SMA_WINDOW:])
         evaluation.daily_below = closes[-1] < evaluation.sma50_day
-        evaluation.daily_fresh_cross = _fresh_cross(closes, FRESH_WINDOW_DAILY)
+        evaluation.daily_fresh_cross = _fresh_cross(closes, FRESH_WINDOW_DAILY, daily_dates)
 
     if len(data.monthly.closes) >= MIN_HISTORY and _strictly_increasing(monthly_dates):
         closes = data.monthly.closes

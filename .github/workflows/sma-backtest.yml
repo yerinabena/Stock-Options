@@ -30,6 +30,6 @@ jobs:
           git config user.name "sma-backtest"
           git config user.email "actions@github.com"
           git pull --rebase --autostash origin main
-          git add backtest_results.md
+          git add backtest_results.md sma50m_episode_ledger.md
           git diff --cached --quiet || git commit -m "Backtest results: 2018-to-date 50-SMA crossings"
           git push
