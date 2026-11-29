@@ -829,7 +829,7 @@ SPYM | 74 | 57 | 1 | 0 | 18
 
 - engine selftest: PASS (fresh-cross, standing-below, shallow 1-bar and 2-bar, dedupe scenarios)
 - reconciliation: daily 450 alerts + 150 noise = 600 raw; monthly 9 alerts + 2 noise = 11 raw
-- TradingView anchors (completed months): XLP 2026-11 0.005% MATCH; QQQ 2026-11 0.009% MATCH; QQQ 2025-11 17.285% MATCH
+- TradingView anchors (completed months): XLP 2026-11 0.005% MATCH; QQQ 2026-11 0.009% MATCH; QQQ 2025-11 17.285% negative-control PASS
 - cross-source: 419 verified OK, 0 mismatches, 194 unverified (pre-cap rows beyond the stockanalysis.com 5-year history limit)
 - parameters in force: SMA_WINDOW=50, MIN_HISTORY=51, DENOISE_MIN_GAP=1%, DENOISE_MIN_BARS_BELOW=2, FRESH_WINDOW_DAILY=8, FRESH_WINDOW_MONTHLY=2, MAX_CROSS_SOURCE_DEVIATION=0.5%, ANCHOR_MATCH_MAX_DEVIATION=0.15%
 
