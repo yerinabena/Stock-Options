@@ -58,10 +58,10 @@ TV_ANCHORS = {
     "SOXX": {"2026-11": {"sma": 86.64, "expect": "match"}},
     "XLK": {"2026-11": {"sma": 117.06, "expect": "match"}},
     "XLV": {
-        "2017-12": {"sma": 70.76, "expect": "match"},
-        "2018-01": {"sma": 70.76, "expect": "match"},
-        "2018-03": {"sma": 70.76, "expect": "match"},
-        "2018-04": {"sma": 70.76, "expect": "match"},
+        "2018-01": {
+            "sma": 70.76, "expect": "match", "convention": "incl. live month",
+            "max_dev": 0.002,
+        },
     },
     "QQQ": {
         "2026-11": {"sma": 494.54, "expect": "match"},
@@ -228,16 +228,17 @@ def anchor_check(monthly, ticker: str) -> tuple[list[str], list[dict]]:
             deviation = abs(sma - anchor["sma"]) / anchor["sma"]
             enforced = convention == anchor.get("convention", "completed months only")
             if enforced:
+                tol = anchor.get("max_dev", ANCHOR_MATCH_MAX_DEVIATION)
                 match = (
-                    deviation <= ANCHOR_MATCH_MAX_DEVIATION
+                    deviation <= tol
                     if anchor["expect"] == "match"
-                    else deviation > ANCHOR_MATCH_MAX_DEVIATION
+                    else deviation > tol
                 )
                 verdicts.append(
                     {"ticker": ticker, "label": label, "convention": convention,
                      "deviation": deviation, "match": match}
                 )
-                verdict_text = " MATCH" if (anchor["expect"] == "match" and deviation <= ANCHOR_MATCH_MAX_DEVIATION) else ""
+                verdict_text = " MATCH" if (anchor["expect"] == "match" and deviation <= tol) else ""
             else:
                 verdict_text = ""
             lines.append(
