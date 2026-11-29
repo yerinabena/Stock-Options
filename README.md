@@ -31,6 +31,8 @@ crosses below its 50-day or 50-month simple moving average (SMA).
 - `apps/worker/src/worker/workflows/etf_sma_monitor.py` — the workflow
 - `apps/worker/tests/test_etf_sma_monitor.py` — logic and workflow tests
 - `deploy/docker/Dockerfile.worker` — worker image for the managed deployment
+- `docs/weekly-task-runbook.md` — Vibe scheduled task alternative when managed
+  deployments are unavailable (paste-ready weekly prompt)
 
 ## Operations
 
