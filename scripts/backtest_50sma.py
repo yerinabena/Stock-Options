@@ -53,6 +53,9 @@ ANCHOR_MATCH_MAX_DEVIATION = 0.0015
 
 TV_ANCHORS = {
     "XLP": {"2026-11": {"sma": 78.71, "expect": "match"}},
+    "RSP": {"2026-11": {"sma": 174.70, "expect": "match"}},
+    "SOXX": {"2026-11": {"sma": 86.64, "expect": "match"}},
+    "XLK": {"2026-11": {"sma": 117.06, "expect": "match"}},
     "QQQ": {
         "2026-11": {"sma": 494.54, "expect": "match"},
         "2025-11": {"sma": 494.54, "expect": "mismatch"},

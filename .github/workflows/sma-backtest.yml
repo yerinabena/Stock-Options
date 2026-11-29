@@ -28,9 +28,10 @@ jobs:
       - name: Run 2018-to-date 50-SMA backtest
         run: python scripts/backtest_50sma.py
       - name: Commit results
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "sma-backtest"
           git config user.email "actions@github.com"
           git add backtest_results.md sma50m_episode_ledger.md
           git diff --cached --quiet || git commit -m "Backtest results: 2018-to-date 50-SMA crossings"
-          git push || (git pull --rebase --autostash origin main && git push)
+          git push origin HEAD:main || (git pull --rebase --autostash origin main && git push origin HEAD:main)
