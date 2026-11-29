@@ -36,6 +36,8 @@ SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32%
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: -1.52% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
@@ -48,6 +50,8 @@ SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32%
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +1.11% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
 ## SOXX — iShares Semiconductor ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
@@ -57,6 +61,8 @@ No verified monthly alert in the window.
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +7.92% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
 
 ## QQQ — Invesco QQQ Trust
 
@@ -75,6 +81,8 @@ Boundary episode(s) — slid below before 2023-01-01, recovered inside the windo
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +6.16% on Tue 2023-02-28 — a positive gap means the close stayed above the line._
+
 ## ACWI — iShares MSCI ACWI ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 2 verified alert(s); 0 noise episode(s) excluded
@@ -88,6 +96,8 @@ Boundary episode(s) — slid below before 2023-01-01, recovered inside the windo
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +1.47% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
 ## VTI — Vanguard Total Stock Market ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 1 noise episode(s) excluded
@@ -100,6 +110,8 @@ No month-end close slid below the 50m SMA on or after 2023-01-01.
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +5.44% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
 ## XLK — Technology Select Sector SPDR Fund
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 0 noise episode(s) excluded
@@ -110,6 +122,8 @@ No verified monthly alert in the window.
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +14.84% on Tue 2023-02-28 — a positive gap means the close stayed above the line._
+
 ## SPYM — SPDR Portfolio S&P 500 ETF
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 1 noise episode(s) excluded
@@ -119,4 +133,6 @@ No verified monthly alert in the window.
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +8.21% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
 

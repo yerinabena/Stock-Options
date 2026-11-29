@@ -31,6 +31,8 @@ monthly (max); every event verified against stockanalysis.com full daily history
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: -1.52% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
 ### 50-day SMA alerts (de-noised): 38 of 79 raw
 
 Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check
@@ -147,6 +149,8 @@ Mon 2026-10-12 | 84.41 | 84.01 | +0.47% | no | 84.41 | +0.000%
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +1.11% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 38 of 70 raw
 
@@ -271,6 +275,8 @@ No verified monthly alert in the window.
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +7.92% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 39 of 80 raw
 
@@ -402,6 +408,8 @@ Boundary episode(s) — slid below before 2023-01-01, recovered inside the windo
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +6.16% on Tue 2023-02-28 — a positive gap means the close stayed above the line._
+
 ### 50-day SMA alerts (de-noised): 34 of 69 raw
 
 Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check
@@ -521,6 +529,8 @@ Fri 2026-11-27 | 650.99 | 705.73 | -7.76% | YES | 650.99 | -0.000%
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +1.47% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 39 of 77 raw
 
@@ -657,6 +667,8 @@ Fri 2026-11-27 | 150.58 | 156.84 | -3.99% | YES | 150.58 | +0.000%
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +5.44% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
 ### 50-day SMA alerts (de-noised): 34 of 71 raw
 
 Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check
@@ -791,6 +803,8 @@ No verified monthly alert in the window.
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
 
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +14.84% on Tue 2023-02-28 — a positive gap means the close stayed above the line._
+
 ### 50-day SMA alerts (de-noised): 33 of 80 raw
 
 Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check
@@ -907,6 +921,8 @@ No verified monthly alert in the window.
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +8.21% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 32 of 74 raw
 
