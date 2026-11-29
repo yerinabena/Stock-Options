@@ -1,189 +1,205 @@
 # 20-month SMA episode ledger — attached stocks (saved artifact)
 
-Generated 2026-11-29; window 2018-01-01 to date. Same format and de-noise rules as the 50-month ETF ledger.
+Generated 2026-11-29; window 2018-01-01 to date. Same format and de-noise rules as the 50-month ETF ledger. Month-end closes derived from the validated Yahoo daily series.
 
 ## Current 20-month status
 
 Ticker | As of | Close | 20m SMA | Gap now
 --- | --- | --- | --- | ---
-AAPL | Fri 2026-11-27 | 358.54 | 218.32 | +64.23%
-AMAT | Fri 2026-11-27 | 322.04 | 206.32 | +56.09%
-AMD | Fri 2026-11-27 | 424.54 | 182.94 | +132.06%
-ANET | Fri 2026-11-27 | 174.73 | 145.97 | +19.70%
-AVGO | Fri 2026-11-27 | 312.34 | 335.07 | -6.78%
-CRWD | Fri 2026-11-27 | 217.20 | 224.96 | -3.45%
-CSCO | Fri 2026-11-27 | 97.04 | 86.16 | +12.63%
-DELL | Fri 2026-11-27 | 316.96 | 238.60 | +32.84%
-IBM | Fri 2026-11-27 | 248.08 | 200.89 | +23.49%
-LRCX | Fri 2026-11-27 | 192.69 | 116.49 | +65.41%
-MSFT | Fri 2026-11-27 | 492.85 | 387.01 | +27.35%
-MU | Fri 2026-11-27 | 646.95 | 224.57 | +188.08%
-NVDA | Fri 2026-11-27 | 150.49 | 183.26 | -17.88%
-ORCL | Fri 2026-11-27 | 107.13 | 133.86 | -19.97%
-PLTR | Fri 2026-11-27 | 172.17 | 170.41 | +1.03%
-SKHY | Fri 2026-11-27 | 119.50 | 130.87 | -8.69%
-TSM | Fri 2026-11-27 | 353.34 | 330.23 | +7.00%
-TXN | Fri 2026-11-27 | 281.85 | 197.32 | +42.84%
+AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05%
+AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72%
+AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48%
+ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83%
+AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72%
+CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53%
+CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98%
+DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44%
+IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85%
+LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38%
+MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01%
+MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79%
+NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93%
+ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86%
+PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34%
+SKHY | Fri 2026-11-27 | 119.50 | insufficient history (< 21 monthly bars) | -
+TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12%
+TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39%
 
 ## Consolidated ledger (2018-01-01 to date)
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-AVGO | 1 | Tue 2018-07-31 | 22.18 | 23.58 | -5.94% | 2 | 59 days | Fri 2018-09-28 (recovered +2.70% above SMA) | -7.93% on Fri 2018-08-31 | no cross-source bar
-AVGO | 2 | Wed 2018-10-31 | 22.35 | 24.09 | -7.22% | 2 | 61 days | Mon 2018-12-31 (recovered +4.44% above SMA) | -7.22% on Wed 2018-10-31 | no cross-source bar
-TSM | 3 | Wed 2018-10-31 | 38.10 | 39.07 | -2.49% | 5 | 149 days | Fri 2019-03-29 (recovered +2.22% above SMA) | -6.57% on Mon 2018-12-31 | no cross-source bar
-NVDA | 4 | Fri 2018-11-30 | 4.09 | 5.15 | -20.65% | 11 | 335 days | Thu 2019-10-31 (recovered +2.31% above SMA) | -35.64% on Mon 2018-12-31 | no cross-source bar
-ANET | 5 | Mon 2018-12-31 | 13.17 | 14.24 | -7.49% | 2 | 59 days | Thu 2019-02-28 (recovered +19.90% above SMA) | -7.49% on Mon 2018-12-31 | no cross-source bar
-ANET | 6 | Fri 2019-05-31 | 15.29 | 15.98 | -4.35% | 1 | 28 days | Fri 2019-06-28 (recovered +0.35% above SMA) | -4.35% on Fri 2019-05-31 | no cross-source bar
-TSM | 7 | Fri 2019-05-31 | 38.35 | 40.45 | -5.20% | 2 | 61 days | Wed 2019-07-31 (recovered +5.40% above SMA) | -5.20% on Fri 2019-05-31 | no cross-source bar
-ANET | 8 | Fri 2019-08-30 | 14.16 | 16.27 | -12.93% | 11 | 336 days | Fri 2020-07-31 (recovered +9.02% above SMA) | -23.23% on Fri 2019-11-29 | no cross-source bar
-CSCO | 9 | Fri 2019-08-30 | 46.81 | 47.64 | -1.75% | 1 | 31 days | Mon 2019-09-30 (recovered +2.86% above SMA) | -1.75% on Fri 2019-08-30 | no cross-source bar
-CSCO | 10 | Thu 2019-10-31 | 47.51 | 48.17 | -1.38% | 16 | 484 days | Fri 2021-02-26 (recovered +0.12% above SMA) | -23.27% on Fri 2020-10-30 | no cross-source bar
-DELL | 11 | Fri 2019-11-29 | 24.58 | 26.61 | -7.65% | 7 | 214 days | Tue 2020-06-30 (recovered +5.85% above SMA) | -24.52% on Tue 2020-03-31 | no cross-source bar
-AVGO | 12 | Fri 2020-02-28 | 27.26 | 27.28 | -0.07% | 3 | 91 days | Fri 2020-05-29 (recovered +4.61% above SMA) | -13.34% on Tue 2020-03-31 | no cross-source bar
-CRWD | 13 | Tue 2020-03-31 | 12.99 | 13.85 | -6.18% | 3 | 0 days | Tue 2020-03-31 (recovered +6.00% above SMA) | -27.90% on Tue 2020-03-31 | no cross-source bar
-ANET | 14 | Mon 2020-08-31 | 13.97 | 14.93 | -6.47% | 3 | 91 days | Mon 2020-11-30 (recovered +16.43% above SMA) | -13.24% on Wed 2020-09-30 | no cross-source bar
-CRWD | 15 | Wed 2021-03-31 | 45.78 | 47.45 | -3.52% | 1 | 0 days | Wed 2021-03-31 (recovered +3.12% above SMA) | -3.52% on Wed 2021-03-31 | no cross-source bar
-CRWD | 16 | Wed 2021-03-31 | 48.66 | 49.13 | -0.97% | 4 | 30 days | Fri 2021-04-30 (recovered +3.90% above SMA) | -10.41% on Wed 2021-03-31 | no cross-source bar
-PLTR | 17 | Wed 2021-03-31 | 23.95 | 24.24 | -1.19% | 1 | 0 days | Wed 2021-03-31 (recovered +7.20% above SMA) | -1.19% on Wed 2021-03-31 | no cross-source bar
-PLTR | 18 | Wed 2021-03-31 | 24.32 | 25.82 | -5.81% | 13 | 91 days | Wed 2021-06-30 (recovered +3.50% above SMA) | -24.37% on Fri 2021-05-28 | no cross-source bar
-CRWD | 19 | Fri 2021-04-30 | 52.13 | 52.84 | -1.35% | 3 | 28 days | Fri 2021-05-28 (recovered +0.74% above SMA) | -10.19% on Fri 2021-05-28 | no cross-source bar
-IBM | 20 | Fri 2021-07-30 | 132.82 | 134.18 | -1.01% | 1 | 91 days | Fri 2021-10-29 (recovered +0.55% above SMA) | -1.01% on Fri 2021-07-30 | no cross-source bar
-PLTR | 21 | Fri 2021-07-30 | 23.29 | 23.49 | -0.85% | 5 | 32 days | Tue 2021-08-31 (recovered +8.32% above SMA) | -8.53% on Fri 2021-07-30 | no cross-source bar
-CRWD | 22 | Thu 2021-09-30 | 62.32 | 62.47 | -0.25% | 2 | 29 days | Fri 2021-10-29 (recovered +7.46% above SMA) | -2.63% on Fri 2021-10-29 | no cross-source bar
-PLTR | 23 | Thu 2021-09-30 | 24.33 | 24.41 | -0.31% | 4 | 29 days | Fri 2021-10-29 (recovered +4.87% above SMA) | -4.25% on Fri 2021-10-29 | no cross-source bar
-CRWD | 24 | Tue 2021-11-30 | 64.41 | 65.93 | -2.32% | 17 | 121 days | Thu 2022-03-31 (recovered +2.80% above SMA) | -30.12% on Mon 2022-01-31 | ref 54.28 MISMATCH 18.65%
-PLTR | 25 | Tue 2021-11-30 | 22.83 | 24.51 | -6.86% | 37 | 241 days | Fri 2022-07-29 (recovered +0.41% above SMA) | -41.86% on Mon 2022-02-28 | ref 20.65 MISMATCH 10.56%
-TSM | 26 | Mon 2022-02-28 | 107.01 | 108.86 | -1.70% | 15 | 457 days | Wed 2023-05-31 (recovered +5.43% above SMA) | -40.73% on Mon 2022-10-31 | ref 107.01 OK
-CSCO | 27 | Fri 2022-04-29 | 48.98 | 51.01 | -3.98% | 11 | 336 days | Fri 2023-03-31 (recovered +3.14% above SMA) | -22.36% on Fri 2022-09-30 | ref 48.98 OK
-NVDA | 28 | Fri 2022-04-29 | 18.55 | 19.44 | -4.59% | 10 | 305 days | Tue 2023-02-28 (recovered +12.71% above SMA) | -39.68% on Fri 2022-09-30 | ref 18.55 OK
-CRWD | 29 | Tue 2022-05-31 | 41.20 | 48.39 | -14.86% | 9 | 59 days | Fri 2022-07-29 (recovered +1.44% above SMA) | -20.89% on Tue 2022-05-31 | ref 40.00 MISMATCH 3.01%
-ANET | 30 | Thu 2022-06-30 | 23.43 | 24.48 | -4.25% | 1 | 29 days | Fri 2022-07-29 (recovered +16.22% above SMA) | -4.25% on Thu 2022-06-30 | ref 23.43 OK
-AVGO | 31 | Thu 2022-06-30 | 48.58 | 51.35 | -5.40% | 1 | 29 days | Fri 2022-07-29 (recovered +2.93% above SMA) | -5.40% on Thu 2022-06-30 | ref 48.58 OK
-DELL | 32 | Thu 2022-06-30 | 46.21 | 48.29 | -4.31% | 12 | 365 days | Fri 2023-06-30 (recovered +17.81% above SMA) | -29.85% on Fri 2022-09-30 | ref 46.21 OK
-MU | 33 | Thu 2022-06-30 | 56.53 | 58.44 | -3.27% | 3 | 274 days | Fri 2023-03-31 (recovered +13.32% above SMA) | -3.27% on Thu 2022-06-30 | ref 55.28 MISMATCH 2.26%
-CRWD | 34 | Fri 2022-07-29 | 44.47 | 46.87 | -5.11% | 3 | 33 days | Wed 2022-08-31 (recovered +2.49% above SMA) | -5.11% on Fri 2022-07-29 | ref 45.90 MISMATCH 3.10%
-IBM | 35 | Fri 2022-07-29 | 118.81 | 129.81 | -8.48% | 1 | 94 days | Mon 2022-10-31 (recovered +8.78% above SMA) | -8.48% on Fri 2022-07-29 | ref 130.79 MISMATCH 9.16%
-AVGO | 36 | Wed 2022-08-31 | 49.91 | 52.33 | -4.62% | 3 | 91 days | Wed 2022-11-30 (recovered +4.49% above SMA) | -15.10% on Fri 2022-09-30 | ref 49.91 OK
-CRWD | 37 | Wed 2022-08-31 | 43.11 | 44.82 | -3.81% | 1 | 30 days | Fri 2022-09-30 (recovered +6.90% above SMA) | -3.81% on Wed 2022-08-31 | ref 45.65 MISMATCH 5.56%
-PLTR | 38 | Wed 2022-08-31 | 9.91 | 10.09 | -1.74% | 24 | 153 days | Tue 2023-01-31 (recovered +1.18% above SMA) | -20.69% on Wed 2022-08-31 | ref 7.72 MISMATCH 28.37%
-CRWD | 39 | Fri 2022-09-30 | 42.75 | 44.29 | -3.47% | 24 | 151 days | Tue 2023-02-28 (recovered +4.61% above SMA) | -34.55% on Tue 2023-01-31 | ref 41.20 MISMATCH 3.76%
-PLTR | 40 | Fri 2023-03-31 | 7.35 | 7.54 | -2.55% | 1 | 0 days | Fri 2023-03-31 (recovered +5.00% above SMA) | -2.55% on Fri 2023-03-31 | ref 8.45 MISMATCH 13.02%
-CSCO | 41 | Fri 2023-04-28 | 47.25 | 50.10 | -5.69% | 2 | 63 days | Fri 2023-06-30 (recovered +4.21% above SMA) | -5.69% on Fri 2023-04-28 | ref 47.25 OK
-PLTR | 42 | Wed 2023-05-31 | 7.41 | 7.72 | -3.95% | 1 | 0 days | Wed 2023-05-31 (recovered +20.63% above SMA) | -3.95% on Wed 2023-05-31 | ref 14.71 MISMATCH 49.63%
-PLTR | 43 | Fri 2023-09-29 | 14.13 | 14.92 | -5.28% | 1 | 0 days | Fri 2023-09-29 (recovered +4.97% above SMA) | -5.28% on Fri 2023-09-29 | ref 16.00 MISMATCH 11.69%
-TSM | 44 | Fri 2023-09-29 | 86.90 | 88.85 | -2.19% | 2 | 62 days | Thu 2023-11-30 (recovered +11.26% above SMA) | -2.19% on Fri 2023-09-29 | ref 86.90 OK
-TXN | 45 | Fri 2023-09-29 | 152.71 | 154.71 | -1.29% | 1 | 91 days | Fri 2023-12-29 (recovered +6.05% above SMA) | -1.29% on Fri 2023-09-29 | ref 159.01 MISMATCH 3.96%
-PLTR | 46 | Tue 2023-10-31 | 15.07 | 15.76 | -4.35% | 1 | 0 days | Tue 2023-10-31 (recovered +18.92% above SMA) | -4.35% on Tue 2023-10-31 | ref 14.80 MISMATCH 1.82%
-PLTR | 47 | Wed 2024-01-31 | 15.98 | 17.03 | -6.14% | 5 | 29 days | Thu 2024-02-29 (recovered +36.40% above SMA) | -6.14% on Wed 2024-01-31 | ref 16.09 MISMATCH 0.68%
-CSCO | 48 | Thu 2024-02-29 | 48.37 | 49.18 | -1.65% | 1 | 28 days | Thu 2024-03-28 (recovered +1.01% above SMA) | -1.65% on Thu 2024-02-29 | ref 48.37 OK
-CRWD | 49 | Tue 2024-04-30 | 70.66 | 73.84 | -4.31% | 1 | 0 days | Tue 2024-04-30 (recovered +1.89% above SMA) | -4.31% on Tue 2024-04-30 | ref 73.14 MISMATCH 3.38%
-CSCO | 50 | Tue 2024-04-30 | 46.98 | 49.52 | -5.13% | 4 | 122 days | Fri 2024-08-30 (recovered +1.01% above SMA) | -6.71% on Fri 2024-05-31 | ref 46.98 OK
-PLTR | 51 | Fri 2024-05-31 | 20.60 | 21.30 | -3.30% | 1 | 0 days | Fri 2024-05-31 (recovered +1.06% above SMA) | -3.30% on Fri 2024-05-31 | ref 21.68 MISMATCH 4.98%
-PLTR | 52 | Fri 2024-05-31 | 21.01 | 21.78 | -3.55% | 2 | 28 days | Fri 2024-06-28 (recovered +4.27% above SMA) | -3.55% on Fri 2024-05-31 | ref 21.68 MISMATCH 3.09%
-CRWD | 53 | Wed 2024-07-31 | 76.24 | 83.80 | -9.03% | 12 | 92 days | Thu 2024-10-31 (recovered +4.85% above SMA) | -33.37% on Wed 2024-07-31 | ref 57.99 MISMATCH 31.47%
-AMD | 54 | Tue 2024-12-31 | 99.86 | 111.37 | -10.33% | 2 | 181 days | Mon 2025-06-30 (recovered +38.05% above SMA) | -10.33% on Tue 2024-12-31 | ref 120.79 MISMATCH 17.33%
-CRWD | 55 | Mon 2025-03-31 | 83.38 | 91.01 | -8.39% | 5 | 30 days | Wed 2025-04-30 (recovered +1.99% above SMA) | -13.13% on Mon 2025-03-31 | ref 88.14 MISMATCH 5.41%
-DELL | 56 | Mon 2025-03-31 | 91.15 | 102.50 | -11.07% | 2 | 60 days | Fri 2025-05-30 (recovered +4.59% above SMA) | -12.00% on Wed 2025-04-30 | ref 91.15 OK
-PLTR | 57 | Mon 2025-03-31 | 74.01 | 83.11 | -10.94% | 1 | 30 days | Wed 2025-04-30 (recovered +5.02% above SMA) | -10.94% on Mon 2025-03-31 | ref 84.40 MISMATCH 12.31%
-CRWD | 58 | Fri 2025-08-29 | 106.12 | 110.08 | -3.60% | 6 | 32 days | Tue 2025-09-30 (recovered +10.00% above SMA) | -7.85% on Tue 2025-09-30 | ref 105.92 OK
-TXN | 59 | Tue 2025-09-30 | 168.27 | 181.56 | -7.32% | 1 | 92 days | Wed 2025-12-31 (recovered +15.56% above SMA) | -7.32% on Tue 2025-09-30 | ref 183.73 MISMATCH 8.41%
-PLTR | 60 | Fri 2025-11-28 | 154.85 | 169.57 | -8.68% | 2 | 33 days | Wed 2025-12-31 (recovered +5.49% above SMA) | -8.68% on Fri 2025-11-28 | ref 168.45 MISMATCH 8.07%
-CRWD | 61 | Wed 2025-12-31 | 120.32 | 120.60 | -0.23% | 18 | 120 days | Thu 2026-04-30 (recovered +3.92% above SMA) | -21.43% on Fri 2026-02-27 | ref 117.19 MISMATCH 2.67%
-PLTR | 62 | Wed 2025-12-31 | 167.86 | 175.11 | -4.14% | 1 | 30 days | Fri 2026-01-30 (recovered +0.82% above SMA) | -4.14% on Wed 2025-12-31 | ref 177.75 MISMATCH 5.56%
-DELL | 63 | Fri 2026-01-30 | 114.44 | 120.38 | -4.93% | 1 | 28 days | Fri 2026-02-27 (recovered +22.50% above SMA) | -4.93% on Fri 2026-01-30 | ref 114.44 OK
-PLTR | 64 | Fri 2026-01-30 | 170.96 | 176.76 | -3.28% | 19 | 119 days | Fri 2026-05-29 (recovered +7.81% above SMA) | -23.47% on Fri 2026-02-27 | ref 146.59 MISMATCH 16.62%
-PLTR | 65 | Tue 2026-06-30 | 135.53 | 143.43 | -5.51% | 9 | 62 days | Mon 2026-08-31 (recovered +26.03% above SMA) | -18.93% on Tue 2026-06-30 | ref 116.67 MISMATCH 16.17%
-ORCL | 66 | Wed 2026-09-30 | 107.13 | 133.86 | -19.97% | 2 | 58 days so far | ONGOING as of Fri 2026-11-27 | -20.89% on Fri 2026-11-27 | ref 137.30 MISMATCH 21.97%
-AVGO | 67 | Fri 2026-10-30 | 326.08 | 327.83 | -0.53% | 3 | 28 days so far | ONGOING as of Fri 2026-11-27 | -8.42% on Fri 2026-11-27 | ref 326.08 OK
-SKHY | 68 | Fri 2026-10-30 | 182.56 | 187.16 | -2.46% | 16 | 0 days | Fri 2026-10-30 (recovered +3.56% above SMA) | -22.84% on Fri 2026-10-30 | ref 149.21 MISMATCH 22.35%
-SKHY | 69 | Fri 2026-10-30 | 149.21 | 155.17 | -3.84% | 8 | 28 days | Fri 2026-11-27 (recovered +0.17% above SMA) | -15.79% on Fri 2026-11-27 | ref 149.21 OK
-CRWD | 70 | Fri 2026-11-27 | 216.90 | 219.12 | -1.01% | 1 | 0 days | Fri 2026-11-27 (recovered +2.22% above SMA) | -1.01% on Fri 2026-11-27 | ref 217.20 OK
-CRWD | 71 | Fri 2026-11-27 | 217.20 | 224.96 | -3.45% | 2 | 0 days so far | ONGOING as of Fri 2026-11-27 | -3.75% on Fri 2026-11-27 | ref 217.20 OK
-NVDA | 72 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 2 | 0 days so far | ONGOING as of Fri 2026-11-27 | -18.80% on Fri 2026-11-27 | ref 150.49 OK
-PLTR | 73 | Fri 2026-11-27 | 160.38 | 164.68 | -2.61% | 1 | 0 days | Fri 2026-11-27 (recovered +0.33% above SMA) | -2.61% on Fri 2026-11-27 | ref 172.17 MISMATCH 6.85%
-PLTR | 74 | Fri 2026-11-27 | 143.49 | 168.14 | -14.66% | 1 | 0 days | Fri 2026-11-27 (recovered +1.03% above SMA) | -14.66% on Fri 2026-11-27 | ref 172.17 MISMATCH 16.66%
-SKHY | 75 | Fri 2026-11-27 | 137.71 | 141.60 | -2.74% | 11 | 0 days so far | ONGOING as of Fri 2026-11-27 | -23.92% on Fri 2026-11-27 | ref 119.50 MISMATCH 15.24%
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+IBM | 1 | Wed 2018-02-28 | 148.98 | 151.30 | -1.54% | 17 | 518 days | Wed 2019-07-31 (recovered +5.31% above SMA) | -22.84% on Wed 2018-10-31 | no cross-source bar
+AMD | 2 | Thu 2018-03-29 | 10.05 | 11.24 | -10.63% | 2 | 63 days | Thu 2018-05-31 (recovered +15.60% above SMA) | -10.63% on Thu 2018-03-29 | no cross-source bar
+ORCL | 3 | Fri 2018-06-29 | 44.06 | 46.34 | -4.92% | 1 | 32 days | Tue 2018-07-31 (recovered +2.07% above SMA) | -4.92% on Fri 2018-06-29 | no cross-source bar
+AVGO | 4 | Tue 2018-07-31 | 22.18 | 23.58 | -5.94% | 2 | 59 days | Fri 2018-09-28 (recovered +2.70% above SMA) | -7.93% on Fri 2018-08-31 | no cross-source bar
+AMAT | 5 | Fri 2018-08-31 | 43.02 | 47.21 | -8.87% | 10 | 301 days | Fri 2019-06-28 (recovered +0.32% above SMA) | -30.43% on Wed 2018-10-31 | no cross-source bar
+LRCX | 6 | Fri 2018-09-28 | 15.17 | 17.21 | -11.85% | 6 | 182 days | Fri 2019-03-29 (recovered +0.75% above SMA) | -21.85% on Mon 2018-12-31 | no cross-source bar
+AVGO | 7 | Wed 2018-10-31 | 22.35 | 24.09 | -7.22% | 2 | 61 days | Mon 2018-12-31 (recovered +4.44% above SMA) | -7.22% on Wed 2018-10-31 | no cross-source bar
+MU | 8 | Wed 2018-10-31 | 37.72 | 41.67 | -9.48% | 9 | 273 days | Wed 2019-07-31 (recovered +2.15% above SMA) | -26.07% on Fri 2019-05-31 | no cross-source bar
+TSM | 9 | Wed 2018-10-31 | 38.10 | 39.07 | -2.49% | 5 | 149 days | Fri 2019-03-29 (recovered +2.22% above SMA) | -6.57% on Mon 2018-12-31 | no cross-source bar
+TXN | 10 | Wed 2018-10-31 | 92.83 | 97.04 | -4.34% | 1 | 30 days | Fri 2018-11-30 (recovered +1.89% above SMA) | -4.34% on Wed 2018-10-31 | no cross-source bar
+NVDA | 11 | Fri 2018-11-30 | 4.09 | 5.15 | -20.65% | 11 | 335 days | Thu 2019-10-31 (recovered +2.31% above SMA) | -35.64% on Mon 2018-12-31 | no cross-source bar
+AAPL | 12 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-29 (recovered +5.32% above SMA) | -10.46% on Mon 2018-12-31 | no cross-source bar
+ANET | 13 | Mon 2018-12-31 | 13.17 | 14.24 | -7.49% | 2 | 59 days | Thu 2019-02-28 (recovered +19.90% above SMA) | -7.49% on Mon 2018-12-31 | no cross-source bar
+ORCL | 14 | Mon 2018-12-31 | 45.15 | 48.32 | -6.56% | 1 | 31 days | Thu 2019-01-31 (recovered +3.43% above SMA) | -6.56% on Mon 2018-12-31 | no cross-source bar
+TXN | 15 | Mon 2018-12-31 | 94.50 | 98.77 | -4.32% | 1 | 31 days | Thu 2019-01-31 (recovered +1.01% above SMA) | -4.32% on Mon 2018-12-31 | no cross-source bar
+AAPL | 16 | Fri 2019-05-31 | 43.77 | 45.81 | -4.46% | 1 | 28 days | Fri 2019-06-28 (recovered +7.17% above SMA) | -4.46% on Fri 2019-05-31 | no cross-source bar
+ANET | 17 | Fri 2019-05-31 | 15.29 | 15.98 | -4.35% | 1 | 28 days | Fri 2019-06-28 (recovered +0.35% above SMA) | -4.35% on Fri 2019-05-31 | no cross-source bar
+LRCX | 18 | Fri 2019-05-31 | 17.46 | 17.92 | -2.58% | 1 | 28 days | Fri 2019-06-28 (recovered +5.41% above SMA) | -2.58% on Fri 2019-05-31 | no cross-source bar
+TSM | 19 | Fri 2019-05-31 | 38.35 | 40.45 | -5.20% | 2 | 61 days | Wed 2019-07-31 (recovered +5.40% above SMA) | -5.20% on Fri 2019-05-31 | no cross-source bar
+ANET | 20 | Fri 2019-08-30 | 14.16 | 16.27 | -12.93% | 11 | 336 days | Fri 2020-07-31 (recovered +9.02% above SMA) | -23.23% on Fri 2019-11-29 | no cross-source bar
+CSCO | 21 | Fri 2019-08-30 | 46.81 | 47.64 | -1.75% | 1 | 31 days | Mon 2019-09-30 (recovered +2.86% above SMA) | -1.75% on Fri 2019-08-30 | no cross-source bar
+IBM | 22 | Fri 2019-08-30 | 129.57 | 133.72 | -3.11% | 1 | 31 days | Mon 2019-09-30 (recovered +4.65% above SMA) | -3.11% on Fri 2019-08-30 | no cross-source bar
+MU | 23 | Mon 2019-09-30 | 42.85 | 44.11 | -2.86% | 1 | 31 days | Thu 2019-10-31 (recovered +7.95% above SMA) | -2.86% on Mon 2019-09-30 | no cross-source bar
+CSCO | 24 | Thu 2019-10-31 | 47.51 | 48.17 | -1.38% | 16 | 484 days | Fri 2021-02-26 (recovered +0.12% above SMA) | -23.27% on Fri 2020-10-30 | no cross-source bar
+IBM | 25 | Thu 2019-10-31 | 127.85 | 131.79 | -2.99% | 3 | 92 days | Fri 2020-01-31 (recovered +5.31% above SMA) | -2.99% on Thu 2019-10-31 | no cross-source bar
+DELL | 26 | Fri 2019-11-29 | 24.58 | 26.61 | -7.65% | 7 | 214 days | Tue 2020-06-30 (recovered +5.85% above SMA) | -24.52% on Tue 2020-03-31 | no cross-source bar
+AVGO | 27 | Fri 2020-02-28 | 27.26 | 27.28 | -0.07% | 3 | 91 days | Fri 2020-05-29 (recovered +4.61% above SMA) | -13.34% on Tue 2020-03-31 | no cross-source bar
+IBM | 28 | Fri 2020-02-28 | 124.43 | 130.02 | -4.30% | 13 | 397 days | Wed 2021-03-31 (recovered +4.95% above SMA) | -17.40% on Tue 2020-03-31 | no cross-source bar
+ORCL | 29 | Fri 2020-02-28 | 49.46 | 51.92 | -4.74% | 2 | 62 days | Thu 2020-04-30 (recovered +1.52% above SMA) | -6.98% on Tue 2020-03-31 | no cross-source bar
+MU | 30 | Tue 2020-03-31 | 42.06 | 43.45 | -3.20% | 1 | 30 days | Thu 2020-04-30 (recovered +10.81% above SMA) | -3.20% on Tue 2020-03-31 | no cross-source bar
+TXN | 31 | Tue 2020-03-31 | 99.93 | 111.78 | -10.60% | 1 | 30 days | Thu 2020-04-30 (recovered +3.67% above SMA) | -10.60% on Tue 2020-03-31 | no cross-source bar
+ANET | 32 | Mon 2020-08-31 | 13.97 | 14.93 | -6.47% | 3 | 91 days | Mon 2020-11-30 (recovered +16.43% above SMA) | -13.24% on Wed 2020-09-30 | no cross-source bar
+IBM | 33 | Fri 2021-10-29 | 119.60 | 122.37 | -2.26% | 2 | 63 days | Fri 2021-12-31 (recovered +8.14% above SMA) | -4.74% on Tue 2021-11-30 | no cross-source bar
+CRWD | 34 | Mon 2022-01-31 | 45.16 | 49.08 | -7.99% | 2 | 59 days | Thu 2022-03-31 (recovered +9.83% above SMA) | -7.99% on Mon 2022-01-31 | ref 45.16 OK
+IBM | 35 | Mon 2022-02-28 | 122.51 | 124.66 | -1.73% | 1 | 31 days | Thu 2022-03-31 (recovered +3.78% above SMA) | -1.73% on Mon 2022-02-28 | ref 122.51 OK
+TSM | 36 | Mon 2022-02-28 | 107.01 | 108.86 | -1.70% | 15 | 457 days | Wed 2023-05-31 (recovered +5.43% above SMA) | -40.73% on Mon 2022-10-31 | ref 107.01 OK
+TXN | 37 | Mon 2022-02-28 | 169.99 | 173.18 | -1.84% | 1 | 31 days | Thu 2022-03-31 (recovered +4.26% above SMA) | -1.84% on Mon 2022-02-28 | ref 169.99 OK
+LRCX | 38 | Thu 2022-03-31 | 53.76 | 54.83 | -1.94% | 12 | 365 days | Fri 2023-03-31 (recovered +2.38% above SMA) | -35.01% on Fri 2022-09-30 | ref 53.76 OK
+AMAT | 39 | Fri 2022-04-29 | 110.35 | 120.43 | -8.37% | 11 | 336 days | Fri 2023-03-31 (recovered +4.29% above SMA) | -34.84% on Fri 2022-09-30 | ref 110.35 OK
+AMD | 40 | Fri 2022-04-29 | 85.52 | 101.03 | -15.36% | 11 | 336 days | Fri 2023-03-31 (recovered +0.84% above SMA) | -39.64% on Mon 2022-10-31 | ref 85.52 OK
+CRWD | 41 | Fri 2022-04-29 | 49.69 | 52.60 | -5.54% | 15 | 458 days | Mon 2023-07-31 (recovered +0.95% above SMA) | -47.39% on Fri 2022-12-30 | ref 49.69 OK
+CSCO | 42 | Fri 2022-04-29 | 48.98 | 51.01 | -3.98% | 11 | 336 days | Fri 2023-03-31 (recovered +3.14% above SMA) | -22.36% on Fri 2022-09-30 | ref 48.98 OK
+MU | 43 | Fri 2022-04-29 | 68.19 | 76.77 | -11.18% | 13 | 397 days | Wed 2023-05-31 (recovered +2.26% above SMA) | -34.00% on Fri 2022-09-30 | ref 68.19 OK
+NVDA | 44 | Fri 2022-04-29 | 18.55 | 19.44 | -4.59% | 10 | 305 days | Tue 2023-02-28 (recovered +12.71% above SMA) | -39.68% on Fri 2022-09-30 | ref 18.55 OK
+ORCL | 45 | Fri 2022-04-29 | 73.40 | 75.81 | -3.18% | 7 | 215 days | Wed 2022-11-30 (recovered +3.86% above SMA) | -22.33% on Fri 2022-09-30 | ref 73.40 OK
+TXN | 46 | Fri 2022-04-29 | 170.25 | 177.38 | -4.02% | 7 | 215 days | Wed 2022-11-30 (recovered +0.86% above SMA) | -14.42% on Thu 2022-06-30 | ref 170.25 OK
+MSFT | 47 | Tue 2022-05-31 | 271.87 | 272.33 | -0.17% | 2 | 59 days | Fri 2022-07-29 (recovered +0.85% above SMA) | -6.62% on Thu 2022-06-30 | ref 271.87 OK
+AAPL | 48 | Thu 2022-06-30 | 136.72 | 145.49 | -6.03% | 1 | 29 days | Fri 2022-07-29 (recovered +10.06% above SMA) | -6.03% on Thu 2022-06-30 | ref 136.72 OK
+ANET | 49 | Thu 2022-06-30 | 23.43 | 24.48 | -4.25% | 1 | 29 days | Fri 2022-07-29 (recovered +16.22% above SMA) | -4.25% on Thu 2022-06-30 | ref 23.43 OK
+AVGO | 50 | Thu 2022-06-30 | 48.58 | 51.35 | -5.40% | 1 | 29 days | Fri 2022-07-29 (recovered +2.93% above SMA) | -5.40% on Thu 2022-06-30 | ref 48.58 OK
+DELL | 51 | Thu 2022-06-30 | 46.21 | 48.29 | -4.31% | 12 | 365 days | Fri 2023-06-30 (recovered +17.81% above SMA) | -29.85% on Fri 2022-09-30 | ref 46.21 OK
+AVGO | 52 | Wed 2022-08-31 | 49.91 | 52.33 | -4.62% | 3 | 91 days | Wed 2022-11-30 (recovered +4.49% above SMA) | -15.10% on Fri 2022-09-30 | ref 49.91 OK
+IBM | 53 | Wed 2022-08-31 | 128.45 | 129.89 | -1.11% | 2 | 61 days | Mon 2022-10-31 (recovered +5.27% above SMA) | -8.71% on Fri 2022-09-30 | ref 128.45 OK
+MSFT | 54 | Wed 2022-08-31 | 261.47 | 280.33 | -6.73% | 7 | 212 days | Fri 2023-03-31 (recovered +3.07% above SMA) | -17.20% on Mon 2022-10-31 | ref 261.47 OK
+AAPL | 55 | Fri 2022-09-30 | 138.20 | 149.20 | -7.37% | 1 | 31 days | Mon 2022-10-31 (recovered +1.68% above SMA) | -7.37% on Fri 2022-09-30 | ref 138.20 OK
+AAPL | 56 | Wed 2022-11-30 | 148.03 | 152.10 | -2.67% | 4 | 121 days | Fri 2023-03-31 (recovered +6.75% above SMA) | -14.53% on Fri 2022-12-30 | ref 148.03 OK
+TXN | 57 | Fri 2022-12-30 | 165.22 | 178.15 | -7.26% | 3 | 91 days | Fri 2023-03-31 (recovered +5.54% above SMA) | -7.26% on Fri 2022-12-30 | ref 165.22 OK
+IBM | 58 | Tue 2023-02-28 | 129.30 | 132.03 | -2.07% | 4 | 122 days | Fri 2023-06-30 (recovered +1.40% above SMA) | -3.84% on Fri 2023-04-28 | ref 129.30 OK
+AMAT | 59 | Fri 2023-04-28 | 113.03 | 116.67 | -3.12% | 1 | 33 days | Wed 2023-05-31 (recovered +14.03% above SMA) | -3.12% on Fri 2023-04-28 | ref 113.03 OK
+AMD | 60 | Fri 2023-04-28 | 89.37 | 96.12 | -7.02% | 1 | 33 days | Wed 2023-05-31 (recovered +22.01% above SMA) | -7.02% on Fri 2023-04-28 | ref 89.37 OK
+CSCO | 61 | Fri 2023-04-28 | 47.25 | 50.10 | -5.69% | 2 | 63 days | Fri 2023-06-30 (recovered +4.21% above SMA) | -5.69% on Fri 2023-04-28 | ref 47.25 OK
+TXN | 62 | Fri 2023-04-28 | 167.20 | 175.06 | -4.49% | 2 | 63 days | Fri 2023-06-30 (recovered +3.60% above SMA) | -4.49% on Fri 2023-04-28 | ref 167.20 OK
+MU | 63 | Fri 2023-06-30 | 63.11 | 66.39 | -4.94% | 1 | 31 days | Mon 2023-07-31 (recovered +8.56% above SMA) | -4.94% on Fri 2023-06-30 | ref 63.11 OK
+TXN | 64 | Thu 2023-08-31 | 168.06 | 172.13 | -2.37% | 4 | 120 days | Fri 2023-12-29 (recovered +1.36% above SMA) | -16.32% on Tue 2023-10-31 | ref 168.06 OK
+TSM | 65 | Fri 2023-09-29 | 86.90 | 88.85 | -2.19% | 2 | 62 days | Thu 2023-11-30 (recovered +11.26% above SMA) | -2.19% on Fri 2023-09-29 | ref 86.90 OK
+TXN | 66 | Wed 2024-01-31 | 160.12 | 167.35 | -4.32% | 2 | 57 days | Thu 2024-03-28 (recovered +3.82% above SMA) | -4.32% on Wed 2024-01-31 | ref 160.12 OK
+CSCO | 67 | Thu 2024-02-29 | 48.37 | 49.18 | -1.65% | 1 | 28 days | Thu 2024-03-28 (recovered +1.01% above SMA) | -1.65% on Thu 2024-02-29 | ref 48.37 OK
+CSCO | 68 | Tue 2024-04-30 | 46.98 | 49.52 | -5.13% | 4 | 122 days | Fri 2024-08-30 (recovered +1.01% above SMA) | -6.71% on Fri 2024-05-31 | ref 46.98 OK
+LRCX | 69 | Thu 2024-10-31 | 74.35 | 76.89 | -3.30% | 3 | 92 days | Fri 2025-01-31 (recovered +1.45% above SMA) | -8.48% on Tue 2024-12-31 | ref 74.35 OK
+AMD | 70 | Fri 2024-11-29 | 137.18 | 138.90 | -1.24% | 7 | 213 days | Mon 2025-06-30 (recovered +0.48% above SMA) | -29.79% on Wed 2025-04-30 | ref 137.18 OK
+AMAT | 71 | Tue 2024-12-31 | 162.63 | 175.86 | -7.52% | 1 | 31 days | Fri 2025-01-31 (recovered +1.20% above SMA) | -7.52% on Tue 2024-12-31 | ref 162.63 OK
+MU | 72 | Tue 2024-12-31 | 84.16 | 91.21 | -7.73% | 6 | 181 days | Mon 2025-06-30 (recovered +24.30% above SMA) | -19.01% on Wed 2025-04-30 | ref 84.16 OK
+AMAT | 73 | Fri 2025-02-28 | 158.07 | 178.89 | -11.64% | 4 | 122 days | Mon 2025-06-30 (recovered +0.64% above SMA) | -18.73% on Mon 2025-03-31 | ref 158.07 OK
+LRCX | 74 | Fri 2025-02-28 | 76.74 | 80.51 | -4.69% | 4 | 122 days | Mon 2025-06-30 (recovered +16.63% above SMA) | -11.11% on Wed 2025-04-30 | ref 76.74 OK
+DELL | 75 | Mon 2025-03-31 | 91.15 | 102.50 | -11.07% | 2 | 60 days | Fri 2025-05-30 (recovered +4.59% above SMA) | -12.00% on Wed 2025-04-30 | ref 91.15 OK
+MSFT | 76 | Mon 2025-03-31 | 375.39 | 396.22 | -5.26% | 2 | 60 days | Fri 2025-05-30 (recovered +13.16% above SMA) | -5.26% on Mon 2025-03-31 | ref 375.39 OK
+TXN | 77 | Mon 2025-03-31 | 179.70 | 181.83 | -1.17% | 2 | 60 days | Fri 2025-05-30 (recovered +0.13% above SMA) | -11.78% on Wed 2025-04-30 | ref 179.70 OK
+AAPL | 78 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08-29 (recovered +8.84% above SMA) | -3.76% on Fri 2025-05-30 | ref 200.85 OK
+AMAT | 79 | Thu 2025-07-31 | 180.06 | 183.43 | -1.83% | 2 | 61 days | Tue 2025-09-30 (recovered +10.44% above SMA) | -12.33% on Fri 2025-08-29 | ref 180.06 OK
+TXN | 80 | Thu 2025-07-31 | 181.06 | 187.32 | -3.34% | 1 | 29 days | Fri 2025-08-29 (recovered +7.18% above SMA) | -3.34% on Thu 2025-07-31 | ref 181.06 OK
+TXN | 81 | Tue 2025-09-30 | 183.73 | 190.10 | -3.35% | 4 | 122 days | Fri 2026-01-30 (recovered +13.21% above SMA) | -14.93% on Fri 2025-10-31 | ref 183.73 OK
+DELL | 82 | Fri 2026-01-30 | 114.44 | 120.38 | -4.93% | 1 | 28 days | Fri 2026-02-27 (recovered +22.50% above SMA) | -4.93% on Fri 2026-01-30 | ref 114.44 OK
+MSFT | 83 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
+ORCL | 84 | Fri 2026-01-30 | 164.58 | 184.88 | -10.98% | 4 | 119 days | Fri 2026-05-29 (recovered +19.30% above SMA) | -21.44% on Fri 2026-02-27 | ref 164.58 OK
+CRWD | 85 | Fri 2026-02-27 | 93.00 | 100.34 | -7.32% | 2 | 62 days | Thu 2026-04-30 (recovered +6.71% above SMA) | -7.32% on Fri 2026-02-27 | ref 93.00 OK
+IBM | 86 | Fri 2026-02-27 | 240.21 | 252.98 | -5.05% | 3 | 91 days | Fri 2026-05-29 (recovered +14.20% above SMA) | -10.10% on Thu 2026-04-30 | ref 240.21 OK
+MSFT | 87 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
+ORCL | 88 | Tue 2026-06-30 | 146.55 | 188.19 | -22.12% | 6 | 150 days so far | ONGOING as of Fri 2026-11-27 | -40.32% on Fri 2026-11-27 | ref 146.55 OK
+PLTR | 89 | Tue 2026-06-30 | 116.67 | 133.38 | -12.53% | 2 | 62 days | Mon 2026-08-31 (recovered +31.52% above SMA) | -12.53% on Tue 2026-06-30 | ref 116.67 OK
+IBM | 90 | Fri 2026-07-31 | 223.65 | 264.31 | -15.38% | 5 | 119 days so far | ONGOING as of Fri 2026-11-27 | -16.45% on Wed 2026-09-30 | ref 223.65 OK
+AVGO | 91 | Fri 2026-10-30 | 326.08 | 327.83 | -0.53% | 2 | 28 days so far | ONGOING as of Fri 2026-11-27 | -6.78% on Fri 2026-11-27 | ref 326.08 OK
+AMAT | 92 | Fri 2026-11-27 | 322.04 | 328.60 | -2.00% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -2.00% on Fri 2026-11-27 | ref 322.04 OK
+LRCX | 93 | Fri 2026-11-27 | 192.69 | 205.43 | -6.20% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -6.20% on Fri 2026-11-27 | ref 192.69 OK
+NVDA | 94 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -17.88% on Fri 2026-11-27 | ref 150.49 OK
 
 ## Consolidated 20-month SMA episode ledger (2024-01-01 to date)
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-PLTR | 1 | Wed 2024-01-31 | 15.98 | 17.03 | -6.14% | 5 | 29 days | Thu 2024-02-29 (recovered +36.40% above SMA) | -6.14% on Wed 2024-01-31 | ref 16.09 MISMATCH 0.68%
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+TXN | 1 | Wed 2024-01-31 | 160.12 | 167.35 | -4.32% | 2 | 57 days | Thu 2024-03-28 (recovered +3.82% above SMA) | -4.32% on Wed 2024-01-31 | ref 160.12 OK
 CSCO | 2 | Thu 2024-02-29 | 48.37 | 49.18 | -1.65% | 1 | 28 days | Thu 2024-03-28 (recovered +1.01% above SMA) | -1.65% on Thu 2024-02-29 | ref 48.37 OK
-CRWD | 3 | Tue 2024-04-30 | 70.66 | 73.84 | -4.31% | 1 | 0 days | Tue 2024-04-30 (recovered +1.89% above SMA) | -4.31% on Tue 2024-04-30 | ref 73.14 MISMATCH 3.38%
-CSCO | 4 | Tue 2024-04-30 | 46.98 | 49.52 | -5.13% | 4 | 122 days | Fri 2024-08-30 (recovered +1.01% above SMA) | -6.71% on Fri 2024-05-31 | ref 46.98 OK
-PLTR | 5 | Fri 2024-05-31 | 20.60 | 21.30 | -3.30% | 1 | 0 days | Fri 2024-05-31 (recovered +1.06% above SMA) | -3.30% on Fri 2024-05-31 | ref 21.68 MISMATCH 4.98%
-PLTR | 6 | Fri 2024-05-31 | 21.01 | 21.78 | -3.55% | 2 | 28 days | Fri 2024-06-28 (recovered +4.27% above SMA) | -3.55% on Fri 2024-05-31 | ref 21.68 MISMATCH 3.09%
-CRWD | 7 | Wed 2024-07-31 | 76.24 | 83.80 | -9.03% | 12 | 92 days | Thu 2024-10-31 (recovered +4.85% above SMA) | -33.37% on Wed 2024-07-31 | ref 57.99 MISMATCH 31.47%
-AMD | 8 | Tue 2024-12-31 | 99.86 | 111.37 | -10.33% | 2 | 181 days | Mon 2025-06-30 (recovered +38.05% above SMA) | -10.33% on Tue 2024-12-31 | ref 120.79 MISMATCH 17.33%
-CRWD | 9 | Mon 2025-03-31 | 83.38 | 91.01 | -8.39% | 5 | 30 days | Wed 2025-04-30 (recovered +1.99% above SMA) | -13.13% on Mon 2025-03-31 | ref 88.14 MISMATCH 5.41%
+CSCO | 3 | Tue 2024-04-30 | 46.98 | 49.52 | -5.13% | 4 | 122 days | Fri 2024-08-30 (recovered +1.01% above SMA) | -6.71% on Fri 2024-05-31 | ref 46.98 OK
+LRCX | 4 | Thu 2024-10-31 | 74.35 | 76.89 | -3.30% | 3 | 92 days | Fri 2025-01-31 (recovered +1.45% above SMA) | -8.48% on Tue 2024-12-31 | ref 74.35 OK
+AMD | 5 | Fri 2024-11-29 | 137.18 | 138.90 | -1.24% | 7 | 213 days | Mon 2025-06-30 (recovered +0.48% above SMA) | -29.79% on Wed 2025-04-30 | ref 137.18 OK
+AMAT | 6 | Tue 2024-12-31 | 162.63 | 175.86 | -7.52% | 1 | 31 days | Fri 2025-01-31 (recovered +1.20% above SMA) | -7.52% on Tue 2024-12-31 | ref 162.63 OK
+MU | 7 | Tue 2024-12-31 | 84.16 | 91.21 | -7.73% | 6 | 181 days | Mon 2025-06-30 (recovered +24.30% above SMA) | -19.01% on Wed 2025-04-30 | ref 84.16 OK
+AMAT | 8 | Fri 2025-02-28 | 158.07 | 178.89 | -11.64% | 4 | 122 days | Mon 2025-06-30 (recovered +0.64% above SMA) | -18.73% on Mon 2025-03-31 | ref 158.07 OK
+LRCX | 9 | Fri 2025-02-28 | 76.74 | 80.51 | -4.69% | 4 | 122 days | Mon 2025-06-30 (recovered +16.63% above SMA) | -11.11% on Wed 2025-04-30 | ref 76.74 OK
 DELL | 10 | Mon 2025-03-31 | 91.15 | 102.50 | -11.07% | 2 | 60 days | Fri 2025-05-30 (recovered +4.59% above SMA) | -12.00% on Wed 2025-04-30 | ref 91.15 OK
-PLTR | 11 | Mon 2025-03-31 | 74.01 | 83.11 | -10.94% | 1 | 30 days | Wed 2025-04-30 (recovered +5.02% above SMA) | -10.94% on Mon 2025-03-31 | ref 84.40 MISMATCH 12.31%
-CRWD | 12 | Fri 2025-08-29 | 106.12 | 110.08 | -3.60% | 6 | 32 days | Tue 2025-09-30 (recovered +10.00% above SMA) | -7.85% on Tue 2025-09-30 | ref 105.92 OK
-TXN | 13 | Tue 2025-09-30 | 168.27 | 181.56 | -7.32% | 1 | 92 days | Wed 2025-12-31 (recovered +15.56% above SMA) | -7.32% on Tue 2025-09-30 | ref 183.73 MISMATCH 8.41%
-PLTR | 14 | Fri 2025-11-28 | 154.85 | 169.57 | -8.68% | 2 | 33 days | Wed 2025-12-31 (recovered +5.49% above SMA) | -8.68% on Fri 2025-11-28 | ref 168.45 MISMATCH 8.07%
-CRWD | 15 | Wed 2025-12-31 | 120.32 | 120.60 | -0.23% | 18 | 120 days | Thu 2026-04-30 (recovered +3.92% above SMA) | -21.43% on Fri 2026-02-27 | ref 117.19 MISMATCH 2.67%
-PLTR | 16 | Wed 2025-12-31 | 167.86 | 175.11 | -4.14% | 1 | 30 days | Fri 2026-01-30 (recovered +0.82% above SMA) | -4.14% on Wed 2025-12-31 | ref 177.75 MISMATCH 5.56%
+MSFT | 11 | Mon 2025-03-31 | 375.39 | 396.22 | -5.26% | 2 | 60 days | Fri 2025-05-30 (recovered +13.16% above SMA) | -5.26% on Mon 2025-03-31 | ref 375.39 OK
+TXN | 12 | Mon 2025-03-31 | 179.70 | 181.83 | -1.17% | 2 | 60 days | Fri 2025-05-30 (recovered +0.13% above SMA) | -11.78% on Wed 2025-04-30 | ref 179.70 OK
+AAPL | 13 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08-29 (recovered +8.84% above SMA) | -3.76% on Fri 2025-05-30 | ref 200.85 OK
+AMAT | 14 | Thu 2025-07-31 | 180.06 | 183.43 | -1.83% | 2 | 61 days | Tue 2025-09-30 (recovered +10.44% above SMA) | -12.33% on Fri 2025-08-29 | ref 180.06 OK
+TXN | 15 | Thu 2025-07-31 | 181.06 | 187.32 | -3.34% | 1 | 29 days | Fri 2025-08-29 (recovered +7.18% above SMA) | -3.34% on Thu 2025-07-31 | ref 181.06 OK
+TXN | 16 | Tue 2025-09-30 | 183.73 | 190.10 | -3.35% | 4 | 122 days | Fri 2026-01-30 (recovered +13.21% above SMA) | -14.93% on Fri 2025-10-31 | ref 183.73 OK
 DELL | 17 | Fri 2026-01-30 | 114.44 | 120.38 | -4.93% | 1 | 28 days | Fri 2026-02-27 (recovered +22.50% above SMA) | -4.93% on Fri 2026-01-30 | ref 114.44 OK
-PLTR | 18 | Fri 2026-01-30 | 170.96 | 176.76 | -3.28% | 19 | 119 days | Fri 2026-05-29 (recovered +7.81% above SMA) | -23.47% on Fri 2026-02-27 | ref 146.59 MISMATCH 16.62%
-PLTR | 19 | Tue 2026-06-30 | 135.53 | 143.43 | -5.51% | 9 | 62 days | Mon 2026-08-31 (recovered +26.03% above SMA) | -18.93% on Tue 2026-06-30 | ref 116.67 MISMATCH 16.17%
-ORCL | 20 | Wed 2026-09-30 | 107.13 | 133.86 | -19.97% | 2 | 58 days so far | ONGOING as of Fri 2026-11-27 | -20.89% on Fri 2026-11-27 | ref 137.30 MISMATCH 21.97%
-AVGO | 21 | Fri 2026-10-30 | 326.08 | 327.83 | -0.53% | 3 | 28 days so far | ONGOING as of Fri 2026-11-27 | -8.42% on Fri 2026-11-27 | ref 326.08 OK
-SKHY | 22 | Fri 2026-10-30 | 182.56 | 187.16 | -2.46% | 16 | 0 days | Fri 2026-10-30 (recovered +3.56% above SMA) | -22.84% on Fri 2026-10-30 | ref 149.21 MISMATCH 22.35%
-SKHY | 23 | Fri 2026-10-30 | 149.21 | 155.17 | -3.84% | 8 | 28 days | Fri 2026-11-27 (recovered +0.17% above SMA) | -15.79% on Fri 2026-11-27 | ref 149.21 OK
-CRWD | 24 | Fri 2026-11-27 | 216.90 | 219.12 | -1.01% | 1 | 0 days | Fri 2026-11-27 (recovered +2.22% above SMA) | -1.01% on Fri 2026-11-27 | ref 217.20 OK
-CRWD | 25 | Fri 2026-11-27 | 217.20 | 224.96 | -3.45% | 2 | 0 days so far | ONGOING as of Fri 2026-11-27 | -3.75% on Fri 2026-11-27 | ref 217.20 OK
-NVDA | 26 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 2 | 0 days so far | ONGOING as of Fri 2026-11-27 | -18.80% on Fri 2026-11-27 | ref 150.49 OK
-PLTR | 27 | Fri 2026-11-27 | 160.38 | 164.68 | -2.61% | 1 | 0 days | Fri 2026-11-27 (recovered +0.33% above SMA) | -2.61% on Fri 2026-11-27 | ref 172.17 MISMATCH 6.85%
-PLTR | 28 | Fri 2026-11-27 | 143.49 | 168.14 | -14.66% | 1 | 0 days | Fri 2026-11-27 (recovered +1.03% above SMA) | -14.66% on Fri 2026-11-27 | ref 172.17 MISMATCH 16.66%
-SKHY | 29 | Fri 2026-11-27 | 137.71 | 141.60 | -2.74% | 11 | 0 days so far | ONGOING as of Fri 2026-11-27 | -23.92% on Fri 2026-11-27 | ref 119.50 MISMATCH 15.24%
+MSFT | 18 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
+ORCL | 19 | Fri 2026-01-30 | 164.58 | 184.88 | -10.98% | 4 | 119 days | Fri 2026-05-29 (recovered +19.30% above SMA) | -21.44% on Fri 2026-02-27 | ref 164.58 OK
+CRWD | 20 | Fri 2026-02-27 | 93.00 | 100.34 | -7.32% | 2 | 62 days | Thu 2026-04-30 (recovered +6.71% above SMA) | -7.32% on Fri 2026-02-27 | ref 93.00 OK
+IBM | 21 | Fri 2026-02-27 | 240.21 | 252.98 | -5.05% | 3 | 91 days | Fri 2026-05-29 (recovered +14.20% above SMA) | -10.10% on Thu 2026-04-30 | ref 240.21 OK
+MSFT | 22 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
+ORCL | 23 | Tue 2026-06-30 | 146.55 | 188.19 | -22.12% | 6 | 150 days so far | ONGOING as of Fri 2026-11-27 | -40.32% on Fri 2026-11-27 | ref 146.55 OK
+PLTR | 24 | Tue 2026-06-30 | 116.67 | 133.38 | -12.53% | 2 | 62 days | Mon 2026-08-31 (recovered +31.52% above SMA) | -12.53% on Tue 2026-06-30 | ref 116.67 OK
+IBM | 25 | Fri 2026-07-31 | 223.65 | 264.31 | -15.38% | 5 | 119 days so far | ONGOING as of Fri 2026-11-27 | -16.45% on Wed 2026-09-30 | ref 223.65 OK
+AVGO | 26 | Fri 2026-10-30 | 326.08 | 327.83 | -0.53% | 2 | 28 days so far | ONGOING as of Fri 2026-11-27 | -6.78% on Fri 2026-11-27 | ref 326.08 OK
+AMAT | 27 | Fri 2026-11-27 | 322.04 | 328.60 | -2.00% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -2.00% on Fri 2026-11-27 | ref 322.04 OK
+LRCX | 28 | Fri 2026-11-27 | 192.69 | 205.43 | -6.20% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -6.20% on Fri 2026-11-27 | ref 192.69 OK
+NVDA | 29 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -17.88% on Fri 2026-11-27 | ref 150.49 OK
 
 ## Consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-ORCL | 1 | Wed 2026-09-30 | 107.13 | 133.86 | -19.97% | 2 | 58 days so far | ONGOING as of Fri 2026-11-27 | -20.89% on Fri 2026-11-27 | ref 137.30 MISMATCH 21.97%
-AVGO | 2 | Fri 2026-10-30 | 326.08 | 327.83 | -0.53% | 3 | 28 days so far | ONGOING as of Fri 2026-11-27 | -8.42% on Fri 2026-11-27 | ref 326.08 OK
-CRWD | 3 | Fri 2026-11-27 | 217.20 | 224.96 | -3.45% | 2 | 0 days so far | ONGOING as of Fri 2026-11-27 | -3.75% on Fri 2026-11-27 | ref 217.20 OK
-NVDA | 4 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 2 | 0 days so far | ONGOING as of Fri 2026-11-27 | -18.80% on Fri 2026-11-27 | ref 150.49 OK
-SKHY | 5 | Fri 2026-11-27 | 137.71 | 141.60 | -2.74% | 11 | 0 days so far | ONGOING as of Fri 2026-11-27 | -23.92% on Fri 2026-11-27 | ref 119.50 MISMATCH 15.24%
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+ORCL | 1 | Tue 2026-06-30 | 146.55 | 188.19 | -22.12% | 6 | 150 days so far | ONGOING as of Fri 2026-11-27 | -40.32% on Fri 2026-11-27 | ref 146.55 OK
+IBM | 2 | Fri 2026-07-31 | 223.65 | 264.31 | -15.38% | 5 | 119 days so far | ONGOING as of Fri 2026-11-27 | -16.45% on Wed 2026-09-30 | ref 223.65 OK
+AVGO | 3 | Fri 2026-10-30 | 326.08 | 327.83 | -0.53% | 2 | 28 days so far | ONGOING as of Fri 2026-11-27 | -6.78% on Fri 2026-11-27 | ref 326.08 OK
+AMAT | 4 | Fri 2026-11-27 | 322.04 | 328.60 | -2.00% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -2.00% on Fri 2026-11-27 | ref 322.04 OK
+LRCX | 5 | Fri 2026-11-27 | 192.69 | 205.43 | -6.20% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -6.20% on Fri 2026-11-27 | ref 192.69 OK
+NVDA | 6 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -17.88% on Fri 2026-11-27 | ref 150.49 OK
 
 ## Current 20-month status (completed months, fresh data at run time)
 
 Ticker | As of | Close | 20m SMA | Gap now
 --- | --- | --- | --- | ---
-AAPL | Fri 2026-11-27 | 358.54 | 218.32 | +64.23%
-AMAT | Fri 2026-11-27 | 322.04 | 206.32 | +56.09%
-AMD | Fri 2026-11-27 | 424.54 | 182.94 | +132.06%
-ANET | Fri 2026-11-27 | 174.73 | 145.97 | +19.70%
-AVGO | Fri 2026-11-27 | 312.34 | 335.07 | -6.78%
-CRWD | Fri 2026-11-27 | 217.20 | 224.96 | -3.45%
-CSCO | Fri 2026-11-27 | 97.04 | 86.16 | +12.63%
-DELL | Fri 2026-11-27 | 316.96 | 238.60 | +32.84%
-IBM | Fri 2026-11-27 | 248.08 | 200.89 | +23.49%
-LRCX | Fri 2026-11-27 | 192.69 | 116.49 | +65.41%
-MSFT | Fri 2026-11-27 | 492.85 | 387.01 | +27.35%
-MU | Fri 2026-11-27 | 646.95 | 224.57 | +188.08%
-NVDA | Fri 2026-11-27 | 150.49 | 183.26 | -17.88%
-ORCL | Fri 2026-11-27 | 107.13 | 133.86 | -19.97%
-PLTR | Fri 2026-11-27 | 172.17 | 170.41 | +1.03%
-SKHY | Fri 2026-11-27 | 119.50 | 130.87 | -8.69%
-TSM | Fri 2026-11-27 | 353.34 | 330.23 | +7.00%
-TXN | Fri 2026-11-27 | 281.85 | 197.32 | +42.84%
+AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05%
+AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72%
+AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48%
+ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83%
+AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72%
+CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53%
+CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98%
+DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44%
+IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85%
+LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38%
+MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01%
+MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79%
+NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93%
+ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86%
+PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34%
+SKHY | Fri 2026-11-27 | 119.50 | insufficient history (< 21 monthly bars) | -
+TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12%
+TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39%
 
 Noise episodes excluded (no alert fired):
 
 Ticker | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+ORCL | — | Mon 2018-04-30 | 45.67 | 45.87 | -0.43% | 1 | 31 days | Thu 2018-05-31 (recovered +1.25% above SMA) | -0.43% on Mon 2018-04-30 | no cross-source bar
 TSM | — | Fri 2018-06-29 | 36.56 | 36.76 | -0.55% | 1 | 32 days | Tue 2018-07-31 (recovered +10.37% above SMA) | -0.55% on Fri 2018-06-29 | no cross-source bar
 AVGO | — | Fri 2019-05-31 | 25.16 | 25.35 | -0.74% | 1 | 28 days | Fri 2019-06-28 (recovered +13.02% above SMA) | -0.74% on Fri 2019-05-31 | no cross-source bar
-CRWD | — | Fri 2021-05-28 | 51.74 | 52.09 | -0.67% | 1 | 33 days | Wed 2021-06-30 (recovered +10.80% above SMA) | -0.67% on Fri 2021-05-28 | no cross-source bar
-IBM | — | Mon 2022-01-31 | 130.02 | 131.10 | -0.82% | 1 | 88 days | Fri 2022-04-29 (recovered +7.94% above SMA) | -0.82% on Mon 2022-01-31 | ref 133.57 MISMATCH 2.66%
+TXN | — | Fri 2019-05-31 | 104.31 | 104.84 | -0.50% | 1 | 28 days | Fri 2019-06-28 (recovered +8.53% above SMA) | -0.50% on Fri 2019-05-31 | no cross-source bar
 CSCO | — | Thu 2023-11-30 | 48.38 | 48.56 | -0.37% | 1 | 29 days | Fri 2023-12-29 (recovered +3.87% above SMA) | -0.37% on Thu 2023-11-30 | ref 48.38 OK
-PLTR | — | Tue 2024-04-30 | 20.47 | 20.65 | -0.87% | 1 | 0 days | Tue 2024-04-30 (recovered +7.82% above SMA) | -0.87% on Tue 2024-04-30 | ref 21.97 MISMATCH 6.83%
-CRWD | — | Fri 2024-05-31 | 78.42 | 78.86 | -0.57% | 1 | 28 days | Fri 2024-06-28 (recovered +9.65% above SMA) | -0.57% on Fri 2024-05-31 | ref 78.42 OK
-CRWD | — | Thu 2024-10-31 | 75.15 | 75.70 | -0.72% | 1 | 0 days | Thu 2024-10-31 (recovered +1.49% above SMA) | -0.72% on Thu 2024-10-31 | ref 74.22 MISMATCH 1.26%
 ANET | — | Mon 2025-03-31 | 77.48 | 77.84 | -0.46% | 1 | 30 days | Wed 2025-04-30 (recovered +3.47% above SMA) | -0.46% on Mon 2025-03-31 | ref 77.48 OK
-PLTR | — | Fri 2026-11-27 | 172.17 | 172.40 | -0.13% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -0.13% on Fri 2026-11-27 | ref 172.17 OK
 
