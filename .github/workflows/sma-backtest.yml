@@ -27,6 +27,15 @@ jobs:
         run: git pull --rebase --autostash origin main
       - name: Run 2018-to-date 50-SMA backtest
         run: python scripts/backtest_50sma.py
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-report
+          path: |
+            backtest_results.md
+            sma50m_episode_ledger.md
+          if-no-files-found: ignore
       - name: Commit results
         if: github.ref == 'refs/heads/main'
         run: |
