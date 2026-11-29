@@ -10,8 +10,6 @@ Zero-noise discipline:
 """
 
 import asyncio
-import csv
-import io
 import json
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -48,7 +46,7 @@ MARKET_TIMEZONE = ZoneInfo("America/New_York")
 YAHOO_HOSTS = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
 YAHOO_DAILY_URL = "https://{host}/v8/finance/chart/{ticker}?interval=1d&range=2y"
 YAHOO_MONTHLY_URL = "https://{host}/v8/finance/chart/{ticker}?interval=1mo&range=15y"
-STOOQ_QUOTE_URL = "https://stooq.com/q/l/?s={symbol}&f=sd2t2ohlcv&h&e=csv"
+STOCKANALYSIS_HISTORY_URL = "https://stockanalysis.com/api/symbol/s/{ticker}/history?range=1Y"
 HTTP_TIMEOUT_SECONDS = 30.0
 HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (ETF SMA monitor; contact via Mistral workflow)"}
 
@@ -148,16 +146,18 @@ def _parse_chart(payload: dict) -> PriceHistory:
 
 
 async def _verify_close_cross_source(
-    client: httpx.AsyncClient, ticker: str, monitor_close: float
+    client: httpx.AsyncClient, ticker: str, monitor_date: str, monitor_close: float
 ) -> CrossCheck:
-    url = STOOQ_QUOTE_URL.format(symbol=f"{ticker.lower()}.us")
+    url = STOCKANALYSIS_HISTORY_URL.format(ticker=ticker)
     try:
         response = await client.get(url)
         response.raise_for_status()
-        rows = list(csv.DictReader(io.StringIO(response.text)))
-        source_close = float(rows[-1]["Close"])
-    except (httpx.HTTPError, ValueError, KeyError, IndexError) as error:
+        refs = {row["t"]: float(row["c"]) for row in response.json()["data"]}
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as error:
         return CrossCheck(note=f"cross-source unavailable: {type(error).__name__}")
+    source_close = refs.get(monitor_date)
+    if source_close is None:
+        return CrossCheck(note=f"cross-source bar missing for {monitor_date}")
     deviation = abs(source_close - monitor_close) / monitor_close
     return CrossCheck(available=True, source_close=source_close, deviation=deviation)
 
@@ -173,7 +173,9 @@ async def fetch_ticker_market_data(ticker: str) -> TickerMarketData:
         )
         daily = _parse_chart(daily_payload)
         monthly = _parse_chart(monthly_payload)
-        cross_check = await _verify_close_cross_source(client, ticker, daily.closes[-1])
+        cross_check = await _verify_close_cross_source(
+            client, ticker, daily.dates[-1], daily.closes[-1]
+        )
     return TickerMarketData(ticker=ticker, daily=daily, monthly=monthly, cross_check=cross_check)
 
 

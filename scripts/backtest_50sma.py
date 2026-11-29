@@ -3,8 +3,8 @@
 Verification layers:
 1. Data integrity audit on Yahoo bars: duplicates, non-monotonic dates, calendar
    gaps, zero/missing closes.
-2. Cross-source validation: every event date's close is compared against Stooq's
-   full daily history; deviation over 0.5% flags the event.
+2. Cross-source validation: every event date's close is compared against
+   stockanalysis.com's full daily history; deviation over 0.5% flags the event.
 3. TradingView anchor check: the 50-month SMA computed from Yahoo monthly bars
    must match the values visible on the user's TradingView screenshots
    (XLP 78.71, QQQ 494.54) for the screenshot months.
@@ -80,7 +80,9 @@ def audit_series(dates: list[date], label: str, max_gap_days: int) -> list[str]:
     ]
     if gaps:
         first, last = gaps[0]
-        problems.append(f"{label}: {len(gaps)} calendar gaps > 15d (e.g. {first} -> {last})")
+        problems.append(
+            f"{label}: {len(gaps)} calendar gaps > {max_gap_days}d (e.g. {first} -> {last})"
+        )
     return problems
 
 
@@ -160,7 +162,7 @@ def main() -> int:
         f"Window: {cutoff.isoformat()} to {today.isoformat()}.",
         "Crossing = close falls below its 50 SMA after being at or above it the prior bar.",
         "Alert = de-noised crossing: depth <= -1% OR below for 2+ bars. Data: Yahoo daily (5y)",
-        "and monthly (15y); every event verified against Stooq full daily history.",
+        "and monthly (15y); every event verified against stockanalysis.com full daily history.",
         "",
         "## TradingView anchor verification (user's screenshots)",
         "",
@@ -189,7 +191,7 @@ def main() -> int:
         problems = audit_series(d_dates, "daily", 15) + audit_series(m_dates, "monthly", 45)
         lines.extend(f"- audit: {p}" for p in problems)
         if not problems:
-            lines.append("- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)")
+            lines.append("- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)")
         lines.extend(anchor_check(monthly, ticker))
         lines.append("")
 

@@ -1,10 +1,10 @@
 """Standalone weekly ETF 50-SMA monitor. Stdlib only, runs on GitHub Actions.
 
 Fetches daily and monthly closes per ticker from Yahoo's chart API, cross-checks
-the latest daily close against Stooq, applies data-quality guards, and emails a
-weekly digest via Gmail SMTP. Signals are fresh crossings only: below the 50 SMA
-now, at or above it on the prior bar. Guard violations are reported as issues,
-never converted into signals.
+the latest daily close against stockanalysis.com (same trading date), applies
+data-quality guards, and emails a weekly digest via Gmail SMTP. Signals are fresh
+crossings only: below the 50 SMA now, at or above it on the prior bar. Guard
+violations are reported as issues, never converted into signals.
 """
 
 from __future__ import annotations
@@ -63,17 +63,18 @@ def fetch_yahoo_closes(ticker: str, interval: str, rng: str) -> list[tuple[date,
     return series
 
 
-def fetch_stooq_last_close(ticker: str) -> float | None:
-    url = f"https://stooq.com/q/d/l/?s={ticker.lower()}.us&i=d"
+def fetch_stockanalysis_closes(ticker: str) -> dict[date, float] | None:
+    url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range=1Y"
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
-            lines = response.read().decode().strip().splitlines()
-    except OSError:
+            payload = json.load(response)
+    except (OSError, ValueError, KeyError, IndexError):
         return None
-    if len(lines) < 2:
+    try:
+        return {date.fromisoformat(row["t"]): float(row["c"]) for row in payload["data"]}
+    except (ValueError, KeyError, TypeError):
         return None
-    return float(lines[-1].split(",")[4])
 
 
 def sma(closes: list[float]) -> float:
@@ -187,7 +188,7 @@ def evaluate_ticker(
     daily: list[tuple[date, float]],
     monthly: list[tuple[date, float]],
     today: date,
-    stooq_close: float | None,
+    ref_closes: dict[date, float] | None,
 ) -> dict:
     issues: list[str] = []
 
@@ -212,11 +213,14 @@ def evaluate_ticker(
             issues.append(f"monthly data stale ({monthly_age} days old)")
 
     close = daily[-1][1] if daily else float("nan")
-    if stooq_close is None:
-        issues.append("cross-source check unavailable (Stooq)")
-    elif abs(close - stooq_close) / stooq_close > MAX_CROSS_SOURCE_DEVIATION:
+    ref_close = ref_closes.get(daily[-1][0]) if (ref_closes and daily) else None
+    if ref_closes is None:
+        issues.append("cross-source check unavailable (stockanalysis)")
+    elif daily and ref_close is None:
+        issues.append(f"cross-source bar missing for {daily[-1][0].isoformat()}")
+    elif ref_close is not None and abs(close - ref_close) / ref_close > MAX_CROSS_SOURCE_DEVIATION:
         issues.append(
-            f"cross-source deviation {abs(close - stooq_close) / stooq_close:.2%} "
+            f"cross-source deviation {abs(close - ref_close) / ref_close:.2%} "
             f"exceeds {MAX_CROSS_SOURCE_DEVIATION:.2%}"
         )
 
@@ -253,8 +257,8 @@ def evaluate_ticker(
 def collect(ticker: str) -> dict:
     daily = fetch_yahoo_closes(ticker, "1d", "2y")
     monthly = fetch_yahoo_closes(ticker, "1mo", "15y")
-    stooq_close = fetch_stooq_last_close(ticker)
-    return {"daily": daily, "monthly": monthly, "stooq_close": stooq_close}
+    ref_closes = fetch_stockanalysis_closes(ticker)
+    return {"daily": daily, "monthly": monthly, "ref_closes": ref_closes}
 
 
 def compose_email(evaluations: list[dict]) -> tuple[str, str]:
@@ -399,7 +403,7 @@ def selftest() -> int:
         (day - timedelta(days=30 * (50 - i)), 40.0) for i in range(50)
     ] + [(day, 39.0)]
 
-    below = evaluate_ticker("TEST", fresh_cross, monthly, day, 95.0)
+    below = evaluate_ticker("TEST", fresh_cross, monthly, day, {day: 95.0})
     assert below["below_d"], "expected below 50d SMA"
     assert below["fresh_d"], "deep fresh cross must alert"
     standing = evaluate_ticker("TEST2", standing_below, monthly, day, None)
@@ -407,9 +411,9 @@ def selftest() -> int:
     assert not standing["fresh_d"], "standing-below must not be a fresh cross"
     assert standing["issues"], "cross-source unavailable must be an issue"
     assert not standing["fresh"], "issues must disqualify signals"
-    shallow1 = evaluate_ticker("TEST3", shallow_one_bar, monthly, day, 99.5)
+    shallow1 = evaluate_ticker("TEST3", shallow_one_bar, monthly, day, {day: 99.5})
     assert not shallow1["fresh_d"], "shallow one-bar wiggle must not alert"
-    shallow2 = evaluate_ticker("TEST4", shallow_two_bars, monthly, day, 99.4)
+    shallow2 = evaluate_ticker("TEST4", shallow_two_bars, monthly, day, {day: 99.4})
     assert shallow2["fresh_d"], "persistent 2-bar cross must alert"
     subject, _ = compose_email([below, standing])
     assert subject.startswith("ETF weekly alert:"), subject
@@ -454,7 +458,7 @@ def main() -> int:
             )
             continue
         evaluations.append(
-            evaluate_ticker(ticker, data["daily"], data["monthly"], today, data["stooq_close"])
+            evaluate_ticker(ticker, data["daily"], data["monthly"], today, data["ref_closes"])
         )
     subject, body = compose_email(evaluations)
     if dry_run:

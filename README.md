@@ -45,7 +45,7 @@ Setup: merge/land this on `main` and enable Actions. That is all.
   - History depth: at least 51 bars per timeframe.
   - Freshness: last daily bar within 5 days, last monthly bar within 45 days.
   - Date monotonicity per series.
-  - Cross-source verification of the latest close against Stooq; deviation > 0.5%
+  - Cross-source verification of the latest close against stockanalysis.com (same trading date); deviation > 0.5%
     disqualifies the evaluation.
 - The weekly digest email doubles as a dead-man's switch: no email means the monitor
   is not running.
