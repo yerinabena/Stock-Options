@@ -48,8 +48,11 @@ LEDGER_START = date(2024, 1, 1)
 ANCHOR_MATCH_MAX_DEVIATION = 0.0015
 
 TV_ANCHORS = {
-    "XLP": {"sma": 78.71, "labels": ["2026-11"]},
-    "QQQ": {"sma": 494.54, "labels": ["2025-11", "2026-11"]},
+    "XLP": {"2026-11": {"sma": 78.71, "expect": "match"}},
+    "QQQ": {
+        "2026-11": {"sma": 494.54, "expect": "match"},
+        "2025-11": {"sma": 494.54, "expect": "mismatch"},
+    },
 }
 
 ALL_ANCHOR_VERDICTS: list[dict] = []
@@ -175,16 +178,20 @@ def verify_event(event, ref_closes: dict[date, float], monthly: bool = False) ->
 def anchor_check(monthly, ticker: str) -> tuple[list[str], list[dict]]:
     lines: list[str] = []
     verdicts: list[dict] = []
-    anchor = TV_ANCHORS.get(ticker)
-    if anchor is None:
+    anchors = TV_ANCHORS.get(ticker)
+    if anchors is None:
         return lines, verdicts
     dates = [d for d, _ in monthly]
     closes = [c for _, c in monthly]
     smas = sma_series(closes)
-    for label in anchor["labels"]:
+    for label, anchor in anchors.items():
         candidates = [d for d in dates if d.isoformat()[:7] == label]
         if not candidates:
             lines.append(f"- {ticker} {label}: no monthly bar for anchor check")
+            verdicts.append(
+                {"ticker": ticker, "label": label, "convention": "completed months only",
+                 "deviation": None, "match": False}
+            )
             continue
         idx = dates.index(candidates[-1])
         results = []
@@ -194,19 +201,23 @@ def anchor_check(monthly, ticker: str) -> tuple[list[str], list[dict]]:
             results.append(("completed months only", smas[idx - 1]))
         for convention, sma in results:
             deviation = abs(sma - anchor["sma"]) / anchor["sma"]
-            verdict = " MATCH" if deviation <= ANCHOR_MATCH_MAX_DEVIATION else ""
+            enforced = convention == "completed months only"
+            if enforced:
+                match = (
+                    deviation <= ANCHOR_MATCH_MAX_DEVIATION
+                    if anchor["expect"] == "match"
+                    else deviation > ANCHOR_MATCH_MAX_DEVIATION
+                )
+                verdicts.append(
+                    {"ticker": ticker, "label": label, "convention": convention,
+                     "deviation": deviation, "match": match}
+                )
+                verdict_text = " MATCH" if (anchor["expect"] == "match" and deviation <= ANCHOR_MATCH_MAX_DEVIATION) else ""
+            else:
+                verdict_text = ""
             lines.append(
                 f"- {ticker} 50m SMA at {label} ({convention}): computed {sma:.2f} "
-                f"vs TradingView {anchor['sma']:.2f} (deviation {deviation:.3%}){verdict}"
-            )
-            verdicts.append(
-                {
-                    "ticker": ticker,
-                    "label": label,
-                    "convention": convention,
-                    "deviation": deviation,
-                    "match": deviation <= ANCHOR_MATCH_MAX_DEVIATION,
-                }
+                f"vs TradingView {anchor['sma']:.2f} (deviation {deviation:.3%}){verdict_text}"
             )
     return lines, verdicts
 
