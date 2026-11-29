@@ -48,6 +48,7 @@ WINDOW = 50
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 LEDGER_START = date(2024, 1, 1)
 MONTHLY_LEDGER_START = date(2023, 1, 1)
+MONTHLY_LEDGER_START_2024 = date(2024, 1, 1)
 AUTOPSY_RECENT_BARS = 40
 ANCHOR_MATCH_MAX_DEVIATION = 0.0015
 
@@ -369,47 +370,48 @@ def main() -> int:
             m_lines.append("No verified monthly alert in the window.")
         m_lines.append("")
 
-        monthly_ledger_2023 = [e for e in m_keep if e["date"] >= MONTHLY_LEDGER_START]
-        boundary_2023 = [
-            e for e in m_keep
-            if e["date"] < MONTHLY_LEDGER_START
-            and e["exit_date"] is not None
-            and e["exit_date"] >= MONTHLY_LEDGER_START
-        ]
-        m_lines.append(
-            f"### 50-month SMA episode ledger {MONTHLY_LEDGER_START.isoformat()} to date: "
-            f"{len(monthly_ledger_2023)} verified alert(s)"
-        )
-        m_lines.append("")
-        if monthly_ledger_2023:
-            render_monthly_rows(monthly_ledger_2023, m_lines)
-        else:
-            m_lines.append(
-                f"No month-end close slid below the 50m SMA on or after {MONTHLY_LEDGER_START.isoformat()}."
-            )
-        if boundary_2023:
-            m_lines.append("")
-            m_lines.append(
-                "Boundary episode(s) — slid below before "
-                f"{MONTHLY_LEDGER_START.isoformat()}, recovered inside the window:"
-            )
-            render_monthly_rows(boundary_2023, m_lines)
         m_smas_full = sma_series(m_closes)
-        gaps_since = [
-            ((m_closes[i] - m_smas_full[i]) / m_smas_full[i], d)
-            for i, d in enumerate(m_dates)
-            if d >= MONTHLY_LEDGER_START and i >= WINDOW - 1 and m_smas_full[i] is not None
-        ]
-        if gaps_since:
-            min_gap, min_date = min(gaps_since)
-            m_lines.append("")
+        for w_start in (MONTHLY_LEDGER_START, MONTHLY_LEDGER_START_2024):
+            w_keep = [e for e in m_keep if e["date"] >= w_start]
+            w_boundary = [
+                e for e in m_keep
+                if e["date"] < w_start
+                and e["exit_date"] is not None
+                and e["exit_date"] >= w_start
+            ]
             m_lines.append(
-                f"_Closest approach of any month-end close to the 50m SMA since "
-                f"{MONTHLY_LEDGER_START.isoformat()}: {min_gap:+.2%} on "
-                f"{actual_month_day(min_date).strftime('%a %Y-%m-%d')} — a positive gap means "
-                f"the close stayed above the line._"
+                f"### 50-month SMA episode ledger {w_start.isoformat()} to date: "
+                f"{len(w_keep)} verified alert(s)"
             )
-        m_lines.append("")
+            m_lines.append("")
+            if w_keep:
+                render_monthly_rows(w_keep, m_lines)
+            else:
+                m_lines.append(
+                    f"No month-end close slid below the 50m SMA on or after {w_start.isoformat()}."
+                )
+            if w_boundary:
+                m_lines.append("")
+                m_lines.append(
+                    "Boundary episode(s) — slid below before "
+                    f"{w_start.isoformat()}, recovered inside the window:"
+                )
+                render_monthly_rows(w_boundary, m_lines)
+            gaps_since = [
+                ((m_closes[i] - m_smas_full[i]) / m_smas_full[i], d)
+                for i, d in enumerate(m_dates)
+                if d >= w_start and i >= WINDOW - 1 and m_smas_full[i] is not None
+            ]
+            if gaps_since:
+                min_gap, min_date = min(gaps_since)
+                m_lines.append("")
+                m_lines.append(
+                    f"_Closest approach of any month-end close to the 50m SMA since "
+                    f"{w_start.isoformat()}: {min_gap:+.2%} on "
+                    f"{actual_month_day(min_date).strftime('%a %Y-%m-%d')} — a positive gap means "
+                    f"the close stayed above the line._"
+                )
+            m_lines.append("")
         lines.extend(m_lines)
         monthly_ledger_lines.extend([f"## {ticker} — {TICKER_NAMES[ticker]}", ""] + m_lines)
         m_close = m_closes[-1]
@@ -561,7 +563,8 @@ def main() -> int:
         "Primary focus per instruction: the 50-month SMA episode ledger, saved on every run.",
         "Alert rule: depth <= -1% OR below for 2+ month-end closes (completed-months SMA convention,",
         "verified against TradingView screenshots to <= 0.06%). Windows: full " + cutoff.isoformat(),
-        "to date, plus a dedicated " + MONTHLY_LEDGER_START.isoformat() + " to date ledger.",
+        "to date, plus dedicated " + MONTHLY_LEDGER_START.isoformat() + " and "
+        + MONTHLY_LEDGER_START_2024.isoformat() + " to date ledgers.",
         "",
         "## Current 50-month status",
         "",
@@ -616,7 +619,8 @@ def main() -> int:
         f"FRESH_WINDOW_DAILY={FRESH_WINDOW_DAILY}, "
         f"FRESH_WINDOW_MONTHLY={FRESH_WINDOW_MONTHLY}, MAX_CROSS_SOURCE_DEVIATION={MAX_CROSS_SOURCE_DEVIATION:.1%}, "
         f"ANCHOR_MATCH_MAX_DEVIATION={ANCHOR_MATCH_MAX_DEVIATION:.2%}, "
-        f"MONTHLY_LEDGER_START={MONTHLY_LEDGER_START.isoformat()}"
+        f"MONTHLY_LEDGER_START={MONTHLY_LEDGER_START.isoformat()}, "
+        f"MONTHLY_LEDGER_START_2024={MONTHLY_LEDGER_START_2024.isoformat()}"
     )
     lines.append("")
     if drift_alarm:
