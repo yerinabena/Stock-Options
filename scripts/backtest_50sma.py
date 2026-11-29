@@ -53,9 +53,21 @@ AUTOPSY_RECENT_BARS = 40
 ANCHOR_MATCH_MAX_DEVIATION = 0.0015
 
 TV_ANCHORS = {
-    "XLP": {"2026-11": {"sma": 78.71, "expect": "match"}},
+    "XLP": {
+        "2026-11": {"sma": 78.71, "expect": "match"},
+        **{
+            m: {"sma": 62.26, "expect": "match", "convention": "incl. live month"}
+            for m in ("2021-11", "2021-12", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05")
+        },
+    },
     "RSP": {"2026-11": {"sma": 174.70, "expect": "match"}},
-    "SOXX": {"2026-11": {"sma": 86.64, "expect": "match"}},
+    "SOXX": {
+        "2026-11": {"sma": 86.64, "expect": "match"},
+        **{
+            m: {"sma": 8.30, "expect": "match", "convention": "incl. live month"}
+            for m in ("2016-03", "2016-04", "2016-05")
+        },
+    },
     "XLK": {"2026-11": {"sma": 117.06, "expect": "match"}},
     "XLV": {
         "2018-01": {
@@ -224,6 +236,7 @@ def anchor_check(monthly, ticker: str) -> tuple[list[str], list[dict]]:
             results.append(("incl. live month", smas[idx]))
         if idx - 1 >= WINDOW - 1 and smas[idx - 1] is not None:
             results.append(("completed months only", smas[idx - 1]))
+        bar_close = closes[idx]
         for convention, sma in results:
             deviation = abs(sma - anchor["sma"]) / anchor["sma"]
             enforced = convention == anchor.get("convention", "completed months only")
@@ -243,7 +256,8 @@ def anchor_check(monthly, ticker: str) -> tuple[list[str], list[dict]]:
                 verdict_text = ""
             lines.append(
                 f"- {ticker} 50m SMA at {label} ({convention}): computed {sma:.2f} "
-                f"vs TradingView {anchor['sma']:.2f} (deviation {deviation:.3%}){verdict_text}"
+                f"(bar close {bar_close:.2f}) vs TradingView {anchor['sma']:.2f} "
+                f"(deviation {deviation:.3%}){verdict_text}"
             )
     return lines, verdicts
 
