@@ -577,34 +577,63 @@ def main() -> int:
 
     lines.append(
         "## All stocks — consolidated 20-month SMA episode ledger "
-        "(after the 50m recovery of all 9 ETFs → 2026-11-29)"
+        "(after the 50m recovery of all 9 ETFs → 2018-01-01 to date)"
+    )
+    lines.append("")
+    lines.append(
+        f"Ledger window: 2018-01-01 → {today.isoformat()} (full window, as required). "
+        "The joint 50m recovery of all 9 ETFs is the gate that switches this "
+        f"all-stocks ledger ON; its anchor is {anchor_label}. Tickers whose PRICE "
+        "is below the 20m/50m/200m stack are removed (see removal section)."
     )
     lines.append("")
     if anchor is None:
         lines.append(
-            "GATE NOT SATISFIED: the joint 50m recovery of all 9 ETFs could not be "
-            "established — see notes below. No post-recovery stocks ledger is issued."
+            "WARNING: the joint 50m recovery of all 9 ETFs could not be established "
+            "— see notes below. The full-window ledger below is issued regardless, "
+            "flagged for review."
         )
         lines.append("")
+    lines.append(HEADER)
+    lines.append(SEP)
+    if consolidated:
+        for n, (_, _, row_ticker, body) in enumerate(
+            sorted(consolidated, key=lambda t: (t[0], t[2])), 1
+        ):
+            lines.append(f"{row_ticker} | {n} | {body}")
     else:
-        lines.append(HEADER)
-        lines.append(SEP)
-        if stocks_post:
-            for n, (_, _, row_ticker, body) in enumerate(
-                sorted(stocks_post, key=lambda t: (t[0], t[2])), 1
-            ):
-                lines.append(f"{row_ticker} | {n} | {body}")
-        else:
-            lines.append(
-                f"No stock month-end close slid below its 20m SMA after {anchor_label}."
-            )
-        lines.append("")
         lines.append(
-            f"Post-recovery consolidated: {len(stocks_post)} verified alerts, "
-            f"{len(stocks_post_noise)} noise episode(s) excluded after {anchor_label}; "
-            f"{len(removed)} tickers removed by the 20m > 50m > 200m rule gate."
+            f"No stock month-end close slid below its 20m SMA on or after {CUTOFF.isoformat()}."
         )
-        lines.append("")
+    lines.append("")
+    lines.append(
+        f"Full-window consolidated: {len(consolidated)} verified alerts "
+        f"(2018-01-01 → {today.isoformat()}), of which {len(stocks_post)} began "
+        f"after the joint 50m recovery anchor {anchor_label} (broken out below); "
+        f"{len(removed)} tickers removed by the 20m > 50m > 200m rule gate."
+    )
+    lines.append("")
+    lines.append(
+        f"### Of which began after the joint 50m recovery anchor ({anchor_label})"
+    )
+    lines.append("")
+    lines.append(HEADER)
+    lines.append(SEP)
+    if stocks_post:
+        for n, (_, _, row_ticker, body) in enumerate(
+            sorted(stocks_post, key=lambda t: (t[0], t[2])), 1
+        ):
+            lines.append(f"{row_ticker} | {n} | {body}")
+    else:
+        lines.append(
+            f"No stock month-end close slid below its 20m SMA after {anchor_label}."
+        )
+    lines.append("")
+    lines.append(
+        f"Post-anchor: {len(stocks_post)} verified alerts, "
+        f"{len(stocks_post_noise)} noise episode(s) excluded after {anchor_label}."
+    )
+    lines.append("")
     lines.append("Anchor derivation (50m episodes per ETF, clean daily-derived series):")
     lines.append("")
     lines.extend(f"- {note}" for note in anchor_notes)
