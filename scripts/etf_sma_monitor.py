@@ -216,6 +216,67 @@ def send_email(subject: str, body: str) -> None:
         server.send_message(message)
 
 
+TRACKING_TITLE = "ETF 50-SMA weekly monitor log"
+
+
+def github_request(method: str, path: str, token: str, payload: dict | None = None) -> dict:
+    request = urllib.request.Request(
+        f"https://api.github.com{path}",
+        data=json.dumps(payload).encode() if payload is not None else None,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": USER_AGENT,
+        },
+        method=method,
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        raw = response.read().decode()
+    return json.loads(raw) if raw else {}
+
+
+def list_open_issues(repo: str, token: str) -> list[dict]:
+    issues = github_request(
+        "GET", f"/repos/{repo}/issues?state=open&per_page=100", token
+    )
+    return [i for i in issues if "pull_request" not in i]
+
+
+def deliver_github(subject: str, body: str) -> None:
+    token = os.environ["GITHUB_TOKEN"]
+    repo = os.environ["GITHUB_REPOSITORY"]
+    if subject.startswith("ETF weekly alert:"):
+        alert_title = subject.replace("ETF weekly alert:", "ALERT:", 1).strip()
+        existing = {i["title"] for i in list_open_issues(repo, token)}
+        if alert_title not in existing:
+            github_request(
+                "POST",
+                f"/repos/{repo}/issues",
+                token,
+                {"title": alert_title, "body": body},
+            )
+            print(f"opened alert issue: {alert_title}")
+    issues = list_open_issues(repo, token)
+    tracking = next((i for i in issues if i["title"] == TRACKING_TITLE), None)
+    entry = f"**{subject}**\n\n{body}"
+    if tracking is None:
+        github_request(
+            "POST",
+            f"/repos/{repo}/issues",
+            token,
+            {"title": TRACKING_TITLE, "body": entry},
+        )
+        print("created tracking issue with first digest")
+    else:
+        github_request(
+            "POST",
+            f"/repos/{repo}/issues/{tracking['number']}/comments",
+            token,
+            {"body": entry},
+        )
+        print(f"commented digest on issue #{tracking['number']}")
+
+
 def selftest() -> int:
     from datetime import timedelta
 
@@ -250,10 +311,13 @@ def main() -> int:
     if "--selftest" in sys.argv:
         return selftest()
     dry_run = bool(os.environ.get("DRY_RUN"))
-    if not dry_run and (
-        not os.environ.get("GMAIL_ADDRESS") or not os.environ.get("GMAIL_APP_PASSWORD")
-    ):
-        print("GMAIL_ADDRESS and GMAIL_APP_PASSWORD must be set as repo secrets.")
+    has_github = bool(os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPOSITORY"))
+    has_gmail = bool(os.environ.get("GMAIL_ADDRESS") and os.environ.get("GMAIL_APP_PASSWORD"))
+    if not dry_run and not has_github and not has_gmail:
+        print(
+            "No delivery configured: set GITHUB_TOKEN+GITHUB_REPOSITORY (Actions "
+            "provide these automatically) or GMAIL_ADDRESS+GMAIL_APP_PASSWORD."
+        )
         return 1
     today = datetime.now(timezone.utc).date()
     evaluations = []
@@ -282,12 +346,15 @@ def main() -> int:
         )
     subject, body = compose_email(evaluations)
     if dry_run:
-        print(f"DRY RUN — would send to {os.environ.get('RECIPIENT', 'self')}")
+        print("DRY RUN — delivery target: " + ("GitHub issues" if has_github else "Gmail" if has_gmail else "stdout"))
         print(subject)
         print(body)
         return 0
-    send_email(subject, body)
-    print(f"sent: {subject}")
+    if has_github:
+        deliver_github(subject, body)
+    else:
+        send_email(subject, body)
+    print(f"delivered: {subject}")
     return 0
 
 

@@ -6,11 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Print the digest instead of sending email"
+        description: "Print the digest instead of delivering it"
         type: boolean
         default: false
 
-permissions: {}
+permissions:
+  issues: write
 
 concurrency:
   group: etf-sma-monitor
@@ -27,8 +28,7 @@ jobs:
           python-version: "3.12"
       - name: Run ETF 50-SMA monitor
         env:
-          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          RECIPIENT: yerinabena@gmail.com
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: python scripts/etf_sma_monitor.py

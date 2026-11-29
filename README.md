@@ -6,19 +6,20 @@ crosses below its 50-day or 50-month simple moving average (SMA).
 **Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM
 **Alert recipient:** yerinabena@gmail.com
 
-## Free hosting: GitHub Actions (recommended, $0)
+## Free hosting: GitHub Actions (recommended, $0, zero credentials)
 
 `.github/workflows/etf-sma-monitor.yml` runs `scripts/etf_sma_monitor.py`
-weekly on GitHub's infrastructure — stdlib only, no paid APIs, no runtime cost.
+weekly on GitHub's infrastructure — stdlib only, no paid APIs, no secrets to
+configure. Delivery is via GitHub issues: the weekly digest is commented on the
+"ETF 50-SMA weekly monitor log" issue, and a fresh crossing opens a dedicated
+`ALERT: …` issue. With repository notifications enabled (default for the
+owner), every digest and alert arrives as an email from GitHub.
 
-Setup:
-1. Google Account → Security → enable 2-Step Verification → App passwords:
-   create a Mail app password (free).
-2. Repo → Settings → Secrets and variables → Actions → add
-   `GMAIL_ADDRESS` (your Gmail address) and `GMAIL_APP_PASSWORD` (the app
-   password). Never commit them.
-3. Enable Actions on the repo. Trigger a manual test with
-   Run workflow → dry_run=true, then without dry_run to verify delivery.
+Setup: merge/land this on `main` and enable Actions. That is all.
+- Verify any time with Run workflow → dry_run=true (log shows the digest).
+- Optional Gmail delivery instead: add repo secrets `GMAIL_ADDRESS` and
+  `GMAIL_APP_PASSWORD` (a Google app password); the script then emails the
+  digest via SMTP and skips issue delivery.
 - Schedule: Fridays 21:35 UTC (16:35 EST / 17:35 EDT — always after the
   US close).
 - Note: GitHub disables scheduled workflows after ~60 days of repo
