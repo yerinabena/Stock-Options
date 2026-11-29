@@ -13,7 +13,13 @@ import sys
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
-from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES, fetch_yahoo_closes
+from etf_sma_monitor import (
+    DENOISE_MIN_BARS_BELOW,
+    DENOISE_MIN_GAP,
+    ETF_TICKERS,
+    TICKER_NAMES,
+    fetch_yahoo_closes,
+)
 
 WINDOW = 50
 
@@ -30,7 +36,7 @@ def sma_series(closes: list[float], window: int = WINDOW) -> list[float | None]:
     return out
 
 
-def crossings(dates, closes, cutoff: date):
+def crossings(dates, closes, cutoff: date, last_index: int | None = None):
     smas = sma_series(closes)
     events = []
     below_since = None
@@ -44,7 +50,14 @@ def crossings(dates, closes, cutoff: date):
             events.append({"date": dates[i], "close": closes[i], "sma": smas[i], "below_days": None})
         elif not below_now and below_prev and events and events[-1]["below_days"] is None:
             events[-1]["below_days"] = i - below_since
+    if last_index is not None and events and events[-1]["below_days"] is None:
+        events[-1]["below_days"] = last_index - below_since
     return [e for e in events if e["date"] >= cutoff]
+
+
+def qualifies(event, bars_elapsed: int) -> bool:
+    gap = (event["close"] - event["sma"]) / event["sma"]
+    return gap <= -DENOISE_MIN_GAP or bars_elapsed >= DENOISE_MIN_BARS_BELOW
 
 
 def main() -> int:
@@ -74,27 +87,40 @@ def main() -> int:
         m_dates = [d for d, _ in monthly]
         m_closes = [c for _, c in monthly]
 
-        daily_events = crossings(d_dates, d_closes, cutoff)
-        monthly_events = crossings(m_dates, m_closes, cutoff)
-        daily_totals.append((ticker, len(daily_events), len(monthly_events)))
+        daily_events = crossings(d_dates, d_closes, cutoff, last_index=len(d_closes) - 1)
+        monthly_events = crossings(m_dates, m_closes, cutoff, last_index=len(m_closes) - 1)
+        d_keep = [
+            e for e in daily_events
+            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0)
+        ]
+        m_keep = [
+            e for e in monthly_events
+            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0)
+        ]
+        daily_totals.append((ticker, len(daily_events), len(d_keep), len(monthly_events), len(m_keep)))
 
-        lines.append(f"### 50-day SMA crossings: {len(daily_events)} events")
+        lines.append(
+            f"### 50-day SMA crossings: {len(daily_events)} raw, {len(d_keep)} after de-noise "
+            f"(gap <= -1% or below >= 2 bars)"
+        )
         lines.append("")
         lines.append("Date | Close | 50d SMA | Gap | Days below")
         lines.append("--- | --- | --- | --- | ---")
-        for e in daily_events:
+        for e in d_keep:
             gap = (e["close"] - e["sma"]) / e["sma"]
             below = e["below_days"] if e["below_days"] is not None else "ongoing"
             lines.append(
                 f"{e['date'].isoformat()} | {e['close']:.2f} | {e['sma']:.2f} | {gap:+.2%} | {below}"
             )
         lines.append("")
-        lines.append(f"### 50-month SMA crossings: {len(monthly_events)} events")
+        lines.append(
+            f"### 50-month SMA crossings: {len(monthly_events)} raw, {len(m_keep)} after de-noise"
+        )
         lines.append("")
-        if monthly_events:
+        if m_keep:
             lines.append("Month-end date | Close | 50m SMA | Gap | Months below")
             lines.append("--- | --- | --- | --- | ---")
-            for e in monthly_events:
+            for e in m_keep:
                 gap = (e["close"] - e["sma"]) / e["sma"]
                 below = e["below_days"] if e["below_days"] is not None else "ongoing"
                 lines.append(
@@ -106,10 +132,10 @@ def main() -> int:
 
     lines.append("## Summary")
     lines.append("")
-    lines.append("Ticker | 50d crossings (5y) | 50m crossings (5y)")
-    lines.append("--- | --- | ---")
-    for ticker, nd, nm in daily_totals:
-        lines.append(f"{ticker} | {nd} | {nm}")
+    lines.append("Ticker | 50d raw | 50d de-noised | 50m raw | 50m de-noised")
+    lines.append("--- | --- | --- | --- | ---")
+    for ticker, nd, ndk, nm, nmk in daily_totals:
+        lines.append(f"{ticker} | {nd} | {ndk} | {nm} | {nmk}")
     lines.append("")
     with open("backtest_results.md", "w") as handle:
         handle.write("\n".join(lines))

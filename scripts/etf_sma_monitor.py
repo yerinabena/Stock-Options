@@ -35,6 +35,10 @@ MIN_HISTORY = 51
 MAX_DAILY_AGE_DAYS = 5
 MAX_MONTHLY_AGE_DAYS = 45
 MAX_CROSS_SOURCE_DEVIATION = 0.005
+FRESH_WINDOW_DAILY = 8
+FRESH_WINDOW_MONTHLY = 2
+DENOISE_MIN_GAP = 0.01
+DENOISE_MIN_BARS_BELOW = 2
 USER_AGENT = "Mozilla/5.0 (compatible; etf-sma-monitor/1.0)"
 
 
@@ -74,6 +78,52 @@ def fetch_stooq_last_close(ticker: str) -> float | None:
 
 def sma(closes: list[float]) -> float:
     return statistics.fmean(closes)
+
+
+def sma_series(closes: list[float], window: int = SMA_WINDOW) -> list[float | None]:
+    out: list[float | None] = [None] * len(closes)
+    running = 0.0
+    for i, close in enumerate(closes):
+        running += close
+        if i >= window:
+            running -= closes[i - window]
+        if i >= window - 1:
+            out[i] = running / window
+    return out
+
+
+def fresh_cross(
+    closes: list[float],
+    max_age: int,
+    min_gap: float = DENOISE_MIN_GAP,
+    min_bars: int = DENOISE_MIN_BARS_BELOW,
+) -> bool:
+    """True when a de-noised downside crossing still holds.
+
+    A crossing qualifies when the below-SMA streak started within `max_age`
+    bars, the bar before the streak was at or above its SMA, and the event is
+    either deep (latest close at least `min_gap` below the SMA) or persistent
+    (below for at least `min_bars` consecutive bars). Shallow one-bar wiggles
+    are treated as noise.
+    """
+    smas = sma_series(closes)
+    n = len(closes)
+    streak = 0
+    i = n - 1
+    while i >= 0 and smas[i] is not None and closes[i] < smas[i]:
+        streak += 1
+        i -= 1
+    if streak == 0 or streak > max_age:
+        return False
+    prev = n - streak - 1
+    if prev < SMA_WINDOW - 1 or smas[prev] is None:
+        return False
+    if closes[prev] < smas[prev]:
+        return False
+    if smas[-1] is None:
+        return False
+    gap = (closes[-1] - smas[-1]) / smas[-1]
+    return gap <= -min_gap or streak >= min_bars
 
 
 def evaluate_ticker(
@@ -124,9 +174,9 @@ def evaluate_ticker(
     fresh_d = False
     fresh_m = False
     if len(daily_closes) >= MIN_HISTORY:
-        fresh_d = below_d and daily_closes[-2] >= sma(daily_closes[-51:-1])
+        fresh_d = fresh_cross(daily_closes, FRESH_WINDOW_DAILY)
     if len(monthly_closes) >= MIN_HISTORY:
-        fresh_m = below_m and monthly_closes[-2] >= sma(monthly_closes[-51:-1])
+        fresh_m = fresh_cross(monthly_closes, FRESH_WINDOW_MONTHLY)
 
     fresh = (fresh_d or fresh_m) and not issues
     return {
@@ -287,18 +337,24 @@ def selftest() -> int:
 
     fresh_cross = series([100.0] * 58 + [95.0])
     standing_below = series([100.0] * 10 + [100.0 - 0.2 * i for i in range(1, 50)])
+    shallow_one_bar = series([100.0] * 58 + [99.5])
+    shallow_two_bars = series([100.0] * 57 + [99.5, 99.4])
     monthly = [
         (day - timedelta(days=30 * (50 - i)), 40.0) for i in range(50)
     ] + [(day, 39.0)]
 
     below = evaluate_ticker("TEST", fresh_cross, monthly, day, 95.0)
     assert below["below_d"], "expected below 50d SMA"
-    assert below["fresh_d"], "expected fresh 50d cross"
+    assert below["fresh_d"], "deep fresh cross must alert"
     standing = evaluate_ticker("TEST2", standing_below, monthly, day, None)
     assert standing["below_d"], "expected standing below 50d SMA"
     assert not standing["fresh_d"], "standing-below must not be a fresh cross"
     assert standing["issues"], "cross-source unavailable must be an issue"
     assert not standing["fresh"], "issues must disqualify signals"
+    shallow1 = evaluate_ticker("TEST3", shallow_one_bar, monthly, day, 99.5)
+    assert not shallow1["fresh_d"], "shallow one-bar wiggle must not alert"
+    shallow2 = evaluate_ticker("TEST4", shallow_two_bars, monthly, day, 99.4)
+    assert shallow2["fresh_d"], "persistent 2-bar cross must alert"
     subject, _ = compose_email([below, standing])
     assert subject.startswith("ETF weekly alert:"), subject
     subject2, _ = compose_email([standing])
