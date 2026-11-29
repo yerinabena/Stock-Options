@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Gate selftests (pass rule, de-noise, drift guard)
+        run: python scripts/selftest_gates.py
       - name: Run ETF 50-SMA monitor
         env:
           GITHUB_TOKEN: ${{ github.token }}

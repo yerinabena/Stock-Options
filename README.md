@@ -1,9 +1,12 @@
-# ETF 50-SMA Monitor
+# ETF & Stocks SMA Monitor
 
-Monitors 8 ETFs and emails weekly alerts when an ETF's price
-crosses below its 50-day or 50-month simple moving average (SMA).
+Monitors 9 ETFs and 18 stocks weekly. ETFs alert when the price crosses below
+its 50-day or 50-month SMA. Stocks are additionally evaluated against the pass
+rule (price ABOVE the 20m/50m/200m completed-month SMAs and the last 2
+completed monthly bars green) and alert on fresh 20-month SMA crossings.
 
-**Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM
+**Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV
+**Monitored stocks:** AAPL, AMAT, AMD, ANET, AVGO, CRWD, CSCO, DELL, IBM, LRCX, MSFT, MU, NVDA, ORCL, PLTR, SKHY, TSM, TXN
 **Alert recipient:** yerinabena@gmail.com
 
 ## Free hosting: GitHub Actions (recommended, $0, zero credentials)
@@ -69,8 +72,12 @@ trail. See `docs/drift-guard.md`.
 - `apps/worker/src/worker/workflows/etf_sma_monitor.py` — the workflow
 - `apps/worker/tests/test_etf_sma_monitor.py` — logic and workflow tests
 - `deploy/docker/Dockerfile.worker` — worker image for the managed deployment
+- `scripts/sma_common.py` — canonical shared module (fetchers, SMA math, ticker
+  universe, month-end series builder, rising check, pass rule); one copy, no drift
 - `scripts/drift_guard.py` + `data/baseline/month_end_closes.json` — sealed anti-drift baseline
 - `scripts/seal_baseline.py` — append-only seal step (CI runs it before backtests)
+- `scripts/selftest_gates.py` — offline gate selftests (pass rule, de-noise,
+  drift guard negative tests); wired into both GitHub Actions workflows
 - `docs/weekly-task-runbook.md` — Vibe scheduled task alternative when managed
   deployments are unavailable (paste-ready weekly prompt)
 

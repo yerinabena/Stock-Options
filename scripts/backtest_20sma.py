@@ -17,8 +17,6 @@ cross-checked against the daily-derived month-end close.
 
 import sys
 from datetime import date
-from statistics import fmean
-
 from backtest_50sma import (
     audit_series,
     crossings,
@@ -28,206 +26,31 @@ from backtest_50sma import (
     qualifies,
 )
 from drift_guard import (
-    completed_months,
     drift_alarms,
     load as load_baseline,
     verify_ref,
 )
 from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES
+from sma_common import (
+    STOCKS,
+    STOCK_NAMES,
+    build_monthly_series,
+    month_end_map,
+    monthly_sma20_completed,
+    rising_check,
+    rule_gate,
+)
 
 WINDOW = 20
 CUTOFF = date(2018, 1, 1)
 LEDGER_2024_START = date(2024, 1, 1)
 FORWARD_START = date(2026, 11, 29)
-OVERLAP_MAX_DEVIATION = 0.005
-
-STOCKS = (
-    "AAPL", "AMAT", "AMD", "ANET", "AVGO", "CRWD", "CSCO", "DELL",
-    "IBM", "LRCX", "MSFT", "MU", "NVDA", "ORCL", "PLTR", "SKHY",
-    "TSM", "TXN",
-)
-
-STOCK_NAMES = {
-    "AAPL": "Apple Inc.",
-    "AMAT": "Applied Materials Inc.",
-    "AMD": "Advanced Micro Devices Inc.",
-    "ANET": "Arista Networks Inc.",
-    "AVGO": "Broadcom Inc.",
-    "CRWD": "CrowdStrike Holdings Inc.",
-    "CSCO": "Cisco Systems Inc.",
-    "DELL": "Dell Technologies Inc.",
-    "IBM": "International Business Machines Corp.",
-    "LRCX": "Lam Research Corp.",
-    "MSFT": "Microsoft Corp.",
-    "MU": "Micron Technology Inc.",
-    "NVDA": "NVIDIA Corp.",
-    "ORCL": "Oracle Corp.",
-    "PLTR": "Palantir Technologies Inc.",
-    "SKHY": "SKHY (as provided by user)",
-    "TSM": "Taiwan Semiconductor Manufacturing ADR",
-    "TXN": "Texas Instruments Inc.",
-}
-
 HEADER = "Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
 SEP = "--- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
 HEADER_50 = "Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
 SEP_50 = "--- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
 NOISE_HEADER = "Ticker | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
 NOISE_SEP = "--- | --- | --- | --- | --- | --- | --- | --- | ---"
-
-
-def month_end_map(daily: list[tuple[date, float]]) -> dict[tuple[int, int], tuple[date, float]]:
-    month_end: dict[tuple[int, int], tuple[date, float]] = {}
-    for d, c in daily:
-        key = (d.year, d.month)
-        if key not in month_end or d > month_end[key][0]:
-            month_end[key] = (d, c)
-    return month_end
-
-
-def build_monthly_series(
-    daily: list[tuple[date, float]],
-    monthly: list[tuple[date, float]],
-) -> tuple[list[tuple[date, float]], list[str]]:
-    """Authoritative month-end close series.
-
-    Daily-derived month-end closes win wherever daily data exists; Yahoo
-    monthly bars fill only the older history. Every Yahoo monthly bar inside
-    daily coverage is cross-checked against the daily-derived month-end close
-    and deviations are reported as an autopsy.
-    """
-    month_end = month_end_map(daily)
-    yahoo_by_key: dict[tuple[int, int], tuple[date, float]] = {}
-    duplicate_months: list[tuple[int, int]] = []
-    for d, c in monthly:
-        key = (d.year, d.month)
-        if key in yahoo_by_key:
-            duplicate_months.append(key)
-        yahoo_by_key[key] = (d, c)
-
-    autopsy: list[str] = []
-    if duplicate_months:
-        uniq = sorted(set(duplicate_months))
-        sample = ", ".join(f"{y}-{m:02d}" for y, m in uniq[:8])
-        autopsy.append(
-            f"yahoo monthly series has {len(duplicate_months)} extra bar(s) in "
-            f"already-seen months (e.g. {sample}) — not one bar per month; "
-            "excluded in favour of daily-derived month-ends"
-        )
-    overlap_total = 0
-    overlap_bad = 0
-    examples: list[str] = []
-    for key in sorted(yahoo_by_key):
-        if key not in month_end:
-            continue
-        md, mc = yahoo_by_key[key]
-        dd, dc = month_end[key]
-        overlap_total += 1
-        deviation = abs(mc - dc) / dc
-        if deviation > OVERLAP_MAX_DEVIATION:
-            overlap_bad += 1
-            if len(examples) < 6:
-                examples.append(
-                    f"{md.isoformat()} yahoo {mc:.2f} vs daily month-end {dc:.2f} ({deviation:.2%})"
-                )
-    if overlap_total:
-        line = (
-            f"yahoo monthly vs daily-derived month-end overlap: "
-            f"{overlap_bad}/{overlap_total} bars deviate > "
-            f"{OVERLAP_MAX_DEVIATION:.1%}"
-        )
-        if examples:
-            line += " (e.g. " + "; ".join(examples) + ")"
-        autopsy.append(line)
-
-    first_daily_key = min(month_end)
-    series: list[tuple[date, float]] = []
-    for key in sorted(yahoo_by_key):
-        if key < first_daily_key:
-            md, mc = yahoo_by_key[key]
-            series.append((md, mc))
-    for key in sorted(month_end):
-        dd, dc = month_end[key]
-        series.append((dd, dc))
-    return series, autopsy
-
-
-def monthly_sma20_completed(closes: list[float]) -> float | None:
-    if len(closes) < WINDOW + 1:
-        return None
-    return fmean(closes[-(WINDOW + 1) : -1])
-
-
-def rising_check(
-    series: list[tuple[date, float]],
-) -> tuple[bool | None, str]:
-    """Last 2 completed monthly bars both green (each above the prior one).
-
-    Uses completed months only (the live month's close changes daily and
-    would make the gate non-deterministic). Returns (None, note) when there
-    is not enough completed history.
-    """
-    comp = completed_months(series)
-    closes = [c for _, c in comp]
-    if len(closes) < 3:
-        return None, (
-            f"insufficient completed months for the 2-bar rising check ({len(closes)})"
-        )
-    if closes[-1] > closes[-2] > closes[-3]:
-        return True, ""
-    chg1 = (closes[-1] - closes[-2]) / closes[-2]
-    chg2 = (closes[-2] - closes[-3]) / closes[-3]
-    return False, f"last 2 monthly bars not both green ({chg2:+.2%} then {chg1:+.2%})"
-
-
-def rule_gate(
-    sma20: float | None,
-    sma50: float | None,
-    sma200: float | None,
-    close: float,
-    rising2: bool | None = True,
-    rising_note: str = "",
-) -> tuple[list[str], list[str], bool]:
-    """Evaluate the pass rule for one ticker.
-
-    The removal trigger is the PRICE: it must be ABOVE the 20m, 50m and 200m
-    SMAs of the 20m > 50m > 200m stack. The stocks ledgers additionally pass
-    rising2/rising_note from rising_check(): the last 2 completed monthly
-    bars must be rising (green). Failing either (or insufficient history)
-    removes the ticker from the consolidated analysis. SMA-vs-SMA ordering
-    violations (20m below 50m, 20m/50m below 200m) are warnings only — they
-    do not remove a ticker whose price is above all three SMAs. A missing
-    200m SMA (young listing) passes with a caveat instead of failing.
-    Callers that omit rising2 get the price-only gate (ETF ledgers).
-
-    Returns (failed_conditions, ordering_warnings, caveat_200_missing).
-    """
-    failed: list[str] = []
-    warnings: list[str] = []
-    if sma20 is None:
-        return [f"insufficient history (< {WINDOW + 1} monthly bars)"], [], False
-    if not (close > sma20):
-        failed.append("price below 20m SMA")
-    if sma50 is None:
-        failed.append("insufficient history for 50m SMA (< 51 monthly bars)")
-    elif not (close > sma50):
-        failed.append("price below 50m SMA")
-    if rising2 is False:
-        failed.append(rising_note)
-    elif rising2 is None:
-        failed.append(rising_note)
-    if sma200 is None:
-        return failed, warnings, True
-    if not (close > sma200):
-        failed.append("price below 200m SMA")
-    if sma50 is not None:
-        if not (sma20 > sma50):
-            warnings.append("20m SMA below 50m SMA")
-        if not (sma50 > sma200):
-            warnings.append("50m SMA below 200m SMA")
-    if not (sma20 > sma200):
-        warnings.append("20m SMA below 200m SMA")
-    return failed, warnings, False
 
 
 def emit_removed_section(

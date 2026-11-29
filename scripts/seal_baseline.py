@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from backtest_20sma import STOCKS, build_monthly_series
 from backtest_50sma import fetch_stockanalysis_closes
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from drift_guard import completed_months, drift_alarms, load, new_bars, seal_series
 from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES, fetch_yahoo_closes
 
@@ -31,7 +31,7 @@ def build(ticker: str) -> tuple[list, list, list, list[str]]:
     daily = fetch_yahoo_closes(ticker, "1d", "10y")
     monthly = fetch_yahoo_closes(ticker, "1mo", "max")
     series, autopsy = build_monthly_series(daily, monthly)
-    daily_done = [(d, c) for d, c in daily if d < date.today().replace(day=1)]
+    daily_done = [(d, c) for d, c in daily if d < datetime.now(timezone.utc).date().replace(day=1)]
     return completed_months(series), completed_months(monthly), daily_done, autopsy
 
 
@@ -50,7 +50,7 @@ def main() -> int:
             print(f"{ticker}: FETCH FAILED ({error}) — nothing sealed for it")
             abort = True
             continue
-        refs, _ = fetch_stockanalysis_closes(ticker, date.today() - timedelta(days=365 * 12))
+        refs, _ = fetch_stockanalysis_closes(ticker, datetime.now(timezone.utc).date() - timedelta(days=365 * 12))
         covered = sum(1 for d, _ in series if d in refs)
         for kind, source in (
             ("month_end", series),

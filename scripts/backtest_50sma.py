@@ -19,15 +19,14 @@ Writes backtest_results.md.
 
 from __future__ import annotations
 
-import json
 import os
 import sys
-import urllib.request
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
 from drift_guard import drift_alarms, load as load_baseline, verify_ref
-from etf_sma_monitor import (
+from etf_sma_monitor import selftest as monitor_selftest
+from sma_common import (
     DENOISE_MIN_BARS_BELOW,
     DENOISE_MIN_BARS_BELOW_DAILY,
     DENOISE_MIN_GAP,
@@ -39,10 +38,11 @@ from etf_sma_monitor import (
     MIN_HISTORY,
     SMA_WINDOW,
     TICKER_NAMES,
-    USER_AGENT,
+    fetch_stockanalysis_closes,
     fetch_yahoo_closes,
     monthly_sma_completed,
-    selftest as monitor_selftest,
+    monthly_sma_completed_window,
+    sma_series,
 )
 
 WINDOW = 50
@@ -79,40 +79,6 @@ TV_ANCHORS = {
 }
 
 ALL_ANCHOR_VERDICTS: list[dict] = []
-
-
-def fetch_stockanalysis_closes(ticker: str, want_from: date) -> tuple[dict[date, float], str]:
-    best: dict[date, float] = {}
-    best_range = ""
-    for rng in ("MAX", "max", "ALL", "20Y", "10Y", "5Y"):
-        url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range={rng}"
-        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(request, timeout=60) as response:
-                payload = json.load(response)
-            out = {
-                date.fromisoformat(row["t"]): float(row["c"])
-                for row in payload["data"]
-            }
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
-        if out and (not best or min(out) < min(best)):
-            best, best_range = out, rng
-        if best and min(best) <= want_from:
-            break
-    return best, best_range
-
-
-def sma_series(closes: list[float], window: int = WINDOW) -> list[float | None]:
-    out: list[float | None] = [None] * len(closes)
-    running = 0.0
-    for i, close in enumerate(closes):
-        running += close
-        if i >= window:
-            running -= closes[i - window]
-        if i >= window - 1:
-            out[i] = running / window
-    return out
 
 
 def audit_series(dates: list[date], label: str, max_gap_days: int) -> list[str]:

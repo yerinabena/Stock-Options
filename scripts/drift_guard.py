@@ -24,7 +24,7 @@ Mechanism (fail-closed, append-only):
 
 import json
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 BASELINE_PATH = Path(__file__).resolve().parents[1] / "data" / "baseline" / "month_end_closes.json"
@@ -43,8 +43,12 @@ def load() -> dict:
 
 
 def completed_months(series: list[tuple[date, float]]) -> list[tuple[date, float]]:
-    """Drop the live (partial) month — its close changes daily and must never be sealed."""
-    first_of_current = date.today().replace(day=1)
+    """Drop the live (partial) month — its close changes daily and must never be sealed.
+
+    UTC 'today' pins the month boundary so a run just after midnight UTC can
+    never flip a month's completeness relative to any other run.
+    """
+    first_of_current = datetime.now(timezone.utc).date().replace(day=1)
     return [(d, c) for d, c in series if d < first_of_current]
 
 
@@ -94,7 +98,7 @@ def verify_ref(event_date: date, close: float, refs: dict, sealed_map: dict) -> 
     explicit. Deviations beyond MAX_CROSS_SOURCE_DEVIATION-equivalent are
     MISMATCHes; absence of both is reported as unverified, never as OK.
     """
-    from etf_sma_monitor import MAX_CROSS_SOURCE_DEVIATION
+    from sma_common import MAX_CROSS_SOURCE_DEVIATION
 
     ref = refs.get(event_date)
     tag = ""

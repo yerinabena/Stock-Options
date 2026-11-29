@@ -1,4 +1,4 @@
-"""Standalone weekly ETF 50-SMA monitor. Stdlib only, runs on GitHub Actions.
+"""Standalone weekly SMA monitor for 9 ETFs + 18 stocks. Stdlib only, GitHub Actions.
 
 Fetches daily and monthly closes per ticker from Yahoo's chart API, cross-checks
 the latest daily close against stockanalysis.com (same trading date), applies
@@ -6,7 +6,10 @@ data-quality guards, and emails a weekly digest via Gmail SMTP. Signals are fres
 crossings only: below the 50 SMA now, at or above it on the prior bar, and on
 the daily tier the episode has lasted 4+ trading bars below over a 4+ calendar-
 day span; the monthly tier requires depth <= -1% or 2+ months below. Guard
-violations are reported as issues, never converted into signals.
+violations are reported as issues, never converted into signals. The 18 stocks
+are additionally evaluated against the pass rule (price ABOVE the 20m/50m/200m
+completed-month SMAs and the last 2 completed monthly bars green) and alert on
+fresh 20-month SMA crossings.
 
 Drift guard: the fetched monthly series is checked bar-by-bar against the
 sealed baseline snapshot (data/baseline/month_end_closes.json, append-only,
@@ -28,112 +31,38 @@ from datetime import date, datetime, timezone
 from email.message import EmailMessage
 
 from drift_guard import drift_alarms, load as load_baseline
+from sma_common import (
+    DENOISE_MIN_BARS_BELOW,
+    DENOISE_MIN_BARS_BELOW_DAILY,
+    DENOISE_MIN_GAP,
+    DENOISE_MIN_SPAN_DAYS,
+    ETF_TICKERS,
+    FRESH_WINDOW_DAILY,
+    FRESH_WINDOW_MONTHLY,
+    MAX_CROSS_SOURCE_DEVIATION,
+    MAX_DAILY_AGE_DAYS,
+    MAX_MONTHLY_AGE_DAYS,
+    MIN_HISTORY,
+    SMA20_MONTH_WINDOW,
+    SMA200_MONTH_WINDOW,
+    SMA_WINDOW,
+    STOCKS,
+    STOCK_NAMES,
+    TICKER_NAMES,
+    USER_AGENT,
+    build_monthly_series,
+    fetch_stockanalysis_closes_1y,
+    fetch_yahoo_closes,
+    monthly_sma20_completed,
+    monthly_sma_completed,
+    monthly_sma_completed_window,
+    rising_check,
+    rule_gate,
+    sma,
+    sma_series,
+)
 
-ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM", "XLV")
-TICKER_NAMES = {
-    "XLP": "Consumer Staples Select Sector SPDR Fund",
-    "RSP": "Invesco S&P 500 Equal Weight ETF",
-    "SOXX": "iShares Semiconductor ETF",
-    "QQQ": "Invesco QQQ Trust",
-    "ACWI": "iShares MSCI ACWI ETF",
-    "VTI": "Vanguard Total Stock Market ETF",
-    "XLK": "Technology Select Sector SPDR Fund",
-    "SPYM": "SPDR Portfolio S&P 500 ETF",
-    "XLV": "Health Care Select Sector SPDR Fund",
-}
-SMA_WINDOW = 50
-SMA20_MONTH_WINDOW = 20
-SMA200_MONTH_WINDOW = 200
-MIN_HISTORY = 51
-MAX_DAILY_AGE_DAYS = 5
-MAX_MONTHLY_AGE_DAYS = 45
-MAX_CROSS_SOURCE_DEVIATION = 0.005
-FRESH_WINDOW_DAILY = 8
-FRESH_WINDOW_MONTHLY = 2
-DENOISE_MIN_GAP = 0.01
-DENOISE_MIN_BARS_BELOW = 2
-DENOISE_MIN_BARS_BELOW_DAILY = 4
-DENOISE_MIN_SPAN_DAYS = 4
-USER_AGENT = "Mozilla/5.0 (compatible; etf-sma-monitor/1.0)"
-
-
-def fetch_yahoo_closes(ticker: str, interval: str, rng: str) -> list[tuple[date, float]]:
-    url = (
-        f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
-        f"?interval={interval}&range={rng}"
-    )
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        payload = json.load(response)
-    result = payload["chart"]["result"][0]
-    stamps = result["timestamp"]
-    closes = result["indicators"]["quote"][0]["close"]
-    series: list[tuple[date, float]] = []
-    for stamp, close in zip(stamps, closes):
-        if close is None:
-            continue
-        series.append(
-            (datetime.fromtimestamp(stamp, tz=timezone.utc).date(), float(close))
-        )
-    return series
-
-
-def fetch_stockanalysis_closes(ticker: str) -> dict[date, float] | None:
-    url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range=1Y"
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = json.load(response)
-    except (OSError, ValueError, KeyError, IndexError):
-        return None
-    try:
-        return {date.fromisoformat(row["t"]): float(row["c"]) for row in payload["data"]}
-    except (ValueError, KeyError, TypeError):
-        return None
-
-
-def sma(closes: list[float]) -> float:
-    return statistics.fmean(closes)
-
-
-def sma_series(closes: list[float], window: int = SMA_WINDOW) -> list[float | None]:
-    out: list[float | None] = [None] * len(closes)
-    running = 0.0
-    for i, close in enumerate(closes):
-        running += close
-        if i >= window:
-            running -= closes[i - window]
-        if i >= window - 1:
-            out[i] = running / window
-    return out
-
-
-def monthly_sma_completed(closes: list[float]) -> float | None:
-    """50-month SMA over COMPLETED months, matching TradingView's label.
-
-    Yahoo's monthly series ends with the live (partial) month bar whose close is
-    the current price. The verified TradingView convention (validated against
-    the user's screenshots: XLP 78.71, QQQ 494.54, both within 0.06%) computes
-    the SMA from the last 50 completed month-end closes, excluding the live
-    month.
-    """
-    if len(closes) < SMA_WINDOW + 1:
-        return None
-    return statistics.fmean(closes[-SMA_WINDOW - 1 : -1])
-
-
-def monthly_sma20_completed(closes: list[float]) -> float | None:
-    """20-month SMA over completed months (same convention as the 50-month)."""
-    if len(closes) < SMA20_MONTH_WINDOW + 1:
-        return None
-    return statistics.fmean(closes[-SMA20_MONTH_WINDOW - 1 : -1])
-
-
-def monthly_sma_window_completed(closes: list[float], window: int) -> float | None:
-    """Completed-months SMA for any window (200-month rule uses 200)."""
-    if len(closes) < window + 1:
-        return None
-    return statistics.fmean(closes[-window - 1 : -1])
+fetch_stockanalysis_closes = fetch_stockanalysis_closes_1y
 
 
 def monthly_fresh_cross(
@@ -272,7 +201,7 @@ def evaluate_ticker(
     sma50d = sma(daily_closes[-SMA_WINDOW:]) if len(daily_closes) >= SMA_WINDOW else None
     sma50m = monthly_sma_completed(monthly_closes)
     sma20m = monthly_sma20_completed(monthly_closes)
-    sma200m = monthly_sma_window_completed(monthly_closes, SMA200_MONTH_WINDOW)
+    sma200m = monthly_sma_completed_window(monthly_closes, SMA200_MONTH_WINDOW)
     below_d = bool(sma50d is not None and close < sma50d)
     below_m = bool(sma50m is not None and close < sma50m)
     below_m20 = bool(sma20m is not None and close < sma20m)
@@ -334,19 +263,123 @@ def collect(ticker: str, sealed_monthly: dict | None = None, sealed_daily: dict 
     }
 
 
-def compose_email(evaluations: list[dict]) -> tuple[str, str]:
+def collect_stock(
+    ticker: str,
+    sealed_month_end: dict | None = None,
+    sealed_daily: dict | None = None,
+) -> dict:
+    daily = fetch_yahoo_closes(ticker, "1d", "2y")
+    monthly = fetch_yahoo_closes(ticker, "1mo", "max")
+    ref_closes = fetch_stockanalysis_closes_1y(ticker)
+    series, autopsy = build_monthly_series(daily, monthly)
+    alarms = drift_alarms(ticker, series, sealed_month_end or {})
+    alarms += drift_alarms(ticker, daily, sealed_daily or {}, flag_missing=False)
+    return {
+        "daily": daily,
+        "series": series,
+        "autopsy": autopsy,
+        "ref_closes": ref_closes,
+        "drift_alarms": alarms,
+    }
+
+
+def evaluate_stock(
+    ticker: str,
+    daily: list[tuple[date, float]],
+    series: list[tuple[date, float]],
+    today: date,
+    ref_closes: dict[date, float] | None,
+    drift_alarm_list: list[str] | None = None,
+) -> dict:
+    issues: list[str] = []
+    if drift_alarm_list:
+        issues.extend(drift_alarm_list)
+
+    if len(daily) < MIN_HISTORY:
+        issues.append(f"daily history too short ({len(daily)} bars, need {MIN_HISTORY})")
+    daily_dates = [d for d, _ in daily]
+    if any(b <= a for a, b in zip(daily_dates, daily_dates[1:])):
+        issues.append("daily dates not strictly increasing")
+    if daily:
+        daily_age = (today - daily[-1][0]).days
+        if daily_age > MAX_DAILY_AGE_DAYS:
+            issues.append(f"daily data stale ({daily_age} days old)")
+
+    close = daily[-1][1] if daily else float("nan")
+    ref_close = ref_closes.get(daily[-1][0]) if (ref_closes and daily) else None
+    if ref_closes is None:
+        issues.append("cross-source check unavailable (stockanalysis)")
+    elif daily and ref_close is None:
+        issues.append(f"cross-source bar missing for {daily[-1][0].isoformat()}")
+    elif ref_close is not None and abs(close - ref_close) / ref_close > MAX_CROSS_SOURCE_DEVIATION:
+        issues.append(
+            f"cross-source deviation {abs(close - ref_close) / ref_close:.2%} "
+            f"exceeds {MAX_CROSS_SOURCE_DEVIATION:.2%}"
+        )
+
+    series_closes = [c for _, c in series]
+    sma20m = monthly_sma20_completed(series_closes)
+    sma50m = monthly_sma_completed(series_closes)
+    sma200m = monthly_sma_completed_window(series_closes, SMA200_MONTH_WINDOW)
+    below_m20 = bool(sma20m is not None and close < sma20m)
+    below_m = bool(sma50m is not None and close < sma50m)
+    below_200 = bool(sma200m is not None and close < sma200m)
+
+    rising2, rising_note = rising_check(series)
+    failed, warnings, caveat200 = rule_gate(sma20m, sma50m, sma200m, close, rising2, rising_note)
+
+    fresh_m20 = False
+    if len(series_closes) >= SMA20_MONTH_WINDOW + 1:
+        fresh_m20 = monthly_fresh_cross(series_closes, window=SMA20_MONTH_WINDOW)
+    fresh = fresh_m20 and not issues
+    return {
+        "ticker": ticker,
+        "close": close,
+        "close_date": daily[-1][0] if daily else None,
+        "sma20m": sma20m,
+        "sma50m": sma50m,
+        "sma200m": sma200m,
+        "below_m20": below_m20,
+        "below_m": below_m,
+        "below_200": below_200,
+        "rising2": rising2,
+        "rising_note": rising_note,
+        "failed": failed,
+        "warnings": warnings,
+        "caveat200": caveat200,
+        "passing": not failed,
+        "fresh_m20": fresh_m20,
+        "fresh": fresh,
+        "issues": issues,
+    }
+
+
+def failed_stock_eval(ticker: str, error: Exception) -> dict:
+    return {
+        "ticker": ticker,
+        "close": float("nan"),
+        "close_date": None,
+        "sma20m": None,
+        "sma50m": None,
+        "sma200m": None,
+        "below_m20": False,
+        "below_m": False,
+        "below_200": False,
+        "rising2": None,
+        "rising_note": "fetch failed",
+        "failed": ["fetch failed"],
+        "warnings": [],
+        "caveat200": False,
+        "passing": False,
+        "fresh_m20": False,
+        "fresh": False,
+        "issues": [f"fetch failed: {error}"],
+    }
+
+
+def etf_section(evaluations: list[dict]) -> list[str]:
     fresh = [e for e in evaluations if e["fresh"]]
     with_issues = [e for e in evaluations if e["issues"]]
-    if fresh:
-        subject = "ETF weekly alert: " + ", ".join(e["ticker"] for e in fresh) + " SMA breach"
-    elif with_issues:
-        subject = (
-            "ETF weekly check: data-quality issue on "
-            + ", ".join(e["ticker"] for e in with_issues)
-        )
-    else:
-        subject = "ETF weekly status: all clear"
-
     lines = ["ETF 50-SMA weekly monitor", ""]
     lines.append(
         "Ticker | Close (date) | 20m SMA | <20m | 50m SMA | <50m | <200m | 50m<20m | 200m SMA | 20m>200m | 50m>200m | Fresh cross | Issues"
@@ -358,17 +391,17 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
         sma50 = f"{e['sma50m']:.2f}" if e["sma50m"] is not None else "n/a"
         sma200 = f"{e['sma200m']:.2f}" if e["sma200m"] is not None else "n/a"
         alignment = (
-            ("yes" if e["aligned"] else "NO — 20m BELOW 50m")
+            ("yes" if e["aligned"] else "NO \u2014 20m BELOW 50m")
             if (e["sma20m"] is not None and e["sma50m"] is not None)
             else "n/a"
         )
         b200_20 = (
-            ("yes" if e["m20_above_200"] else "NO — BELOW 200m")
+            ("yes" if e["m20_above_200"] else "NO \u2014 BELOW 200m")
             if (e["sma20m"] is not None and e["sma200m"] is not None)
             else "n/a"
         )
         b200_50 = (
-            ("yes" if e["m50_above_200"] else "NO — BELOW 200m")
+            ("yes" if e["m50_above_200"] else "NO \u2014 BELOW 200m")
             if (e["sma50m"] is not None and e["sma200m"] is not None)
             else "n/a"
         )
@@ -397,7 +430,7 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
     if misaligned:
         lines.append("")
         lines.append(
-            "ALIGNMENT BREACH (20-month SMA is BELOW the 50-month SMA — rule requires 20m > 50m): "
+            "ALIGNMENT BREACH (20-month SMA is BELOW the 50-month SMA \u2014 rule requires 20m > 50m): "
             + ", ".join(misaligned)
         )
     above_200 = [
@@ -426,7 +459,106 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
     lines.append(
         "Monitored: " + ", ".join(f"{t} ({TICKER_NAMES[t]})" for t in ETF_TICKERS)
     )
-    return subject, "\n".join(lines)
+    return lines
+
+
+def compose_email(evaluations: list[dict]) -> tuple[str, str]:
+    fresh = [e for e in evaluations if e["fresh"]]
+    with_issues = [e for e in evaluations if e["issues"]]
+    if fresh:
+        subject = "ETF weekly alert: " + ", ".join(e["ticker"] for e in fresh) + " SMA breach"
+    elif with_issues:
+        subject = (
+            "ETF weekly check: data-quality issue on "
+            + ", ".join(e["ticker"] for e in with_issues)
+        )
+    else:
+        subject = "ETF weekly status: all clear"
+    return subject, "\n".join(etf_section(evaluations))
+
+
+def stock_section(stock_evals: list[dict]) -> list[str]:
+    fresh = [e for e in stock_evals if e["fresh"]]
+    with_issues = [e for e in stock_evals if e["issues"]]
+    lines = ["Stocks weekly monitor (20m/50m/200m pass rule + 2 green bars)", ""]
+    lines.append(
+        "Ticker | Close (date) | 20m SMA | <20m | 50m SMA | <200m | 200m SMA | 2 green bars | Pass rule | Fresh cross | Issues"
+    )
+    lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
+    for e in stock_evals:
+        close_date = e["close_date"].isoformat() if e["close_date"] else "n/a"
+        sma20 = f"{e['sma20m']:.2f}" if e["sma20m"] is not None else "n/a"
+        sma50 = f"{e['sma50m']:.2f}" if e["sma50m"] is not None else "n/a"
+        sma200 = f"{e['sma200m']:.2f}" if e["sma200m"] is not None else "n/a"
+        green = "n/a" if e["rising2"] is None else ("yes" if e["rising2"] else "NO")
+        rule = "PASS" if not e["failed"] else "FAIL: " + ", ".join(e["failed"])
+        if e["caveat200"]:
+            rule += " (no 200m SMA yet \u2014 passes with caveat)"
+        lines.append(
+            f"{e['ticker']} | {e['close']:.2f} ({close_date}) | {sma20} | "
+            f"{'YES' if e['below_m20'] else 'no'} | {sma50} | "
+            f"{'YES' if e['below_m'] else 'no'} | {'YES' if e['below_200'] else 'no'} | "
+            f"{green} | {rule} | "
+            f"{'YES' if e['fresh'] else 'no'} | {', '.join(e['issues']) or '-'}"
+        )
+    lines.append("")
+    if fresh:
+        lines.append(
+            "FRESH 20m CROSSINGS: "
+            + ", ".join(
+                f"{e['ticker']} ({e['close']:.2f} vs 20m {e['sma20m']:.2f})"
+                for e in fresh
+            )
+        )
+    else:
+        lines.append("No fresh stock crossings this week.")
+    removed = [e["ticker"] for e in stock_evals if e["failed"]]
+    if removed:
+        lines.append("")
+        lines.append(
+            "REMOVED FROM THE CONSOLIDATED LEDGER (price must be ABOVE the 20m > 50m > 200m "
+            "SMAs and the last 2 completed monthly bars must be green): "
+            + ", ".join(removed)
+        )
+    if with_issues:
+        lines.append("")
+        lines.append("Data-quality issues (excluded from signals):")
+        for e in with_issues:
+            lines.append(f"  {e['ticker']}: " + "; ".join(e["issues"]))
+    lines.append("")
+    lines.append(
+        "Monitored: " + ", ".join(f"{t} ({STOCK_NAMES[t]})" for t in STOCKS)
+    )
+    return lines
+
+
+def compose_digest(etf_evals: list[dict], stock_evals: list[dict]) -> tuple[str, str]:
+    etf_fresh = [e for e in etf_evals if e["fresh"]]
+    stock_fresh = [e for e in stock_evals if e["fresh"]]
+    with_issues = [e for e in etf_evals + stock_evals if e["issues"]]
+    if etf_fresh and stock_fresh:
+        subject = (
+            "ETF/Stocks weekly alert: "
+            + ", ".join(e["ticker"] for e in etf_fresh + stock_fresh)
+            + " SMA breach"
+        )
+    elif etf_fresh:
+        subject = "ETF weekly alert: " + ", ".join(e["ticker"] for e in etf_fresh) + " SMA breach"
+    elif stock_fresh:
+        subject = (
+            "Stocks weekly alert: "
+            + ", ".join(e["ticker"] for e in stock_fresh)
+            + " SMA breach"
+        )
+    elif with_issues:
+        subject = (
+            "SMA weekly check: data-quality issue on "
+            + ", ".join(e["ticker"] for e in with_issues)
+        )
+    else:
+        subject = "SMA weekly status: all clear"
+    body = "\n".join(etf_section(etf_evals) + [""] + stock_section(stock_evals))
+    return subject, body
 
 
 def send_email(subject: str, body: str) -> None:
@@ -470,11 +602,22 @@ def list_open_issues(repo: str, token: str) -> list[dict]:
     return [i for i in issues if "pull_request" not in i]
 
 
+ALERT_PREFIXES = ("ETF weekly alert:", "Stocks weekly alert:", "ETF/Stocks weekly alert:")
+
+
+def alert_prefix(subject: str) -> str | None:
+    for prefix in ALERT_PREFIXES:
+        if subject.startswith(prefix):
+            return prefix
+    return None
+
+
 def deliver_github(subject: str, body: str) -> None:
     token = os.environ["GITHUB_TOKEN"]
     repo = os.environ["GITHUB_REPOSITORY"]
-    if subject.startswith("ETF weekly alert:"):
-        alert_title = subject.replace("ETF weekly alert:", "ALERT:", 1).strip()
+    prefix = alert_prefix(subject)
+    if prefix:
+        alert_title = ("ALERT:" + subject[len(prefix):]).strip()
         existing = {i["title"] for i in list_open_issues(repo, token)}
         if alert_title not in existing:
             github_request(
@@ -570,6 +713,76 @@ def selftest() -> int:
     assert subject.startswith("ETF weekly alert:"), subject
     subject2, _ = compose_email([standing])
     assert subject2.startswith("ETF weekly check:"), subject2
+
+    assert rule_gate(110.0, 100.0, 90.0, 120.0) == ([], [], False)
+    below20 = rule_gate(110.0, 100.0, 90.0, 105.0)
+    assert below20[0] == ["price below 20m SMA"] and not below20[2], below20
+    below200 = rule_gate(110.0, 100.0, 90.0, 85.0)
+    assert "price below 200m SMA" in below200[0] and not below200[2], below200
+    caveat = rule_gate(110.0, 100.0, None, 120.0)
+    assert caveat[2] and "price below" not in caveat[0], caveat
+    warn_only = rule_gate(90.0, 100.0, 95.0, 120.0)
+    assert warn_only[0] == [] and len(warn_only[1]) == 2, warn_only
+    not_green = rule_gate(110.0, 100.0, 90.0, 120.0, False, "last 2 monthly bars not both green")
+    assert any("green" in f for f in not_green[0]), not_green
+    insufficient = rule_gate(None, None, None, 100.0)
+    assert insufficient[0] == ["insufficient history (< 21 monthly bars)"], insufficient
+
+    utc_today = datetime.now(timezone.utc).date()
+    stock_live = utc_today
+    green_series = [
+        (utc_today - timedelta(days=30 * (60 - i)), 40.0 + i)
+        for i in range(60)
+    ] + [(stock_live, 100.0 + 1)]
+    rising2, note = rising_check(green_series)
+    assert rising2 is True, (rising2, note)
+    red_series = [
+        (utc_today - timedelta(days=30 * (62 - i)), 40.0 + i)
+        for i in range(60)
+    ] + [
+        (utc_today - timedelta(days=60), 102.0),
+        (utc_today - timedelta(days=30), 101.0),
+        (stock_live, 101.5),
+    ]
+    rising2_red, _ = rising_check(red_series)
+    assert rising2_red is False, "two falling completed bars must fail the rising check"
+    short_series = [(utc_today - timedelta(days=30 * (2 - i)), 40.0 + i) for i in range(2)] + [(stock_live, 43.0)]
+    rising2_short, note_short = rising_check(short_series)
+    assert rising2_short is None and "insufficient" in note_short
+
+    bull_monthly = [
+        (utc_today - timedelta(days=30 * (60 - i)), 40.0 + i)
+        for i in range(60)
+    ] + [(stock_live, 101.0)]
+    bull_daily = [(utc_today - timedelta(days=59 - i), 90.0 + i) for i in range(59)] + [(stock_live, 101.0)]
+    bull = evaluate_stock("TSTB", bull_daily, bull_monthly, utc_today, {stock_live: 101.0})
+    assert bull["passing"], bull["failed"]
+    assert bull["caveat200"], "60 monthly bars cannot produce a 200m SMA"
+    assert not bull["fresh_m20"] and not bull["fresh"], "a clean uptrend must not alert"
+    assert bull["rising2"] is True
+
+    flat_monthly = [
+        (utc_today - timedelta(days=30 * (60 - i)), 40.0)
+        for i in range(60)
+    ] + [(stock_live, 39.0)]
+    flat_daily = [(utc_today - timedelta(days=59 - i), 40.0) for i in range(59)] + [(stock_live, 39.0)]
+    broken = evaluate_stock("TSTC", flat_daily, flat_monthly, utc_today, {stock_live: 39.0})
+    assert broken["below_m20"] and broken["below_m"], "close 39 below the 40 SMAs must flag"
+    assert not broken["passing"], "price below the stack must fail the pass rule"
+    assert broken["fresh_m20"], "deep one-month 20m crossing must be a fresh alert"
+    assert broken["fresh"], "no data issues in the fixture, so the crossing must alert"
+
+    digest_subject, digest_body = compose_digest([persistent], [broken, bull])
+    assert digest_subject.startswith("ETF/Stocks weekly alert:"), digest_subject
+    assert "Stocks weekly monitor" in digest_body and "ETF 50-SMA weekly monitor" in digest_body
+    digest_subject2, _ = compose_digest([persistent], [bull])
+    assert digest_subject2.startswith("ETF weekly alert:"), digest_subject2
+    digest_subject3, _ = compose_digest([], [broken])
+    assert digest_subject3.startswith("Stocks weekly alert:"), digest_subject3
+    assert alert_prefix("Stocks weekly alert: X") == "Stocks weekly alert:"
+    assert alert_prefix("ETF weekly alert: X") == "ETF weekly alert:"
+    assert alert_prefix("ETF/Stocks weekly alert: X") == "ETF/Stocks weekly alert:"
+    assert alert_prefix("SMA weekly status: all clear") is None
     print("selftest: all checks passed")
     return 0
 
@@ -589,6 +802,7 @@ def main() -> int:
     today = datetime.now(timezone.utc).date()
     baseline = load_baseline()
     sealed_monthly = baseline.get("yahoo_monthly", {})
+    sealed_month_end = baseline.get("month_end", {})
     sealed_daily = baseline.get("daily", {})
     evaluations = []
     for ticker in ETF_TICKERS:
@@ -633,7 +847,29 @@ def main() -> int:
         for alarm in data["drift_alarms"]:
             print(f"DRIFT ALARM: {alarm}")
 
-    subject, body = compose_email(evaluations)
+    stock_evaluations = []
+    for ticker in STOCKS:
+        try:
+            data = collect_stock(ticker, sealed_month_end.get(ticker), sealed_daily.get(ticker))
+        except (OSError, KeyError, IndexError, ValueError) as error:
+            stock_evaluations.append(failed_stock_eval(ticker, error))
+            continue
+        stock_evaluations.append(
+            evaluate_stock(
+                ticker,
+                data["daily"],
+                data["series"],
+                today,
+                data["ref_closes"],
+                drift_alarm_list=data["drift_alarms"],
+            )
+        )
+        for alarm in data["drift_alarms"]:
+            print(f"DRIFT ALARM: {alarm}")
+        for line in data["autopsy"]:
+            print(f"AUTOPSY: {ticker}: {line}")
+
+    subject, body = compose_digest(evaluations, stock_evaluations)
     if dry_run:
         print("DRY RUN — delivery target: " + ("GitHub issues" if has_github else "Gmail" if has_gmail else "stdout"))
         print(subject)

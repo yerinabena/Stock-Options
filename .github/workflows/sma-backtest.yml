@@ -8,6 +8,10 @@ on:
       - "scripts/backtest_50sma.py"
       - "scripts/backtest_20sma.py"
       - "scripts/backtest_20sma_etf.py"
+      - "scripts/sma_common.py"
+      - "scripts/drift_guard.py"
+      - "scripts/seal_baseline.py"
+      - "scripts/selftest_gates.py"
 
 permissions:
   contents: write
@@ -29,6 +33,8 @@ jobs:
         run: |
           git fetch --unshallow origin main 2>/dev/null || true
           git pull --rebase --autostash origin main || echo "::warning::sync with main failed — continuing with the checked-out tree"
+      - name: Gate selftests (pass rule, de-noise, drift guard)
+        run: python scripts/selftest_gates.py
       - name: Seal new bars into the drift-guard baseline (append-only)
         run: python scripts/seal_baseline.py
       - name: Run 2018-to-date 50-SMA backtest
