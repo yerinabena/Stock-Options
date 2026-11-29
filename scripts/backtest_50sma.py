@@ -483,7 +483,7 @@ def main() -> int:
             f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {m_close:.2f} | "
             f"{m_sma_comp:.2f} | {(m_close - m_sma_comp) / m_sma_comp:+.2%} | "
             + (f"{m_sma20_comp:.2f}" if m_sma20_comp is not None else "n/a")
-            + f" | {above20_txt} | {above50_txt} | {align20_txt}"
+            + f" | {above20_txt} | {above50_txt} | {align20_txt} | "
             + (f"{m_sma200_comp:.2f}" if m_sma200_comp is not None else "n/a")
             + f" | {above200_txt} | {b200_20_txt} | {b200_50_txt}"
         )

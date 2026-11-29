@@ -356,7 +356,7 @@ def main() -> int:
                 f"{ticker} | {last_daily_date.strftime('%a %Y-%m-%d')} | {close:.2f} | "
                 f"{sma20:.2f} | {(close - sma20) / sma20:+.2%} | "
                 + (f"{sma50:.2f}" if sma50 is not None else "insufficient history (< 51 monthly bars)")
-                + f" | {'yes' if above20 else 'NO — BELOW 20m'} | {above50_txt} | {align_txt}"
+                + f" | {'yes' if above20 else 'NO — BELOW 20m'} | {above50_txt} | {align_txt} | "
                 + (f"{sma200:.2f}" if sma200 is not None else "insufficient history (< 201 monthly bars)")
                 + f" | {above200_txt} | {b200_20_txt} | {b200_50_txt}"
             )
