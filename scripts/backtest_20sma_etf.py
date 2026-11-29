@@ -200,10 +200,10 @@ def main() -> int:
                 above200_txt, b200_20_txt, b200_50_txt = "n/a", "n/a", "n/a"
             else:
                 above200_txt = "yes" if close > sma200 else "NO — BELOW 200m"
-                b200_20_txt = "yes" if sma20 < sma200 else "NO — 20m ABOVE 200m"
+                b200_20_txt = "yes" if sma20 > sma200 else "NO — 20m BELOW 200m"
                 b200_50_txt = (
-                    "yes" if (sma50 is not None and sma50 < sma200)
-                    else ("n/a" if sma50 is None else "NO — 50m ABOVE 200m")
+                    "yes" if (sma50 is not None and sma50 > sma200)
+                    else ("n/a" if sma50 is None else "NO — 50m BELOW 200m")
                 )
             status_rows.append(
                 f"{ticker} | {last_daily_date.strftime('%a %Y-%m-%d')} | {close:.2f} | "
@@ -263,10 +263,10 @@ def main() -> int:
     lines.append(
         "Rule check per ticker: price must be ABOVE all three of the 20-month, "
         "50-month and 200-month SMAs; the 20-month SMA must be ABOVE the 50-month "
-        "SMA; and both the 20m and 50m SMAs must be BELOW the 200-month SMA."
+        "SMA; and both the 20m and 50m SMAs must be ABOVE the 200-month SMA."
     )
     lines.append("")
-    lines.append("Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m<200m | 50m<200m")
+    lines.append("Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m")
     lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
     lines.extend(status_rows)
     lines.append("")
@@ -277,7 +277,7 @@ def main() -> int:
         lines.append(
             "Rule check: all ETFs with sufficient history hold price above the 20m, "
             "50m and 200m SMAs, with the 20m SMA above the 50m SMA and both the 20m "
-            "and 50m SMAs below the 200m SMA."
+            "and 50m SMAs above the 200m SMA."
         )
     lines.append("")
 
@@ -307,9 +307,9 @@ def main() -> int:
         "Month-end closes derived from the validated Yahoo daily series. "
         "Post-recovery anchor = latest 50m recovery per ETF.",
         "",
-        "## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both below 200m)",
+        "## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)",
         "",
-        "Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m<200m | 50m<200m",
+        "Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m",
         "--- | --- | --- | --- | --- | --- | --- | ---",
         *status_rows,
         "",

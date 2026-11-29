@@ -473,11 +473,11 @@ def main() -> int:
         else:
             above200_txt = "yes" if m_close > m_sma200_comp else "NO — BELOW 200m"
             b200_20_txt = (
-                "yes" if (m_sma20_comp is not None and m_sma20_comp < m_sma200_comp)
-                else "NO — 20m ABOVE 200m"
+                "yes" if (m_sma20_comp is not None and m_sma20_comp > m_sma200_comp)
+                else "NO — 20m BELOW 200m"
             )
             b200_50_txt = (
-                "yes" if m_sma_comp < m_sma200_comp else "NO — 50m ABOVE 200m"
+                "yes" if m_sma_comp > m_sma200_comp else "NO — 50m BELOW 200m"
             )
         monthly_status_lines.append(
             f"{ticker} | {d_dates[-1].strftime('%a %Y-%m-%d')} | {m_close:.2f} | "
@@ -664,10 +664,10 @@ def main() -> int:
     lines.append(
         "Rule check per ticker: price must be ABOVE all three of the 20-month, "
         "50-month and 200-month SMAs; the 20-month SMA must be ABOVE the 50-month "
-        "SMA; and both the 20m and 50m SMAs must be BELOW the 200-month SMA."
+        "SMA; and both the 20m and 50m SMAs must be ABOVE the 200-month SMA."
     )
     lines.append("")
-    lines.append("Ticker | As of | Close | 50m SMA | Gap now | 20m SMA | Price>20m | Price>50m | 50m<20m | 200m SMA | Price>200m | 20m<200m | 50m<200m | Cross-source")
+    lines.append("Ticker | As of | Close | 50m SMA | Gap now | 20m SMA | Price>20m | Price>50m | 50m<20m | 200m SMA | Price>200m | 20m>200m | 50m>200m | Cross-source")
     lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
     status_align: list[tuple[str, bool]] = []
     for ticker in ETF_TICKERS:
@@ -710,12 +710,12 @@ def main() -> int:
         else:
             above200_txt = "yes" if close > sma200m else "NO — BELOW 200m"
             b200_20_txt = (
-                "yes" if (sma20m is not None and sma20m < sma200m)
-                else "NO — 20m ABOVE 200m"
+                "yes" if (sma20m is not None and sma20m > sma200m)
+                else "NO — 20m BELOW 200m"
             )
             b200_50_txt = (
-                "yes" if (sma50m is not None and sma50m < sma200m)
-                else "NO — 50m ABOVE 200m"
+                "yes" if (sma50m is not None and sma50m > sma200m)
+                else "NO — 50m BELOW 200m"
             )
             row_flags.extend(
                 [close > sma200m, "NO" not in b200_20_txt, "NO" not in b200_50_txt]
@@ -734,13 +734,13 @@ def main() -> int:
         lines.append(
             "**RULE BREACH: " + ", ".join(breaches) + " — price not above the 20m, "
             "50m or 200m SMA, 20m SMA not above the 50m SMA, and/or 20m/50m SMA "
-            "not below the 200m SMA.**"
+            "not above the 200m SMA.**"
         )
     else:
         lines.append(
             "Rule check: all " + str(len(status_align)) + " ETFs hold price above the "
             "20m, 50m and 200m SMAs, with the 20m SMA above the 50m SMA and both the "
-            "20m and 50m SMAs below the 200m SMA."
+            "20m and 50m SMAs above the 200m SMA."
         )
     lines.append("")
     lines.append("## Summary")
@@ -762,9 +762,9 @@ def main() -> int:
         + MONTHLY_LEDGER_START_2024.isoformat() + " and a rolling "
         + FORWARD_LEDGER_START.isoformat() + " (no end date) ledger.",
         "",
-        "## Current 50-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both below 200m)",
+        "## Current 50-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)",
         "",
-        "Ticker | As of | Close | 50m SMA (completed) | Gap now | 20m SMA | Price>20m | Price>50m | 50m<20m | 200m SMA | Price>200m | 20m<200m | 50m<200m",
+        "Ticker | As of | Close | 50m SMA (completed) | Gap now | 20m SMA | Price>20m | Price>50m | 50m<20m | 200m SMA | Price>200m | 20m>200m | 50m>200m",
         "--- | --- | --- | --- | --- | --- | --- | ---",
         *monthly_status_lines,
         "",

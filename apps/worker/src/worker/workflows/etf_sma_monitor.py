@@ -92,8 +92,8 @@ class TickerEvaluation(pydantic.BaseModel):
     monthly_below: bool = False
     monthly20_below: bool = False
     monthly200_below: bool = False
-    monthly20_below_200: bool = False
-    monthly50_below_200: bool = False
+    monthly20_above_200: bool = False
+    monthly50_above_200: bool = False
     monthly20_fresh_cross: bool = False
     aligned: bool = False
     daily_fresh_cross: bool = False
@@ -372,9 +372,9 @@ def evaluate_ticker(data: TickerMarketData, now: datetime) -> TickerEvaluation:
         evaluation.sma200_month = _monthly_sma_window_completed(closes, SMA200_MONTH_WINDOW)
         evaluation.monthly200_below = closes[-1] < evaluation.sma200_month
         if evaluation.sma20_month is not None:
-            evaluation.monthly20_below_200 = evaluation.sma20_month < evaluation.sma200_month
+            evaluation.monthly20_above_200 = evaluation.sma20_month > evaluation.sma200_month
         if evaluation.sma50_month is not None:
-            evaluation.monthly50_below_200 = evaluation.sma50_month < evaluation.sma200_month
+            evaluation.monthly50_above_200 = evaluation.sma50_month > evaluation.sma200_month
 
     if evaluation.sma50_month is not None and evaluation.sma20_month is not None:
         evaluation.aligned = evaluation.sma50_month < evaluation.sma20_month
@@ -394,15 +394,15 @@ def _format_row(evaluation: TickerEvaluation) -> str:
     )
     b200 = (
         (
-            "20m<200m"
-            if evaluation.monthly20_below_200
-            else "20m>200m BREACH"
+            "20m>200m"
+            if evaluation.monthly20_above_200
+            else "20m<200m BREACH"
         )
         + "/"
         + (
-            "50m<200m"
-            if evaluation.monthly50_below_200
-            else "50m>200m BREACH"
+            "50m>200m"
+            if evaluation.monthly50_above_200
+            else "50m<200m BREACH"
         )
         if (evaluation.sma200_month is not None and evaluation.sma20_month is not None)
         else "n/a"
@@ -450,17 +450,17 @@ def _signal_lines(evaluation: TickerEvaluation) -> list[str]:
             )
         if (
             evaluation.sma20_month is not None
-            and not evaluation.monthly20_below_200
+            and not evaluation.monthly20_above_200
         ):
             breaches_200.append(
-                f"20-month SMA {evaluation.sma20_month:.2f} is above the 200-month SMA {evaluation.sma200_month:.2f}"
+                f"20-month SMA {evaluation.sma20_month:.2f} is below the 200-month SMA {evaluation.sma200_month:.2f}"
             )
         if (
             evaluation.sma50_month is not None
-            and not evaluation.monthly50_below_200
+            and not evaluation.monthly50_above_200
         ):
             breaches_200.append(
-                f"50-month SMA {evaluation.sma50_month:.2f} is above the 200-month SMA {evaluation.sma200_month:.2f}"
+                f"50-month SMA {evaluation.sma50_month:.2f} is below the 200-month SMA {evaluation.sma200_month:.2f}"
             )
         if breaches_200:
             lines.append(
@@ -487,8 +487,8 @@ def _html_table(rows: list[TickerEvaluation]) -> str:
                 "yes"
                 if (
                     not row.monthly200_below
-                    and row.monthly20_below_200
-                    and row.monthly50_below_200
+                    and row.monthly20_above_200
+                    and row.monthly50_above_200
                 )
                 else "NO"
             )

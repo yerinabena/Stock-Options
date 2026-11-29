@@ -265,12 +265,12 @@ def evaluate_ticker(
     below_m = bool(sma50m is not None and close < sma50m)
     below_m20 = bool(sma20m is not None and close < sma20m)
     aligned = bool(sma50m is not None and sma20m is not None and sma50m < sma20m)
-    m20_below_200 = bool(sma20m is not None and sma200m is not None and sma20m < sma200m)
-    m50_below_200 = bool(sma50m is not None and sma200m is not None and sma50m < sma200m)
+    m20_above_200 = bool(sma20m is not None and sma200m is not None and sma20m > sma200m)
+    m50_above_200 = bool(sma50m is not None and sma200m is not None and sma50m > sma200m)
     below_200 = bool(sma200m is not None and close < sma200m)
     stacked = bool(
         aligned
-        and (sma200m is None or (m20_below_200 and m50_below_200))
+        and (sma200m is None or (m20_above_200 and m50_above_200))
     )
 
     fresh_d = False
@@ -296,8 +296,8 @@ def evaluate_ticker(
         "below_m": below_m,
         "below_m20": below_m20,
         "aligned": aligned,
-        "m20_below_200": m20_below_200,
-        "m50_below_200": m50_below_200,
+        "m20_above_200": m20_above_200,
+        "m50_above_200": m50_above_200,
         "below_200": below_200,
         "stacked": stacked,
         "fresh_d": fresh_d,
@@ -330,7 +330,7 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
 
     lines = ["ETF 50-SMA weekly monitor", ""]
     lines.append(
-        "Ticker | Close (date) | 20m SMA | <20m | 50m SMA | <50m | <200m | 50m<20m | 200m SMA | 20m<200m | 50m<200m | Fresh cross | Issues"
+        "Ticker | Close (date) | 20m SMA | <20m | 50m SMA | <50m | <200m | 50m<20m | 200m SMA | 20m>200m | 50m>200m | Fresh cross | Issues"
     )
     lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
     for e in evaluations:
@@ -344,12 +344,12 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
             else "n/a"
         )
         b200_20 = (
-            ("yes" if e["m20_below_200"] else "NO — ABOVE 200m")
+            ("yes" if e["m20_above_200"] else "NO — BELOW 200m")
             if (e["sma20m"] is not None and e["sma200m"] is not None)
             else "n/a"
         )
         b200_50 = (
-            ("yes" if e["m50_below_200"] else "NO — ABOVE 200m")
+            ("yes" if e["m50_above_200"] else "NO — BELOW 200m")
             if (e["sma50m"] is not None and e["sma200m"] is not None)
             else "n/a"
         )
@@ -387,15 +387,15 @@ def compose_email(evaluations: list[dict]) -> tuple[str, str]:
         if e["sma200m"] is not None
         and (
             e["below_200"]
-            or (e["sma20m"] is not None and not e["m20_below_200"])
-            or (e["sma50m"] is not None and not e["m50_below_200"])
+            or (e["sma20m"] is not None and not e["m20_above_200"])
+            or (e["sma50m"] is not None and not e["m50_above_200"])
         )
     ]
     if above_200:
         lines.append("")
         lines.append(
             "200-MONTH RULE BREACH (rule: price must be ABOVE the 200m SMA, and the "
-            "20m and 50m SMAs must both be BELOW the 200m SMA): "
+            "20m and 50m SMAs must both be ABOVE the 200m SMA): "
             + ", ".join(above_200)
         )
     if with_issues:
@@ -532,19 +532,20 @@ def selftest() -> int:
     assert not bull["below_m20"], "price 100 above the 20m SMA must not be flagged"
     assert not bull["fresh"], "no crossing in a clean uptrend"
     long_monthly = [
-        (day - timedelta(days=30 * (210 - i)), 120.0 if i < 60 else 40.0 + 0.05 * (i - 60))
+        (day - timedelta(days=30 * (210 - i)), 40.0 if i < 190 else 40.0 + 4.0 * (i - 190))
         for i in range(210)
-    ] + [(day, 90.0)]
-    stack = evaluate_ticker("TEST8", rising, long_monthly, day, {day: 100.0})
+    ] + [(day, 150.0)]
+    stack = evaluate_ticker("TEST8", series([150.0] * 58), long_monthly, day, {day: 150.0})
     assert stack["sma200m"] is not None, "210 monthly bars must yield a 200m SMA"
-    assert stack["m20_below_200"], "20m SMA must sit below the 200m SMA in this fixture"
-    assert stack["m50_below_200"], "50m SMA must sit below the 200m SMA in this fixture"
+    assert stack["m20_above_200"], "20m SMA (78) must sit above the 200m SMA (~43.8) in this fixture"
+    assert stack["m50_above_200"], "50m SMA (~55.2) must sit above the 200m SMA (~43.8) in this fixture"
     assert stack["aligned"], "fixture keeps 50m < 20m"
-    assert stack["stacked"], "full stack (20m>50m, both below 200m) must hold"
-    assert not stack["below_200"], "live close 90 above the ~60 200m SMA must not flag"
+    assert stack["stacked"], "full stack (20m>50m, both above 200m) must hold"
+    assert not stack["below_200"], "live close 150 above the ~44 200m SMA must not flag"
     flat_monthly = [(day - timedelta(days=30 * (210 - i)), 40.0) for i in range(210)] + [(day, 39.0)]
     flat = evaluate_ticker("TEST9", series([39.0] * 58), flat_monthly, day, {day: 39.0})
     assert flat["sma200m"] is not None and not flat["stacked"], "flat 40s must fail the 200m rule"
+    assert not flat["m20_above_200"] and not flat["m50_above_200"], "flat 40s have 20m/50m not above 200m"
     assert flat["below_200"], "close 39 below the 40 200m SMA must flag below_200"
     subject, _ = compose_email([persistent, standing])
     assert subject.startswith("ETF weekly alert:"), subject
@@ -585,8 +586,8 @@ def main() -> int:
                     "below_m": False,
                     "below_m20": False,
                     "aligned": False,
-                    "m20_below_200": False,
-                    "m50_below_200": False,
+                    "m20_above_200": False,
+                    "m50_above_200": False,
                     "below_200": False,
                     "stacked": False,
                     "fresh_d": False,
