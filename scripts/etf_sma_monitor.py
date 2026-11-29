@@ -1,0 +1,292 @@
+"""Standalone weekly ETF 50-SMA monitor. Stdlib only, runs on GitHub Actions.
+
+Fetches daily and monthly closes per ticker from Yahoo's chart API, cross-checks
+the latest daily close against Stooq, applies data-quality guards, and emails a
+weekly digest via Gmail SMTP. Signals are fresh crossings only: below the 50 SMA
+now, at or above it on the prior bar. Guard violations are reported as issues,
+never converted into signals.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import smtplib
+import ssl
+import statistics
+import sys
+import urllib.request
+from datetime import date, datetime, timezone
+from email.message import EmailMessage
+
+ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM")
+TICKER_NAMES = {
+    "XLP": "Consumer Staples Select Sector SPDR Fund",
+    "RSP": "Invesco S&P 500 Equal Weight ETF",
+    "SOXX": "iShares Semiconductor ETF",
+    "QQQ": "Invesco QQQ Trust",
+    "ACWI": "iShares MSCI ACWI ETF",
+    "VTI": "Vanguard Total Stock Market ETF",
+    "XLK": "Technology Select Sector SPDR Fund",
+    "SPYM": "SPDR Portfolio S&P 500 ETF",
+}
+SMA_WINDOW = 50
+MIN_HISTORY = 51
+MAX_DAILY_AGE_DAYS = 5
+MAX_MONTHLY_AGE_DAYS = 45
+MAX_CROSS_SOURCE_DEVIATION = 0.005
+USER_AGENT = "Mozilla/5.0 (compatible; etf-sma-monitor/1.0)"
+
+
+def fetch_yahoo_closes(ticker: str, interval: str, rng: str) -> list[tuple[date, float]]:
+    url = (
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
+        f"?interval={interval}&range={rng}"
+    )
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        payload = json.load(response)
+    result = payload["chart"]["result"][0]
+    stamps = result["timestamp"]
+    closes = result["indicators"]["quote"][0]["close"]
+    series: list[tuple[date, float]] = []
+    for stamp, close in zip(stamps, closes):
+        if close is None:
+            continue
+        series.append(
+            (datetime.fromtimestamp(stamp, tz=timezone.utc).date(), float(close))
+        )
+    return series
+
+
+def fetch_stooq_last_close(ticker: str) -> float | None:
+    url = f"https://stooq.com/q/d/l/?s={ticker.lower()}.us&i=d"
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            lines = response.read().decode().strip().splitlines()
+    except OSError:
+        return None
+    if len(lines) < 2:
+        return None
+    return float(lines[-1].split(",")[4])
+
+
+def sma(closes: list[float]) -> float:
+    return statistics.fmean(closes)
+
+
+def evaluate_ticker(
+    ticker: str,
+    daily: list[tuple[date, float]],
+    monthly: list[tuple[date, float]],
+    today: date,
+    stooq_close: float | None,
+) -> dict:
+    issues: list[str] = []
+
+    if len(daily) < MIN_HISTORY:
+        issues.append(f"daily history too short ({len(daily)} bars, need {MIN_HISTORY})")
+    daily_dates = [d for d, _ in daily]
+    if any(b <= a for a, b in zip(daily_dates, daily_dates[1:])):
+        issues.append("daily dates not strictly increasing")
+    if daily:
+        daily_age = (today - daily[-1][0]).days
+        if daily_age > MAX_DAILY_AGE_DAYS:
+            issues.append(f"daily data stale ({daily_age} days old)")
+
+    if len(monthly) < MIN_HISTORY:
+        issues.append(f"monthly history too short ({len(monthly)} bars, need {MIN_HISTORY})")
+    monthly_dates = [d for d, _ in monthly]
+    if any(b <= a for a, b in zip(monthly_dates, monthly_dates[1:])):
+        issues.append("monthly dates not strictly increasing")
+    if monthly:
+        monthly_age = (today - monthly[-1][0]).days
+        if monthly_age > MAX_MONTHLY_AGE_DAYS:
+            issues.append(f"monthly data stale ({monthly_age} days old)")
+
+    close = daily[-1][1] if daily else float("nan")
+    if stooq_close is None:
+        issues.append("cross-source check unavailable (Stooq)")
+    elif abs(close - stooq_close) / stooq_close > MAX_CROSS_SOURCE_DEVIATION:
+        issues.append(
+            f"cross-source deviation {abs(close - stooq_close) / stooq_close:.2%} "
+            f"exceeds {MAX_CROSS_SOURCE_DEVIATION:.2%}"
+        )
+
+    daily_closes = [c for _, c in daily]
+    monthly_closes = [c for _, c in monthly]
+    sma50d = sma(daily_closes[-SMA_WINDOW:]) if len(daily_closes) >= SMA_WINDOW else None
+    sma50m = sma(monthly_closes[-SMA_WINDOW:]) if len(monthly_closes) >= SMA_WINDOW else None
+    below_d = bool(sma50d is not None and close < sma50d)
+    below_m = bool(sma50m is not None and close < sma50m)
+
+    fresh_d = False
+    fresh_m = False
+    if len(daily_closes) >= MIN_HISTORY:
+        fresh_d = below_d and daily_closes[-2] >= sma(daily_closes[-51:-1])
+    if len(monthly_closes) >= MIN_HISTORY:
+        fresh_m = below_m and monthly_closes[-2] >= sma(monthly_closes[-51:-1])
+
+    fresh = (fresh_d or fresh_m) and not issues
+    return {
+        "ticker": ticker,
+        "close": close,
+        "close_date": daily[-1][0] if daily else None,
+        "sma50d": sma50d,
+        "sma50m": sma50m,
+        "below_d": below_d,
+        "below_m": below_m,
+        "fresh_d": fresh_d,
+        "fresh_m": fresh_m,
+        "fresh": fresh,
+        "issues": issues,
+    }
+
+
+def collect(ticker: str) -> dict:
+    daily = fetch_yahoo_closes(ticker, "1d", "2y")
+    monthly = fetch_yahoo_closes(ticker, "1mo", "15y")
+    stooq_close = fetch_stooq_last_close(ticker)
+    return {"daily": daily, "monthly": monthly, "stooq_close": stooq_close}
+
+
+def compose_email(evaluations: list[dict]) -> tuple[str, str]:
+    fresh = [e for e in evaluations if e["fresh"]]
+    with_issues = [e for e in evaluations if e["issues"]]
+    if fresh:
+        subject = "ETF weekly alert: " + ", ".join(e["ticker"] for e in fresh) + " below 50 SMA"
+    elif with_issues:
+        subject = (
+            "ETF weekly check: data-quality issue on "
+            + ", ".join(e["ticker"] for e in with_issues)
+        )
+    else:
+        subject = "ETF weekly status: all clear"
+
+    lines = ["ETF 50-SMA weekly monitor", ""]
+    lines.append(
+        "Ticker | Close (date) | 50d SMA | <50d | 50m SMA | <50m | Fresh cross | Issues"
+    )
+    lines.append("--- | --- | --- | --- | --- | --- | --- | ---")
+    for e in evaluations:
+        close_date = e["close_date"].isoformat() if e["close_date"] else "n/a"
+        lines.append(
+            f"{e['ticker']} | {e['close']:.2f} ({close_date}) | "
+            f"{e['sma50d']:.2f} | {'YES' if e['below_d'] else 'no'} | "
+            f"{e['sma50m']:.2f} | {'YES' if e['below_m'] else 'no'} | "
+            f"{'YES' if e['fresh'] else 'no'} | {', '.join(e['issues']) or '-'}"
+        )
+    lines.append("")
+    if fresh:
+        lines.append(
+            "FRESH CROSSINGS: "
+            + ", ".join(
+                f"{e['ticker']} (50d: {e['close']:.2f} vs {e['sma50d']:.2f}; "
+                f"50m: {e['close']:.2f} vs {e['sma50m']:.2f})"
+                for e in fresh
+            )
+        )
+    else:
+        lines.append("No fresh crossings this week.")
+    if with_issues:
+        lines.append("")
+        lines.append("Data-quality issues (excluded from signals):")
+        for e in with_issues:
+            lines.append(f"  {e['ticker']}: " + "; ".join(e["issues"]))
+    lines.append("")
+    lines.append(
+        "Monitored: " + ", ".join(f"{t} ({TICKER_NAMES[t]})" for t in ETF_TICKERS)
+    )
+    return subject, "\n".join(lines)
+
+
+def send_email(subject: str, body: str) -> None:
+    address = os.environ["GMAIL_ADDRESS"]
+    password = os.environ["GMAIL_APP_PASSWORD"]
+    recipient = os.environ.get("RECIPIENT", address)
+    message = EmailMessage()
+    message["From"] = address
+    message["To"] = recipient
+    message["Subject"] = subject
+    message.set_content(body)
+    context = ssl.create_default_context()
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context) as server:
+        server.login(address, password)
+        server.send_message(message)
+
+
+def selftest() -> int:
+    from datetime import timedelta
+
+    day = date(2026, 11, 27)
+
+    def series(closes: list[float]) -> list[tuple[date, float]]:
+        return [(day - timedelta(days=len(closes) - 1 - i), c) for i, c in enumerate(closes)]
+
+    fresh_cross = series([100.0] * 58 + [95.0])
+    standing_below = series([100.0] * 10 + [100.0 - 0.2 * i for i in range(1, 50)])
+    monthly = [
+        (day - timedelta(days=30 * (50 - i)), 40.0) for i in range(50)
+    ] + [(day, 39.0)]
+
+    below = evaluate_ticker("TEST", fresh_cross, monthly, day, 95.0)
+    assert below["below_d"], "expected below 50d SMA"
+    assert below["fresh_d"], "expected fresh 50d cross"
+    standing = evaluate_ticker("TEST2", standing_below, monthly, day, None)
+    assert standing["below_d"], "expected standing below 50d SMA"
+    assert not standing["fresh_d"], "standing-below must not be a fresh cross"
+    assert standing["issues"], "cross-source unavailable must be an issue"
+    assert not standing["fresh"], "issues must disqualify signals"
+    subject, _ = compose_email([below, standing])
+    assert subject.startswith("ETF weekly alert:"), subject
+    subject2, _ = compose_email([standing])
+    assert subject2.startswith("ETF weekly check:"), subject2
+    print("selftest: all checks passed")
+    return 0
+
+
+def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest()
+    if not os.environ.get("GMAIL_ADDRESS") or not os.environ.get("GMAIL_APP_PASSWORD"):
+        print("GMAIL_ADDRESS and GMAIL_APP_PASSWORD must be set as repo secrets.")
+        return 1
+    today = datetime.now(timezone.utc).date()
+    evaluations = []
+    for ticker in ETF_TICKERS:
+        try:
+            data = collect(ticker)
+        except (OSError, KeyError, IndexError, ValueError) as error:
+            evaluations.append(
+                {
+                    "ticker": ticker,
+                    "close": float("nan"),
+                    "close_date": None,
+                    "sma50d": None,
+                    "sma50m": None,
+                    "below_d": False,
+                    "below_m": False,
+                    "fresh_d": False,
+                    "fresh_m": False,
+                    "fresh": False,
+                    "issues": [f"fetch failed: {error}"],
+                }
+            )
+            continue
+        evaluations.append(
+            evaluate_ticker(ticker, data["daily"], data["monthly"], today, data["stooq_close"])
+        )
+    subject, body = compose_email(evaluations)
+    if os.environ.get("DRY_RUN"):
+        print(f"DRY RUN — would send to {os.environ.get('RECIPIENT', 'self')}")
+        print(subject)
+        print(body)
+        return 0
+    send_email(subject, body)
+    print(f"sent: {subject}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

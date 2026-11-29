@@ -1,12 +1,31 @@
 # ETF 50-SMA Monitor
 
-A Mistral Workflow that watches 8 ETFs and emails weekly alerts when an ETF's price
+Monitors 8 ETFs and emails weekly alerts when an ETF's price
 crosses below its 50-day or 50-month simple moving average (SMA).
 
 **Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM
 **Alert recipient:** yerinabena@gmail.com
 
-## How it works
+## Free hosting: GitHub Actions (recommended, $0)
+
+`.github/workflows/etf-sma-monitor.yml` runs `scripts/etf_sma_monitor.py`
+weekly on GitHub's infrastructure — stdlib only, no paid APIs, no runtime cost.
+
+Setup:
+1. Google Account → Security → enable 2-Step Verification → App passwords:
+   create a Mail app password (free).
+2. Repo → Settings → Secrets and variables → Actions → add
+   `GMAIL_ADDRESS` (your Gmail address) and `GMAIL_APP_PASSWORD` (the app
+   password). Never commit them.
+3. Enable Actions on the repo. Trigger a manual test with
+   Run workflow → dry_run=true, then without dry_run to verify delivery.
+- Schedule: Fridays 21:35 UTC (16:35 EST / 17:35 EDT — always after the
+  US close).
+- Note: GitHub disables scheduled workflows after ~60 days of repo
+  inactivity; any commit or re-enabling in the Actions tab restores it.
+- The same script runs anywhere: `python scripts/etf_sma_monitor.py`.
+
+## Mistral Workflow alternative
 
 - Runs weekly (Friday after the US close, America/New_York) as a scheduled execution on
   a managed Mistral deployment.

@@ -1,0 +1,34 @@
+name: etf-sma-monitor
+
+on:
+  schedule:
+    - cron: "35 21 * * 5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the digest instead of sending email"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: etf-sma-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run ETF 50-SMA monitor
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT: yerinabena@gmail.com
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: python scripts/etf_sma_monitor.py
