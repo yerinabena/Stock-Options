@@ -6,19 +6,19 @@ Alert rule: depth <= -1% OR below for 2+ month-end closes (completed-months SMA 
 verified against TradingView screenshots to <= 0.06%). Windows: full 2018-01-01
 to date, plus dedicated 2023-01-01, 2024-01-01 and a rolling 2026-11-29 (no end date) ledger.
 
-## Current 50-month status
+## Current 50-month status (with 20m rule check: price above 20m, 50m below 20m)
 
-Ticker | As of | Close | 50m SMA (completed) | Gap now
---- | --- | --- | --- | ---
-XLP | Fri 2026-11-27 | 92.68 | 78.71 | +17.74%
-RSP | Fri 2026-11-27 | 218.38 | 174.70 | +25.00%
-SOXX | Fri 2026-11-27 | 134.07 | 86.64 | +54.75%
-QQQ | Fri 2026-11-27 | 650.99 | 494.58 | +31.62%
-ACWI | Fri 2026-11-27 | 150.58 | 119.52 | +25.98%
-VTI | Fri 2026-11-27 | 359.40 | 280.91 | +27.94%
-XLK | Fri 2026-11-27 | 160.15 | 117.06 | +36.81%
-SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32%
-XLV | Fri 2026-11-27 | 184.20 | 144.70 | +27.30%
+Ticker | As of | Close | 50m SMA (completed) | Gap now | 20m SMA | Price>20m | 50m<20m
+--- | --- | --- | --- | --- | --- | --- | ---
+XLP | Fri 2026-11-27 | 92.68 | 78.71 | +17.74% | 82.82 | yes | yes
+RSP | Fri 2026-11-27 | 218.38 | 174.70 | +25.00% | 197.97 | yes | yes
+SOXX | Fri 2026-11-27 | 134.07 | 86.64 | +54.75% | 124.09 | yes | yes
+QQQ | Fri 2026-11-27 | 650.99 | 494.58 | +31.62% | 628.97 | yes | yes
+ACWI | Fri 2026-11-27 | 150.58 | 119.52 | +25.98% | 143.80 | yes | yes
+VTI | Fri 2026-11-27 | 359.40 | 280.91 | +27.94% | 338.97 | yes | yes
+XLK | Fri 2026-11-27 | 160.15 | 117.06 | +36.81% | 152.09 | yes | yes
+SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32% | 80.97 | yes | yes
+XLV | Fri 2026-11-27 | 184.20 | 144.70 | +27.30% | 152.89 | yes | yes
 
 ## XLP — Consumer Staples Select Sector SPDR Fund
 

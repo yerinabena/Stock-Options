@@ -2,28 +2,28 @@
 
 Generated 2026-11-29; window 2018-01-01 to date. Same format and de-noise rules as the 50-month ETF ledger. Month-end closes derived from the validated Yahoo daily series.
 
-## Current 20-month status
+## Current 20-month status (with rule check: price above 20m, 50m below 20m)
 
-Ticker | As of | Close | 20m SMA | Gap now
---- | --- | --- | --- | ---
-AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05%
-AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72%
-AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48%
-ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83%
-AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72%
-CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53%
-CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98%
-DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44%
-IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85%
-LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38%
-MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01%
-MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79%
-NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93%
-ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86%
-PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34%
-SKHY | Fri 2026-11-27 | 119.50 | insufficient history (< 21 monthly bars) | -
-TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12%
-TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39%
+Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | 50m<20m
+--- | --- | --- | --- | --- | --- | --- | ---
+AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05% | 219.42 | yes | yes
+AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72% | 221.83 | yes | yes
+AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48% | 188.58 | yes | yes
+ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83% | 93.88 | yes | yes
+AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72% | 200.18 | NO — BELOW 20m | yes
+CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53% | 92.67 | yes | yes
+CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98% | 64.45 | yes | yes
+DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44% | 139.59 | yes | yes
+IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85% | 206.84 | NO — BELOW 20m | yes
+LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38% | 121.90 | NO — BELOW 20m | yes
+MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01% | 396.36 | yes | yes
+MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79% | 230.51 | yes | yes
+NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93% | 113.88 | NO — BELOW 20m | yes
+ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86% | 144.24 | NO — BELOW 20m | yes
+PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34% | 76.28 | yes | yes
+SKHY | Fri 2026-11-27 | 119.50 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a
+TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12% | 202.84 | yes | yes
+TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39% | 195.57 | yes | yes
 
 ## Consolidated ledger (2018-01-01 to date)
 
@@ -171,26 +171,28 @@ NVDA | 6 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 1 | 0 days so far | ONGO
 
 ## Current 20-month status (completed months, fresh data at run time)
 
-Ticker | As of | Close | 20m SMA | Gap now
---- | --- | --- | --- | ---
-AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05%
-AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72%
-AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48%
-ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83%
-AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72%
-CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53%
-CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98%
-DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44%
-IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85%
-LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38%
-MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01%
-MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79%
-NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93%
-ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86%
-PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34%
-SKHY | Fri 2026-11-27 | 119.50 | insufficient history (< 21 monthly bars) | -
-TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12%
-TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39%
+Rule check per ticker: price must be ABOVE the 20-month SMA, and the 50-month SMA must be BELOW the 20-month SMA (bullish alignment).
+
+Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | 50m<20m
+--- | --- | --- | --- | --- | --- | --- | ---
+AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05% | 219.42 | yes | yes
+AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72% | 221.83 | yes | yes
+AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48% | 188.58 | yes | yes
+ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83% | 93.88 | yes | yes
+AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72% | 200.18 | NO — BELOW 20m | yes
+CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53% | 92.67 | yes | yes
+CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98% | 64.45 | yes | yes
+DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44% | 139.59 | yes | yes
+IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85% | 206.84 | NO — BELOW 20m | yes
+LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38% | 121.90 | NO — BELOW 20m | yes
+MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01% | 396.36 | yes | yes
+MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79% | 230.51 | yes | yes
+NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93% | 113.88 | NO — BELOW 20m | yes
+ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86% | 144.24 | NO — BELOW 20m | yes
+PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34% | 76.28 | yes | yes
+SKHY | Fri 2026-11-27 | 119.50 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a
+TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12% | 202.84 | yes | yes
+TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39% | 195.57 | yes | yes
 
 Noise episodes excluded (no alert fired):
 
