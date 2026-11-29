@@ -76,16 +76,16 @@ Tue | 2026-07-14 | 83.42 | 84.11 | -0.82% | 2 | ref 83.42 OK
 Thu | 2026-07-23 | 83.21 | 84.18 | -1.15% | 2 | ref 83.21 OK
 Fri | 2026-09-04 | 84.58 | 85.03 | -0.53% | 25 | ref 84.58 OK
 
-### 50-month SMA alerts (de-noised): 4 of 4 raw
+### 50-month SMA episode ledger: 4 alert(s) of 4 raw episode(s)
 
-Day | Month-end date | Close | 50m SMA | Gap | Months below | Cross-source check
---- | --- | --- | --- | --- | --- | ---
-Sun | 2018-04-01 | 50.45 | 50.93 | -0.95% | 2 | no cross-source bar
-Sat | 2018-12-01 | 50.78 | 52.28 | -2.87% | 1 | no cross-source bar
-Sun | 2020-03-01 | 54.47 | 55.16 | -1.25% | 1 | no cross-source bar
-Sun | 2023-10-01 | 67.86 | 68.91 | -1.52% | 1 | ref 67.86 OK
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Mon 2018-04-30 | 50.45 | 50.93 | -0.95% | 2 | 60 days | Fri 2018-06-29 (recovered +0.63% above SMA) | -2.75% on Thu 2018-05-31 | ALERT | no cross-source bar
+2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | ALERT | no cross-source bar
+3 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | ALERT | no cross-source bar
+4 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ALERT | ref 67.86 OK
 
-### Removed as noise: 22
+### Removed as noise: 22 total (22 daily below; 0 monthly see ledger above)
 
 2018-10-26 (Fri), gap -0.54%, below 1 bars; 2018-11-21 (Wed), gap -0.09%, below 1 bars; 2019-08-12 (Mon), gap -0.25%, below 1 bars; 2019-08-14 (Wed), gap -0.88%, below 1 bars; 2019-10-02 (Wed), gap -0.46%, below 1 bars; 2019-10-08 (Tue), gap -0.08%, below 1 bars; 2020-04-21 (Tue), gap -0.77%, below 1 bars; 2020-04-23 (Thu), gap -0.29%, below 1 bars; 2020-10-06 (Tue), gap -0.03%, below 1 bars; 2021-10-27 (Wed), gap -0.03%, below 1 bars; 2022-01-26 (Wed), gap -0.53%, below 1 bars; 2023-01-05 (Thu), gap -0.86%, below 1 bars; 2024-07-15 (Mon), gap -0.22%, below 1 bars; 2024-10-03 (Thu), gap -0.19%, below 1 bars; 2025-04-16 (Wed), gap -0.68%, below 1 bars; 2025-06-13 (Fri), gap -0.27%, below 1 bars; 2025-07-24 (Thu), gap -0.03%, below 1 bars; 2025-12-08 (Mon), gap -0.11%, below 1 bars; 2026-03-12 (Thu), gap -0.23%, below 1 bars; 2026-05-04 (Mon), gap -0.31%, below 1 bars; 2026-06-08 (Mon), gap -0.12%, below 1 bars; 2026-07-21 (Tue), gap -0.14%, below 1 bars
 
@@ -150,13 +150,13 @@ Fri | 2026-03-06 | 198.15 | 199.27 | -0.56% | 23 | ref 198.15 OK
 Tue | 2026-09-08 | 216.73 | 217.25 | -0.24% | 30 | ref 216.73 OK
 Thu | 2026-11-19 | 211.63 | 214.95 | -1.54% | 4 | ref 211.63 OK
 
-### 50-month SMA alerts (de-noised): 1 of 1 raw
+### 50-month SMA episode ledger: 1 alert(s) of 1 raw episode(s)
 
-Day | Month-end date | Close | 50m SMA | Gap | Months below | Cross-source check
---- | --- | --- | --- | --- | --- | ---
-Sun | 2020-03-01 | 84.02 | 96.62 | -13.04% | 2 | no cross-source bar
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | ALERT | no cross-source bar
 
-### Removed as noise: 19
+### Removed as noise: 19 total (19 daily below; 0 monthly see ledger above)
 
 2021-01-29 (Fri), gap -0.47%, below 1 bars; 2021-06-23 (Wed), gap -0.20%, below 1 bars; 2021-07-08 (Thu), gap -0.22%, below 1 bars; 2021-11-26 (Fri), gap -0.06%, below 1 bars; 2021-12-14 (Tue), gap -0.09%, below 1 bars; 2022-04-12 (Tue), gap -0.17%, below 1 bars; 2022-07-26 (Tue), gap -0.18%, below 1 bars; 2022-11-03 (Thu), gap -0.19%, below 1 bars; 2023-01-05 (Thu), gap -0.60%, below 1 bars; 2023-04-20 (Thu), gap -0.01%, below 1 bars; 2024-06-04 (Tue), gap -0.14%, below 1 bars; 2024-06-11 (Tue), gap -0.01%, below 1 bars; 2024-06-14 (Fri), gap -0.33%, below 1 bars; 2024-08-12 (Mon), gap -0.21%, below 1 bars; 2025-02-07 (Fri), gap -0.11%, below 1 bars; 2025-02-12 (Wed), gap -0.18%, below 1 bars; 2025-02-27 (Thu), gap -0.52%, below 1 bars; 2025-05-06 (Tue), gap -0.07%, below 1 bars; 2026-04-10 (Fri), gap -0.66%, below 1 bars
 
@@ -239,11 +239,11 @@ Mon | 2026-07-13 | 184.54 | 186.77 | -1.19% | 1 | ref 184.54 OK
 Wed | 2026-07-15 | 185.09 | 188.07 | -1.59% | 46 | ref 185.09 OK
 Wed | 2026-10-14 | 173.14 | 179.48 | -3.53% | 31 | ref 173.14 OK
 
-### 50-month SMA alerts (de-noised): 0 of 0 raw
+### 50-month SMA episode ledger: 0 alert(s) of 0 raw episode(s)
 
-None in the window.
+No monthly episode in the window.
 
-### Removed as noise: 11
+### Removed as noise: 11 total (11 daily below; 0 monthly see ledger above)
 
 2018-09-17 (Mon), gap -0.48%, below 1 bars; 2019-09-03 (Tue), gap -0.72%, below 1 bars; 2019-10-02 (Wed), gap -0.82%, below 1 bars; 2019-10-08 (Tue), gap -0.88%, below 1 bars; 2020-04-15 (Wed), gap -0.80%, below 1 bars; 2022-04-01 (Fri), gap -0.93%, below 1 bars; 2022-07-26 (Tue), gap -0.25%, below 1 bars; 2022-11-09 (Wed), gap -0.75%, below 1 bars; 2023-04-12 (Wed), gap -0.35%, below 1 bars; 2024-10-23 (Wed), gap -0.10%, below 1 bars; 2026-03-03 (Tue), gap -0.73%, below 1 bars
 
@@ -311,13 +311,13 @@ Mon | 2026-09-14 | 709.18 | 710.34 | -0.16% | 3 | ref 709.18 OK
 Fri | 2026-10-16 | 709.80 | 726.77 | -2.34% | 8 | ref 709.80 OK
 Thu | 2026-10-29 | 715.34 | 725.41 | -1.39% | 20 | ref 715.34 OK
 
-### 50-month SMA alerts (de-noised): 1 of 1 raw
+### 50-month SMA episode ledger: 1 alert(s) of 1 raw episode(s)
 
-Day | Month-end date | Close | 50m SMA | Gap | Months below | Cross-source check
---- | --- | --- | --- | --- | --- | ---
-Thu | 2022-12-01 | 266.28 | 271.23 | -1.83% | 1 | ref 266.28 OK
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ALERT | ref 266.28 OK
 
-### Removed as noise: 19
+### Removed as noise: 19 total (19 daily below; 0 monthly see ledger above)
 
 2019-09-24 (Tue), gap -0.68%, below 1 bars; 2020-09-11 (Fri), gap -0.34%, below 1 bars; 2020-10-02 (Fri), gap -0.31%, below 1 bars; 2020-10-06 (Tue), gap -0.29%, below 1 bars; 2020-10-26 (Mon), gap -0.22%, below 1 bars; 2021-05-21 (Fri), gap -0.31%, below 1 bars; 2021-06-03 (Thu), gap -0.16%, below 1 bars; 2023-01-19 (Thu), gap -0.99%, below 1 bars; 2023-03-10 (Fri), gap -0.35%, below 1 bars; 2023-09-07 (Thu), gap -0.04%, below 1 bars; 2023-10-13 (Fri), gap -0.47%, below 1 bars; 2024-04-04 (Thu), gap -0.10%, below 1 bars; 2025-01-02 (Thu), gap -0.10%, below 1 bars; 2025-01-16 (Thu), gap -0.27%, below 1 bars; 2025-01-27 (Mon), gap -0.55%, below 1 bars; 2025-02-03 (Mon), gap -0.09%, below 1 bars; 2026-07-13 (Mon), gap -0.62%, below 1 bars; 2026-08-06 (Thu), gap -0.01%, below 1 bars; 2026-09-10 (Thu), gap -0.27%, below 1 bars
 
@@ -389,14 +389,14 @@ Tue | 2026-09-15 | 158.20 | 158.74 | -0.34% | 2 | ref 158.20 OK
 Tue | 2026-09-29 | 159.46 | 159.49 | -0.02% | 3 | ref 159.46 OK
 Wed | 2026-10-14 | 158.75 | 160.46 | -1.07% | 31 | ref 158.75 OK
 
-### 50-month SMA alerts (de-noised): 2 of 2 raw
+### 50-month SMA episode ledger: 2 alert(s) of 2 raw episode(s)
 
-Day | Month-end date | Close | 50m SMA | Gap | Months below | Cross-source check
---- | --- | --- | --- | --- | --- | ---
-Sun | 2020-03-01 | 62.57 | 67.72 | -7.61% | 1 | no cross-source bar
-Thu | 2022-09-01 | 77.83 | 83.54 | -6.84% | 2 | ref 77.83 OK
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | ALERT | no cross-source bar
+2 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ALERT | ref 77.83 OK
 
-### Removed as noise: 19
+### Removed as noise: 19 total (19 daily below; 0 monthly see ledger above)
 
 2018-05-29 (Tue), gap -0.70%, below 1 bars; 2018-07-19 (Thu), gap -0.25%, below 1 bars; 2019-05-09 (Thu), gap -0.50%, below 1 bars; 2019-06-12 (Wed), gap -0.03%, below 1 bars; 2020-10-02 (Fri), gap -0.19%, below 1 bars; 2021-02-26 (Fri), gap -0.29%, below 1 bars; 2021-05-12 (Wed), gap -0.16%, below 1 bars; 2021-06-18 (Fri), gap -0.60%, below 1 bars; 2021-08-19 (Thu), gap -0.37%, below 1 bars; 2021-11-26 (Fri), gap -0.64%, below 1 bars; 2022-03-23 (Wed), gap -0.24%, below 1 bars; 2022-10-31 (Mon), gap -0.11%, below 1 bars; 2022-11-09 (Wed), gap -0.09%, below 1 bars; 2022-12-22 (Thu), gap -0.16%, below 1 bars; 2023-01-05 (Thu), gap -0.66%, below 1 bars; 2024-11-15 (Fri), gap -0.07%, below 1 bars; 2025-02-27 (Thu), gap -0.61%, below 1 bars; 2026-06-26 (Fri), gap -0.10%, below 1 bars; 2026-10-08 (Thu), gap -0.29%, below 1 bars
 
@@ -463,15 +463,16 @@ Wed | 2026-10-14 | 376.88 | 378.55 | -0.44% | 5 | ref 376.88 OK
 Thu | 2026-10-22 | 374.90 | 378.05 | -0.83% | 3 | ref 374.90 OK
 Fri | 2026-10-30 | 371.57 | 377.44 | -1.55% | 19 | ref 371.57 OK
 
-### 50-month SMA alerts (de-noised): 1 of 2 raw
+### 50-month SMA episode ledger: 1 alert(s) of 2 raw episode(s)
 
-Day | Month-end date | Close | 50m SMA | Gap | Months below | Cross-source check
---- | --- | --- | --- | --- | --- | ---
-Sun | 2020-03-01 | 128.91 | 132.91 | -3.01% | 1 | no cross-source bar
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | ALERT | no cross-source bar
+2 | Fri 2022-09-30 | 179.47 | 179.60 | -0.07% | 1 | 31 days | Mon 2022-10-31 (recovered +7.51% above SMA) | -0.07% on Fri 2022-09-30 | noise (shallow gap -0.07% > -1%; below only 1 month(s) < 2) | ref 179.47 OK
 
-### Removed as noise: 19
+### Removed as noise: 19 total (18 daily below; 1 monthly see ledger above)
 
-2018-07-03 (Tue), gap -0.08%, below 1 bars; 2020-10-02 (Fri), gap -0.03%, below 1 bars; 2021-03-08 (Mon), gap -0.19%, below 1 bars; 2021-03-24 (Wed), gap -0.23%, below 1 bars; 2021-05-12 (Wed), gap -0.53%, below 1 bars; 2021-06-18 (Fri), gap -0.03%, below 1 bars; 2021-07-19 (Mon), gap -0.18%, below 1 bars; 2021-12-14 (Tue), gap -0.10%, below 1 bars; 2022-07-26 (Tue), gap -0.06%, below 1 bars; 2023-01-19 (Thu), gap -0.62%, below 1 bars; 2023-04-26 (Wed), gap -0.20%, below 1 bars; 2023-05-04 (Thu), gap -0.05%, below 1 bars; 2023-11-09 (Thu), gap -0.21%, below 1 bars; 2024-07-25 (Thu), gap -0.26%, below 1 bars; 2025-12-17 (Wed), gap -0.41%, below 1 bars; 2026-01-20 (Tue), gap -0.07%, below 1 bars; 2026-02-23 (Mon), gap -0.77%, below 1 bars; 2026-09-10 (Thu), gap -0.29%, below 1 bars; 2022-09-01 (Thu), gap -0.07%, below 1 bars
+2018-07-03 (Tue), gap -0.08%, below 1 bars; 2020-10-02 (Fri), gap -0.03%, below 1 bars; 2021-03-08 (Mon), gap -0.19%, below 1 bars; 2021-03-24 (Wed), gap -0.23%, below 1 bars; 2021-05-12 (Wed), gap -0.53%, below 1 bars; 2021-06-18 (Fri), gap -0.03%, below 1 bars; 2021-07-19 (Mon), gap -0.18%, below 1 bars; 2021-12-14 (Tue), gap -0.10%, below 1 bars; 2022-07-26 (Tue), gap -0.06%, below 1 bars; 2023-01-19 (Thu), gap -0.62%, below 1 bars; 2023-04-26 (Wed), gap -0.20%, below 1 bars; 2023-05-04 (Thu), gap -0.05%, below 1 bars; 2023-11-09 (Thu), gap -0.21%, below 1 bars; 2024-07-25 (Thu), gap -0.26%, below 1 bars; 2025-12-17 (Wed), gap -0.41%, below 1 bars; 2026-01-20 (Tue), gap -0.07%, below 1 bars; 2026-02-23 (Mon), gap -0.77%, below 1 bars; 2026-09-10 (Thu), gap -0.29%, below 1 bars
 
 ## XLK — Technology Select Sector SPDR Fund
 
@@ -538,11 +539,11 @@ Mon | 2026-08-24 | 180.05 | 182.97 | -1.60% | 2 | ref 180.05 OK
 Thu | 2026-10-15 | 189.19 | 189.97 | -0.41% | 9 | ref 189.19 OK
 Thu | 2026-10-29 | 188.74 | 189.76 | -0.54% | 20 | ref 188.74 OK
 
-### 50-month SMA alerts (de-noised): 0 of 0 raw
+### 50-month SMA episode ledger: 0 alert(s) of 0 raw episode(s)
 
-None in the window.
+No monthly episode in the window.
 
-### Removed as noise: 25
+### Removed as noise: 25 total (25 daily below; 0 monthly see ledger above)
 
 2018-06-27 (Wed), gap -0.90%, below 1 bars; 2018-07-03 (Tue), gap -0.36%, below 1 bars; 2019-08-20 (Tue), gap -0.17%, below 1 bars; 2019-09-24 (Tue), gap -0.28%, below 1 bars; 2019-09-27 (Fri), gap -0.31%, below 1 bars; 2020-04-15 (Wed), gap -0.83%, below 1 bars; 2020-10-02 (Fri), gap -0.06%, below 1 bars; 2021-03-12 (Fri), gap -0.49%, below 1 bars; 2021-05-21 (Fri), gap -0.44%, below 1 bars; 2021-06-03 (Thu), gap -0.32%, below 1 bars; 2022-03-23 (Wed), gap -0.54%, below 1 bars; 2023-01-19 (Thu), gap -0.94%, below 1 bars; 2023-10-13 (Fri), gap -0.12%, below 1 bars; 2024-04-04 (Thu), gap -0.80%, below 1 bars; 2024-04-10 (Wed), gap -0.62%, below 1 bars; 2024-05-07 (Tue), gap -0.17%, below 1 bars; 2024-07-19 (Fri), gap -0.09%, below 1 bars; 2024-08-22 (Thu), gap -0.68%, below 1 bars; 2024-08-26 (Mon), gap -0.27%, below 1 bars; 2024-09-18 (Wed), gap -0.06%, below 1 bars; 2024-10-31 (Thu), gap -0.40%, below 1 bars; 2026-01-08 (Thu), gap -0.43%, below 1 bars; 2026-01-30 (Fri), gap -0.35%, below 1 bars; 2026-07-07 (Tue), gap -0.21%, below 1 bars; 2026-07-13 (Mon), gap -0.11%, below 1 bars
 
@@ -613,13 +614,15 @@ Fri | 2026-10-16 | 89.83 | 90.43 | -0.67% | 2 | ref 89.83 OK
 Thu | 2026-10-22 | 89.93 | 90.39 | -0.51% | 3 | ref 89.93 OK
 Fri | 2026-10-30 | 88.95 | 90.31 | -1.51% | 19 | ref 88.95 OK
 
-### 50-month SMA alerts (de-noised): 0 of 1 raw
+### 50-month SMA episode ledger: 0 alert(s) of 1 raw episode(s)
 
-None in the window.
+# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2020-03-31 | 30.25 | 30.45 | -0.65% | 1 | 30 days | Thu 2020-04-30 (recovered +11.20% above SMA) | -0.65% on Tue 2020-03-31 | noise (shallow gap -0.65% > -1%; below only 1 month(s) < 2) | no cross-source bar
 
-### Removed as noise: 18
+### Removed as noise: 18 total (17 daily below; 1 monthly see ledger above)
 
-2018-06-25 (Mon), gap -0.13%, below 1 bars; 2018-07-03 (Tue), gap -0.36%, below 1 bars; 2019-09-27 (Fri), gap -0.01%, below 1 bars; 2020-10-02 (Fri), gap -0.55%, below 1 bars; 2020-10-06 (Tue), gap -0.40%, below 1 bars; 2021-01-29 (Fri), gap -0.10%, below 1 bars; 2021-06-18 (Fri), gap -0.22%, below 1 bars; 2021-12-01 (Wed), gap -0.46%, below 1 bars; 2022-07-26 (Tue), gap -0.07%, below 1 bars; 2023-01-19 (Thu), gap -0.80%, below 1 bars; 2023-02-24 (Fri), gap -0.11%, below 1 bars; 2023-03-07 (Tue), gap -0.01%, below 1 bars; 2024-07-30 (Tue), gap -0.18%, below 1 bars; 2025-02-03 (Mon), gap -0.00%, below 1 bars; 2025-12-17 (Wed), gap -0.54%, below 1 bars; 2026-01-20 (Tue), gap -0.54%, below 1 bars; 2026-09-10 (Thu), gap -0.05%, below 1 bars; 2020-03-01 (Sun), gap -0.65%, below 1 bars
+2018-06-25 (Mon), gap -0.13%, below 1 bars; 2018-07-03 (Tue), gap -0.36%, below 1 bars; 2019-09-27 (Fri), gap -0.01%, below 1 bars; 2020-10-02 (Fri), gap -0.55%, below 1 bars; 2020-10-06 (Tue), gap -0.40%, below 1 bars; 2021-01-29 (Fri), gap -0.10%, below 1 bars; 2021-06-18 (Fri), gap -0.22%, below 1 bars; 2021-12-01 (Wed), gap -0.46%, below 1 bars; 2022-07-26 (Tue), gap -0.07%, below 1 bars; 2023-01-19 (Thu), gap -0.80%, below 1 bars; 2023-02-24 (Fri), gap -0.11%, below 1 bars; 2023-03-07 (Tue), gap -0.01%, below 1 bars; 2024-07-30 (Tue), gap -0.18%, below 1 bars; 2025-02-03 (Mon), gap -0.00%, below 1 bars; 2025-12-17 (Wed), gap -0.54%, below 1 bars; 2026-01-20 (Tue), gap -0.54%, below 1 bars; 2026-09-10 (Thu), gap -0.05%, below 1 bars
 
 ## Current status (fresh data at run time)
 
