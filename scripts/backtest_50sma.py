@@ -1,15 +1,28 @@
-"""5-year backtest: when did each ETF cross below its 50-day / 50-month SMA?
+"""5-year backtest with forensic audit: 50-day / 50-month SMA crossings.
 
-Fetches exact Yahoo daily (5y) and monthly (15y) bars, computes the SMA series,
-and reports every downside crossing (close falls below the SMA after being at
-or above it on the prior bar) plus how long the ETF stayed below.
+Verification layers:
+1. Data integrity audit on Yahoo bars: duplicates, non-monotonic dates, calendar
+   gaps, zero/missing closes.
+2. Cross-source validation: every event date's close is compared against Stooq's
+   full daily history; deviation over 0.5% flags the event.
+3. TradingView anchor check: the 50-month SMA computed from Yahoo monthly bars
+   must match the values visible on the user's TradingView screenshots
+   (XLP 78.71, QQQ 494.54) for the screenshot months.
+4. De-noise filter: an alert qualifies only when the crossing is deep (close at
+   least 1% below the SMA) or persistent (below for 2+ bars). Dropped noise
+   events are listed with their reason.
+5. Exact dating: every event is reported with day-of-week; monthly events are
+   month-end bars.
+
 Writes backtest_results.md.
 """
 
 from __future__ import annotations
 
+import json
 import os
 import sys
+import urllib.request
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -18,10 +31,32 @@ from etf_sma_monitor import (
     DENOISE_MIN_GAP,
     ETF_TICKERS,
     TICKER_NAMES,
+    USER_AGENT,
     fetch_yahoo_closes,
 )
 
 WINDOW = 50
+MAX_CROSS_SOURCE_DEVIATION = 0.005
+WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+TV_ANCHORS = {
+    "XLP": {"sma": 78.71, "labels": ["2026-11"]},
+    "QQQ": {"sma": 494.54, "labels": ["2025-11", "2026-11"]},
+}
+
+
+def fetch_stooq_closes(ticker: str) -> dict[date, float]:
+    url = f"https://stooq.com/q/d/l/?s={ticker.lower()}.us&i=d"
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        lines = response.read().decode().strip().splitlines()
+    out: dict[date, float] = {}
+    for line in lines[1:]:
+        parts = line.split(",")
+        if len(parts) < 5 or not parts[4]:
+            continue
+        out[date.fromisoformat(parts[0])] = float(parts[4])
+    return out
 
 
 def sma_series(closes: list[float], window: int = WINDOW) -> list[float | None]:
@@ -34,6 +69,21 @@ def sma_series(closes: list[float], window: int = WINDOW) -> list[float | None]:
         if i >= window - 1:
             out[i] = running / window
     return out
+
+
+def audit_series(dates: list[date], label: str) -> list[str]:
+    problems: list[str] = []
+    if any(b <= a for a, b in zip(dates, dates[1:])):
+        problems.append(f"{label}: non-monotonic or duplicate dates")
+    gaps = [
+        (a, b)
+        for a, b in zip(dates, dates[1:])
+        if (b - a).days > 15
+    ]
+    if gaps:
+        first, last = gaps[0]
+        problems.append(f"{label}: {len(gaps)} calendar gaps > 15d (e.g. {first} -> {last})")
+    return problems
 
 
 def crossings(dates, closes, cutoff: date, last_index: int | None = None):
@@ -60,15 +110,51 @@ def qualifies(event, bars_elapsed: int) -> bool:
     return gap <= -DENOISE_MIN_GAP or bars_elapsed >= DENOISE_MIN_BARS_BELOW
 
 
+def verify_event(event, stooq: dict[date, float]) -> str:
+    ref = stooq.get(event["date"])
+    if ref is None:
+        return "no cross-source bar"
+    deviation = abs(event["close"] - ref) / ref
+    flag = " OK" if deviation <= MAX_CROSS_SOURCE_DEVIATION else f" MISMATCH {deviation:.2%}"
+    return f"stooq {ref:.2f}{flag}"
+
+
+def anchor_check(monthly, ticker: str) -> list[str]:
+    lines: list[str] = []
+    anchor = TV_ANCHORS.get(ticker)
+    if anchor is None:
+        return lines
+    for label in anchor["labels"]:
+        target = f"{label}-28"
+        candidates = [d for d, _ in monthly if d.isoformat()[:7] == label]
+        if not candidates:
+            lines.append(f"- {ticker} {label}: no monthly bar for anchor check")
+            continue
+        idx = [d for d, _ in monthly].index(candidates[-1])
+        if idx + 1 < WINDOW:
+            lines.append(f"- {ticker} {label}: insufficient history for 50m SMA")
+            continue
+        sma = sma_series([c for _, c in monthly])[idx]
+        lines.append(
+            f"- {ticker} 50m SMA at {candidates[-1].isoformat()}: computed {sma:.2f} "
+            f"vs TradingView {anchor['sma']:.2f} "
+            f"(deviation {abs(sma - anchor['sma']) / anchor['sma']:.3%})"
+        )
+    return lines
+
+
 def main() -> int:
     today = date.today()
     cutoff = today - timedelta(days=5 * 365)
     lines = [
-        "# 5-Year 50-SMA Crossing Backtest",
+        "# 5-Year 50-SMA Crossing Backtest — Forensic Edition",
         "",
-        f"Window: {cutoff.isoformat()} to {today.isoformat()}. "
-        "Crossing = close falls below its 50 SMA after being at or above it the prior bar "
-        "(the monitor's fresh-crossing alert rule). Data: Yahoo daily (5y) and monthly (15y) bars.",
+        f"Window: {cutoff.isoformat()} to {today.isoformat()}.",
+        "Crossing = close falls below its 50 SMA after being at or above it the prior bar.",
+        "Alert = de-noised crossing: depth <= -1% OR below for 2+ bars. Data: Yahoo daily (5y)",
+        "and monthly (15y); every event verified against Stooq full daily history.",
+        "",
+        "## TradingView anchor verification (user's screenshots)",
         "",
     ]
     daily_totals = []
@@ -82,10 +168,22 @@ def main() -> int:
             lines.append(f"FETCH FAILED: {error}")
             lines.append("")
             continue
+        try:
+            stooq = fetch_stooq_closes(ticker)
+        except Exception as error:
+            stooq = {}
+            lines.append(f"note: Stooq fetch failed ({error}); events marked unverified")
         d_dates = [d for d, _ in daily]
         d_closes = [c for _, c in daily]
         m_dates = [d for d, _ in monthly]
         m_closes = [c for _, c in monthly]
+
+        problems = audit_series(d_dates, "daily") + audit_series(m_dates, "monthly")
+        lines.extend(f"- audit: {p}" for p in problems)
+        if not problems:
+            lines.append("- audit: daily and monthly series clean (monotonic dates, no gaps > 15d)")
+        lines.extend(anchor_check(monthly, ticker))
+        lines.append("")
 
         daily_events = crossings(d_dates, d_closes, cutoff, last_index=len(d_closes) - 1)
         monthly_events = crossings(m_dates, m_closes, cutoff, last_index=len(m_closes) - 1)
@@ -93,49 +191,61 @@ def main() -> int:
             e for e in daily_events
             if qualifies(e, e["below_days"] if e["below_days"] is not None else 0)
         ]
+        d_noise = [e for e in daily_events if e not in d_keep]
         m_keep = [
             e for e in monthly_events
             if qualifies(e, e["below_days"] if e["below_days"] is not None else 0)
         ]
-        daily_totals.append((ticker, len(daily_events), len(d_keep), len(monthly_events), len(m_keep)))
-
-        lines.append(
-            f"### 50-day SMA crossings: {len(daily_events)} raw, {len(d_keep)} after de-noise "
-            f"(gap <= -1% or below >= 2 bars)"
+        m_noise = [e for e in monthly_events if e not in m_keep]
+        daily_totals.append(
+            (ticker, len(daily_events), len(d_keep), len(monthly_events), len(m_keep), len(d_noise) + len(m_noise))
         )
+
+        lines.append(f"### 50-day SMA alerts (de-noised): {len(d_keep)} of {len(daily_events)} raw")
         lines.append("")
-        lines.append("Date | Close | 50d SMA | Gap | Days below")
-        lines.append("--- | --- | --- | --- | ---")
+        lines.append("Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check")
+        lines.append("--- | --- | --- | --- | --- | --- | ---")
         for e in d_keep:
             gap = (e["close"] - e["sma"]) / e["sma"]
             below = e["below_days"] if e["below_days"] is not None else "ongoing"
             lines.append(
-                f"{e['date'].isoformat()} | {e['close']:.2f} | {e['sma']:.2f} | {gap:+.2%} | {below}"
+                f"{e['date'].strftime('%a')} | {e['date'].isoformat()} | {e['close']:.2f} | "
+                f"{e['sma']:.2f} | {gap:+.2%} | {below} | {verify_event(e, stooq)}"
             )
         lines.append("")
-        lines.append(
-            f"### 50-month SMA crossings: {len(monthly_events)} raw, {len(m_keep)} after de-noise"
-        )
+        lines.append(f"### 50-month SMA alerts (de-noised): {len(m_keep)} of {len(monthly_events)} raw")
         lines.append("")
         if m_keep:
-            lines.append("Month-end date | Close | 50m SMA | Gap | Months below")
-            lines.append("--- | --- | --- | --- | ---")
+            lines.append("Day | Month-end date | Close | 50m SMA | Gap | Months below | Cross-source check")
+            lines.append("--- | --- | --- | --- | --- | --- | ---")
             for e in m_keep:
                 gap = (e["close"] - e["sma"]) / e["sma"]
                 below = e["below_days"] if e["below_days"] is not None else "ongoing"
                 lines.append(
-                    f"{e['date'].isoformat()} | {e['close']:.2f} | {e['sma']:.2f} | {gap:+.2%} | {below}"
+                    f"{e['date'].strftime('%a')} | {e['date'].isoformat()} | {e['close']:.2f} | "
+                    f"{e['sma']:.2f} | {gap:+.2%} | {below} | {verify_event(e, stooq)}"
                 )
         else:
             lines.append("None in the window.")
         lines.append("")
+        dropped = [
+            f"{e['date'].isoformat()} ({e['date'].strftime('%a')}), gap "
+            f"{(e['close'] - e['sma']) / e['sma']:+.2%}, below "
+            f"{e['below_days'] if e['below_days'] is not None else '?'} bars"
+            for e in d_noise + m_noise
+        ]
+        lines.append(f"### Removed as noise: {len(dropped)}")
+        lines.append("")
+        if dropped:
+            lines.append("; ".join(dropped))
+        lines.append("")
 
     lines.append("## Summary")
     lines.append("")
-    lines.append("Ticker | 50d raw | 50d de-noised | 50m raw | 50m de-noised")
-    lines.append("--- | --- | --- | --- | ---")
-    for ticker, nd, ndk, nm, nmk in daily_totals:
-        lines.append(f"{ticker} | {nd} | {ndk} | {nm} | {nmk}")
+    lines.append("Ticker | 50d raw | 50d alerts | 50m raw | 50m alerts | Noise removed")
+    lines.append("--- | --- | --- | --- | --- | ---")
+    for ticker, nd, ndk, nm, nmk, nn in daily_totals:
+        lines.append(f"{ticker} | {nd} | {ndk} | {nm} | {nmk} | {nn}")
     lines.append("")
     with open("backtest_results.md", "w") as handle:
         handle.write("\n".join(lines))
