@@ -49,7 +49,7 @@ TV_ANCHORS = {
 def fetch_stockanalysis_closes(ticker: str, want_from: date) -> tuple[dict[date, float], str]:
     best: dict[date, float] = {}
     best_range = ""
-    for rng in ("MAX", "10Y", "5Y"):
+    for rng in ("MAX", "max", "ALL", "20Y", "10Y", "5Y"):
         url = f"https://stockanalysis.com/api/symbol/s/{ticker}/history?range={rng}"
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
