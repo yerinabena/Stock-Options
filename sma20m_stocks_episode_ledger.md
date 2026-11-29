@@ -6,24 +6,24 @@ Generated 2026-11-29; window 2018-01-01 to date. Same format and de-noise rules 
 
 Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m<200m | 50m<200m
 --- | --- | --- | --- | --- | --- | --- | ---
-AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05% | 219.42 | yes | yes | yes87.42 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72% | 221.83 | yes | yes | yes87.42 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48% | 188.58 | yes | yes | yes69.69 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83% | 93.88 | yes | yes | yesinsufficient history (< 201 monthly bars) | n/a | n/a | n/a
-AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72% | 200.18 | NO — BELOW 20m | yes | yes64.76 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53% | 92.67 | yes | yes | yesinsufficient history (< 201 monthly bars) | n/a | n/a | n/a
-CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98% | 64.45 | yes | yes | yes41.10 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44% | 139.59 | yes | yes | yesinsufficient history (< 201 monthly bars) | n/a | n/a | n/a
-IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85% | 206.84 | NO — BELOW 20m | yes | yes143.83 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38% | 121.90 | NO — BELOW 20m | yes | yes43.04 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01% | 396.36 | yes | yes | yes170.23 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79% | 230.51 | yes | yes | yes83.18 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93% | 113.88 | NO — BELOW 20m | yes | yes32.16 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86% | 144.24 | NO — BELOW 20m | NO — BELOW 50m | yes65.25 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34% | 76.28 | yes | yes | yesinsufficient history (< 201 monthly bars) | n/a | n/a | n/a
+AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05% | 219.42 | yes | yes | yes | 87.42 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72% | 221.83 | yes | yes | yes | 87.42 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48% | 188.58 | yes | yes | yes | 69.69 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83% | 93.88 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72% | 200.18 | NO — BELOW 20m | yes | yes | 64.76 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53% | 92.67 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98% | 64.45 | yes | yes | yes | 41.10 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44% | 139.59 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85% | 206.84 | NO — BELOW 20m | yes | yes | 143.83 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38% | 121.90 | NO — BELOW 20m | yes | yes | 43.04 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01% | 396.36 | yes | yes | yes | 170.23 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79% | 230.51 | yes | yes | yes | 83.18 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93% | 113.88 | NO — BELOW 20m | yes | yes | 32.16 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86% | 144.24 | NO — BELOW 20m | NO — BELOW 50m | yes | 65.25 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34% | 76.28 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
 SKHY | Fri 2026-11-27 | 119.50 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
-TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12% | 202.84 | yes | yes | yes80.63 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39% | 195.57 | yes | yes | yes107.26 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12% | 202.84 | yes | yes | yes | 80.63 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39% | 195.57 | yes | yes | yes | 107.26 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
 
 ## Consolidated ledger (2018-01-01 to date)
 
@@ -209,24 +209,24 @@ Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month a
 
 Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m<200m | 50m<200m
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05% | 219.42 | yes | yes | yes87.42 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72% | 221.83 | yes | yes | yes87.42 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48% | 188.58 | yes | yes | yes69.69 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83% | 93.88 | yes | yes | yesinsufficient history (< 201 monthly bars) | n/a | n/a | n/a
-AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72% | 200.18 | NO — BELOW 20m | yes | yes64.76 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53% | 92.67 | yes | yes | yesinsufficient history (< 201 monthly bars) | n/a | n/a | n/a
-CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98% | 64.45 | yes | yes | yes41.10 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44% | 139.59 | yes | yes | yesinsufficient history (< 201 monthly bars) | n/a | n/a | n/a
-IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85% | 206.84 | NO — BELOW 20m | yes | yes143.83 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38% | 121.90 | NO — BELOW 20m | yes | yes43.04 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01% | 396.36 | yes | yes | yes170.23 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79% | 230.51 | yes | yes | yes83.18 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93% | 113.88 | NO — BELOW 20m | yes | yes32.16 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86% | 144.24 | NO — BELOW 20m | NO — BELOW 50m | yes65.25 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34% | 76.28 | yes | yes | yesinsufficient history (< 201 monthly bars) | n/a | n/a | n/a
+AAPL | Fri 2026-11-27 | 358.54 | 265.48 | +35.05% | 219.42 | yes | yes | yes | 87.42 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+AMAT | Fri 2026-11-27 | 322.04 | 319.75 | +0.72% | 221.83 | yes | yes | yes | 87.42 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+AMD | Fri 2026-11-27 | 424.54 | 289.83 | +46.48% | 188.58 | yes | yes | yes | 69.69 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+ANET | Fri 2026-11-27 | 174.73 | 141.11 | +23.83% | 93.88 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+AVGO | Fri 2026-11-27 | 312.34 | 327.83 | -4.72% | 200.18 | NO — BELOW 20m | yes | yes | 64.76 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+CRWD | Fri 2026-11-27 | 217.20 | 144.29 | +50.53% | 92.67 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+CSCO | Fri 2026-11-27 | 97.04 | 84.39 | +14.98% | 64.45 | yes | yes | yes | 41.10 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+DELL | Fri 2026-11-27 | 316.96 | 227.31 | +39.44% | 139.59 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+IBM | Fri 2026-11-27 | 248.08 | 263.49 | -5.85% | 206.84 | NO — BELOW 20m | yes | yes | 143.83 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+LRCX | Fri 2026-11-27 | 192.69 | 199.43 | -3.38% | 121.90 | NO — BELOW 20m | yes | yes | 43.04 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+MSFT | Fri 2026-11-27 | 492.85 | 460.55 | +7.01% | 396.36 | yes | yes | yes | 170.23 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+MU | Fri 2026-11-27 | 646.95 | 453.09 | +42.79% | 230.51 | yes | yes | yes | 83.18 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+NVDA | Fri 2026-11-27 | 150.49 | 181.16 | -16.93% | 113.88 | NO — BELOW 20m | yes | yes | 32.16 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+ORCL | Fri 2026-11-27 | 107.13 | 181.15 | -40.86% | 144.24 | NO — BELOW 20m | NO — BELOW 50m | yes | 65.25 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+PLTR | Fri 2026-11-27 | 172.17 | 151.90 | +13.34% | 76.28 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
 SKHY | Fri 2026-11-27 | 119.50 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
-TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12% | 202.84 | yes | yes | yes80.63 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39% | 195.57 | yes | yes | yes107.26 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+TSM | Fri 2026-11-27 | 353.34 | 320.86 | +10.12% | 202.84 | yes | yes | yes | 80.63 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+TXN | Fri 2026-11-27 | 281.85 | 221.25 | +27.39% | 195.57 | yes | yes | yes | 107.26 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
 
 Rule breaches: 13 — see NO rows above.
 

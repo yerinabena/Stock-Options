@@ -261,15 +261,15 @@ Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month a
 
 Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m<200m | 50m<200m
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Fri 2026-11-27 | 92.68 | 82.27 | +12.65% | 78.20 | yes | yes | yes56.94 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-RSP | Fri 2026-11-27 | 218.38 | 195.71 | +11.58% | 172.88 | yes | yes | yes108.63 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-SOXX | Fri 2026-11-27 | 134.07 | 120.52 | +11.24% | 84.67 | yes | yes | yes34.76 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-QQQ | Fri 2026-11-27 | 650.99 | 619.87 | +5.02% | 486.91 | yes | yes | yes234.27 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-ACWI | Fri 2026-11-27 | 150.58 | 142.09 | +5.97% | 118.07 | yes | yes | yes77.81 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-VTI | Fri 2026-11-27 | 359.40 | 334.74 | +7.37% | 277.31 | yes | yes | yes160.99 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-XLK | Fri 2026-11-27 | 160.15 | 149.25 | +7.31% | 115.04 | yes | yes | yes52.40 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-SPYM | Fri 2026-11-27 | 85.75 | 79.97 | +7.22% | 65.95 | yes | yes | yes37.48 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
-XLV | Fri 2026-11-27 | 184.20 | 150.98 | +22.00% | 143.44 | yes | yes | yes91.32 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+XLP | Fri 2026-11-27 | 92.68 | 82.27 | +12.65% | 78.20 | yes | yes | yes | 56.94 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+RSP | Fri 2026-11-27 | 218.38 | 195.71 | +11.58% | 172.88 | yes | yes | yes | 108.63 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+SOXX | Fri 2026-11-27 | 134.07 | 120.52 | +11.24% | 84.67 | yes | yes | yes | 34.76 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+QQQ | Fri 2026-11-27 | 650.99 | 619.87 | +5.02% | 486.91 | yes | yes | yes | 234.27 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+ACWI | Fri 2026-11-27 | 150.58 | 142.09 | +5.97% | 118.07 | yes | yes | yes | 77.81 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+VTI | Fri 2026-11-27 | 359.40 | 334.74 | +7.37% | 277.31 | yes | yes | yes | 160.99 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+XLK | Fri 2026-11-27 | 160.15 | 149.25 | +7.31% | 115.04 | yes | yes | yes | 52.40 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+SPYM | Fri 2026-11-27 | 85.75 | 79.97 | +7.22% | 65.95 | yes | yes | yes | 37.48 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
+XLV | Fri 2026-11-27 | 184.20 | 150.98 | +22.00% | 143.44 | yes | yes | yes | 91.32 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m
 
 Rule breaches: 9 — see NO rows above.
 
