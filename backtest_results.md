@@ -1268,21 +1268,21 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 No 50-month SMA episode has begun on or after 2026-11-29. All 9 ETFs closed above their 50-month SMA; tightest current margin +17.74%. This table fills automatically the moment any month-end close crosses below.
 ## Current status (fresh data at run time)
 
-Rule check per ticker: price must be ABOVE the 20-month SMA, and the 50-month SMA must be BELOW the 20-month SMA (bullish alignment).
+Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month and 200-month SMAs; the 20-month SMA must be ABOVE the 50-month SMA; and both the 20m and 50m SMAs must be BELOW the 200-month SMA.
 
-Ticker | As of | Close | 50m SMA | Gap now | 20m SMA | Price>20m | 50m<20m | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Fri 2026-11-27 | 92.68 | 78.71 | +17.74% | 82.82 | yes | yes | 92.68 (0.00%)
-RSP | Fri 2026-11-27 | 218.38 | 174.70 | +25.00% | 197.97 | yes | yes | 218.38 (0.00%)
-SOXX | Fri 2026-11-27 | 134.07 | 86.64 | +54.75% | 124.09 | yes | yes | 134.07 (0.00%)
-QQQ | Fri 2026-11-27 | 650.99 | 494.58 | +31.62% | 628.97 | yes | yes | 650.99 (0.00%)
-ACWI | Fri 2026-11-27 | 150.58 | 119.52 | +25.98% | 143.80 | yes | yes | 150.58 (0.00%)
-VTI | Fri 2026-11-27 | 359.40 | 280.91 | +27.94% | 338.97 | yes | yes | 359.40 (0.00%)
-XLK | Fri 2026-11-27 | 160.15 | 117.06 | +36.81% | 152.09 | yes | yes | 160.15 (0.00%)
-SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32% | 80.97 | yes | yes | 85.75 (0.00%)
-XLV | Fri 2026-11-27 | 184.20 | 144.70 | +27.30% | 152.89 | yes | yes | 184.20 (0.00%)
+Ticker | As of | Close | 50m SMA | Gap now | 20m SMA | Price>20m | Price>50m | 50m<20m | 200m SMA | Price>200m | 20m<200m | 50m<200m | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+XLP | Fri 2026-11-27 | 92.68 | 78.71 | +17.74% | 82.82 | yes | yes | yes | 57.27 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m | 92.68 (0.00%)
+RSP | Fri 2026-11-27 | 218.38 | 174.70 | +25.00% | 197.97 | yes | yes | yes | 109.51 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m | 218.38 (0.00%)
+SOXX | Fri 2026-11-27 | 134.07 | 86.64 | +54.75% | 124.09 | yes | yes | yes | 35.41 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m | 134.07 (0.00%)
+QQQ | Fri 2026-11-27 | 650.99 | 494.58 | +31.62% | 628.97 | yes | yes | yes | 237.28 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m | 650.99 (0.00%)
+ACWI | Fri 2026-11-27 | 150.58 | 119.52 | +25.98% | 143.80 | yes | yes | yes | 78.35 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m | 150.58 (0.00%)
+VTI | Fri 2026-11-27 | 359.40 | 280.91 | +27.94% | 338.97 | yes | yes | yes | 162.49 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m | 359.40 (0.00%)
+XLK | Fri 2026-11-27 | 160.15 | 117.06 | +36.81% | 152.09 | yes | yes | yes | 53.14 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m | 160.15 (0.00%)
+SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32% | 80.97 | yes | yes | yes | 37.85 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m | 85.75 (0.00%)
+XLV | Fri 2026-11-27 | 184.20 | 144.70 | +27.30% | 152.89 | yes | yes | yes | 92.08 | yes | NO — 20m ABOVE 200m | NO — 50m ABOVE 200m | 184.20 (0.00%)
 
-Rule check: all 9 ETFs hold price above the 20m SMA with the 50m SMA below the 20m SMA.
+**RULE BREACH: XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV — price not above the 20m, 50m or 200m SMA, 20m SMA not above the 50m SMA, and/or 20m/50m SMA not below the 200m SMA.**
 
 ## Summary
 
