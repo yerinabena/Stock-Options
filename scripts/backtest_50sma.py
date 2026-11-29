@@ -269,6 +269,49 @@ def main() -> int:
                 f"{e['sma']:.2f} | {gap:+.2%} | {below} | {verify_event(e, stooq)}"
             )
         lines.append("")
+
+        daily_ledger = [
+            e for e in daily_events if e["date"] >= date(2024, 1, 1)
+        ]
+        ledger_alerts = [e for e in daily_ledger if e in d_keep]
+        lines.append(
+            f"### 50-day SMA episode ledger 2024-to-date: {len(ledger_alerts)} alert(s) "
+            f"of {len(daily_ledger)} raw episode(s)"
+        )
+        lines.append("")
+        if daily_ledger:
+            lines.append("# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source")
+            lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
+            for n, e in enumerate(daily_ledger, 1):
+                gap = (e["close"] - e["sma"]) / e["sma"]
+                if e["exit_date"] is not None:
+                    span = f"{(e['exit_date'] - e['date']).days} days"
+                    recovered = e["exit_date"].strftime("%a %Y-%m-%d")
+                else:
+                    span = f"{(d_dates[-1] - e['date']).days} days so far"
+                    recovered = f"ONGOING as of {d_dates[-1].strftime('%a %Y-%m-%d')}"
+                deepest = (
+                    f"{e['max_depth']:+.2%} on {e['max_depth_date'].strftime('%a %Y-%m-%d')}"
+                    if e.get("max_depth") is not None
+                    else "n/a"
+                )
+                below = e["below_days"] if e["below_days"] is not None else "?"
+                status = "ALERT" if e in d_keep else "noise"
+                if status == "noise":
+                    reasons = []
+                    if gap > -DENOISE_MIN_GAP:
+                        reasons.append(f"shallow gap {gap:+.2%} > -1%")
+                    if below < DENOISE_MIN_BARS_BELOW:
+                        reasons.append(f"below only {below} day(s) < 2")
+                    status = "noise (" + "; ".join(reasons) + ")"
+                lines.append(
+                    f"{n} | {e['date'].strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
+                    f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
+                    f"{deepest} | {status} | {verify_event(e, stooq)}"
+                )
+        else:
+            lines.append("No daily episode since 2024-01-01.")
+        lines.append("")
         lines.append(f"### 50-month SMA episode ledger: {len(m_keep)} alert(s) of {len(monthly_events)} raw episode(s)")
         lines.append("")
         month_end: dict[tuple[int, int], date] = {}
