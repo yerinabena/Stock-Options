@@ -30,20 +30,29 @@ from etf_sma_monitor import (
     DENOISE_MIN_BARS_BELOW,
     DENOISE_MIN_GAP,
     ETF_TICKERS,
+    FRESH_WINDOW_DAILY,
+    FRESH_WINDOW_MONTHLY,
+    MAX_CROSS_SOURCE_DEVIATION,
+    MIN_HISTORY,
+    SMA_WINDOW,
     TICKER_NAMES,
     USER_AGENT,
     fetch_yahoo_closes,
     monthly_sma_completed,
+    selftest as monitor_selftest,
 )
 
 WINDOW = 50
-MAX_CROSS_SOURCE_DEVIATION = 0.005
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+LEDGER_START = date(2024, 1, 1)
+ANCHOR_MATCH_MAX_DEVIATION = 0.0015
 
 TV_ANCHORS = {
     "XLP": {"sma": 78.71, "labels": ["2026-11"]},
     "QQQ": {"sma": 494.54, "labels": ["2025-11", "2026-11"]},
 }
+
+ALL_ANCHOR_VERDICTS: list[dict] = []
 
 
 def fetch_stockanalysis_closes(ticker: str, want_from: date) -> tuple[dict[date, float], str]:
@@ -163,11 +172,12 @@ def verify_event(event, ref_closes: dict[date, float], monthly: bool = False) ->
     return f"ref {ref:.2f}{flag}"
 
 
-def anchor_check(monthly, ticker: str) -> list[str]:
+def anchor_check(monthly, ticker: str) -> tuple[list[str], list[dict]]:
     lines: list[str] = []
+    verdicts: list[dict] = []
     anchor = TV_ANCHORS.get(ticker)
     if anchor is None:
-        return lines
+        return lines, verdicts
     dates = [d for d, _ in monthly]
     closes = [c for _, c in monthly]
     smas = sma_series(closes)
@@ -184,12 +194,21 @@ def anchor_check(monthly, ticker: str) -> list[str]:
             results.append(("completed months only", smas[idx - 1]))
         for convention, sma in results:
             deviation = abs(sma - anchor["sma"]) / anchor["sma"]
-            verdict = " MATCH" if deviation <= 0.0015 else ""
+            verdict = " MATCH" if deviation <= ANCHOR_MATCH_MAX_DEVIATION else ""
             lines.append(
                 f"- {ticker} 50m SMA at {label} ({convention}): computed {sma:.2f} "
                 f"vs TradingView {anchor['sma']:.2f} (deviation {deviation:.3%}){verdict}"
             )
-    return lines
+            verdicts.append(
+                {
+                    "ticker": ticker,
+                    "label": label,
+                    "convention": convention,
+                    "deviation": deviation,
+                    "match": deviation <= ANCHOR_MATCH_MAX_DEVIATION,
+                }
+            )
+    return lines, verdicts
 
 
 def main() -> int:
@@ -238,7 +257,9 @@ def main() -> int:
         lines.extend(f"- audit: {p}" for p in problems)
         if not problems:
             lines.append("- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)")
-        lines.extend(anchor_check(monthly, ticker))
+        anchor_lines, anchor_verdicts = anchor_check(monthly, ticker)
+        ALL_ANCHOR_VERDICTS.extend(anchor_verdicts)
+        lines.extend(anchor_lines)
         lines.append("")
 
         daily_events = crossings(d_dates, d_closes, cutoff, last_index=len(d_closes) - 1)
@@ -270,18 +291,19 @@ def main() -> int:
             )
         lines.append("")
 
-        daily_ledger = [
-            e for e in daily_events if e["date"] >= date(2024, 1, 1)
+        daily_ledger_raw = [
+            e for e in daily_events if e["date"] >= LEDGER_START
         ]
-        ledger_alerts = [e for e in daily_ledger if e in d_keep]
+        daily_ledger = [e for e in daily_ledger_raw if e in d_keep]
+        daily_ledger_noise = len(daily_ledger_raw) - len(daily_ledger)
         lines.append(
-            f"### 50-day SMA episode ledger 2024-to-date: {len(ledger_alerts)} alert(s) "
-            f"of {len(daily_ledger)} raw episode(s)"
+            f"### 50-day SMA episode ledger {LEDGER_START.isoformat()} to date: "
+            f"{len(daily_ledger)} verified alert(s); {daily_ledger_noise} noise episode(s) excluded"
         )
         lines.append("")
         if daily_ledger:
-            lines.append("# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Status | Cross-source")
-            lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
+            lines.append("# | Slid below (close) | Close | 50d SMA | Gap at cross | Trading days below | Calendar span | Recovered | Deepest point | Cross-source")
+            lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
             for n, e in enumerate(daily_ledger, 1):
                 gap = (e["close"] - e["sma"]) / e["sma"]
                 if e["exit_date"] is not None:
@@ -296,23 +318,18 @@ def main() -> int:
                     else "n/a"
                 )
                 below = e["below_days"] if e["below_days"] is not None else "?"
-                status = "ALERT" if e in d_keep else "noise"
-                if status == "noise":
-                    reasons = []
-                    if gap > -DENOISE_MIN_GAP:
-                        reasons.append(f"shallow gap {gap:+.2%} > -1%")
-                    if below < DENOISE_MIN_BARS_BELOW:
-                        reasons.append(f"below only {below} day(s) < 2")
-                    status = "noise (" + "; ".join(reasons) + ")"
                 lines.append(
                     f"{n} | {e['date'].strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
                     f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
-                    f"{deepest} | {status} | {verify_event(e, stooq)}"
+                    f"{deepest} | {verify_event(e, stooq)}"
                 )
         else:
-            lines.append("No daily episode since 2024-01-01.")
+            lines.append("No verified alert episode since 2024-01-01.")
         lines.append("")
-        lines.append(f"### 50-month SMA episode ledger: {len(m_keep)} alert(s) of {len(monthly_events)} raw episode(s)")
+        lines.append(
+            f"### 50-month SMA episode ledger: {len(m_keep)} verified alert(s); "
+            f"{len(m_noise)} noise episode(s) excluded"
+        )
         lines.append("")
         month_end: dict[tuple[int, int], date] = {}
         for d in d_dates:
@@ -323,10 +340,10 @@ def main() -> int:
         def actual_month_day(label: date) -> date:
             return month_end.get((label.year, label.month), label)
 
-        if monthly_events:
-            lines.append("# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Status | Cross-source")
-            lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
-            for n, e in enumerate(monthly_events, 1):
+        if m_keep:
+            lines.append("# | Slid below (month-end close) | Close | 50m SMA | Gap at cross | Months below | Calendar span | Recovered | Deepest point | Cross-source")
+            lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
+            for n, e in enumerate(m_keep, 1):
                 gap = (e["close"] - e["sma"]) / e["sma"]
                 cross_actual = actual_month_day(e["date"])
                 if e["exit_date"] is not None:
@@ -345,32 +362,18 @@ def main() -> int:
                     else "n/a"
                 )
                 below = e["below_days"] if e["below_days"] is not None else "?"
-                status = "ALERT" if e in m_keep else "noise"
-                if status == "noise":
-                    reasons = []
-                    if gap > -DENOISE_MIN_GAP:
-                        reasons.append(f"shallow gap {gap:+.2%} > -1%")
-                    if below < DENOISE_MIN_BARS_BELOW:
-                        reasons.append(f"below only {below} month(s) < 2")
-                    status = "noise (" + "; ".join(reasons) + ")"
                 lines.append(
                     f"{n} | {cross_actual.strftime('%a %Y-%m-%d')} | {e['close']:.2f} | "
                     f"{e['sma']:.2f} | {gap:+.2%} | {below} | {span} | {recovered} | "
-                    f"{deepest} | {status} | {verify_event(e, stooq, monthly=True)}"
+                    f"{deepest} | {verify_event(e, stooq, monthly=True)}"
                 )
         else:
-            lines.append("No monthly episode in the window.")
+            lines.append("No verified monthly alert in the window.")
         lines.append("")
-        dropped = [
-            f"{e['date'].isoformat()} ({e['date'].strftime('%a')}), gap "
-            f"{(e['close'] - e['sma']) / e['sma']:+.2%}, below "
-            f"{e['below_days'] if e['below_days'] is not None else '?'} bars"
-            for e in d_noise
-        ]
-        lines.append(f"### Removed as noise: {len(d_noise) + len(m_noise)} total ({len(d_noise)} daily below; {len(m_noise)} monthly see ledger above)")
-        lines.append("")
-        if dropped:
-            lines.append("; ".join(dropped))
+        lines.append(
+            f"_Noise: {len(d_noise)} daily + {len(m_noise)} monthly crossing(s) excluded by the "
+            f"de-noise rule (depth <= -1% OR below >= 2 bars); counts in Summary._"
+        )
         lines.append("")
 
     lines.append("## Current status (fresh data at run time)")
@@ -412,9 +415,53 @@ def main() -> int:
     for ticker, nd, ndk, nm, nmk, nn in daily_totals:
         lines.append(f"{ticker} | {nd} | {ndk} | {nm} | {nmk} | {nn}")
     lines.append("")
+
+    selftest_ok = monitor_selftest() == 0
+    rendered = "\n".join(lines)
+    verified_ok = rendered.count(" OK")
+    mismatches = rendered.count(" MISMATCH")
+    unverified = rendered.count("no cross-source bar")
+    total_raw_d = sum(t[1] for t in daily_totals)
+    total_alert_d = sum(t[2] for t in daily_totals)
+    total_raw_m = sum(t[3] for t in daily_totals)
+    total_alert_m = sum(t[4] for t in daily_totals)
+    completed_anchors = [v for v in ALL_ANCHOR_VERDICTS if v["convention"] == "completed months only"]
+    anchors_match = all(v["match"] for v in completed_anchors)
+    drift_alarm = not (selftest_ok and anchors_match)
+
+    lines.append("## Validation (self-checks at run time)")
+    lines.append("")
+    lines.append(f"- engine selftest: {'PASS (fresh-cross, standing-below, shallow 1-bar and 2-bar, dedupe scenarios)' if selftest_ok else 'FAIL'}")
+    lines.append(
+        f"- reconciliation: daily {total_alert_d} alerts + {total_raw_d - total_alert_d} noise = {total_raw_d} raw; "
+        f"monthly {total_alert_m} alerts + {total_raw_m - total_alert_m} noise = {total_raw_m} raw"
+    )
+    anchor_text = "; ".join(
+        f"{v['ticker']} {v['label']} {v['deviation']:.3%}{' MATCH' if v['match'] else ' DRIFT'}"
+        for v in completed_anchors
+    ) or "no anchors configured"
+    lines.append(f"- TradingView anchors (completed months): {anchor_text}")
+    lines.append(
+        f"- cross-source: {verified_ok} verified OK, {mismatches} mismatches, {unverified} unverified "
+        "(pre-cap rows beyond the stockanalysis.com 5-year history limit)"
+    )
+    lines.append(
+        "- parameters in force: "
+        f"SMA_WINDOW={SMA_WINDOW}, MIN_HISTORY={MIN_HISTORY}, DENOISE_MIN_GAP={DENOISE_MIN_GAP:.0%}, "
+        f"DENOISE_MIN_BARS_BELOW={DENOISE_MIN_BARS_BELOW}, FRESH_WINDOW_DAILY={FRESH_WINDOW_DAILY}, "
+        f"FRESH_WINDOW_MONTHLY={FRESH_WINDOW_MONTHLY}, MAX_CROSS_SOURCE_DEVIATION={MAX_CROSS_SOURCE_DEVIATION:.1%}, "
+        f"ANCHOR_MATCH_MAX_DEVIATION={ANCHOR_MATCH_MAX_DEVIATION:.2%}"
+    )
+    lines.append("")
+    if drift_alarm:
+        lines.append("**DRIFT ALARM: selftest or TradingView anchor check FAILED — results are NOT validated.**")
+    lines.append("")
     with open("backtest_results.md", "w") as handle:
         handle.write("\n".join(lines))
     print("wrote backtest_results.md")
+    if drift_alarm:
+        print("DRIFT ALARM: validation failed", file=sys.stderr)
+        return 1
     return 0
 
 
