@@ -1,0 +1,34 @@
+name: sma-backtest
+
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - ".github/workflows/sma-backtest.yml"
+      - "scripts/backtest_50sma.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sma-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 5-year 50-SMA backtest
+        run: python scripts/backtest_50sma.py
+      - name: Commit results
+        run: |
+          git config user.name "sma-backtest"
+          git config user.email "actions@github.com"
+          git add backtest_results.md
+          git diff --cached --quiet || git commit -m "Backtest results: 5y 50-SMA crossings"
+          git push
