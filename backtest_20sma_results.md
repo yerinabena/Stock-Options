@@ -439,6 +439,40 @@ AMAT | 27 | Fri 2026-11-27 | 322.04 | 328.60 | -2.00% | 1 | 0 days so far | ONGO
 LRCX | 28 | Fri 2026-11-27 | 192.69 | 205.43 | -6.20% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -6.20% on Fri 2026-11-27 | ref 192.69 OK
 NVDA | 29 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -17.88% on Fri 2026-11-27 | ref 150.49 OK
 
+## All stocks — consolidated 20-month SMA episode ledger (after the 50m recovery of all 9 ETFs → 2026-11-29)
+
+Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+TXN | 1 | Tue 2025-09-30 | 183.73 | 190.10 | -3.35% | 4 | 122 days | Fri 2026-01-30 (recovered +13.21% above SMA) | -14.93% on Fri 2025-10-31 | ref 183.73 OK
+DELL | 2 | Fri 2026-01-30 | 114.44 | 120.38 | -4.93% | 1 | 28 days | Fri 2026-02-27 (recovered +22.50% above SMA) | -4.93% on Fri 2026-01-30 | ref 114.44 OK
+MSFT | 3 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
+ORCL | 4 | Fri 2026-01-30 | 164.58 | 184.88 | -10.98% | 4 | 119 days | Fri 2026-05-29 (recovered +19.30% above SMA) | -21.44% on Fri 2026-02-27 | ref 164.58 OK
+CRWD | 5 | Fri 2026-02-27 | 93.00 | 100.34 | -7.32% | 2 | 62 days | Thu 2026-04-30 (recovered +6.71% above SMA) | -7.32% on Fri 2026-02-27 | ref 93.00 OK
+IBM | 6 | Fri 2026-02-27 | 240.21 | 252.98 | -5.05% | 3 | 91 days | Fri 2026-05-29 (recovered +14.20% above SMA) | -10.10% on Thu 2026-04-30 | ref 240.21 OK
+MSFT | 7 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
+ORCL | 8 | Tue 2026-06-30 | 146.55 | 188.19 | -22.12% | 6 | 150 days so far | ONGOING as of Fri 2026-11-27 | -40.32% on Fri 2026-11-27 | ref 146.55 OK
+PLTR | 9 | Tue 2026-06-30 | 116.67 | 133.38 | -12.53% | 2 | 62 days | Mon 2026-08-31 (recovered +31.52% above SMA) | -12.53% on Tue 2026-06-30 | ref 116.67 OK
+IBM | 10 | Fri 2026-07-31 | 223.65 | 264.31 | -15.38% | 5 | 119 days so far | ONGOING as of Fri 2026-11-27 | -16.45% on Wed 2026-09-30 | ref 223.65 OK
+AVGO | 11 | Fri 2026-10-30 | 326.08 | 327.83 | -0.53% | 2 | 28 days so far | ONGOING as of Fri 2026-11-27 | -6.78% on Fri 2026-11-27 | ref 326.08 OK
+AMAT | 12 | Fri 2026-11-27 | 322.04 | 328.60 | -2.00% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -2.00% on Fri 2026-11-27 | ref 322.04 OK
+LRCX | 13 | Fri 2026-11-27 | 192.69 | 205.43 | -6.20% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -6.20% on Fri 2026-11-27 | ref 192.69 OK
+NVDA | 14 | Fri 2026-11-27 | 150.49 | 183.26 | -17.88% | 1 | 0 days so far | ONGOING as of Fri 2026-11-27 | -17.88% on Fri 2026-11-27 | ref 150.49 OK
+
+Post-recovery consolidated: 14 verified alerts, 0 noise episode(s) excluded after Fri 2025-08-29.
+
+Anchor derivation (50m episodes per ETF, clean daily-derived series):
+
+- XLP: 50m episodes since 2018-01-01 = 4; last recovery = Thu 2023-11-30
+- RSP: 50m episodes since 2018-01-01 = 1; last recovery = Fri 2020-05-29
+- SOXX: 50m episodes since 2018-01-01 = 0; last recovery = never breached (full window from start)
+- QQQ: 50m episodes since 2018-01-01 = 1; last recovery = Tue 2023-01-31
+- ACWI: 50m episodes since 2018-01-01 = 2; last recovery = Wed 2022-11-30
+- VTI: 50m episodes since 2018-01-01 = 2; last recovery = Mon 2022-10-31
+- XLK: 50m episodes since 2018-01-01 = 0; last recovery = never breached (full window from start)
+- SPYM: 50m episodes since 2018-01-01 = 1; last recovery = Thu 2020-04-30
+- XLV: 50m episodes since 2018-01-01 = 1; last recovery = Fri 2025-08-29
+- joint anchor = Fri 2025-08-29 (latest recovery across all 9 ETFs — all recovered, stocks ledger counted from here)
+
 ## Consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
