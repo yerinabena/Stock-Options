@@ -131,8 +131,8 @@ def audit_series(dates: list[date], label: str, max_gap_days: int) -> list[str]:
     return problems
 
 
-def crossings(dates, closes, cutoff: date, last_index: int | None = None):
-    smas = sma_series(closes)
+def crossings(dates, closes, cutoff: date, last_index: int | None = None, window: int = WINDOW):
+    smas = sma_series(closes, window)
     events = []
     below_since = None
     for i in range(1, len(closes)):
@@ -192,6 +192,13 @@ def qualifies(
     if span_days is not None and span_days < DENOISE_MIN_SPAN_DAYS:
         return False
     return True
+
+
+def monthly_sma_completed_window(closes: list[float], window: int = WINDOW) -> float | None:
+    """Completed-months SMA convention for any window (validated for 50 months)."""
+    if len(closes) < window + 1:
+        return None
+    return sum(closes[-(window + 1) : -1]) / window
 
 
 def verify_event(event, ref_closes: dict[date, float], monthly: bool = False) -> str:
