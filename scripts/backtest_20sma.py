@@ -53,8 +53,6 @@ HEADER = "Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Reco
 SEP = "--- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
 HEADER_50 = "Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
 SEP_50 = "--- | --- | --- | --- | --- | --- | --- | --- | --- | ---"
-NOISE_HEADER = "Ticker | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source"
-NOISE_SEP = "--- | --- | --- | --- | --- | --- | --- | --- | ---"
 
 
 def emit_removed_section(
@@ -321,9 +319,7 @@ def main() -> int:
         "",
     ])
     consolidated: list[tuple] = []
-    consolidated_noise: list[tuple] = []
     consolidated_50: list[tuple] = []
-    consolidated_50_noise: list[tuple] = []
     status_rows: list[str] = []
     fetch_failures: list[str] = []
     rule_status: dict[str, list[str]] = {}
@@ -376,7 +372,6 @@ def main() -> int:
                 monthly=True,
             )
         ]
-        m_noise = [e for e in events if e not in m_keep]
 
         events50 = crossings(
             s_dates, s_closes, CUTOFF, last_index=len(s_closes) - 1, window=50
@@ -390,7 +385,6 @@ def main() -> int:
                 monthly=True,
             )
         ]
-        noise50 = [e for e in events50 if e not in keep50]
 
         lines.append(f"## {ticker} — {STOCK_NAMES[ticker]}")
         lines.append("")
@@ -411,7 +405,7 @@ def main() -> int:
 
         lines.append(
             f"### 20-month SMA episode ledger {CUTOFF.isoformat()} to date: "
-            f"{len(m_keep)} verified alert(s); {len(m_noise)} noise episode(s) excluded"
+            f"{len(m_keep)} verified alert(s)"
         )
         lines.append("")
         if m_keep:
@@ -424,12 +418,10 @@ def main() -> int:
 
         for e in m_keep:
             consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
-        for e in m_noise:
-            consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
 
         lines.append(
             f"### 50-month SMA episode ledger {CUTOFF.isoformat()} to date: "
-            f"{len(keep50)} verified alert(s); {len(noise50)} noise episode(s) excluded"
+            f"{len(keep50)} verified alert(s)"
         )
         lines.append("")
         if len(s_closes) < 51:
@@ -446,8 +438,6 @@ def main() -> int:
 
         for e in keep50:
             consolidated_50.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
-        for e in noise50:
-            consolidated_50_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
 
         sma20 = monthly_sma20_completed(s_closes)
         sma50 = monthly_sma_completed_window(s_closes, 50)
@@ -522,9 +512,7 @@ def main() -> int:
     lines.append(
         f"Consolidated: {len(consolidated)} verified alerts across {len(passing)} of "
         f"{len(STOCKS)} stocks ({len(removed)} removed — failed the "
-        f"pass rule: price above the 20m > 50m > 200m stack + last 2 monthly bars green), "
-        f"{len(consolidated_noise)} noise episode(s) excluded (noise table "
-        "unfiltered, informational)."
+        f"pass rule: price above the 20m > 50m > 200m stack + last 2 monthly bars green)."
     )
     lines.append("")
 
@@ -558,9 +546,6 @@ def main() -> int:
         anchor.strftime("%a %Y-%m-%d") if anchor is not None else "NOT ESTABLISHED"
     )
     stocks_post = [t for t in consolidated if anchor is not None and t[0] > anchor]
-    stocks_post_noise = [
-        t for t in consolidated_noise if anchor is not None and t[0] > anchor
-    ]
 
     lines.append(
         "## All stocks — consolidated 20-month SMA episode ledger "
@@ -618,8 +603,7 @@ def main() -> int:
         )
     lines.append("")
     lines.append(
-        f"Post-anchor: {len(stocks_post)} verified alerts, "
-        f"{len(stocks_post_noise)} noise episode(s) excluded after {anchor_label}."
+        f"Post-anchor: {len(stocks_post)} verified alerts after {anchor_label}."
     )
     lines.append("")
     lines.append("Anchor derivation (50m episodes per ETF, clean daily-derived series):")
@@ -633,9 +617,6 @@ def main() -> int:
     )
     stocks_post200 = [
         t for t in consolidated if anchor200 is not None and t[0] > anchor200
-    ]
-    stocks_post200_noise = [
-        t for t in consolidated_noise if anchor200 is not None and t[0] > anchor200
     ]
     lines.append(
         "## All stocks — consolidated 20-month SMA episode ledger "
@@ -694,8 +675,7 @@ def main() -> int:
         )
     lines.append("")
     lines.append(
-        f"Post-anchor: {len(stocks_post200)} verified alerts, "
-        f"{len(stocks_post200_noise)} noise episode(s) excluded after {anchor200_label}."
+        f"Post-anchor: {len(stocks_post200)} verified alerts after {anchor200_label}."
     )
     lines.append("")
     lines.append("Anchor derivation (200w episodes per ETF, daily-derived week-end series):")
@@ -723,24 +703,12 @@ def main() -> int:
     lines.append(
         f"Consolidated 50m: {len(consolidated_50)} verified alerts across "
         f"{len(passing)} of {len(STOCKS)} stocks ({len(removed)} removed — failed "
-        f"the pass rule), {len(consolidated_50_noise)} noise episode(s) "
-        "excluded (noise table unfiltered, informational)."
+        f"the pass rule)."
     )
     lines.append("")
-    if consolidated_50_noise:
-        lines.append("50m noise episodes excluded (no alert fired):")
-        lines.append("")
-        lines.append(NOISE_HEADER)
-        lines.append(NOISE_SEP)
-        for _, _, row_ticker, body in sorted(consolidated_50_noise, key=lambda t: (t[0], t[2])):
-            lines.append(f"{row_ticker} | \u2014 | {body}")
-        lines.append("")
 
     stocks_50_post = [
         t for t in consolidated_50 if anchor is not None and t[0] > anchor
-    ]
-    stocks_50_post_noise = [
-        t for t in consolidated_50_noise if anchor is not None and t[0] > anchor
     ]
     lines.append(
         "## All stocks \u2014 recovery for consolidated 50-month SMA episode ledger "
@@ -767,9 +735,8 @@ def main() -> int:
             )
         lines.append("")
         lines.append(
-            f"Post-recovery 50m consolidated: {len(stocks_50_post)} verified alerts, "
-            f"{len(stocks_50_post_noise)} noise episode(s) excluded after {anchor_label}; "
-            f"{len(removed)} tickers removed by the pass rule gate."
+            f"Post-recovery 50m consolidated: {len(stocks_50_post)} verified alerts "
+            f"after {anchor_label}; {len(removed)} tickers removed by the pass rule gate."
         )
         lines.append("")
 
@@ -818,14 +785,6 @@ def main() -> int:
         )
     lines.append("")
 
-    if consolidated_noise:
-        lines.append("Noise episodes excluded (no alert fired):")
-        lines.append("")
-        lines.append(NOISE_HEADER)
-        lines.append(NOISE_SEP)
-        for _, _, row_ticker, body in sorted(consolidated_noise, key=lambda t: (t[0], t[2])):
-            lines.append(f"{row_ticker} | — | {body}")
-        lines.append("")
 
     if fetch_failures:
         lines.append("Fetch failures (no data, no signals — needs investigation):")
@@ -887,7 +846,7 @@ def main() -> int:
 
     print("wrote backtest_20sma_results.md and sma20m_stocks_episode_ledger.md")
     print(
-        f"20m stocks: {len(consolidated)} alerts, {len(consolidated_noise)} noise, "
+        f"20m stocks: {len(consolidated)} verified alerts, "
         f"{len(fetch_failures)} fetch failures"
     )
     if all_alarms:

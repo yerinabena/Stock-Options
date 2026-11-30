@@ -28,8 +28,6 @@ from backtest_20sma import (
     CUTOFF,
     FORWARD_START,
     HEADER,
-    NOISE_HEADER,
-    NOISE_SEP,
     SEP,
     WINDOW,
     build_monthly_series,
@@ -56,9 +54,7 @@ ARTIFACT = "sma20m_etf_episode_ledger.md"
 def main() -> int:
     today = date.today()
     consolidated: list[tuple] = []
-    consolidated_noise: list[tuple] = []
     post: list[tuple] = []
-    post_noise: list[tuple] = []
     forward: list[tuple] = []
     anchors: list[str] = []
     status_rows: list[str] = []
@@ -164,9 +160,7 @@ def main() -> int:
                 monthly=True,
             )
         ]
-        m_noise = [e for e in events if e not in m_keep]
         m_post = [e for e in m_keep if e["date"] > anchor]
-        m_post_noise = [e for e in m_noise if e["date"] > anchor]
 
         lines.append(f"## {ticker} — {TICKER_NAMES[ticker]}")
         lines.append("")
@@ -187,7 +181,7 @@ def main() -> int:
         lines.append("")
         lines.append(
             f"### 20-month SMA episode ledger {CUTOFF.isoformat()} to date: "
-            f"{len(m_keep)} verified alert(s); {len(m_noise)} noise episode(s) excluded"
+            f"{len(m_keep)} verified alert(s)"
         )
         lines.append("")
         if m_keep:
@@ -203,12 +197,8 @@ def main() -> int:
 
         for e in m_keep:
             consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
-        for e in m_noise:
-            consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
         for e in m_post:
             post.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
-        for e in m_post_noise:
-            post_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
 
         fwd = [
             e for e in m_keep
@@ -302,8 +292,8 @@ def main() -> int:
     lines.append(
         f"Consolidated: {len(consolidated)} verified alerts across {len(passing)} of "
         f"{len(ETF_TICKERS)} ETFs ({len(removed)} removed — failed the 20m > 50m > 200m "
-        f"rule, see removal section), {len(consolidated_noise)} noise episode(s) excluded "
-        "(monthly de-noise: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days)."
+        f"rule, see removal section). Monthly de-noise: depth <= -1% OR below for 2+ "
+        "month-ends, AND calendar span >= 60 days."
     )
     lines.append("")
     lines.append("Post-50m-recovery anchors (from the consolidated 50m ledger):")
@@ -315,8 +305,7 @@ def main() -> int:
         post,
     )
     lines.append(
-        f"Post-recovery consolidated: {len(post)} verified alerts, "
-        f"{len(post_noise)} noise episode(s) excluded after the anchors above; "
+        f"Post-recovery consolidated: {len(post)} verified alerts after the anchors above; "
         f"{len(removed)} ETFs removed by the 20m > 50m > 200m rule gate."
     )
     lines.append("")
@@ -347,14 +336,6 @@ def main() -> int:
         )
     lines.append("")
 
-    if consolidated_noise or post_noise:
-        lines.append("Noise episodes excluded (no alert fired):")
-        lines.append("")
-        lines.append(NOISE_HEADER)
-        lines.append(NOISE_SEP)
-        for _, _, row_ticker, body in sorted(consolidated_noise, key=lambda t: (t[0], t[2])):
-            lines.append(f"{row_ticker} | — | {body}")
-        lines.append("")
 
     if fetch_failures:
         lines.append("Fetch failures (no data, no signals — needs investigation):")
@@ -392,8 +373,8 @@ def main() -> int:
 
     print(f"wrote {REPORT} and {ARTIFACT}")
     print(
-        f"20m ETFs: {len(consolidated)} alerts full window, {len(post)} post-recovery, "
-        f"{len(consolidated_noise)} noise, {len(fetch_failures)} fetch failures"
+        f"20m ETFs: {len(consolidated)} verified alerts full window, {len(post)} post-recovery, "
+        f"{len(fetch_failures)} fetch failures"
     )
     if all_alarms:
         print(f"DRIFT ALARM: {len(all_alarms)} sealed baseline violation(s)")

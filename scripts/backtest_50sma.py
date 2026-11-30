@@ -9,8 +9,8 @@ Verification layers:
    must match the values visible on the user's TradingView screenshots
    (XLP 78.71, QQQ 494.54) for the screenshot months.
 4. De-noise filter: an alert qualifies only when the crossing is deep (close at
-   least 1% below the SMA) or persistent (below for 2+ bars). Dropped noise
-   events are listed with their reason.
+   least 1% below the SMA) or persistent (below for 2+ bars), with a
+   calendar span of 60+ days. Dropped noise events are excluded entirely.
 5. Exact dating: every event is reported with day-of-week; monthly events are
    month-end bars.
 
@@ -263,7 +263,6 @@ def main() -> int:
     monthly_ledger_lines: list[str] = []
     monthly_status_lines: list[str] = []
     consolidated_alerts: list[tuple] = []
-    consolidated_noise: list[tuple] = []
     for ticker in ETF_TICKERS:
         lines.append(f"## {ticker} — {TICKER_NAMES[ticker]}")
         lines.append("")
@@ -349,7 +348,7 @@ def main() -> int:
         m_lines: list[str] = []
         m_lines.append(
             f"### 50-month SMA episode ledger (PRIMARY FOCUS), {cutoff.isoformat()} to date: "
-            f"{len(m_keep)} verified alert(s); {len(m_noise)} noise episode(s) excluded"
+            f"{len(m_keep)} verified alert(s)"
         )
         m_lines.append("")
 
@@ -442,9 +441,6 @@ def main() -> int:
         for e in m_keep:
             body, cross_actual, exit_actual = monthly_row_parts(e)
             consolidated_alerts.append((cross_actual, exit_actual, ticker, body))
-        for e in m_noise:
-            body, cross_actual, exit_actual = monthly_row_parts(e)
-            consolidated_noise.append((cross_actual, exit_actual, ticker, body))
         lines.extend(m_lines)
         monthly_ledger_lines.extend([f"## {ticker} — {TICKER_NAMES[ticker]}", ""] + m_lines)
         m_close = m_closes[-1]
@@ -479,7 +475,7 @@ def main() -> int:
             + f" | {above200_txt} | {b200_20_txt} | {b200_50_txt}"
         )
 
-        lines.append(f"### 50-day SMA alerts (de-noised): {len(d_keep)} of {len(daily_events)} raw")
+        lines.append(f"### 50-day SMA alerts (de-noised): {len(d_keep)} verified")
         lines.append("")
         lines.append("Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check")
         lines.append("--- | --- | --- | --- | --- | --- | ---")
@@ -496,10 +492,9 @@ def main() -> int:
             e for e in daily_events if e["date"] >= LEDGER_START
         ]
         daily_ledger = [e for e in daily_ledger_raw if e in d_keep]
-        daily_ledger_noise = len(daily_ledger_raw) - len(daily_ledger)
         lines.append(
             f"### 50-day SMA episode ledger {LEDGER_START.isoformat()} to date: "
-            f"{len(daily_ledger)} verified alert(s); {daily_ledger_noise} noise episode(s) excluded"
+            f"{len(daily_ledger)} verified alert(s)"
         )
         lines.append("")
         if daily_ledger:
@@ -526,12 +521,6 @@ def main() -> int:
                 )
         else:
             lines.append("No verified alert episode since 2024-01-01.")
-        lines.append("")
-        lines.append(
-            f"_Noise: {len(d_noise)} daily + {len(m_noise)} monthly crossing(s) excluded by the "
-            f"de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% "
-            f"OR below >= 2 bars, AND span >= 60 days); counts in Summary._"
-        )
         lines.append("")
 
         autopsy_episodes = [
@@ -583,19 +572,9 @@ def main() -> int:
         consolidated_lines.append(f"{row_ticker} | {n} | {body}")
     consolidated_lines.append("")
     consolidated_lines.append(
-        f"Consolidated: {len(consolidated_alerts)} verified alerts across all 10 ETFs, "
-        f"{len(consolidated_noise)} noise episode(s) excluded by the de-noise rule "
-        f"(monthly: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days, AND span >= 60 days)."
+        f"Consolidated: {len(consolidated_alerts)} verified alerts across all 10 ETFs. "
+        "Monthly de-noise: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days."
     )
-    if consolidated_noise:
-        consolidated_lines.append("")
-        consolidated_lines.append("Noise episodes excluded (no alert fired):")
-        consolidated_lines.append("")
-        consolidated_lines.append("Ticker | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
-        consolidated_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
-        for _, _, row_ticker, body in sorted(consolidated_noise, key=lambda t: (t[0], t[2])):
-            consolidated_lines.append(f"{row_ticker} | — | {body}")
-        consolidated_lines.append("")
     lines.extend(consolidated_lines)
 
     forward_lines: list[str] = []
@@ -612,7 +591,6 @@ def main() -> int:
         t for t in consolidated_alerts
         if t[0] < FORWARD_LEDGER_START and (t[1] is None or t[1] >= FORWARD_LEDGER_START)
     ]
-    fwd_noise = [t for t in consolidated_noise if t[0] >= FORWARD_LEDGER_START]
     forward_lines.append("Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
     forward_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
     if fwd_alerts or fwd_boundary:
@@ -639,15 +617,6 @@ def main() -> int:
             forward_lines.append(
                 "No 50-month SMA episode has begun on or after 2026-11-29."
             )
-    if fwd_noise:
-        forward_lines.append("")
-        forward_lines.append("Noise episodes excluded in this window (no alert fired):")
-        forward_lines.append("")
-        forward_lines.append("Ticker | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
-        forward_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
-        for _, _, row_ticker, body in sorted(fwd_noise, key=lambda t: (t[0], t[2])):
-            forward_lines.append(f"{row_ticker} | — | {body}")
-        forward_lines.append("")
     lines.extend(forward_lines)
 
     lines.append("## Current status (fresh data at run time)")
@@ -783,8 +752,8 @@ def main() -> int:
     lines.append("")
     lines.append(f"- engine selftest: {'PASS (fresh-cross 4+ bars/4+ day span, standing-below, short-span and shallow rejections, dedupe scenarios)' if selftest_ok else 'FAIL'}")
     lines.append(
-        f"- reconciliation: daily {total_alert_d} alerts + {total_raw_d - total_alert_d} noise = {total_raw_d} raw; "
-        f"monthly {total_alert_m} alerts + {total_raw_m - total_alert_m} noise = {total_raw_m} raw"
+        f"- reconciliation: daily {total_alert_d} verified of {total_raw_d} raw crossings; "
+        f"monthly {total_alert_m} verified of {total_raw_m} raw crossings"
     )
     def anchor_verdict_text(v: dict) -> str:
         expect = TV_ANCHORS[v["ticker"]][v["label"]]["expect"]

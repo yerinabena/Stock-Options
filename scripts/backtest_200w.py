@@ -73,11 +73,6 @@ HEADER = (
     "Recovered | Deepest | Cross-source"
 )
 SEP = "--- | " * 10 + "---"
-NOISE_HEADER = (
-    "Ticker | Slid below | Close | 200w SMA | Gap | Weeks | Span | "
-    "Recovered | Deepest | Cross-source"
-)
-NOISE_SEP = "--- | " * 9 + "---"
 
 
 def row_body_week(e, last_week_date, refs, sealed_map) -> str:
@@ -125,7 +120,6 @@ def main() -> int:
     ]
 
     consolidated: list[tuple] = []
-    consolidated_noise: list[tuple] = []
     ongoing: list[tuple] = []
     status_rows: list[str] = []
     fetch_failures: list[str] = []
@@ -272,11 +266,10 @@ def main() -> int:
                 monthly=True,
             )
         ]
-        noise = [e for e in events if e not in keep]
         lines.append(
             f"### 200-week SMA episode ledger {CUTOFF.isoformat()} to "
             f"{last_week_date.isoformat() if last_week_date else 'n/a'}: "
-            f"{len(keep)} verified alert(s); {len(noise)} noise episode(s) excluded"
+            f"{len(keep)} verified alert(s)"
         )
         lines.append("")
         if len(w_closes) < WINDOW:
@@ -298,10 +291,6 @@ def main() -> int:
                 consolidated.append((e["date"], e["exit_date"], ticker, row))
             else:
                 ongoing.append((e["date"], e["exit_date"], ticker, row))
-        for e in noise:
-            consolidated_noise.append(
-                (e["date"], e["exit_date"], ticker, row_body_week(e, last_week_date, refs, sealed))
-            )
 
         smas_w = sma_series(w_closes, WINDOW)
         sma200w = smas_w[-1] if smas_w else None
@@ -335,7 +324,6 @@ def main() -> int:
     removed = [t for t in universe if rule_status.get(t)]
     passing = [t for t in universe if not rule_status.get(t)]
     consolidated = [t for t in consolidated if t[2] in passing]
-    consolidated_noise = [t for t in consolidated_noise if t[2] in passing]
     ongoing = [t for t in ongoing if t[2] in passing]
 
     removed_lines: list[str] = []
@@ -368,8 +356,7 @@ def main() -> int:
         f"Consolidated: {len(consolidated)} verified alerts across "
         f"{len(passing)} of {len(universe)} tickers ({len(removed)} removed — "
         f"failed the pass rule: price above the 20m > 50m > 200m monthly stack "
-        f"+ last 2 monthly bars green for stocks), {len(consolidated_noise)} "
-        "noise episode(s) excluded (noise table unfiltered, informational). "
+        f"+ last 2 monthly bars green for stocks). "
         "Weekly de-noise rule: depth <= -1% OR below for 2+ weekly bars, AND span >= 60 days."
     )
     lines.append("")
@@ -391,16 +378,6 @@ def main() -> int:
         )
     lines.append("")
 
-    if consolidated_noise:
-        lines.append("Noise episodes excluded (no alert fired):")
-        lines.append("")
-        lines.append(NOISE_HEADER)
-        lines.append(NOISE_SEP)
-        for _, _, row_ticker, body in sorted(
-            consolidated_noise, key=lambda t: (t[0], t[2])
-        ):
-            lines.append(f"{row_ticker} | {body}")
-        lines.append("")
 
     lines.append("## Current 200-week status (completed weeks, fresh data at run time)")
     lines.append("")
@@ -468,16 +445,6 @@ def main() -> int:
             "No passing ticker is below its 200w SMA as of the last completed week."
         )
     artifact.append("")
-    if consolidated_noise:
-        artifact.append("Noise episodes excluded (no alert fired):")
-        artifact.append("")
-        artifact.append(NOISE_HEADER)
-        artifact.append(NOISE_SEP)
-        for _, _, row_ticker, body in sorted(
-            consolidated_noise, key=lambda t: (t[0], t[2])
-        ):
-            artifact.append(f"{row_ticker} | {body}")
-        artifact.append("")
     artifact.append("## Current 200-week status (completed weeks)")
     artifact.append("")
     artifact.append("Ticker | Last week-end | Close | 200w SMA | Gap now | Price vs 200w | Gate verdict")
@@ -490,7 +457,7 @@ def main() -> int:
 
     print("wrote backtest_200w_results.md and sma200w_episode_ledger.md")
     print(
-        f"200w: {len(consolidated)} alerts, {len(consolidated_noise)} noise, "
+        f"200w: {len(consolidated)} verified alerts, "
         f"{len(ongoing)} ongoing; {len(passing)}/{len(universe)} tickers pass the gate"
     )
     return 1 if all_alarms else 0
