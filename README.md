@@ -1,11 +1,11 @@
 # ETF & Stocks SMA Monitor
 
-Monitors 9 ETFs and 18 stocks weekly. ETFs alert when the price crosses below
+Monitors 10 ETFs and 18 stocks weekly. ETFs alert when the price crosses below
 its 50-day or 50-month SMA. Stocks are additionally evaluated against the pass
 rule (price ABOVE the 20m/50m/200m completed-month SMAs and the last 2
 completed monthly bars green) and alert on fresh 20-month SMA crossings.
 
-**Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV
+**Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI
 **Monitored stocks:** AAPL, AMAT, AMD, ANET, AVGO, CRWD, CSCO, DELL, IBM, LRCX, MSFT, MU, NVDA, ORCL, PLTR, SKHY, TSM, TXN
 **Alert recipient:** yerinabena@gmail.com
 
@@ -46,6 +46,12 @@ Setup: merge/land this on `main` and enable Actions. That is all.
   **50-month SMA episode ledger** as its own artifact (`sma50m_episode_ledger.md`)
   on every run — the primary analysis going forward — alongside the full
   `backtest_results.md` with bar-by-bar autopsies of ongoing episodes.
+- The weekly-timeframe ledger (`scripts/backtest_200w.py`) saves the
+  **200-week SMA episode ledger — passing tickers only** (`sma200w_episode_ledger.md`)
+  plus the full report (`backtest_200w_results.md`). Week-end closes are derived
+  from genuine daily bars (1d/20y — Yahoo's range=max is a silent downsampler and
+  is refused, fail-closed); weekly de-noise rule: depth <= -1% OR 2+ weekly bars
+  below.
   - A standing condition never re-alerts; the weekly digest always shows the full
     status table.
 - Data-quality guards (a failing check produces a flagged issue, never a signal):

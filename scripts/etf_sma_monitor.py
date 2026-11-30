@@ -1,4 +1,4 @@
-"""Standalone weekly SMA monitor for 9 ETFs + 18 stocks. Stdlib only, GitHub Actions.
+"""Standalone weekly SMA monitor for 10 ETFs + 18 stocks. Stdlib only, GitHub Actions.
 
 Fetches daily and monthly closes per ticker from Yahoo's chart API, cross-checks
 the latest daily close against stockanalysis.com (same trading date), applies

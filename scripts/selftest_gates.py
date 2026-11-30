@@ -229,6 +229,53 @@ def test_seal_series_append_only() -> None:
             drift_guard.BASELINE_PATH = original
 
 
+def test_weekly_series() -> None:
+    from sma_common import build_weekly_series, completed_weeks, week_end_map
+
+    daily = [
+        (date(2026, 11, 23), 100.0),
+        (date(2026, 11, 24), 101.0),
+        (date(2026, 11, 27), 105.0),
+        (date(2026, 11, 30), 106.0),
+    ]
+    we = week_end_map(daily)
+    assert len(we) == 2
+    assert we[(2026, 48)] == (date(2026, 11, 27), 105.0)
+    assert we[(2026, 49)] == (date(2026, 11, 30), 106.0)
+    yahoo_weekly = [
+        (date(2026, 11, 23), 105.0),
+        (date(2026, 11, 30), 106.0),
+        (date(2026, 11, 23), 999.0),
+    ]
+    series, autopsy = build_weekly_series(daily, yahoo_weekly)
+    assert series == [(date(2026, 11, 27), 105.0), (date(2026, 11, 30), 106.0)]
+    assert any("extra bar" in a for a in autopsy)
+    drifted, autopsy2 = build_weekly_series(
+        daily, [(date(2026, 11, 23), 200.0), (date(2026, 11, 30), 106.0)]
+    )
+    assert any("deviate >" in a for a in autopsy2)
+
+    utc_today = datetime.now(timezone.utc).date()
+    prev_week = utc_today - timedelta(days=7)
+    comp = completed_weeks([(prev_week, 100.0), (utc_today, 101.0)])
+    assert comp == [(prev_week, 100.0)]
+
+
+def test_weekly_crossings_denoise() -> None:
+    dates = [date(2018, 1, 5) + timedelta(weeks=i) for i in range(212)]
+    closes = [100.0] * 206 + [99.8, 101.0, 95.0, 101.0, 101.0, 101.0]
+    events = crossings(
+        dates, closes, date(2018, 1, 5), last_index=len(closes) - 1, window=200
+    )
+    assert len(events) == 2, events
+    shallow, deep = events
+    assert shallow["below_days"] == 1
+    assert qualifies(shallow, 1, monthly=True) is False
+    assert deep["below_days"] == 1
+    assert (deep["close"] - deep["sma"]) / deep["sma"] <= -0.01
+    assert qualifies(deep, 1, monthly=True) is True
+
+
 def main() -> int:
     test_rule_gate()
     test_rising_check()
@@ -236,6 +283,8 @@ def main() -> int:
     test_sma_conventions()
     test_completed_months()
     test_crossings_and_denoise()
+    test_weekly_series()
+    test_weekly_crossings_denoise()
     test_drift_alarms()
     test_verify_ref()
     test_seal_series_append_only()

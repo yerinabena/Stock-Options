@@ -133,7 +133,7 @@ def emit_removed_section(
 
 
 def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
-    """Date when ALL 9 ETFs had recovered from their 50m SMA episodes.
+    """Date when ALL 10 ETFs had recovered from their 50m SMA episodes.
 
     Per ETF the anchor is the latest recovery among all its 50m episodes
     (verified + noise), computed on the same clean daily-derived month-end
@@ -470,12 +470,12 @@ def main() -> int:
 
     lines.append(
         "## All stocks — consolidated 20-month SMA episode ledger "
-        "(after the 50m recovery of all 9 ETFs → 2018-01-01 to date)"
+        "(after the 50m recovery of all 10 ETFs → 2018-01-01 to date)"
     )
     lines.append("")
     lines.append(
         f"Ledger window: 2018-01-01 → {today.isoformat()} (full window, as required). "
-        "The joint 50m recovery of all 9 ETFs is the gate that switches this "
+        "The joint 50m recovery of all 10 ETFs is the gate that switches this "
         f"all-stocks ledger ON; its anchor is {anchor_label}. Tickers whose PRICE "
         "is below the 20m/50m/200m stack, or whose last 2 completed monthly "
         "bars are not both rising (green), are removed (see removal section)."
@@ -483,7 +483,7 @@ def main() -> int:
     lines.append("")
     if anchor is None:
         lines.append(
-            "WARNING: the joint 50m recovery of all 9 ETFs could not be established "
+            "WARNING: the joint 50m recovery of all 10 ETFs could not be established "
             "— see notes below. The full-window ledger below is issued regardless, "
             "flagged for review."
         )
@@ -574,12 +574,12 @@ def main() -> int:
     ]
     lines.append(
         "## All stocks \u2014 recovery for consolidated 50-month SMA episode ledger "
-        "(after the 50m recovery of all 9 ETFs \u2192 2018-01-01 to date)"
+        "(after the 50m recovery of all 10 ETFs \u2192 2018-01-01 to date)"
     )
     lines.append("")
     if anchor is None:
         lines.append(
-            "GATE NOT SATISFIED: the joint 50m recovery of all 9 ETFs could not be "
+            "GATE NOT SATISFIED: the joint 50m recovery of all 10 ETFs could not be "
             "established \u2014 see notes above. No post-recovery 50m stocks ledger is issued."
         )
         lines.append("")

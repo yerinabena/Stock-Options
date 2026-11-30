@@ -570,7 +570,7 @@ def main() -> int:
                 lines.append("")
 
     consolidated_lines: list[str] = []
-    consolidated_lines.append("## All 9 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)")
+    consolidated_lines.append("## All 10 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)")
     consolidated_lines.append("")
     consolidated_lines.append("Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
     consolidated_lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
@@ -578,7 +578,7 @@ def main() -> int:
         consolidated_lines.append(f"{row_ticker} | {n} | {body}")
     consolidated_lines.append("")
     consolidated_lines.append(
-        f"Consolidated: {len(consolidated_alerts)} verified alerts across all 9 ETFs, "
+        f"Consolidated: {len(consolidated_alerts)} verified alerts across all 10 ETFs, "
         f"{len(consolidated_noise)} noise episode(s) excluded by the de-noise rule "
         f"(monthly: depth <= -1% OR below for 2+ month-ends)."
     )
@@ -626,7 +626,7 @@ def main() -> int:
         if status_gaps:
             tightest = min(status_gaps)
             forward_lines.append(
-                f"No 50-month SMA episode has begun on or after 2026-11-29. All 9 ETFs "
+                f"No 50-month SMA episode has begun on or after 2026-11-29. All 10 ETFs "
                 f"closed above their 50-month SMA; tightest current margin {tightest:+.2%}. "
                 f"This table fills automatically the moment any month-end close crosses below."
             )

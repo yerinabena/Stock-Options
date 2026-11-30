@@ -1,6 +1,6 @@
 # 20-month SMA episode ledger — attached stocks
 
-Window: 2018-01-01 to 2026-11-29. Format identical to the 50-month ETF ledger. Crossing = month-end close falls below its 20-month SMA after being at or above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below for 2+ month-ends. Current status uses completed months only (verified TradingView convention).
+Window: 2018-01-01 to 2026-11-30. Format identical to the 50-month ETF ledger. Crossing = month-end close falls below its 20-month SMA after being at or above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below for 2+ month-ends. Current status uses completed months only (verified TradingView convention).
 Month-end closes are derived from the Yahoo daily series (validated source); Yahoo monthly bars are used only for pre-daily history and are autopsied against the daily-derived month-ends in the overlap.
 
 ## AAPL — Apple Inc.
@@ -122,7 +122,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 ## CRWD — CrowdStrike Holdings Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 301 extra bar(s) in already-seen months (e.g. 2019-06, 2019-07, 2019-08, 2019-09, 2019-10, 2019-11, 2019-12, 2020-01) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 300 extra bar(s) in already-seen months (e.g. 2019-06, 2019-07, 2019-08, 2019-09, 2019-10, 2019-11, 2019-12, 2020-01) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 46/90 bars deviate > 0.5% (e.g. 2019-07-29 yahoo 22.00 vs daily month-end 22.27 (1.19%); 2019-09-30 yahoo 15.96 vs daily month-end 14.58 (9.48%); 2019-10-28 yahoo 12.12 vs daily month-end 12.48 (2.83%); 2019-12-30 yahoo 12.69 vs daily month-end 12.47 (1.76%); 2020-03-30 yahoo 14.45 vs daily month-end 13.92 (3.84%); 2020-04-27 yahoo 17.30 vs daily month-end 16.92 (2.29%))
 - drift-guard: 89 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
@@ -350,7 +350,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 ## PLTR — Palantir Technologies Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 248 extra bar(s) in already-seen months (e.g. 2020-10, 2020-11, 2020-12, 2021-01, 2021-02, 2021-03, 2021-04, 2021-05) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 247 extra bar(s) in already-seen months (e.g. 2020-10, 2020-11, 2020-12, 2021-01, 2021-02, 2021-03, 2021-04, 2021-05) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 41/75 bars deviate > 0.5% (e.g. 2020-09-28 yahoo 9.20 vs daily month-end 9.50 (3.16%); 2020-11-30 yahoo 23.85 vs daily month-end 27.11 (12.03%); 2021-03-29 yahoo 23.07 vs daily month-end 23.29 (0.94%); 2021-05-31 yahoo 24.03 vs daily month-end 22.95 (4.71%); 2021-06-28 yahoo 24.44 vs daily month-end 26.36 (7.28%); 2021-08-30 yahoo 26.64 vs daily month-end 26.34 (1.14%))
 - drift-guard: 74 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
@@ -509,9 +509,9 @@ TXN | 6 | Tue 2025-09-30 | 183.73 | 190.10 | -3.35% | 4 | 122 days | Fri 2026-01
 MSFT | 7 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
 MSFT | 8 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
 
-## All stocks — consolidated 20-month SMA episode ledger (after the 50m recovery of all 9 ETFs → 2018-01-01 to date)
+## All stocks — consolidated 20-month SMA episode ledger (after the 50m recovery of all 10 ETFs → 2018-01-01 to date)
 
-Ledger window: 2018-01-01 → 2026-11-29 (full window, as required). The joint 50m recovery of all 9 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-29. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
+Ledger window: 2018-01-01 → 2026-11-30 (full window, as required). The joint 50m recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-29. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -539,7 +539,7 @@ TXN | 21 | Tue 2025-09-30 | 183.73 | 190.10 | -3.35% | 4 | 122 days | Fri 2026-0
 MSFT | 22 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
 MSFT | 23 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
 
-Full-window consolidated: 23 verified alerts (2018-01-01 → 2026-11-29), of which 3 began after the joint 50m recovery anchor Fri 2025-08-29 (broken out below); 15 tickers removed by the pass rule gate.
+Full-window consolidated: 23 verified alerts (2018-01-01 → 2026-11-30), of which 3 began after the joint 50m recovery anchor Fri 2025-08-29 (broken out below); 15 tickers removed by the pass rule gate.
 
 ### Of which began after the joint 50m recovery anchor (Fri 2025-08-29)
 
@@ -562,7 +562,8 @@ Anchor derivation (50m episodes per ETF, clean daily-derived series):
 - XLK: 50m episodes since 2018-01-01 = 0; last recovery = never breached (full window from start)
 - SPYM: 50m episodes since 2018-01-01 = 1; last recovery = Thu 2020-04-30
 - XLV: 50m episodes since 2018-01-01 = 1; last recovery = Fri 2025-08-29
-- joint anchor = Fri 2025-08-29 (latest recovery across all 9 ETFs — all recovered, stocks ledger counted from here)
+- XLI: 50m episodes since 2018-01-01 = 2; last recovery = Mon 2022-10-31
+- joint anchor = Fri 2025-08-29 (latest recovery across all 10 ETFs — all recovered, stocks ledger counted from here)
 
 ## Consolidated 50-month SMA episode ledger — all stocks (2018-01-01 to date)
 
@@ -587,7 +588,7 @@ CSCO | — | Thu 2024-02-29 | 48.37 | 48.86 | -1.00% | 1 | 28 days | Thu 2024-03
 AMAT | — | Mon 2025-03-31 | 145.12 | 145.49 | -0.25% | 1 | 30 days | Wed 2025-04-30 (recovered +3.13% above SMA) | -0.25% on Mon 2025-03-31 | ref 145.12 OK
 MSFT | — | Tue 2026-03-31 | 370.17 | 370.71 | -0.15% | 1 | 30 days | Thu 2026-04-30 (recovered +9.36% above SMA) | -0.15% on Tue 2026-03-31 | ref 370.17 OK
 
-## All stocks — recovery for consolidated 50-month SMA episode ledger (after the 50m recovery of all 9 ETFs → 2018-01-01 to date)
+## All stocks — recovery for consolidated 50-month SMA episode ledger (after the 50m recovery of all 10 ETFs → 2018-01-01 to date)
 
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---

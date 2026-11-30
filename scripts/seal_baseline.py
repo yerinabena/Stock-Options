@@ -1,6 +1,6 @@
 """Seal the validated month-end closes into the drift-guard baseline.
 
-Builds, for every monitored ticker (9 ETFs + 18 stocks), the two series the
+Builds, for every monitored ticker (10 ETFs + 18 stocks), the two series the
 ledgers are derived from and seals them append-only into
 data/baseline/month_end_closes.json:
 

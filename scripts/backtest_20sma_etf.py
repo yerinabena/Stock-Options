@@ -1,8 +1,8 @@
-"""20-month SMA episode ledger for the 9 ETFs, counted from their 50m recovery.
+"""20-month SMA episode ledger for the 10 ETFs, counted from their 50m recovery.
 
 The consolidated 50-month SMA episode ledger (2018-01-01 -> 2026-11-29) shows
-every one of the 9 ETFs fully recovered above its 50m SMA. This ledger applies
-the 20-month SMA to the same 9 ETFs over the same window and reports, in the
+every one of the 10 ETFs fully recovered above its 50m SMA. This ledger applies
+the 20-month SMA to the same 10 ETFs over the same window and reports, in the
 user's attached episode-ledger format:
   1. the full consolidated 20m ledger (2018-01-01 -> date),
   2. the post-recovery consolidated ledger: per ETF, 20m episodes starting
@@ -68,7 +68,7 @@ def main() -> int:
     all_alarms: list[str] = []
 
     lines = [
-        "# 20-month SMA episode ledger — 9 ETFs (post-50m-recovery, rolling)",
+        "# 20-month SMA episode ledger — 10 ETFs (post-50m-recovery, rolling)",
         "",
         f"Window: {CUTOFF.isoformat()} to {today.isoformat()}. Same episode format and",
         "de-noise rule as the 50-month ETF ledger and the 20-month stock ledger.",
@@ -280,7 +280,7 @@ def main() -> int:
     lines.extend(removed_lines)
 
     emit_consolidated(
-        "## All 9 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)",
+        "## All 10 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)",
         consolidated,
     )
     lines.append(
@@ -295,7 +295,7 @@ def main() -> int:
     lines.extend(f"- {a}" for a in anchors)
     lines.append("")
     emit_consolidated(
-        "## All 9 ETFs — consolidated 20-month SMA episode ledger (after the 50m recovery of all 9 ETFs → 2026-11-29)",
+        "## All 10 ETFs — consolidated 20-month SMA episode ledger (after the 50m recovery of all 10 ETFs → 2026-11-29)",
         post,
     )
     lines.append(
@@ -305,7 +305,7 @@ def main() -> int:
     )
     lines.append("")
     emit_consolidated(
-        "## All 9 ETFs — consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)",
+        "## All 10 ETFs — consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)",
         forward,
     )
     lines.append("## Current 20-month status (completed months, fresh data at run time)")
@@ -351,7 +351,7 @@ def main() -> int:
         handle.write("\n".join(lines) + "\n")
 
     artifact = [
-        "# 20-month SMA episode ledger — 9 ETFs (saved artifact)",
+        "# 20-month SMA episode ledger — 10 ETFs (saved artifact)",
         "",
         f"Generated {today.isoformat()}; window {CUTOFF.isoformat()} to date. "
         "Month-end closes derived from the validated Yahoo daily series. "
@@ -369,7 +369,7 @@ def main() -> int:
         *anchors,
         "",
     ]
-    artifact.extend(lines[lines.index("## All 9 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)"):])
+    artifact.extend(lines[lines.index("## All 10 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)"):])
     with open(ARTIFACT, "w") as handle:
         handle.write("\n".join(artifact) + "\n")
 

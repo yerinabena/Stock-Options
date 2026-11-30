@@ -26,6 +26,7 @@ SMA_WINDOW = 50
 WINDOW = 20
 SMA20_MONTH_WINDOW = 20
 SMA200_MONTH_WINDOW = 200
+SMA200_WEEK_WINDOW = 200
 OVERLAP_MAX_DEVIATION = 0.005
 
 MIN_HISTORY = 51
@@ -38,9 +39,10 @@ DENOISE_MIN_BARS_BELOW = 2
 DENOISE_MIN_BARS_BELOW_DAILY = 4
 DENOISE_MIN_SPAN_DAYS = 4
 
-ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM", "XLV")
+ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM", "XLV", "XLI")
 TICKER_NAMES = {
     "XLP": "Consumer Staples Select Sector SPDR Fund",
+    "XLI": "Industrial Select Sector SPDR Fund",
     "RSP": "Invesco S&P 500 Equal Weight ETF",
     "SOXX": "iShares Semiconductor ETF",
     "QQQ": "Invesco QQQ Trust",
@@ -248,6 +250,87 @@ def build_monthly_series(
         dd, dc = month_end[key]
         series.append((dd, dc))
     return series, autopsy
+
+
+def completed_weeks(series: list[tuple[date, float]]) -> list[tuple[date, float]]:
+    """Drop the live (partial) week — its close changes until the week ends.
+
+    UTC-pinned ISO week boundary, the exact weekly analogue of
+    completed_months: a run just after midnight UTC can never flip a week's
+    completeness relative to any other run.
+    """
+    current = datetime.now(timezone.utc).date().isocalendar()[:2]
+    return [(d, c) for d, c in series if d.isocalendar()[:2] < current]
+
+
+def week_end_map(daily: list[tuple[date, float]]) -> dict[tuple[int, int], tuple[date, float]]:
+    """Last trading day of each ISO week wins — the week-end close bar."""
+    week_end: dict[tuple[int, int], tuple[date, float]] = {}
+    for d, c in daily:
+        key = d.isocalendar()[:2]
+        if key not in week_end or d > week_end[key][0]:
+            week_end[key] = (d, c)
+    return week_end
+
+
+def build_weekly_series(
+    daily: list[tuple[date, float]],
+    weekly: list[tuple[date, float]],
+) -> tuple[list[tuple[date, float]], list[str]]:
+    """Authoritative week-end close series, mirroring build_monthly_series.
+
+    Daily-derived week-end closes win wherever daily data exists. Yahoo
+    weekly bars are stamped at the week START, so overlap matching is by
+    ISO week key, never by date; every overlapping Yahoo weekly close is
+    cross-checked against the daily-derived week-end close and deviations
+    over OVERLAP_MAX_DEVIATION are reported as an autopsy.
+    """
+    week_end = week_end_map(daily)
+    yahoo_by_key: dict[tuple[int, int], tuple[date, float]] = {}
+    duplicate_weeks: list[tuple[int, int]] = []
+    for d, c in weekly:
+        key = d.isocalendar()[:2]
+        if key in yahoo_by_key:
+            duplicate_weeks.append(key)
+        yahoo_by_key[key] = (d, c)
+
+    autopsy: list[str] = []
+    if duplicate_weeks:
+        uniq = sorted(set(duplicate_weeks))
+        sample = ", ".join(f"{y}-W{w:02d}" for y, w in uniq[:8])
+        autopsy.append(
+            f"yahoo weekly series has {len(duplicate_weeks)} extra bar(s) in "
+            f"already-seen weeks (e.g. {sample}) — not one bar per week; "
+            "excluded in favour of daily-derived week-ends"
+        )
+    overlap_total = 0
+    overlap_bad = 0
+    examples: list[str] = []
+    for key in sorted(yahoo_by_key):
+        if key not in week_end:
+            continue
+        _, wc = yahoo_by_key[key]
+        dd, dc = week_end[key]
+        overlap_total += 1
+        deviation = abs(wc - dc) / dc
+        if deviation > OVERLAP_MAX_DEVIATION:
+            overlap_bad += 1
+            if len(examples) < 6:
+                examples.append(
+                    f"{dd.isoformat()} yahoo weekly {wc:.2f} vs daily week-end "
+                    f"{dc:.2f} ({deviation:.2%})"
+                )
+    if overlap_total:
+        line = (
+            f"yahoo weekly vs daily-derived week-end overlap: "
+            f"{overlap_bad}/{overlap_total} bars deviate > "
+            f"{OVERLAP_MAX_DEVIATION:.1%}"
+        )
+        if examples:
+            line += " (e.g. " + "; ".join(examples) + ")"
+        autopsy.append(line)
+
+    return sorted(week_end.values()), autopsy
 
 
 def rising_check(series: list[tuple[date, float]]) -> tuple[bool | None, str]:

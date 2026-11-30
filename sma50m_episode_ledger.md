@@ -1,6 +1,6 @@
 # 50-month SMA episode ledger — saved artifact
 
-Generated 2026-11-29; window 2018-01-01 to 2026-11-29.
+Generated 2026-11-30; window 2018-01-01 to 2026-11-30.
 Primary focus per instruction: the 50-month SMA episode ledger, saved on every run.
 Alert rule: depth <= -1% OR below for 2+ month-end closes (completed-months SMA convention,
 verified against TradingView screenshots to <= 0.06%). Windows: full 2018-01-01
@@ -19,6 +19,7 @@ VTI | Fri 2026-11-27 | 359.40 | 280.91 | +27.94% | 338.97 | yes | yes | yes | 16
 XLK | Fri 2026-11-27 | 160.15 | 117.06 | +36.81% | 152.09 | yes | yes | yes | 53.14 | yes | yes | yes
 SPYM | Fri 2026-11-27 | 85.75 | 66.82 | +28.32% | 80.97 | yes | yes | yes | 37.85 | yes | yes | yes
 XLV | Fri 2026-11-27 | 184.20 | 144.70 | +27.30% | 152.89 | yes | yes | yes | 92.08 | yes | yes | yes
+XLI | Fri 2026-11-27 | 165.56 | 134.29 | +23.28% | 161.79 | yes | yes | yes | 79.75 | yes | yes | yes
 
 ## XLP — Consumer Staples Select Sector SPDR Fund
 
@@ -245,7 +246,32 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: -4.21%
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-## All 9 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)
+## XLI — Industrial Select Sector SPDR Fund
+
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 2 verified alert(s); 0 noise episode(s) excluded
+
+# | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | Tue 2020-03-31 | 59.01 | 69.67 | -15.30% | 4 | 122 days | Fri 2020-07-31 (recovered +1.42% above SMA) | -15.30% on Tue 2020-03-31 | no cross-source bar
+2 | Fri 2022-09-30 | 82.84 | 84.62 | -2.11% | 1 | 31 days | Mon 2022-10-31 (recovered +11.04% above SMA) | -2.11% on Fri 2022-09-30 | ref 82.84 OK
+
+### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2023-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2023-01-01: +7.25% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2024-01-01 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2024-01-01.
+
+_Closest approach of any month-end close to the 50m SMA since 2024-01-01: +19.58% on Wed 2025-04-30 — a positive gap means the close stayed above the line._
+
+### 50-month SMA episode ledger 2026-11-29 to date: 0 verified alert(s)
+
+No month-end close slid below the 50m SMA on or after 2026-11-29.
+
+## All 10 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)
 
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -254,13 +280,15 @@ XLP | 2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31
 ACWI | 3 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | ref 62.57 OK (sealed)
 RSP | 4 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | ref 84.02 OK (sealed)
 VTI | 5 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | ref 128.91 OK (sealed)
-XLP | 6 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | ref 54.47 OK (sealed)
-ACWI | 7 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
-QQQ | 8 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
-XLP | 9 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
-XLV | 10 | Fri 2025-05-30 | 132.64 | 135.75 | -2.29% | 3 | 91 days | Fri 2025-08-29 (recovered +0.77% above SMA) | -4.21% on Thu 2025-07-31 | ref 132.64 OK
+XLI | 6 | Tue 2020-03-31 | 59.01 | 69.67 | -15.30% | 4 | 122 days | Fri 2020-07-31 (recovered +1.42% above SMA) | -15.30% on Tue 2020-03-31 | no cross-source bar
+XLP | 7 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | ref 54.47 OK (sealed)
+ACWI | 8 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
+XLI | 9 | Fri 2022-09-30 | 82.84 | 84.62 | -2.11% | 1 | 31 days | Mon 2022-10-31 (recovered +11.04% above SMA) | -2.11% on Fri 2022-09-30 | ref 82.84 OK
+QQQ | 10 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
+XLP | 11 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
+XLV | 12 | Fri 2025-05-30 | 132.64 | 135.75 | -2.29% | 3 | 91 days | Fri 2025-08-29 (recovered +0.77% above SMA) | -4.21% on Thu 2025-07-31 | ref 132.64 OK
 
-Consolidated: 10 verified alerts across all 9 ETFs, 2 noise episode(s) excluded by the de-noise rule (monthly: depth <= -1% OR below for 2+ month-ends).
+Consolidated: 12 verified alerts across all 10 ETFs, 2 noise episode(s) excluded by the de-noise rule (monthly: depth <= -1% OR below for 2+ month-ends).
 
 Noise episodes excluded (no alert fired):
 
@@ -275,4 +303,4 @@ Window opens Sun 2026-11-29 and never closes; the first month-end captured is Mo
 
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-No 50-month SMA episode has begun on or after 2026-11-29. All 9 ETFs closed above their 50-month SMA; tightest current margin +17.74%. This table fills automatically the moment any month-end close crosses below.
+No 50-month SMA episode has begun on or after 2026-11-29. All 10 ETFs closed above their 50-month SMA; tightest current margin +17.74%. This table fills automatically the moment any month-end close crosses below.
