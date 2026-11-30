@@ -8,24 +8,24 @@ Pass rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of 
 
 Ticker | As of | Close | 20m SMA | 50m SMA | 200m SMA | Price vs stack | Last 2 bars | Verdict
 --- | --- | --- | --- | --- | --- | --- | --- | ---
-AAPL | Mon 2026-11-30 | 354.48 | 265.48 | 219.42 | 87.42 | above all 3 | +5.10% then +3.49% | PASS
-AMAT | Mon 2026-11-30 | 336.88 | 319.75 | 221.83 | 87.42 | above all 3 | +11.56% then -23.72% | FAIL: last 2 monthly bars not both green (+11.56% then -23.72%)
-AMD | Mon 2026-11-30 | 431.65 | 289.83 | 188.58 | 69.69 | above all 3 | +29.96% then -17.48% | FAIL: last 2 monthly bars not both green (+29.96% then -17.48%)
-ANET | Mon 2026-11-30 | 181.93 | 141.11 | 93.88 | n/a | above 20m and 50m (no 200m yet) | +4.04% then -17.06% | FAIL: last 2 monthly bars not both green (+4.04% then -17.06%)
-AVGO | Mon 2026-11-30 | 324.48 | 327.83 | 200.18 | 64.76 | below 20m | -5.17% then -7.15% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-5.17% then -7.15%)
-CRWD | Mon 2026-11-30 | 232.95 | 144.29 | 92.67 | n/a | above 20m and 50m (no 200m yet) | +14.61% then -5.41% | FAIL: last 2 monthly bars not both green (+14.61% then -5.41%)
-CSCO | Mon 2026-11-30 | 97.39 | 84.39 | 64.45 | 41.10 | above all 3 | -2.59% then -2.90% | FAIL: last 2 monthly bars not both green (-2.59% then -2.90%)
-DELL | Mon 2026-11-30 | 329.00 | 227.31 | 139.59 | n/a | above 20m and 50m (no 200m yet) | +17.97% then -21.13% | FAIL: last 2 monthly bars not both green (+17.97% then -21.13%)
-IBM | Mon 2026-11-30 | 246.60 | 263.49 | 206.84 | 143.83 | below 20m | -5.96% then +17.22% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-5.96% then +17.22%)
-LRCX | Mon 2026-11-30 | 199.59 | 199.43 | 121.90 | 43.04 | above all 3 | +8.96% then -27.21% | FAIL: last 2 monthly bars not both green (+8.96% then -27.21%)
-MSFT | Mon 2026-11-30 | 491.42 | 460.55 | 396.36 | 170.23 | above all 3 | +1.11% then +1.76% | PASS
-MU | Mon 2026-11-30 | 686.60 | 453.09 | 230.51 | 83.18 | above all 3 | +11.10% then -16.93% | FAIL: last 2 monthly bars not both green (+11.10% then -16.93%)
-NVDA | Mon 2026-11-30 | 149.77 | 181.16 | 113.88 | 32.16 | below 20m | +3.44% then -10.39% | FAIL: price below 20m SMA; last 2 monthly bars not both green (+3.44% then -10.39%)
-ORCL | Mon 2026-11-30 | 109.91 | 181.15 | 144.24 | 65.25 | below 20m, 50m | -7.93% then -4.83% | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-7.93% then -4.83%)
-PLTR | Mon 2026-11-30 | 171.48 | 151.90 | 76.28 | n/a | above 20m and 50m (no 200m yet) | +0.36% then -1.57% | FAIL: last 2 monthly bars not both green (+0.36% then -1.57%)
-SKHY | Mon 2026-11-30 | 127.81 | n/a | n/a | n/a | n/a (insufficient history) | +11.89% then -18.97% | FAIL: insufficient history (< 21 monthly bars)
-TSM | Mon 2026-11-30 | 366.34 | 320.86 | 202.84 | 80.63 | above all 3 | +9.84% then -10.97% | FAIL: last 2 monthly bars not both green (+9.84% then -10.97%)
-TXN | Mon 2026-11-30 | 284.56 | 221.25 | 195.57 | 107.26 | above all 3 | +7.35% then +7.41% | PASS
+AAPL | Mon 2026-11-30 | 354.00 | 265.48 | 219.42 | 87.28 | above all 3 | +5.10% then +3.49% | PASS
+AMAT | Mon 2026-11-30 | 331.63 | 319.75 | 221.83 | 87.29 | above all 3 | +11.56% then -23.72% | FAIL: last 2 monthly bars not both green (+11.56% then -23.72%)
+AMD | Mon 2026-11-30 | 427.78 | 289.83 | 188.58 | 69.70 | above all 3 | +29.96% then -17.48% | FAIL: last 2 monthly bars not both green (+29.96% then -17.48%)
+ANET | Mon 2026-11-30 | 182.13 | 141.11 | 93.88 | n/a | above 20m and 50m (no 200m yet) | +4.04% then -17.06% | FAIL: last 2 monthly bars not both green (+4.04% then -17.06%)
+AVGO | Mon 2026-11-30 | 324.30 | 327.83 | 200.18 | 64.76 | below 20m | -5.17% then -7.15% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-5.17% then -7.15%)
+CRWD | Mon 2026-11-30 | 235.24 | 144.29 | 92.67 | n/a | above 20m and 50m (no 200m yet) | +14.61% then -5.41% | FAIL: last 2 monthly bars not both green (+14.61% then -5.41%)
+CSCO | Mon 2026-11-30 | 98.13 | 84.39 | 64.45 | 41.10 | above all 3 | -2.59% then -2.90% | FAIL: last 2 monthly bars not both green (-2.59% then -2.90%)
+DELL | Mon 2026-11-30 | 328.40 | 227.31 | 139.59 | n/a | above 20m and 50m (no 200m yet) | +17.97% then -21.13% | FAIL: last 2 monthly bars not both green (+17.97% then -21.13%)
+IBM | Mon 2026-11-30 | 245.24 | 263.49 | 206.84 | 143.23 | below 20m | -5.96% then +17.22% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-5.96% then +17.22%)
+LRCX | Mon 2026-11-30 | 198.08 | 199.43 | 121.90 | 43.05 | below 20m | +8.96% then -27.21% | FAIL: price below 20m SMA; last 2 monthly bars not both green (+8.96% then -27.21%)
+MSFT | Mon 2026-11-30 | 487.20 | 460.55 | 396.36 | 169.98 | above all 3 | +1.11% then +1.76% | PASS
+MU | Mon 2026-11-30 | 690.46 | 453.09 | 230.51 | 83.17 | above all 3 | +11.10% then -16.93% | FAIL: last 2 monthly bars not both green (+11.10% then -16.93%)
+NVDA | Mon 2026-11-30 | 152.55 | 181.16 | 113.88 | 32.16 | below 20m | +3.44% then -10.39% | FAIL: price below 20m SMA; last 2 monthly bars not both green (+3.44% then -10.39%)
+ORCL | Mon 2026-11-30 | 110.44 | 181.15 | 144.24 | 65.08 | below 20m, 50m | -7.93% then -4.83% | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-7.93% then -4.83%)
+PLTR | Mon 2026-11-30 | 168.39 | 151.90 | 76.28 | n/a | above 20m and 50m (no 200m yet) | +0.36% then -1.57% | FAIL: last 2 monthly bars not both green (+0.36% then -1.57%)
+SKHY | Mon 2026-11-30 | 127.46 | n/a | n/a | n/a | n/a (insufficient history) | +11.89% then -18.97% | FAIL: insufficient history (< 21 monthly bars)
+TSM | Mon 2026-11-30 | 365.37 | 320.86 | 202.84 | 80.63 | above all 3 | +9.84% then -10.97% | FAIL: last 2 monthly bars not both green (+9.84% then -10.97%)
+TXN | Mon 2026-11-30 | 284.44 | 221.25 | 195.57 | 106.93 | above all 3 | +7.35% then +7.41% | PASS
 
 Passing (included in all consolidated tables): AAPL, MSFT, TXN.
 

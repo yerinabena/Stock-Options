@@ -40,8 +40,10 @@ Setup: merge/land this on `main` and enable Actions. That is all.
     trading days (2 month-ends for the 50-month SMA) and the bar before the
     streak was at or above its SMA. Daily tier: the episode must have lasted 4+
     trading bars below AND span 4+ calendar days; shorter episodes are noise
-    regardless of depth. Monthly tier (primary focus): deep (1%+ below) or
-    persistent (2+ months below).
+    regardless of depth. Monthly tier (primary focus), also applied to weekly
+    bars: deep (1%+ below) or persistent (2+ months below), AND a calendar span
+    of 60+ days — episodes with a span under 60 days are noise and are excluded
+    entirely (never rendered, never counted toward recovery anchors).
 - The forensic backtest (`.github/workflows/sma-backtest.yml`) saves the
   **50-month SMA episode ledger** as its own artifact (`sma50m_episode_ledger.md`)
   on every run — the primary analysis going forward — alongside the full
@@ -51,7 +53,8 @@ Setup: merge/land this on `main` and enable Actions. That is all.
   plus the full report (`backtest_200w_results.md`). Week-end closes are derived
   from genuine daily bars (1d/20y — Yahoo's range=max is a silent downsampler and
   is refused, fail-closed); weekly de-noise rule: depth <= -1% OR 2+ weekly bars
-  below.
+  below, AND a calendar span of 60+ days (shorter spans are noise, excluded
+  entirely).
   - A standing condition never re-alerts; the weekly digest always shows the full
     status table.
 - Data-quality guards (a failing check produces a flagged issue, never a signal):

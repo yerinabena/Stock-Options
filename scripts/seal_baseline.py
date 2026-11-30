@@ -24,7 +24,7 @@ from backtest_20sma import STOCKS, build_monthly_series
 from backtest_50sma import fetch_stockanalysis_closes
 from datetime import date, datetime, timedelta, timezone
 from drift_guard import completed_months, drift_alarms, load, new_bars, seal_series
-from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES, fetch_yahoo_closes
+from etf_sma_monitor import ETF_TICKERS, fetch_yahoo_closes
 
 
 def build(ticker: str) -> tuple[list, list, list, list[str]]:
@@ -52,12 +52,18 @@ def main() -> int:
             continue
         refs, _ = fetch_stockanalysis_closes(ticker, datetime.now(timezone.utc).date() - timedelta(days=365 * 12))
         covered = sum(1 for d, _ in series if d in refs)
-        for kind, source in (
-            ("month_end", series),
-            ("yahoo_monthly", monthly),
-            ("daily", daily_done),
+        daily_start = daily_done[0][0] if daily_done else None
+        for kind, source, window_start in (
+            ("month_end", series, daily_start),
+            ("yahoo_monthly", monthly, None),
+            ("daily", daily_done, daily_start),
         ):
-            alarms = drift_alarms(ticker, source, sealed.get(kind, {}).get(ticker, {}))
+            alarms = drift_alarms(
+                ticker,
+                source,
+                sealed.get(kind, {}).get(ticker, {}),
+                window_start=window_start,
+            )
             if alarms:
                 for alarm in alarms:
                     print(f"DRIFT ALARM: {alarm}")

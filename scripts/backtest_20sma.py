@@ -30,7 +30,7 @@ from drift_guard import (
     load as load_baseline,
     verify_ref,
 )
-from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES
+from etf_sma_monitor import ETF_TICKERS
 from sma_common import (
     SMA200_WEEK_WINDOW,
     STOCKS,

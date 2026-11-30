@@ -10,14 +10,17 @@ That silent verification loss *was* the drift.
 
 ## The mechanism (fail-closed, append-only)
 
-1. **Seal.** `scripts/seal_baseline.py` seals, for all 27 monitored tickers,
+1. **Seal.** `scripts/seal_baseline.py` seals, for all 28 monitored tickers,
    the validated series into `data/baseline/month_end_closes.json`:
    - `month_end` — authoritative month-end closes (daily-derived where daily
      coverage exists, Yahoo monthly bars before that);
    - `yahoo_monthly` — the raw Yahoo monthly bars used by the 50-month ledger;
    - `daily` — the Yahoo 10y daily closes.
    Only **completed months** are sealed; the live (partial) month is excluded
-   because its close changes daily.
+   because its close changes daily. Drift checks in the seal step are
+   window-aware (same convention as the backtests): sealed bars older than the
+   start of the fetched window are not coverage-loss alarms, value changes
+   still are.
 2. **Verify every run.** Each backtest and the weekly monitor compare every
    fetched bar against the sealed baseline. A value change beyond 0.1% (and
    more than half a cent, to exclude float noise on tiny adjusted prices) or
