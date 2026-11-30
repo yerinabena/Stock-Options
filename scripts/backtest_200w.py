@@ -3,7 +3,7 @@
 Weekly-timeframe focus (SMA 200 on the weekly chart): a crossing is a
 completed week-end close falling below its 200-week SMA after being at or
 above it on the prior week-end. Weekly de-noise rule — the monthly tier
-applied to weekly bars: depth <= -1% OR below for 2+ weekly bars. Only
+applied to weekly bars: depth <= -1% OR below for 2+ weekly bars, AND span >= 60 days. Only
 tickers passing the established rule gate enter the consolidated ledger:
 ETFs on price above the 20m/50m/200m monthly SMAs; stocks additionally on
 the last 2 completed monthly bars being green. Week-end closes are derived
@@ -265,7 +265,12 @@ def main() -> int:
         ) if w_closes else []
         keep = [
             e for e in events
-            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+            if qualifies(
+                e,
+                e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
+                monthly=True,
+            )
         ]
         noise = [e for e in events if e not in keep]
         lines.append(
@@ -365,7 +370,7 @@ def main() -> int:
         f"failed the pass rule: price above the 20m > 50m > 200m monthly stack "
         f"+ last 2 monthly bars green for stocks), {len(consolidated_noise)} "
         "noise episode(s) excluded (noise table unfiltered, informational). "
-        "Weekly de-noise rule: depth <= -1% OR below for 2+ weekly bars."
+        "Weekly de-noise rule: depth <= -1% OR below for 2+ weekly bars, AND span >= 60 days."
     )
     lines.append("")
 
@@ -427,7 +432,7 @@ def main() -> int:
         f"Generated {today.isoformat()}; window {CUTOFF.isoformat()} \u2192 {end_label} "
         "(last completed week-end). Crossing = completed week-end close falls below "
         "its 200-week SMA after being at or above it the prior week-end. Weekly "
-        "de-noise rule: depth <= -1% OR below for 2+ weekly bars. Week-end closes "
+        "de-noise rule: depth <= -1% OR below for 2+ weekly bars, AND span >= 60 days. Week-end closes "
         "derived from the validated Yahoo daily series; Yahoo weekly bars autopsied "
         "in the overlap; drift-guard sealed baseline verification throughout. Only "
         "tickers passing the rule gate are included.",

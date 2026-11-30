@@ -3,7 +3,8 @@
 Window: 2018-01-01 to 2026-11-30.
 Crossing = close falls below its 50 SMA after being at or above it the prior bar.
 Alert = de-noised crossing. Daily tier: below for 4+ trading bars AND a span of 4+
-calendar days. Monthly tier (primary focus): depth <= -1% OR below for 2+ month-ends.
+calendar days. Monthly tier (primary focus): depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days,
+AND a calendar span >= 60 days (spans under 60 days are noise).
 Data: Yahoo daily (10y)
 monthly (max); every event verified against stockanalysis.com full daily history.
 
@@ -21,20 +22,15 @@ monthly (max); every event verified against stockanalysis.com full daily history
 - XLP 50m SMA at 2023-04 (incl. live month): computed 67.22 (bar close 77.44) vs TradingView 67.22 (deviation 0.002%) MATCH
 - XLP 50m SMA at 2023-04 (completed months only): computed 66.76 (bar close 77.44) vs TradingView 67.22 (deviation 0.685%)
 
-### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 4 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 3 noise episode(s) excluded
 
 # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Mon 2018-04-30 | 50.45 | 50.93 | -0.95% | 2 | 60 days | Fri 2018-06-29 (recovered +0.63% above SMA) | -2.75% on Thu 2018-05-31 | ref 50.45 OK (sealed)
-2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | ref 50.78 OK (sealed)
-3 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | ref 54.47 OK (sealed)
-4 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
 
-### 50-month SMA episode ledger 2023-01-01 to date: 1 verified alert(s)
+### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
-# | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
+No month-end close slid below the 50m SMA on or after 2023-01-01.
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: -1.52% on Tue 2023-10-31 — a positive gap means the close stayed above the line._
 
@@ -112,7 +108,7 @@ Fri | 2026-09-04 | 84.58 | 85.03 | -0.53% | 25 | ref 84.58 OK
 15 | Fri 2026-05-29 | 82.91 | 83.04 | -0.16% | 5 | 7 days | Fri 2026-06-05 | -1.48% on Tue 2026-06-02 | ref 82.91 OK
 16 | Fri 2026-09-04 | 84.58 | 85.03 | -0.53% | 25 | 38 days | Mon 2026-10-12 | -4.87% on Thu 2026-10-01 | ref 84.58 OK
 
-_Noise: 41 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 41 daily + 3 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -237,7 +233,7 @@ Thu | 2026-11-19 | 211.63 | 214.95 | -1.54% | 4 | ref 211.63 OK
 8 | Tue 2026-09-08 | 216.73 | 217.25 | -0.24% | 30 | 42 days | Tue 2026-10-20 | -4.04% on Wed 2026-09-30 | ref 216.73 OK
 9 | Thu 2026-11-19 | 211.63 | 214.95 | -1.54% | 4 | 6 days | Wed 2026-11-25 | -3.43% on Fri 2026-11-20 | ref 211.63 OK
 
-_Noise: 32 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 32 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -383,7 +379,7 @@ Wed | 2026-10-14 | 173.14 | 179.48 | -3.53% | 32 | ref 173.14 OK
 12 | Wed 2026-07-15 | 185.09 | 188.07 | -1.59% | 46 | 65 days | Fri 2026-09-18 | -18.04% on Wed 2026-07-29 | ref 185.09 OK
 13 | Wed 2026-10-14 | 173.14 | 179.48 | -3.53% | 32 | 44 days so far | ONGOING as of Fri 2026-11-27 | -26.60% on Fri 2026-11-20 | ref 173.14 OK
 
-_Noise: 41 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 41 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -437,20 +433,13 @@ Fri 2026-11-27 | 134.07 | 165.28 | -18.89% | YES | 134.07 | +0.000%
 - QQQ 50m SMA at 2025-11 (incl. live month): computed 414.28 (bar close 619.25) vs TradingView 494.54 (deviation 16.229%)
 - QQQ 50m SMA at 2025-11 (completed months only): computed 409.06 (bar close 619.25) vs TradingView 494.54 (deviation 17.285%)
 
-### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 1 noise episode(s) excluded
 
-# | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
+No verified monthly alert in the window.
 
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
 No month-end close slid below the 50m SMA on or after 2023-01-01.
-
-Boundary episode(s) — slid below before 2023-01-01, recovered inside the window:
-# | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
 
 _Closest approach of any month-end close to the 50m SMA since 2023-01-01: +6.16% on Tue 2023-02-28 — a positive gap means the close stayed above the line._
 
@@ -520,7 +509,7 @@ Thu | 2026-10-29 | 715.34 | 725.41 | -1.39% | 21 | ref 715.34 OK
 11 | Fri 2026-10-16 | 709.80 | 726.77 | -2.34% | 8 | 12 days | Wed 2026-10-28 | -3.01% on Thu 2026-10-22 | ref 709.80 OK
 12 | Thu 2026-10-29 | 715.34 | 725.41 | -1.39% | 21 | 29 days so far | ONGOING as of Fri 2026-11-27 | -14.42% on Fri 2026-11-20 | ref 715.34 OK
 
-_Noise: 35 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 35 daily + 1 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -574,12 +563,11 @@ Fri 2026-11-27 | 650.99 | 705.73 | -7.76% | YES | 650.99 | -0.000%
 - drift-guard: 223 sealed baseline bars, 0 alarm(s) on this ticker
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
-### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 2 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 1 noise episode(s) excluded
 
 # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | ref 62.57 OK (sealed)
-2 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
+1 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
 
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
@@ -655,7 +643,7 @@ Wed | 2026-10-14 | 158.75 | 160.46 | -1.07% | 32 | ref 158.75 OK
 8 | Wed 2026-07-22 | 156.19 | 156.23 | -0.03% | 7 | 9 days | Fri 2026-07-31 | -2.33% on Wed 2026-07-29 | ref 156.19 OK
 9 | Wed 2026-10-14 | 158.75 | 160.46 | -1.07% | 32 | 44 days so far | ONGOING as of Fri 2026-11-27 | -9.53% on Fri 2026-11-20 | ref 158.75 OK
 
-_Noise: 38 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 38 daily + 1 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -723,11 +711,9 @@ Fri 2026-11-27 | 150.58 | 156.84 | -3.99% | YES | 150.58 | +0.000%
 - drift-guard: 304 sealed baseline bars, 0 alarm(s) on this ticker
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
-### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 1 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s); 2 noise episode(s) excluded
 
-# | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | ref 128.91 OK (sealed)
+No verified monthly alert in the window.
 
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
@@ -801,7 +787,7 @@ Fri | 2026-10-30 | 371.57 | 377.44 | -1.55% | 20 | ref 371.57 OK
 11 | Wed 2026-10-14 | 376.88 | 378.55 | -0.44% | 5 | 7 days | Wed 2026-10-21 | -1.15% on Fri 2026-10-16 | ref 376.88 OK
 12 | Fri 2026-10-30 | 371.57 | 377.44 | -1.55% | 20 | 28 days so far | ONGOING as of Fri 2026-11-27 | -9.00% on Fri 2026-11-20 | ref 371.57 OK
 
-_Noise: 37 daily + 1 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 37 daily + 2 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -949,7 +935,7 @@ Thu | 2026-10-29 | 188.74 | 189.76 | -0.54% | 21 | ref 188.74 OK
 11 | Thu 2026-10-15 | 189.19 | 189.97 | -0.41% | 9 | 13 days | Wed 2026-10-28 | -3.93% on Thu 2026-10-22 | ref 189.19 OK
 12 | Thu 2026-10-29 | 188.74 | 189.76 | -0.54% | 21 | 29 days so far | ONGOING as of Fri 2026-11-27 | -19.20% on Fri 2026-11-20 | ref 188.74 OK
 
-_Noise: 47 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 47 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -1076,7 +1062,7 @@ Fri | 2026-10-30 | 88.95 | 90.31 | -1.51% | 20 | ref 88.95 OK
 9 | Thu 2026-07-23 | 86.91 | 87.67 | -0.87% | 6 | 8 days | Fri 2026-07-31 | -1.94% on Wed 2026-07-29 | ref 86.91 OK
 10 | Fri 2026-10-30 | 88.95 | 90.31 | -1.51% | 20 | 28 days so far | ONGOING as of Fri 2026-11-27 | -9.15% on Fri 2026-11-20 | ref 88.95 OK
 
-_Noise: 42 daily + 1 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 42 daily + 1 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -1219,7 +1205,7 @@ Thu | 2026-10-01 | 166.20 | 168.44 | -1.33% | 4 | ref 166.20 OK
 8 | Thu 2026-03-05 | 153.91 | 156.60 | -1.72% | 52 | 75 days | Tue 2026-05-19 | -7.01% on Fri 2026-03-27 | ref 153.91 OK
 9 | Thu 2026-10-01 | 166.20 | 168.44 | -1.33% | 4 | 6 days | Wed 2026-10-07 | -1.40% on Fri 2026-10-02 | ref 166.20 OK
 
-_Noise: 40 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 40 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -1250,12 +1236,11 @@ Fri 2026-10-09 | 170.81 | 168.92 | +1.12% | no | 170.81 | -0.000%
 - drift-guard: no sealed baseline for this ticker yet
 - audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
 
-### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 2 verified alert(s); 0 noise episode(s) excluded
+### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s); 1 noise episode(s) excluded
 
 # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Tue 2020-03-31 | 59.01 | 69.67 | -15.30% | 4 | 122 days | Fri 2020-07-31 (recovered +1.42% above SMA) | -15.30% on Tue 2020-03-31 | no cross-source bar
-2 | Fri 2022-09-30 | 82.84 | 84.62 | -2.11% | 1 | 31 days | Mon 2022-10-31 (recovered +11.04% above SMA) | -2.11% on Fri 2022-09-30 | ref 82.84 OK
 
 ### 50-month SMA episode ledger 2023-01-01 to date: 0 verified alert(s)
 
@@ -1337,7 +1322,7 @@ Fri | 2026-11-13 | 168.78 | 168.96 | -0.11% | 10 | ref 168.78 OK
 11 | Wed 2026-11-04 | 169.46 | 170.15 | -0.40% | 5 | 7 days | Wed 2026-11-11 | -4.31% on Thu 2026-11-05 | ref 169.46 OK
 12 | Fri 2026-11-13 | 168.78 | 168.96 | -0.11% | 10 | 14 days so far | ONGOING as of Fri 2026-11-27 | -6.88% on Fri 2026-11-20 | ref 168.78 OK
 
-_Noise: 37 daily + 0 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars); counts in Summary._
+_Noise: 37 daily + 1 monthly crossing(s) excluded by the de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% OR below >= 2 bars, AND span >= 60 days); counts in Summary._
 
 #### Autopsy: bar-by-bar evidence, recent and ongoing episodes
 
@@ -1435,26 +1420,26 @@ Fri 2026-11-27 | 165.56 | 167.45 | -1.13% | YES | 165.56 | -0.000%
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 XLP | 1 | Mon 2018-04-30 | 50.45 | 50.93 | -0.95% | 2 | 60 days | Fri 2018-06-29 (recovered +0.63% above SMA) | -2.75% on Thu 2018-05-31 | ref 50.45 OK (sealed)
-XLP | 2 | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | ref 50.78 OK (sealed)
-ACWI | 3 | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | ref 62.57 OK (sealed)
-RSP | 4 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | ref 84.02 OK (sealed)
-VTI | 5 | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | ref 128.91 OK (sealed)
-XLI | 6 | Tue 2020-03-31 | 59.01 | 69.67 | -15.30% | 4 | 122 days | Fri 2020-07-31 (recovered +1.42% above SMA) | -15.30% on Tue 2020-03-31 | no cross-source bar
-XLP | 7 | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | ref 54.47 OK (sealed)
-ACWI | 8 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
-XLI | 9 | Fri 2022-09-30 | 82.84 | 84.62 | -2.11% | 1 | 31 days | Mon 2022-10-31 (recovered +11.04% above SMA) | -2.11% on Fri 2022-09-30 | ref 82.84 OK
-QQQ | 10 | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
-XLP | 11 | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
-XLV | 12 | Fri 2025-05-30 | 132.64 | 135.75 | -2.29% | 3 | 91 days | Fri 2025-08-29 (recovered +0.77% above SMA) | -4.21% on Thu 2025-07-31 | ref 132.64 OK
+RSP | 2 | Tue 2020-03-31 | 84.02 | 96.62 | -13.04% | 2 | 59 days | Fri 2020-05-29 (recovered +3.27% above SMA) | -13.04% on Tue 2020-03-31 | ref 84.02 OK (sealed)
+XLI | 3 | Tue 2020-03-31 | 59.01 | 69.67 | -15.30% | 4 | 122 days | Fri 2020-07-31 (recovered +1.42% above SMA) | -15.30% on Tue 2020-03-31 | no cross-source bar
+ACWI | 4 | Fri 2022-09-30 | 77.83 | 83.54 | -6.84% | 2 | 61 days | Wed 2022-11-30 (recovered +6.71% above SMA) | -6.84% on Fri 2022-09-30 | ref 77.83 OK
+XLV | 5 | Fri 2025-05-30 | 132.64 | 135.75 | -2.29% | 3 | 91 days | Fri 2025-08-29 (recovered +0.77% above SMA) | -4.21% on Thu 2025-07-31 | ref 132.64 OK
 
-Consolidated: 12 verified alerts across all 10 ETFs, 2 noise episode(s) excluded by the de-noise rule (monthly: depth <= -1% OR below for 2+ month-ends).
+Consolidated: 5 verified alerts across all 10 ETFs, 9 noise episode(s) excluded by the de-noise rule (monthly: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days, AND span >= 60 days).
 
 Noise episodes excluded (no alert fired):
 
 Ticker | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+XLP | — | Mon 2018-12-31 | 50.78 | 52.28 | -2.87% | 1 | 31 days | Thu 2019-01-31 (recovered +1.96% above SMA) | -2.87% on Mon 2018-12-31 | ref 50.78 OK (sealed)
+ACWI | — | Tue 2020-03-31 | 62.57 | 67.72 | -7.61% | 1 | 30 days | Thu 2020-04-30 (recovered +0.98% above SMA) | -7.61% on Tue 2020-03-31 | ref 62.57 OK (sealed)
 SPYM | — | Tue 2020-03-31 | 30.25 | 30.45 | -0.65% | 1 | 30 days | Thu 2020-04-30 (recovered +11.20% above SMA) | -0.65% on Tue 2020-03-31 | ref 30.25 OK (sealed)
+VTI | — | Tue 2020-03-31 | 128.91 | 132.91 | -3.01% | 1 | 30 days | Thu 2020-04-30 (recovered +8.95% above SMA) | -3.01% on Tue 2020-03-31 | ref 128.91 OK (sealed)
+XLP | — | Tue 2020-03-31 | 54.47 | 55.16 | -1.25% | 1 | 30 days | Thu 2020-04-30 (recovered +5.34% above SMA) | -1.25% on Tue 2020-03-31 | ref 54.47 OK (sealed)
 VTI | — | Fri 2022-09-30 | 179.47 | 179.60 | -0.07% | 1 | 31 days | Mon 2022-10-31 (recovered +7.51% above SMA) | -0.07% on Fri 2022-09-30 | ref 179.47 OK
+XLI | — | Fri 2022-09-30 | 82.84 | 84.62 | -2.11% | 1 | 31 days | Mon 2022-10-31 (recovered +11.04% above SMA) | -2.11% on Fri 2022-09-30 | ref 82.84 OK
+QQQ | — | Fri 2022-12-30 | 266.28 | 271.23 | -1.83% | 1 | 32 days | Tue 2023-01-31 (recovered +7.63% above SMA) | -1.83% on Fri 2022-12-30 | ref 266.28 OK
+XLP | — | Tue 2023-10-31 | 67.86 | 68.91 | -1.52% | 1 | 30 days | Thu 2023-11-30 (recovered +2.27% above SMA) | -1.52% on Tue 2023-10-31 | ref 67.86 OK
 
 ## Consolidated 50-month SMA episode ledger (2026-11-29 → rolling, no end date)
 
@@ -1486,22 +1471,22 @@ Rule check: all 10 ETFs hold price above the 20m, 50m and 200m SMAs, with the 20
 
 Ticker | 50d raw | 50d alerts | 50m raw | 50m alerts | Noise removed
 --- | --- | --- | --- | --- | ---
-XLP | 79 | 38 | 4 | 4 | 41
+XLP | 79 | 38 | 4 | 1 | 44
 RSP | 70 | 38 | 1 | 1 | 32
 SOXX | 80 | 39 | 0 | 0 | 41
-QQQ | 69 | 34 | 1 | 1 | 35
-ACWI | 77 | 39 | 2 | 2 | 38
-VTI | 71 | 34 | 2 | 1 | 38
+QQQ | 69 | 34 | 1 | 0 | 36
+ACWI | 77 | 39 | 2 | 1 | 39
+VTI | 71 | 34 | 2 | 0 | 39
 XLK | 80 | 33 | 0 | 0 | 47
 SPYM | 74 | 32 | 1 | 0 | 43
 XLV | 79 | 39 | 1 | 1 | 40
-XLI | 79 | 42 | 2 | 2 | 37
+XLI | 79 | 42 | 2 | 1 | 38
 
 ## Validation (self-checks at run time)
 
 - engine selftest: PASS (fresh-cross 4+ bars/4+ day span, standing-below, short-span and shallow rejections, dedupe scenarios)
-- reconciliation: daily 368 alerts + 390 noise = 758 raw; monthly 12 alerts + 2 noise = 14 raw
+- reconciliation: daily 368 alerts + 390 noise = 758 raw; monthly 5 alerts + 9 noise = 14 raw
 - TradingView anchors (per-anchor convention): XLP 2026-11 0.005% MATCH; XLP 2022-04 0.001% MATCH; XLP 2023-04 0.002% MATCH; RSP 2026-11 0.001% MATCH; SOXX 2026-11 0.002% MATCH; SOXX 2016-04 0.002% MATCH; QQQ 2026-11 0.009% MATCH; QQQ 2025-11 17.285% negative-control PASS; XLK 2026-11 0.002% MATCH; XLV 2018-01 0.162% MATCH
-- cross-source: 493 verified OK, 0 mismatches, 19 unverified (pre-cap rows beyond the stockanalysis.com 5-year history limit)
+- cross-source: 484 verified OK, 0 mismatches, 19 unverified (pre-cap rows beyond the stockanalysis.com 5-year history limit)
 - parameters in force: SMA_WINDOW=50, MIN_HISTORY=51, DENOISE_MIN_GAP=1%, DENOISE_MIN_BARS_BELOW=2 (monthly), DENOISE_MIN_BARS_BELOW_DAILY=4, DENOISE_MIN_SPAN_DAYS=4, FRESH_WINDOW_DAILY=8, FRESH_WINDOW_MONTHLY=2, MAX_CROSS_SOURCE_DEVIATION=0.5%, ANCHOR_MATCH_MAX_DEVIATION=0.15%, MONTHLY_LEDGER_START=2023-01-01, MONTHLY_LEDGER_START_2024=2024-01-01
 

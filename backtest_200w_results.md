@@ -10,14 +10,11 @@
 - drift-guard: 334 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s); 1 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 4 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Fri 2018-04-20 | 50.49 | 51.48 | -1.93% | 11 | 77 days | Fri 2018-07-06 (recovered +0.80% above SMA) | -3.95% on Fri 2018-05-18 | ref 50.49 OK (sealed)
-2 | Fri 2018-12-21 | 50.18 | 52.58 | -4.57% | 6 | 42 days | Fri 2019-02-01 (recovered +1.05% above SMA) | -4.57% on Fri 2018-12-21 | ref 50.18 OK (sealed)
-3 | Fri 2020-03-20 | 50.40 | 55.47 | -9.14% | 3 | 20 days | Thu 2020-04-09 (recovered +4.74% above SMA) | -9.14% on Fri 2020-03-20 | ref 50.40 OK (sealed)
-4 | Fri 2023-09-29 | 68.81 | 69.61 | -1.15% | 8 | 56 days | Fri 2023-11-24 (recovered +0.85% above SMA) | -4.46% on Fri 2023-10-27 | ref 68.81 OK
 
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
@@ -29,12 +26,11 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 282 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 2 verified alert(s); 2 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 3 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Fri 2020-03-13 | 90.52 | 98.36 | -7.97% | 11 | 77 days | Fri 2020-05-29 (recovered +1.87% above SMA) | -23.70% on Fri 2020-03-20 | ref 90.52 OK (sealed)
-2 | Fri 2023-10-27 | 133.66 | 136.56 | -2.12% | 1 | 7 days | Fri 2023-11-03 (recovered +3.59% above SMA) | -2.12% on Fri 2023-10-27 | ref 133.66 OK
 
 ## SOXX — iShares Semiconductor ETF
 
@@ -46,14 +42,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 303 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 4 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2022-09-30 | 35.41 | 36.56 | -3.14% | 4 | 28 days | Fri 2022-10-28 (recovered +0.43% above SMA) | -9.65% on Fri 2022-10-14 | ref 35.41 OK
-2 | Fri 2022-11-04 | 36.56 | 37.02 | -1.26% | 1 | 7 days | Fri 2022-11-11 (recovered +13.13% above SMA) | -1.26% on Fri 2022-11-04 | ref 36.56 OK
-3 | Fri 2025-04-04 | 52.54 | 57.19 | -8.13% | 1 | 7 days | Fri 2025-04-11 (recovered +0.32% above SMA) | -8.13% on Fri 2025-04-04 | ref 52.54 OK
-4 | Thu 2025-04-17 | 55.52 | 57.28 | -3.07% | 1 | 8 days | Fri 2025-04-25 (recovered +7.44% above SMA) | -3.07% on Thu 2025-04-17 | ref 55.52 OK
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## QQQ — Invesco QQQ Trust
 
@@ -65,13 +56,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 331 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 3 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2022-09-30 | 267.26 | 272.42 | -1.89% | 3 | 21 days | Fri 2022-10-21 (recovered +0.48% above SMA) | -4.65% on Fri 2022-10-14 | ref 267.26 OK
-2 | Fri 2022-11-04 | 264.68 | 275.28 | -3.85% | 1 | 7 days | Fri 2022-11-11 (recovered +4.37% above SMA) | -3.85% on Fri 2022-11-04 | ref 264.68 OK
-3 | Fri 2022-12-16 | 274.25 | 278.82 | -1.64% | 4 | 28 days | Fri 2023-01-13 (recovered +0.08% above SMA) | -4.82% on Fri 2022-12-30 | ref 274.25 OK
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## ACWI — iShares MSCI ACWI ETF
 
@@ -83,18 +70,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 223 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 8 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 8 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2018-12-21 | 62.29 | 63.60 | -2.06% | 1 | 7 days | Fri 2018-12-28 (recovered +0.37% above SMA) | -2.06% on Fri 2018-12-21 | ref 62.29 OK (sealed)
-2 | Fri 2020-03-13 | 64.02 | 68.79 | -6.94% | 8 | 56 days | Fri 2020-05-08 (recovered +0.22% above SMA) | -19.59% on Fri 2020-03-20 | ref 64.02 OK (sealed)
-3 | Fri 2020-05-15 | 67.74 | 69.16 | -2.05% | 1 | 7 days | Fri 2020-05-22 (recovered +0.82% above SMA) | -2.05% on Fri 2020-05-15 | ref 67.74 OK (sealed)
-4 | Fri 2022-06-17 | 81.93 | 83.73 | -2.15% | 1 | 7 days | Fri 2022-06-24 (recovered +3.00% above SMA) | -2.15% on Fri 2022-06-17 | ref 81.93 OK
-5 | Fri 2022-09-16 | 83.99 | 84.75 | -0.89% | 8 | 56 days | Fri 2022-11-11 (recovered +2.63% above SMA) | -8.68% on Fri 2022-10-14 | ref 83.99 OK
-6 | Fri 2022-12-16 | 84.92 | 85.80 | -1.03% | 3 | 21 days | Fri 2023-01-06 (recovered +1.21% above SMA) | -1.23% on Fri 2022-12-30 | ref 84.92 OK
-7 | Fri 2023-03-10 | 86.36 | 86.77 | -0.48% | 2 | 14 days | Fri 2023-03-24 (recovered +1.30% above SMA) | -0.48% on Fri 2023-03-10 | ref 86.36 OK
-8 | Fri 2023-10-27 | 88.59 | 89.92 | -1.47% | 1 | 7 days | Fri 2023-11-03 (recovered +4.22% above SMA) | -1.47% on Fri 2023-10-27 | ref 88.59 OK
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## VTI — Vanguard Total Stock Market ETF
 
@@ -106,12 +84,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 304 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 2 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 2 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2020-03-20 | 115.19 | 135.35 | -14.89% | 3 | 20 days | Thu 2020-04-09 (recovered +2.71% above SMA) | -14.89% on Fri 2020-03-20 | ref 115.19 OK (sealed)
-2 | Fri 2022-09-30 | 179.47 | 183.05 | -1.95% | 3 | 21 days | Fri 2022-10-21 (recovered +1.99% above SMA) | -2.23% on Fri 2022-10-14 | ref 179.47 OK
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## XLK — Technology Select Sector SPDR Fund
 
@@ -137,11 +112,9 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 251 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 2 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 3 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2020-03-20 | 27.08 | 30.98 | -12.58% | 3 | 20 days | Thu 2020-04-09 (recovered +5.19% above SMA) | -12.58% on Fri 2020-03-20 | ref 27.08 OK (sealed)
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## XLV — Health Care Select Sector SPDR Fund
 
@@ -153,12 +126,11 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 334 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 2 verified alert(s); 3 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 4 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2020-03-20 | 79.09 | 84.25 | -6.12% | 1 | 7 days | Fri 2020-03-27 (recovered +0.80% above SMA) | -6.12% on Fri 2020-03-20 | ref 79.09 OK (sealed)
-2 | Fri 2025-05-09 | 132.68 | 136.49 | -2.79% | 15 | 105 days | Fri 2025-08-22 (recovered +1.13% above SMA) | -4.69% on Fri 2025-08-08 | ref 132.68 OK
+1 | Fri 2025-05-09 | 132.68 | 136.49 | -2.79% | 15 | 105 days | Fri 2025-08-22 (recovered +1.13% above SMA) | -4.69% on Fri 2025-08-08 | ref 132.68 OK
 
 ## XLI — Industrial Select Sector SPDR Fund
 
@@ -170,14 +142,11 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: no sealed baseline for this ticker yet
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s); 1 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 4 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2018-12-21 | 62.25 | 63.74 | -2.34% | 1 | 7 days | Fri 2018-12-28 (recovered +0.00% above SMA) | -2.34% on Fri 2018-12-21 | no cross-source bar
-2 | Fri 2020-03-13 | 62.94 | 71.03 | -11.39% | 12 | 84 days | Fri 2020-06-05 (recovered +4.82% above SMA) | -27.61% on Fri 2020-03-20 | no cross-source bar
-3 | Fri 2020-06-12 | 68.82 | 71.41 | -3.62% | 5 | 35 days | Fri 2020-07-17 (recovered +0.45% above SMA) | -7.49% on Fri 2020-06-26 | no cross-source bar
-4 | Fri 2022-09-23 | 84.75 | 85.78 | -1.20% | 4 | 28 days | Fri 2022-10-21 (recovered +2.96% above SMA) | -3.49% on Fri 2022-09-30 | ref 84.75 OK
+1 | Fri 2020-03-13 | 62.94 | 71.03 | -11.39% | 12 | 84 days | Fri 2020-06-05 (recovered +4.82% above SMA) | -27.61% on Fri 2020-03-20 | no cross-source bar
 
 ## AAPL — Apple Inc.
 
@@ -201,16 +170,9 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 248 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 6 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 6 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2018-10-26 | 32.36 | 33.74 | -4.08% | 1 | 7 days | Fri 2018-11-02 (recovered +4.39% above SMA) | -4.08% on Fri 2018-10-26 | ref 32.36 OK (sealed)
-2 | Fri 2018-12-07 | 33.64 | 34.07 | -1.26% | 5 | 35 days | Fri 2019-01-11 (recovered +1.47% above SMA) | -11.22% on Fri 2018-12-21 | ref 33.64 OK (sealed)
-3 | Fri 2020-03-20 | 37.99 | 43.70 | -13.06% | 1 | 7 days | Fri 2020-03-27 (recovered +2.85% above SMA) | -13.06% on Fri 2020-03-20 | ref 37.99 OK (sealed)
-4 | Fri 2020-04-03 | 42.28 | 43.89 | -3.67% | 1 | 6 days | Thu 2020-04-09 (recovered +12.66% above SMA) | -3.67% on Fri 2020-04-03 | ref 42.28 OK (sealed)
-5 | Fri 2022-09-23 | 84.29 | 85.39 | -1.28% | 5 | 35 days | Fri 2022-10-28 (recovered +3.59% above SMA) | -13.07% on Fri 2022-10-14 | ref 84.29 OK
-6 | Fri 2025-03-28 | 145.06 | 146.65 | -1.08% | 4 | 28 days | Fri 2025-04-25 (recovered +3.28% above SMA) | -13.40% on Fri 2025-04-04 | ref 145.06 OK
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## AMD — Advanced Micro Devices Inc.
 
@@ -221,14 +183,11 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 248 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 3 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2022-09-23 | 67.96 | 70.86 | -4.09% | 7 | 49 days | Fri 2022-11-11 (recovered +0.02% above SMA) | -21.70% on Fri 2022-10-14 | ref 67.96 OK
-2 | Fri 2022-12-09 | 68.59 | 73.36 | -6.51% | 7 | 49 days | Fri 2023-01-27 (recovered +0.68% above SMA) | -13.79% on Fri 2023-01-06 | ref 68.59 OK
-3 | Fri 2025-02-07 | 107.56 | 115.42 | -6.81% | 14 | 98 days | Fri 2025-05-16 (recovered +0.40% above SMA) | -26.28% on Fri 2025-04-04 | ref 107.56 OK
-4 | Fri 2025-05-23 | 110.31 | 116.79 | -5.55% | 4 | 28 days | Fri 2025-06-20 (recovered +9.62% above SMA) | -5.55% on Fri 2025-05-23 | ref 110.31 OK
+1 | Fri 2025-02-07 | 107.56 | 115.42 | -6.81% | 14 | 98 days | Fri 2025-05-16 (recovered +0.40% above SMA) | -26.28% on Fri 2025-04-04 | ref 107.56 OK
 
 ## ANET — Arista Networks Inc.
 
@@ -240,13 +199,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 148 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s); 1 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 4 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2020-02-28 | 12.07 | 12.28 | -1.74% | 6 | 41 days | Thu 2020-04-09 (recovered +4.93% above SMA) | -17.01% on Fri 2020-03-20 | ref 12.07 OK (sealed)
-2 | Fri 2020-09-04 | 13.19 | 13.45 | -1.89% | 5 | 35 days | Fri 2020-10-09 (recovered +4.37% above SMA) | -7.48% on Fri 2020-09-25 | ref 13.19 OK (sealed)
-3 | Fri 2020-10-23 | 13.38 | 13.71 | -2.37% | 2 | 14 days | Fri 2020-11-06 (recovered +19.18% above SMA) | -4.99% on Fri 2020-10-30 | ref 13.38 OK (sealed)
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## AVGO — Broadcom Inc.
 
@@ -258,11 +213,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 206 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 1 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2020-03-13 | 23.42 | 24.24 | -3.36% | 4 | 27 days | Thu 2020-04-09 (recovered +4.30% above SMA) | -20.77% on Fri 2020-03-20 | ref 23.42 OK (sealed)
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## CRWD — CrowdStrike Holdings Inc.
 
@@ -274,12 +227,11 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 89 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 2 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 1 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2023-06-02 | 37.83 | 38.19 | -0.95% | 2 | 14 days | Fri 2023-06-16 (recovered +1.18% above SMA) | -2.29% on Fri 2023-06-09 | ref 37.83 OK
-2 | Fri 2023-06-23 | 35.91 | 38.40 | -6.49% | 10 | 70 days | Fri 2023-09-01 (recovered +2.00% above SMA) | -6.63% on Fri 2023-07-07 | ref 35.91 OK
+1 | Fri 2023-06-23 | 35.91 | 38.40 | -6.49% | 10 | 70 days | Fri 2023-09-01 (recovered +2.00% above SMA) | -6.63% on Fri 2023-07-07 | ref 35.91 OK
 
 ## CSCO — Cisco Systems Inc.
 
@@ -291,19 +243,14 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 440 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 9 verified alert(s); 4 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s); 9 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2020-02-28 | 39.93 | 40.60 | -1.65% | 6 | 41 days | Thu 2020-04-09 (recovered +0.69% above SMA) | -12.66% on Fri 2020-03-20 | ref 39.93 OK (sealed)
-2 | Fri 2020-08-21 | 42.25 | 42.30 | -0.13% | 15 | 105 days | Fri 2020-12-04 (recovered +3.13% above SMA) | -16.04% on Fri 2020-10-30 | ref 42.25 OK (sealed)
-3 | Fri 2022-05-20 | 42.94 | 49.14 | -12.62% | 28 | 196 days | Fri 2022-12-02 (recovered +1.47% above SMA) | -18.31% on Fri 2022-09-30 | ref 42.94 OK
-4 | Fri 2022-12-09 | 48.46 | 48.99 | -1.07% | 10 | 70 days | Fri 2023-02-17 (recovered +4.15% above SMA) | -4.30% on Fri 2023-01-20 | ref 48.46 OK
-5 | Fri 2023-04-21 | 47.03 | 48.51 | -3.06% | 4 | 28 days | Fri 2023-05-19 (recovered +1.66% above SMA) | -4.49% on Fri 2023-05-05 | ref 47.03 OK
-6 | Fri 2023-11-17 | 47.76 | 48.94 | -2.42% | 4 | 28 days | Fri 2023-12-15 (recovered +1.84% above SMA) | -2.42% on Fri 2023-11-17 | ref 47.76 OK
-7 | Fri 2024-02-16 | 48.44 | 49.43 | -2.01% | 5 | 35 days | Fri 2024-03-22 (recovered +0.40% above SMA) | -2.22% on Fri 2024-03-01 | ref 48.44 OK
-8 | Fri 2024-04-05 | 48.55 | 49.60 | -2.11% | 20 | 140 days | Fri 2024-08-23 (recovered +1.40% above SMA) | -8.94% on Fri 2024-08-09 | ref 48.55 OK
-9 | Fri 2024-09-06 | 48.50 | 50.17 | -3.33% | 2 | 14 days | Fri 2024-09-20 (recovered +3.39% above SMA) | -3.33% on Fri 2024-09-06 | ref 48.50 OK
+1 | Fri 2020-08-21 | 42.25 | 42.30 | -0.13% | 15 | 105 days | Fri 2020-12-04 (recovered +3.13% above SMA) | -16.04% on Fri 2020-10-30 | ref 42.25 OK (sealed)
+2 | Fri 2022-05-20 | 42.94 | 49.14 | -12.62% | 28 | 196 days | Fri 2022-12-02 (recovered +1.47% above SMA) | -18.31% on Fri 2022-09-30 | ref 42.94 OK
+3 | Fri 2022-12-09 | 48.46 | 48.99 | -1.07% | 10 | 70 days | Fri 2023-02-17 (recovered +4.15% above SMA) | -4.30% on Fri 2023-01-20 | ref 48.46 OK
+4 | Fri 2024-04-05 | 48.55 | 49.60 | -2.11% | 20 | 140 days | Fri 2024-08-23 (recovered +1.40% above SMA) | -8.94% on Fri 2024-08-09 | ref 48.55 OK
 
 ## DELL — Dell Technologies Inc.
 
@@ -315,12 +262,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 122 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 2 verified alert(s); 1 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 3 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2022-09-23 | 35.52 | 37.32 | -4.82% | 5 | 35 days | Fri 2022-10-28 (recovered +4.39% above SMA) | -8.49% on Fri 2022-09-30 | ref 35.52 OK
-2 | Fri 2023-03-10 | 36.72 | 38.71 | -5.15% | 3 | 21 days | Fri 2023-03-31 (recovered +3.66% above SMA) | -5.15% on Fri 2023-03-10 | ref 36.72 OK
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## IBM — International Business Machines Corp.
 
@@ -331,19 +275,14 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 340 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 9 verified alert(s); 2 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s); 7 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2018-02-02 | 152.04 | 152.81 | -0.51% | 5 | 35 days | Fri 2018-03-09 (recovered +0.24% above SMA) | -6.33% on Fri 2018-02-09 | ref 152.04 OK (sealed)
-2 | Fri 2018-03-23 | 142.34 | 151.64 | -6.13% | 69 | 483 days | Fri 2019-07-19 (recovered +1.30% above SMA) | -26.86% on Fri 2018-12-21 | ref 142.34 OK (sealed)
-3 | Fri 2019-08-02 | 140.77 | 141.30 | -0.37% | 27 | 189 days | Fri 2020-02-07 (recovered +3.80% above SMA) | -12.19% on Fri 2019-08-23 | ref 140.77 OK (sealed)
-4 | Fri 2020-02-28 | 124.43 | 141.22 | -11.89% | 60 | 420 days | Fri 2021-04-23 (recovered +4.62% above SMA) | -35.18% on Fri 2020-03-20 | ref 124.43 OK (sealed)
-5 | Fri 2021-10-22 | 122.26 | 129.27 | -5.43% | 9 | 62 days | Thu 2021-12-23 (recovered +2.12% above SMA) | -9.79% on Fri 2021-11-26 | ref 122.26 OK (sealed)
-6 | Fri 2022-02-18 | 124.35 | 127.34 | -2.35% | 4 | 28 days | Fri 2022-03-18 (recovered +1.31% above SMA) | -2.50% on Fri 2022-03-11 | ref 124.35 OK
-7 | Fri 2022-09-23 | 122.71 | 127.01 | -3.38% | 4 | 28 days | Fri 2022-10-21 (recovered +2.14% above SMA) | -6.46% on Fri 2022-10-07 | ref 122.71 OK
-8 | Fri 2023-03-10 | 125.45 | 128.27 | -2.20% | 3 | 21 days | Fri 2023-03-31 (recovered +2.19% above SMA) | -3.55% on Fri 2023-03-17 | ref 125.45 OK
-9 | Fri 2023-04-14 | 128.14 | 128.30 | -0.12% | 6 | 42 days | Fri 2023-05-26 (recovered +0.74% above SMA) | -4.11% on Fri 2023-05-12 | ref 128.14 OK
+1 | Fri 2018-03-23 | 142.34 | 151.64 | -6.13% | 69 | 483 days | Fri 2019-07-19 (recovered +1.30% above SMA) | -26.86% on Fri 2018-12-21 | ref 142.34 OK (sealed)
+2 | Fri 2019-08-02 | 140.77 | 141.30 | -0.37% | 27 | 189 days | Fri 2020-02-07 (recovered +3.80% above SMA) | -12.19% on Fri 2019-08-23 | ref 140.77 OK (sealed)
+3 | Fri 2020-02-28 | 124.43 | 141.22 | -11.89% | 60 | 420 days | Fri 2021-04-23 (recovered +4.62% above SMA) | -35.18% on Fri 2020-03-20 | ref 124.43 OK (sealed)
+4 | Fri 2021-10-22 | 122.26 | 129.27 | -5.43% | 9 | 62 days | Thu 2021-12-23 (recovered +2.12% above SMA) | -9.79% on Fri 2021-11-26 | ref 122.26 OK (sealed)
 
 ## LRCX — Lam Research Corp.
 
@@ -355,13 +294,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 250 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s); 1 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 4 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2022-09-23 | 38.06 | 39.87 | -4.55% | 5 | 35 days | Fri 2022-10-28 (recovered +0.30% above SMA) | -21.62% on Fri 2022-10-14 | ref 38.06 OK
-2 | Fri 2025-04-04 | 59.09 | 65.31 | -9.52% | 1 | 7 days | Fri 2025-04-11 (recovered +3.30% above SMA) | -9.52% on Fri 2025-04-04 | ref 59.09 OK
-3 | Thu 2025-04-17 | 63.76 | 65.34 | -2.41% | 1 | 8 days | Fri 2025-04-25 (recovered +9.24% above SMA) | -2.41% on Thu 2025-04-17 | ref 63.76 OK
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## MSFT — Microsoft Corp.
 
@@ -372,13 +307,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 243 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s); 1 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 4 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2026-03-27 | 356.77 | 378.24 | -5.68% | 3 | 21 days | Fri 2026-04-17 (recovered +11.20% above SMA) | -5.68% on Fri 2026-03-27 | ref 356.77 OK
-2 | Thu 2026-06-18 | 379.40 | 386.61 | -1.86% | 2 | 14 days | Thu 2026-07-02 (recovered +0.69% above SMA) | -3.66% on Fri 2026-06-26 | ref 379.40 OK
-3 | Fri 2026-07-24 | 381.70 | 389.87 | -2.10% | 1 | 7 days | Fri 2026-07-31 (recovered +18.84% above SMA) | -2.10% on Fri 2026-07-24 | ref 381.70 OK
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## MU — Micron Technology Inc.
 
@@ -389,19 +320,13 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 248 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 9 verified alert(s); 1 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s); 7 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2020-03-20 | 36.11 | 37.52 | -3.76% | 1 | 7 days | Fri 2020-03-27 (recovered +15.40% above SMA) | -3.76% on Fri 2020-03-20 | ref 36.11 OK (sealed)
-2 | Fri 2022-06-17 | 55.75 | 59.02 | -5.54% | 3 | 21 days | Fri 2022-07-08 (recovered +0.01% above SMA) | -9.17% on Fri 2022-07-01 | ref 55.75 OK
-3 | Fri 2022-08-26 | 57.63 | 59.81 | -3.64% | 11 | 77 days | Fri 2022-11-11 (recovered +2.76% above SMA) | -16.74% on Fri 2022-09-30 | ref 57.63 OK
-4 | Fri 2022-11-18 | 58.58 | 60.96 | -3.90% | 10 | 70 days | Fri 2023-01-27 (recovered +3.49% above SMA) | -18.52% on Fri 2022-12-30 | ref 58.58 OK
-5 | Fri 2023-02-10 | 59.82 | 61.90 | -3.36% | 11 | 77 days | Fri 2023-04-28 (recovered +1.96% above SMA) | -11.70% on Fri 2023-03-10 | ref 59.82 OK
-6 | Fri 2023-05-05 | 61.23 | 63.23 | -3.17% | 2 | 14 days | Fri 2023-05-19 (recovered +7.47% above SMA) | -3.78% on Fri 2023-05-12 | ref 61.23 OK
-7 | Fri 2023-06-30 | 63.11 | 64.13 | -1.59% | 3 | 21 days | Fri 2023-07-21 (recovered +2.04% above SMA) | -5.51% on Fri 2023-07-07 | ref 63.11 OK
-8 | Fri 2023-08-11 | 64.37 | 64.70 | -0.51% | 3 | 21 days | Fri 2023-09-01 (recovered +8.31% above SMA) | -1.87% on Fri 2023-08-18 | ref 64.37 OK
-9 | Fri 2025-04-04 | 64.72 | 80.07 | -19.17% | 4 | 28 days | Fri 2025-05-02 (recovered +0.94% above SMA) | -19.17% on Fri 2025-04-04 | ref 64.72 OK
+1 | Fri 2022-08-26 | 57.63 | 59.81 | -3.64% | 11 | 77 days | Fri 2022-11-11 (recovered +2.76% above SMA) | -16.74% on Fri 2022-09-30 | ref 57.63 OK
+2 | Fri 2022-11-18 | 58.58 | 60.96 | -3.90% | 10 | 70 days | Fri 2023-01-27 (recovered +3.49% above SMA) | -18.52% on Fri 2022-12-30 | ref 58.58 OK
+3 | Fri 2023-02-10 | 59.82 | 61.90 | -3.36% | 11 | 77 days | Fri 2023-04-28 (recovered +1.96% above SMA) | -11.70% on Fri 2023-03-10 | ref 59.82 OK
 
 ## NVDA — NVIDIA Corp.
 
@@ -413,11 +338,9 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 333 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s); 1 noise episode(s) excluded
 
-Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2022-09-23 | 12.52 | 12.73 | -1.64% | 5 | 35 days | Fri 2022-10-28 (recovered +6.88% above SMA) | -12.60% on Fri 2022-10-14 | ref 12.52 OK
+No week-end close slid below the 200w SMA on or after 2018-01-01.
 
 ## ORCL — Oracle Corp.
 
@@ -428,16 +351,11 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 243 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 6 verified alert(s); 0 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 5 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2020-03-06 | 47.37 | 48.04 | -1.40% | 3 | 21 days | Fri 2020-03-27 (recovered +3.46% above SMA) | -5.12% on Fri 2020-03-20 | ref 47.37 OK (sealed)
-2 | Fri 2022-09-23 | 64.55 | 65.50 | -1.45% | 4 | 28 days | Fri 2022-10-21 (recovered +10.35% above SMA) | -6.85% on Fri 2022-09-30 | ref 64.55 OK
-3 | Fri 2026-04-10 | 138.09 | 139.53 | -1.03% | 1 | 7 days | Fri 2026-04-17 (recovered +24.98% above SMA) | -1.03% on Fri 2026-04-10 | ref 138.09 OK
-4 | Thu 2026-07-02 | 140.27 | 146.07 | -3.97% | 6 | 43 days | Fri 2026-08-14 (recovered +1.61% above SMA) | -21.74% on Fri 2026-07-24 | ref 140.27 OK
-5 | Fri 2026-08-21 | 146.47 | 148.50 | -1.37% | 1 | 7 days | Fri 2026-08-28 (recovered +1.33% above SMA) | -1.37% on Fri 2026-08-21 | ref 146.47 OK
-6 | Fri 2026-09-18 | 147.61 | 149.98 | -1.58% | 11 | 70 days so far | ONGOING as of Fri 2026-11-27 | -33.42% on Fri 2026-11-20 | ref 147.61 OK
+1 | Fri 2026-09-18 | 147.61 | 149.98 | -1.58% | 11 | 70 days so far | ONGOING as of Fri 2026-11-27 | -33.42% on Fri 2026-11-20 | ref 147.61 OK
 
 ## PLTR — Palantir Technologies Inc.
 
@@ -477,14 +395,12 @@ Insufficient history for the 200w SMA (21 completed weekly bars; need 200+).
 - drift-guard: 348 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s); 1 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 2 verified alert(s); 3 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Fri 2022-09-16 | 77.89 | 80.03 | -2.67% | 9 | 63 days | Fri 2022-11-18 (recovered +0.95% above SMA) | -23.39% on Fri 2022-10-28 | ref 77.89 OK
-2 | Fri 2022-11-25 | 81.40 | 81.71 | -0.38% | 7 | 49 days | Fri 2023-01-13 (recovered +4.42% above SMA) | -9.91% on Fri 2022-12-30 | ref 81.40 OK
-3 | Fri 2023-04-21 | 85.37 | 86.58 | -1.39% | 4 | 28 days | Fri 2023-05-19 (recovered +5.83% above SMA) | -4.37% on Fri 2023-05-12 | ref 85.37 OK
-4 | Fri 2023-09-08 | 89.64 | 91.68 | -2.22% | 9 | 63 days | Fri 2023-11-10 (recovered +4.56% above SMA) | -7.37% on Fri 2023-10-27 | ref 89.64 OK
+2 | Fri 2023-09-08 | 89.64 | 91.68 | -2.22% | 9 | 63 days | Fri 2023-11-10 (recovered +4.56% above SMA) | -7.37% on Fri 2023-10-27 | ref 89.64 OK
 
 ## TXN — Texas Instruments Inc.
 
@@ -495,18 +411,11 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 248 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-11-29 to 2026-11-27
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 8 verified alert(s); 3 noise episode(s) excluded
+### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s); 10 noise episode(s) excluded
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Fri 2023-09-15 | 162.62 | 163.39 | -0.47% | 13 | 91 days | Fri 2023-12-15 (recovered +2.08% above SMA) | -12.88% on Fri 2023-10-27 | ref 162.62 OK
-2 | Fri 2024-01-05 | 165.10 | 165.94 | -0.50% | 2 | 14 days | Fri 2024-01-19 (recovered +4.23% above SMA) | -0.82% on Fri 2024-01-12 | ref 165.10 OK
-3 | Fri 2024-01-26 | 164.09 | 166.93 | -1.70% | 5 | 35 days | Fri 2024-03-01 (recovered +1.64% above SMA) | -4.80% on Fri 2024-02-02 | ref 164.09 OK
-4 | Fri 2024-04-05 | 167.50 | 169.65 | -1.27% | 3 | 21 days | Fri 2024-04-26 (recovered +4.21% above SMA) | -6.09% on Fri 2024-04-19 | ref 167.50 OK
-5 | Fri 2025-03-14 | 176.42 | 178.68 | -1.27% | 1 | 7 days | Fri 2025-03-21 (recovered +0.19% above SMA) | -1.27% on Fri 2025-03-14 | ref 176.42 OK
-6 | Fri 2025-03-28 | 176.33 | 178.59 | -1.26% | 7 | 49 days | Fri 2025-05-16 (recovered +6.09% above SMA) | -17.17% on Fri 2025-04-11 | ref 176.33 OK
-7 | Fri 2025-10-10 | 171.70 | 177.72 | -3.39% | 8 | 56 days | Fri 2025-12-05 (recovered +3.05% above SMA) | -10.09% on Fri 2025-11-14 | ref 171.70 OK
-8 | Fri 2025-12-19 | 176.29 | 177.27 | -0.55% | 2 | 14 days | Fri 2026-01-02 (recovered +0.11% above SMA) | -0.55% on Fri 2025-12-19 | ref 176.29 OK
 
 ## Removed from analysis — FAILED the pass rule (price above 20m > 50m > 200m + last 2 monthly bars green)
 
@@ -550,48 +459,12 @@ Passing (included in all consolidated tables): XLP, RSP, SOXX, QQQ, ACWI, VTI, X
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 XLP | 1 | Fri 2018-04-20 | 50.49 | 51.48 | -1.93% | 11 | 77 days | Fri 2018-07-06 (recovered +0.80% above SMA) | -3.95% on Fri 2018-05-18 | ref 50.49 OK (sealed)
-ACWI | 2 | Fri 2018-12-21 | 62.29 | 63.60 | -2.06% | 1 | 7 days | Fri 2018-12-28 (recovered +0.37% above SMA) | -2.06% on Fri 2018-12-21 | ref 62.29 OK (sealed)
-XLI | 3 | Fri 2018-12-21 | 62.25 | 63.74 | -2.34% | 1 | 7 days | Fri 2018-12-28 (recovered +0.00% above SMA) | -2.34% on Fri 2018-12-21 | no cross-source bar
-XLP | 4 | Fri 2018-12-21 | 50.18 | 52.58 | -4.57% | 6 | 42 days | Fri 2019-02-01 (recovered +1.05% above SMA) | -4.57% on Fri 2018-12-21 | ref 50.18 OK (sealed)
-ACWI | 5 | Fri 2020-03-13 | 64.02 | 68.79 | -6.94% | 8 | 56 days | Fri 2020-05-08 (recovered +0.22% above SMA) | -19.59% on Fri 2020-03-20 | ref 64.02 OK (sealed)
-RSP | 6 | Fri 2020-03-13 | 90.52 | 98.36 | -7.97% | 11 | 77 days | Fri 2020-05-29 (recovered +1.87% above SMA) | -23.70% on Fri 2020-03-20 | ref 90.52 OK (sealed)
-XLI | 7 | Fri 2020-03-13 | 62.94 | 71.03 | -11.39% | 12 | 84 days | Fri 2020-06-05 (recovered +4.82% above SMA) | -27.61% on Fri 2020-03-20 | no cross-source bar
-SPYM | 8 | Fri 2020-03-20 | 27.08 | 30.98 | -12.58% | 3 | 20 days | Thu 2020-04-09 (recovered +5.19% above SMA) | -12.58% on Fri 2020-03-20 | ref 27.08 OK (sealed)
-VTI | 9 | Fri 2020-03-20 | 115.19 | 135.35 | -14.89% | 3 | 20 days | Thu 2020-04-09 (recovered +2.71% above SMA) | -14.89% on Fri 2020-03-20 | ref 115.19 OK (sealed)
-XLP | 10 | Fri 2020-03-20 | 50.40 | 55.47 | -9.14% | 3 | 20 days | Thu 2020-04-09 (recovered +4.74% above SMA) | -9.14% on Fri 2020-03-20 | ref 50.40 OK (sealed)
-XLV | 11 | Fri 2020-03-20 | 79.09 | 84.25 | -6.12% | 1 | 7 days | Fri 2020-03-27 (recovered +0.80% above SMA) | -6.12% on Fri 2020-03-20 | ref 79.09 OK (sealed)
-ACWI | 12 | Fri 2020-05-15 | 67.74 | 69.16 | -2.05% | 1 | 7 days | Fri 2020-05-22 (recovered +0.82% above SMA) | -2.05% on Fri 2020-05-15 | ref 67.74 OK (sealed)
-XLI | 13 | Fri 2020-06-12 | 68.82 | 71.41 | -3.62% | 5 | 35 days | Fri 2020-07-17 (recovered +0.45% above SMA) | -7.49% on Fri 2020-06-26 | no cross-source bar
-ACWI | 14 | Fri 2022-06-17 | 81.93 | 83.73 | -2.15% | 1 | 7 days | Fri 2022-06-24 (recovered +3.00% above SMA) | -2.15% on Fri 2022-06-17 | ref 81.93 OK
-ACWI | 15 | Fri 2022-09-16 | 83.99 | 84.75 | -0.89% | 8 | 56 days | Fri 2022-11-11 (recovered +2.63% above SMA) | -8.68% on Fri 2022-10-14 | ref 83.99 OK
-XLI | 16 | Fri 2022-09-23 | 84.75 | 85.78 | -1.20% | 4 | 28 days | Fri 2022-10-21 (recovered +2.96% above SMA) | -3.49% on Fri 2022-09-30 | ref 84.75 OK
-QQQ | 17 | Fri 2022-09-30 | 267.26 | 272.42 | -1.89% | 3 | 21 days | Fri 2022-10-21 (recovered +0.48% above SMA) | -4.65% on Fri 2022-10-14 | ref 267.26 OK
-SOXX | 18 | Fri 2022-09-30 | 35.41 | 36.56 | -3.14% | 4 | 28 days | Fri 2022-10-28 (recovered +0.43% above SMA) | -9.65% on Fri 2022-10-14 | ref 35.41 OK
-VTI | 19 | Fri 2022-09-30 | 179.47 | 183.05 | -1.95% | 3 | 21 days | Fri 2022-10-21 (recovered +1.99% above SMA) | -2.23% on Fri 2022-10-14 | ref 179.47 OK
-QQQ | 20 | Fri 2022-11-04 | 264.68 | 275.28 | -3.85% | 1 | 7 days | Fri 2022-11-11 (recovered +4.37% above SMA) | -3.85% on Fri 2022-11-04 | ref 264.68 OK
-SOXX | 21 | Fri 2022-11-04 | 36.56 | 37.02 | -1.26% | 1 | 7 days | Fri 2022-11-11 (recovered +13.13% above SMA) | -1.26% on Fri 2022-11-04 | ref 36.56 OK
-ACWI | 22 | Fri 2022-12-16 | 84.92 | 85.80 | -1.03% | 3 | 21 days | Fri 2023-01-06 (recovered +1.21% above SMA) | -1.23% on Fri 2022-12-30 | ref 84.92 OK
-QQQ | 23 | Fri 2022-12-16 | 274.25 | 278.82 | -1.64% | 4 | 28 days | Fri 2023-01-13 (recovered +0.08% above SMA) | -4.82% on Fri 2022-12-30 | ref 274.25 OK
-ACWI | 24 | Fri 2023-03-10 | 86.36 | 86.77 | -0.48% | 2 | 14 days | Fri 2023-03-24 (recovered +1.30% above SMA) | -0.48% on Fri 2023-03-10 | ref 86.36 OK
-TXN | 25 | Fri 2023-09-15 | 162.62 | 163.39 | -0.47% | 13 | 91 days | Fri 2023-12-15 (recovered +2.08% above SMA) | -12.88% on Fri 2023-10-27 | ref 162.62 OK
-XLP | 26 | Fri 2023-09-29 | 68.81 | 69.61 | -1.15% | 8 | 56 days | Fri 2023-11-24 (recovered +0.85% above SMA) | -4.46% on Fri 2023-10-27 | ref 68.81 OK
-ACWI | 27 | Fri 2023-10-27 | 88.59 | 89.92 | -1.47% | 1 | 7 days | Fri 2023-11-03 (recovered +4.22% above SMA) | -1.47% on Fri 2023-10-27 | ref 88.59 OK
-RSP | 28 | Fri 2023-10-27 | 133.66 | 136.56 | -2.12% | 1 | 7 days | Fri 2023-11-03 (recovered +3.59% above SMA) | -2.12% on Fri 2023-10-27 | ref 133.66 OK
-TXN | 29 | Fri 2024-01-05 | 165.10 | 165.94 | -0.50% | 2 | 14 days | Fri 2024-01-19 (recovered +4.23% above SMA) | -0.82% on Fri 2024-01-12 | ref 165.10 OK
-TXN | 30 | Fri 2024-01-26 | 164.09 | 166.93 | -1.70% | 5 | 35 days | Fri 2024-03-01 (recovered +1.64% above SMA) | -4.80% on Fri 2024-02-02 | ref 164.09 OK
-TXN | 31 | Fri 2024-04-05 | 167.50 | 169.65 | -1.27% | 3 | 21 days | Fri 2024-04-26 (recovered +4.21% above SMA) | -6.09% on Fri 2024-04-19 | ref 167.50 OK
-TXN | 32 | Fri 2025-03-14 | 176.42 | 178.68 | -1.27% | 1 | 7 days | Fri 2025-03-21 (recovered +0.19% above SMA) | -1.27% on Fri 2025-03-14 | ref 176.42 OK
-TXN | 33 | Fri 2025-03-28 | 176.33 | 178.59 | -1.26% | 7 | 49 days | Fri 2025-05-16 (recovered +6.09% above SMA) | -17.17% on Fri 2025-04-11 | ref 176.33 OK
-SOXX | 34 | Fri 2025-04-04 | 52.54 | 57.19 | -8.13% | 1 | 7 days | Fri 2025-04-11 (recovered +0.32% above SMA) | -8.13% on Fri 2025-04-04 | ref 52.54 OK
-SOXX | 35 | Thu 2025-04-17 | 55.52 | 57.28 | -3.07% | 1 | 8 days | Fri 2025-04-25 (recovered +7.44% above SMA) | -3.07% on Thu 2025-04-17 | ref 55.52 OK
-XLV | 36 | Fri 2025-05-09 | 132.68 | 136.49 | -2.79% | 15 | 105 days | Fri 2025-08-22 (recovered +1.13% above SMA) | -4.69% on Fri 2025-08-08 | ref 132.68 OK
-TXN | 37 | Fri 2025-10-10 | 171.70 | 177.72 | -3.39% | 8 | 56 days | Fri 2025-12-05 (recovered +3.05% above SMA) | -10.09% on Fri 2025-11-14 | ref 171.70 OK
-TXN | 38 | Fri 2025-12-19 | 176.29 | 177.27 | -0.55% | 2 | 14 days | Fri 2026-01-02 (recovered +0.11% above SMA) | -0.55% on Fri 2025-12-19 | ref 176.29 OK
-MSFT | 39 | Fri 2026-03-27 | 356.77 | 378.24 | -5.68% | 3 | 21 days | Fri 2026-04-17 (recovered +11.20% above SMA) | -5.68% on Fri 2026-03-27 | ref 356.77 OK
-MSFT | 40 | Thu 2026-06-18 | 379.40 | 386.61 | -1.86% | 2 | 14 days | Thu 2026-07-02 (recovered +0.69% above SMA) | -3.66% on Fri 2026-06-26 | ref 379.40 OK
-MSFT | 41 | Fri 2026-07-24 | 381.70 | 389.87 | -2.10% | 1 | 7 days | Fri 2026-07-31 (recovered +18.84% above SMA) | -2.10% on Fri 2026-07-24 | ref 381.70 OK
+RSP | 2 | Fri 2020-03-13 | 90.52 | 98.36 | -7.97% | 11 | 77 days | Fri 2020-05-29 (recovered +1.87% above SMA) | -23.70% on Fri 2020-03-20 | ref 90.52 OK (sealed)
+XLI | 3 | Fri 2020-03-13 | 62.94 | 71.03 | -11.39% | 12 | 84 days | Fri 2020-06-05 (recovered +4.82% above SMA) | -27.61% on Fri 2020-03-20 | no cross-source bar
+TXN | 4 | Fri 2023-09-15 | 162.62 | 163.39 | -0.47% | 13 | 91 days | Fri 2023-12-15 (recovered +2.08% above SMA) | -12.88% on Fri 2023-10-27 | ref 162.62 OK
+XLV | 5 | Fri 2025-05-09 | 132.68 | 136.49 | -2.79% | 15 | 105 days | Fri 2025-08-22 (recovered +1.13% above SMA) | -4.69% on Fri 2025-08-08 | ref 132.68 OK
 
-Consolidated: 41 verified alerts across 13 of 28 tickers (15 removed — failed the pass rule: price above the 20m > 50m > 200m monthly stack + last 2 monthly bars green for stocks), 13 noise episode(s) excluded (noise table unfiltered, informational). Weekly de-noise rule: depth <= -1% OR below for 2+ weekly bars.
+Consolidated: 5 verified alerts across 13 of 28 tickers (15 removed — failed the pass rule: price above the 20m > 50m > 200m monthly stack + last 2 monthly bars green for stocks), 49 noise episode(s) excluded (noise table unfiltered, informational). Weekly de-noise rule: depth <= -1% OR below for 2+ weekly bars, AND span >= 60 days.
 
 ## ONGOING 200-week episodes (passing tickers, completed weeks only)
 
@@ -604,18 +477,54 @@ Noise episodes excluded (no alert fired):
 Ticker | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 XLP | Fri 2018-03-23 | 50.86 | 51.34 | -0.94% | 1 | 6 days | Thu 2018-03-29 (recovered +2.43% above SMA) | -0.94% on Fri 2018-03-23 | no cross-source bar
+ACWI | Fri 2018-12-21 | 62.29 | 63.60 | -2.06% | 1 | 7 days | Fri 2018-12-28 (recovered +0.37% above SMA) | -2.06% on Fri 2018-12-21 | no cross-source bar
 RSP | Fri 2018-12-21 | 89.01 | 89.07 | -0.07% | 1 | 7 days | Fri 2018-12-28 (recovered +1.74% above SMA) | -0.07% on Fri 2018-12-21 | no cross-source bar
+XLI | Fri 2018-12-21 | 62.25 | 63.74 | -2.34% | 1 | 7 days | Fri 2018-12-28 (recovered +0.00% above SMA) | -2.34% on Fri 2018-12-21 | no cross-source bar
+XLP | Fri 2018-12-21 | 50.18 | 52.58 | -4.57% | 6 | 42 days | Fri 2019-02-01 (recovered +1.05% above SMA) | -4.57% on Fri 2018-12-21 | no cross-source bar
+ACWI | Fri 2020-03-13 | 64.02 | 68.79 | -6.94% | 8 | 56 days | Fri 2020-05-08 (recovered +0.22% above SMA) | -19.59% on Fri 2020-03-20 | no cross-source bar
+SPYM | Fri 2020-03-20 | 27.08 | 30.98 | -12.58% | 3 | 20 days | Thu 2020-04-09 (recovered +5.19% above SMA) | -12.58% on Fri 2020-03-20 | no cross-source bar
 TXN | Fri 2020-03-20 | 97.60 | 97.84 | -0.24% | 1 | 7 days | Fri 2020-03-27 (recovered +2.52% above SMA) | -0.24% on Fri 2020-03-20 | no cross-source bar
+VTI | Fri 2020-03-20 | 115.19 | 135.35 | -14.89% | 3 | 20 days | Thu 2020-04-09 (recovered +2.71% above SMA) | -14.89% on Fri 2020-03-20 | no cross-source bar
+XLP | Fri 2020-03-20 | 50.40 | 55.47 | -9.14% | 3 | 20 days | Thu 2020-04-09 (recovered +4.74% above SMA) | -9.14% on Fri 2020-03-20 | no cross-source bar
+XLV | Fri 2020-03-20 | 79.09 | 84.25 | -6.12% | 1 | 7 days | Fri 2020-03-27 (recovered +0.80% above SMA) | -6.12% on Fri 2020-03-20 | no cross-source bar
+ACWI | Fri 2020-05-15 | 67.74 | 69.16 | -2.05% | 1 | 7 days | Fri 2020-05-22 (recovered +0.82% above SMA) | -2.05% on Fri 2020-05-15 | no cross-source bar
+XLI | Fri 2020-06-12 | 68.82 | 71.41 | -3.62% | 5 | 35 days | Fri 2020-07-17 (recovered +0.45% above SMA) | -7.49% on Fri 2020-06-26 | no cross-source bar
 RSP | Fri 2020-06-26 | 98.44 | 99.25 | -0.82% | 1 | 6 days | Thu 2020-07-02 (recovered +2.91% above SMA) | -0.82% on Fri 2020-06-26 | no cross-source bar
 XLI | Fri 2020-07-31 | 71.73 | 71.81 | -0.12% | 1 | 7 days | Fri 2020-08-07 (recovered +4.49% above SMA) | -0.12% on Fri 2020-07-31 | no cross-source bar
+ACWI | Fri 2022-06-17 | 81.93 | 83.73 | -2.15% | 1 | 7 days | Fri 2022-06-24 (recovered +3.00% above SMA) | -2.15% on Fri 2022-06-17 | ref 81.93 OK
+ACWI | Fri 2022-09-16 | 83.99 | 84.75 | -0.89% | 8 | 56 days | Fri 2022-11-11 (recovered +2.63% above SMA) | -8.68% on Fri 2022-10-14 | ref 83.99 OK
+XLI | Fri 2022-09-23 | 84.75 | 85.78 | -1.20% | 4 | 28 days | Fri 2022-10-21 (recovered +2.96% above SMA) | -3.49% on Fri 2022-09-30 | ref 84.75 OK
+QQQ | Fri 2022-09-30 | 267.26 | 272.42 | -1.89% | 3 | 21 days | Fri 2022-10-21 (recovered +0.48% above SMA) | -4.65% on Fri 2022-10-14 | ref 267.26 OK
+SOXX | Fri 2022-09-30 | 35.41 | 36.56 | -3.14% | 4 | 28 days | Fri 2022-10-28 (recovered +0.43% above SMA) | -9.65% on Fri 2022-10-14 | ref 35.41 OK
 SPYM | Fri 2022-09-30 | 41.99 | 42.12 | -0.30% | 1 | 7 days | Fri 2022-10-07 (recovered +1.15% above SMA) | -0.30% on Fri 2022-09-30 | ref 41.99 OK
+VTI | Fri 2022-09-30 | 179.47 | 183.05 | -1.95% | 3 | 21 days | Fri 2022-10-21 (recovered +1.99% above SMA) | -2.23% on Fri 2022-10-14 | ref 179.47 OK
 SPYM | Fri 2022-10-14 | 42.05 | 42.23 | -0.44% | 1 | 7 days | Fri 2022-10-21 (recovered +4.01% above SMA) | -0.44% on Fri 2022-10-14 | ref 42.05 OK
 TXN | Fri 2022-10-14 | 148.34 | 149.24 | -0.61% | 1 | 7 days | Fri 2022-10-21 (recovered +6.77% above SMA) | -0.61% on Fri 2022-10-14 | ref 148.34 OK
+QQQ | Fri 2022-11-04 | 264.68 | 275.28 | -3.85% | 1 | 7 days | Fri 2022-11-11 (recovered +4.37% above SMA) | -3.85% on Fri 2022-11-04 | ref 264.68 OK
+SOXX | Fri 2022-11-04 | 36.56 | 37.02 | -1.26% | 1 | 7 days | Fri 2022-11-11 (recovered +13.13% above SMA) | -1.26% on Fri 2022-11-04 | ref 36.56 OK
+ACWI | Fri 2022-12-16 | 84.92 | 85.80 | -1.03% | 3 | 21 days | Fri 2023-01-06 (recovered +1.21% above SMA) | -1.23% on Fri 2022-12-30 | ref 84.92 OK
+QQQ | Fri 2022-12-16 | 274.25 | 278.82 | -1.64% | 4 | 28 days | Fri 2023-01-13 (recovered +0.08% above SMA) | -4.82% on Fri 2022-12-30 | ref 274.25 OK
+ACWI | Fri 2023-03-10 | 86.36 | 86.77 | -0.48% | 2 | 14 days | Fri 2023-03-24 (recovered +1.30% above SMA) | -0.48% on Fri 2023-03-10 | ref 86.36 OK
+XLP | Fri 2023-09-29 | 68.81 | 69.61 | -1.15% | 8 | 56 days | Fri 2023-11-24 (recovered +0.85% above SMA) | -4.46% on Fri 2023-10-27 | ref 68.81 OK
+ACWI | Fri 2023-10-27 | 88.59 | 89.92 | -1.47% | 1 | 7 days | Fri 2023-11-03 (recovered +4.22% above SMA) | -1.47% on Fri 2023-10-27 | ref 88.59 OK
+RSP | Fri 2023-10-27 | 133.66 | 136.56 | -2.12% | 1 | 7 days | Fri 2023-11-03 (recovered +3.59% above SMA) | -2.12% on Fri 2023-10-27 | ref 133.66 OK
+TXN | Fri 2024-01-05 | 165.10 | 165.94 | -0.50% | 2 | 14 days | Fri 2024-01-19 (recovered +4.23% above SMA) | -0.82% on Fri 2024-01-12 | ref 165.10 OK
+TXN | Fri 2024-01-26 | 164.09 | 166.93 | -1.70% | 5 | 35 days | Fri 2024-03-01 (recovered +1.64% above SMA) | -4.80% on Fri 2024-02-02 | ref 164.09 OK
+TXN | Fri 2024-04-05 | 167.50 | 169.65 | -1.27% | 3 | 21 days | Fri 2024-04-26 (recovered +4.21% above SMA) | -6.09% on Fri 2024-04-19 | ref 167.50 OK
+TXN | Fri 2025-03-14 | 176.42 | 178.68 | -1.27% | 1 | 7 days | Fri 2025-03-21 (recovered +0.19% above SMA) | -1.27% on Fri 2025-03-14 | ref 176.42 OK
+TXN | Fri 2025-03-28 | 176.33 | 178.59 | -1.26% | 7 | 49 days | Fri 2025-05-16 (recovered +6.09% above SMA) | -17.17% on Fri 2025-04-11 | ref 176.33 OK
+SOXX | Fri 2025-04-04 | 52.54 | 57.19 | -8.13% | 1 | 7 days | Fri 2025-04-11 (recovered +0.32% above SMA) | -8.13% on Fri 2025-04-04 | ref 52.54 OK
 XLV | Fri 2025-04-04 | 135.28 | 136.23 | -0.70% | 1 | 7 days | Fri 2025-04-11 (recovered +0.42% above SMA) | -0.70% on Fri 2025-04-04 | ref 135.28 OK
+SOXX | Thu 2025-04-17 | 55.52 | 57.28 | -3.07% | 1 | 8 days | Fri 2025-04-25 (recovered +7.44% above SMA) | -3.07% on Thu 2025-04-17 | ref 55.52 OK
 XLV | Thu 2025-04-17 | 135.49 | 136.35 | -0.63% | 1 | 8 days | Fri 2025-04-25 (recovered +1.20% above SMA) | -0.63% on Thu 2025-04-17 | ref 135.49 OK
 TXN | Fri 2025-05-23 | 176.30 | 177.62 | -0.74% | 1 | 7 days | Fri 2025-05-30 (recovered +2.97% above SMA) | -0.74% on Fri 2025-05-23 | ref 176.30 OK
 XLV | Fri 2025-09-26 | 135.50 | 136.74 | -0.90% | 1 | 7 days | Fri 2025-10-03 (recovered +5.86% above SMA) | -0.90% on Fri 2025-09-26 | ref 135.50 OK
+TXN | Fri 2025-10-10 | 171.70 | 177.72 | -3.39% | 8 | 56 days | Fri 2025-12-05 (recovered +3.05% above SMA) | -10.09% on Fri 2025-11-14 | ref 171.70 OK
+TXN | Fri 2025-12-19 | 176.29 | 177.27 | -0.55% | 2 | 14 days | Fri 2026-01-02 (recovered +0.11% above SMA) | -0.55% on Fri 2025-12-19 | ref 176.29 OK
+MSFT | Fri 2026-03-27 | 356.77 | 378.24 | -5.68% | 3 | 21 days | Fri 2026-04-17 (recovered +11.20% above SMA) | -5.68% on Fri 2026-03-27 | ref 356.77 OK
+MSFT | Thu 2026-06-18 | 379.40 | 386.61 | -1.86% | 2 | 14 days | Thu 2026-07-02 (recovered +0.69% above SMA) | -3.66% on Fri 2026-06-26 | ref 379.40 OK
 MSFT | Fri 2026-07-10 | 385.10 | 388.41 | -0.85% | 1 | 7 days | Fri 2026-07-17 (recovered +1.20% above SMA) | -0.85% on Fri 2026-07-10 | ref 385.10 OK
+MSFT | Fri 2026-07-24 | 381.70 | 389.87 | -2.10% | 1 | 7 days | Fri 2026-07-31 (recovered +18.84% above SMA) | -2.10% on Fri 2026-07-24 | ref 381.70 OK
 
 ## Current 200-week status (completed weeks, fresh data at run time)
 

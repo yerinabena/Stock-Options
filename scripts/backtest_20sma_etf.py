@@ -79,7 +79,7 @@ def main() -> int:
         "for 2+ month-ends. Month-end closes derived from the validated Yahoo daily",
         "series; Yahoo monthly bars only for pre-daily history, autopsied in overlap.",
         "Post-recovery anchor per ETF = latest recovery among its VERIFIED 50m",
-        "episodes only (de-noise rule: depth <= -1% OR 2+ months below; noise",
+        "episodes only (de-noise rule: depth <= -1% OR 2+ months below, AND span >= 60 days; noise",
         "episodes are excluded) in the consolidated 50-month SMA episode ledger",
         "(2018-01-01 -> 2026-11-29); an ongoing 50m episode still blocks the",
         "anchor; ETFs never breached their 50m SMA keep the full window from",
@@ -133,7 +133,12 @@ def main() -> int:
         rec50 = [
             e["exit_date"] for e in events50
             if e["exit_date"] is not None
-            and qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+            and qualifies(
+                e,
+                e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
+                monthly=True,
+            )
         ]
         anchor = max(rec50) if rec50 else CUTOFF
         ongoing50 = [e for e in events50 if e["exit_date"] is None]
@@ -152,7 +157,12 @@ def main() -> int:
         )
         m_keep = [
             e for e in events
-            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+            if qualifies(
+                e,
+                e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
+                monthly=True,
+            )
         ]
         m_noise = [e for e in events if e not in m_keep]
         m_post = [e for e in m_keep if e["date"] > anchor]
@@ -293,7 +303,7 @@ def main() -> int:
         f"Consolidated: {len(consolidated)} verified alerts across {len(passing)} of "
         f"{len(ETF_TICKERS)} ETFs ({len(removed)} removed — failed the 20m > 50m > 200m "
         f"rule, see removal section), {len(consolidated_noise)} noise episode(s) excluded "
-        "(monthly de-noise: depth <= -1% OR below for 2+ month-ends)."
+        "(monthly de-noise: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days)."
     )
     lines.append("")
     lines.append("Post-50m-recovery anchors (from the consolidated 50m ledger):")

@@ -139,7 +139,7 @@ def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
     """Date when ALL 10 ETFs had recovered from their 50m SMA episodes.
 
     Per ETF the anchor is the latest recovery among its VERIFIED 50m
-    episodes only (de-noise rule: depth <= -1% OR 2+ months below; noise
+    episodes only (de-noise rule: depth <= -1% OR 2+ months below, AND span >= 60 days; noise
     episodes are excluded), computed on the same clean daily-derived
     month-end series as the ledgers. An ongoing episode still blocks the
     gate regardless of noise status. Returns (None, notes) if any ETF
@@ -166,7 +166,12 @@ def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
             return None, notes
         rec = [
             e["exit_date"] for e in events
-            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+            if qualifies(
+                e,
+                e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
+                monthly=True,
+            )
         ]
         last = max(rec) if rec else CUTOFF
         notes.append(
@@ -188,7 +193,7 @@ def etf_200w_joint_recovery_anchor() -> tuple[date | None, list[str]]:
 
     Weekly-timeframe sequencing gate for the all-stocks 20-month ledger:
     per ETF the anchor is the latest recovery among its VERIFIED 200w
-    episodes only (de-noise rule: depth <= -1% OR 2+ weekly bars; noise
+    episodes only (de-noise rule: depth <= -1% OR 2+ weekly bars, AND span >= 60 days; noise
     episodes are excluded), computed on the daily-derived week-end series
     (1d/20y, downsample-guarded) with the completed-weeks convention. An
     ongoing episode still blocks the gate regardless of noise status.
@@ -231,7 +236,12 @@ def etf_200w_joint_recovery_anchor() -> tuple[date | None, list[str]]:
             return None, notes
         rec = [
             e["exit_date"] for e in events
-            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+            if qualifies(
+                e,
+                e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
+                monthly=True,
+            )
         ]
         last = max(rec) if rec else CUTOFF
         notes.append(
@@ -303,7 +313,7 @@ def main() -> int:
         f"Window: {CUTOFF.isoformat()} to {today.isoformat()}. Format identical to the "
         "50-month ETF ledger. Crossing = month-end close falls below its 20-month SMA "
         "after being at or above it the prior month-end. Monthly de-noise rule: "
-        "depth <= -1% OR below for 2+ month-ends. Current status uses completed "
+        "depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days. Current status uses completed "
         "months only (verified TradingView convention).",
         "Month-end closes are derived from the Yahoo daily series (validated source); "
         "Yahoo monthly bars are used only for pre-daily history and are autopsied "
@@ -359,7 +369,12 @@ def main() -> int:
         )
         m_keep = [
             e for e in events
-            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+            if qualifies(
+                e,
+                e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
+                monthly=True,
+            )
         ]
         m_noise = [e for e in events if e not in m_keep]
 
@@ -368,7 +383,12 @@ def main() -> int:
         )
         keep50 = [
             e for e in events50
-            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+            if qualifies(
+                e,
+                e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
+                monthly=True,
+            )
         ]
         noise50 = [e for e in events50 if e not in keep50]
 

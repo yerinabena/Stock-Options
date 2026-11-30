@@ -262,8 +262,11 @@ def test_weekly_series() -> None:
 
 
 def test_weekly_crossings_denoise() -> None:
-    dates = [date(2018, 1, 5) + timedelta(weeks=i) for i in range(212)]
-    closes = [100.0] * 206 + [99.8, 101.0, 95.0, 101.0, 101.0, 101.0]
+    dates = [date(2018, 1, 5) + timedelta(weeks=i) for i in range(224)]
+    closes = [100.0] * 206 + [
+        99.8, 101.0, 95.0, 95.0, 95.0, 95.0, 95.0, 95.0, 95.0, 95.0,
+        95.0, 95.0, 101.0, 101.0, 101.0, 101.0, 101.0, 101.0,
+    ]
     events = crossings(
         dates, closes, date(2018, 1, 5), last_index=len(closes) - 1, window=200
     )
@@ -271,9 +274,15 @@ def test_weekly_crossings_denoise() -> None:
     shallow, deep = events
     assert shallow["below_days"] == 1
     assert qualifies(shallow, 1, monthly=True) is False
-    assert deep["below_days"] == 1
+    assert deep["below_days"] == 10
     assert (deep["close"] - deep["sma"]) / deep["sma"] <= -0.01
-    assert qualifies(deep, 1, monthly=True) is True
+    assert deep["span_days"] >= 60
+    assert qualifies(deep, deep["below_days"], deep.get("span_days"), monthly=True) is True
+    short_deep = dict(deep)
+    short_deep["span_days"] = 7
+    assert (
+        qualifies(short_deep, 1, 7, monthly=True) is False
+    ), "deep episode with span < 60 days must be noise"
 
 
 def main() -> int:

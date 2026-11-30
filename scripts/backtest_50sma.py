@@ -31,6 +31,7 @@ from sma_common import (
     DENOISE_MIN_BARS_BELOW_DAILY,
     DENOISE_MIN_GAP,
     DENOISE_MIN_SPAN_DAYS,
+    DENOISE_MIN_SPAN_DAYS_MONTHLY,
     ETF_TICKERS,
     FRESH_WINDOW_DAILY,
     FRESH_WINDOW_MONTHLY,
@@ -153,7 +154,9 @@ def qualifies(
 ) -> bool:
     gap = (event["close"] - event["sma"]) / event["sma"]
     if monthly:
-        return gap <= -DENOISE_MIN_GAP or bars_elapsed >= DENOISE_MIN_BARS_BELOW
+        if gap <= -DENOISE_MIN_GAP or bars_elapsed >= DENOISE_MIN_BARS_BELOW:
+            return span_days is None or span_days >= DENOISE_MIN_SPAN_DAYS_MONTHLY
+        return False
     if bars_elapsed < DENOISE_MIN_BARS_BELOW_DAILY:
         return False
     if span_days is not None and span_days < DENOISE_MIN_SPAN_DAYS:
@@ -248,7 +251,8 @@ def main() -> int:
         f"Window: {cutoff.isoformat()} to {today.isoformat()}.",
         "Crossing = close falls below its 50 SMA after being at or above it the prior bar.",
         "Alert = de-noised crossing. Daily tier: below for 4+ trading bars AND a span of 4+",
-        "calendar days. Monthly tier (primary focus): depth <= -1% OR below for 2+ month-ends.",
+        "calendar days. Monthly tier (primary focus): depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days,",
+        "AND a calendar span >= 60 days (spans under 60 days are noise).",
         "Data: Yahoo daily (10y)",
         "monthly (max); every event verified against stockanalysis.com full daily history.",
         "",
@@ -324,6 +328,7 @@ def main() -> int:
             if qualifies(
                 e,
                 e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
                 monthly=True,
             )
         ]
@@ -525,7 +530,7 @@ def main() -> int:
         lines.append(
             f"_Noise: {len(d_noise)} daily + {len(m_noise)} monthly crossing(s) excluded by the "
             f"de-noise rule (daily: bars below >= 4 AND span >= 4 days; monthly: depth <= -1% "
-            f"OR below >= 2 bars); counts in Summary._"
+            f"OR below >= 2 bars, AND span >= 60 days); counts in Summary._"
         )
         lines.append("")
 
@@ -580,7 +585,7 @@ def main() -> int:
     consolidated_lines.append(
         f"Consolidated: {len(consolidated_alerts)} verified alerts across all 10 ETFs, "
         f"{len(consolidated_noise)} noise episode(s) excluded by the de-noise rule "
-        f"(monthly: depth <= -1% OR below for 2+ month-ends)."
+        f"(monthly: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days, AND span >= 60 days)."
     )
     if consolidated_noise:
         consolidated_lines.append("")
@@ -742,7 +747,7 @@ def main() -> int:
         "",
         f"Generated {today.isoformat()}; window {cutoff.isoformat()} to {today.isoformat()}.",
         "Primary focus per instruction: the 50-month SMA episode ledger, saved on every run.",
-        "Alert rule: depth <= -1% OR below for 2+ month-end closes (completed-months SMA convention,",
+        "Alert rule: depth <= -1% OR below for 2+ month-end closes, AND calendar span >= 60 days (completed-months SMA convention,",
         "verified against TradingView screenshots to <= 0.06%). Windows: full " + cutoff.isoformat(),
         "to date, plus dedicated " + MONTHLY_LEDGER_START.isoformat() + ", "
         + MONTHLY_LEDGER_START_2024.isoformat() + " and a rolling "

@@ -39,16 +39,16 @@ Passing (included in all consolidated tables): XLP, RSP, SOXX, QQQ, ACWI, VTI, X
 
 ## Post-50m-recovery anchors
 
-XLP: 50m episodes since 2018-01-01 = 4 (4 verified after de-noise, 0 ongoing); last verified 50m recovery = Thu 2023-11-30; 20m ledger counted from Thu 2023-11-30
-RSP: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2020-05-29; 20m ledger counted from Fri 2020-05-29
+XLP: 50m episodes since 2018-01-01 = 4 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2018-06-29; 20m ledger counted from Fri 2018-06-29
+RSP: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 SOXX: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
-QQQ: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Tue 2023-01-31; 20m ledger counted from Tue 2023-01-31
-ACWI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise, 0 ongoing); last verified 50m recovery = Wed 2022-11-30; 20m ledger counted from Wed 2022-11-30
-VTI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Thu 2020-04-30; 20m ledger counted from Thu 2020-04-30
+QQQ: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
+ACWI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Wed 2022-11-30; 20m ledger counted from Wed 2022-11-30
+VTI: 50m episodes since 2018-01-01 = 2 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 XLK: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 SPYM: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 XLV: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2025-08-29; 20m ledger counted from Fri 2025-08-29
-XLI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise, 0 ongoing); last verified 50m recovery = Mon 2022-10-31; 20m ledger counted from Mon 2022-10-31
+XLI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2020-07-31; 20m ledger counted from Fri 2020-07-31
 
 ## All 10 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)
 
@@ -58,87 +58,61 @@ XLP | 1 | Wed 2018-02-28 | 53.41 | 54.38 | -1.79% | 8 | 245 days | Wed 2018-10-3
 ACWI | 2 | Wed 2018-10-31 | 68.74 | 70.14 | -1.99% | 4 | 120 days | Thu 2019-02-28 (recovered +0.16% above SMA) | -8.94% on Mon 2018-12-31 | ref 68.74 OK (sealed)
 SOXX | 3 | Wed 2018-10-31 | 18.11 | 18.56 | -2.44% | 3 | 92 days | Thu 2019-01-31 (recovered +1.06% above SMA) | -7.51% on Mon 2018-12-31 | ref 18.11 OK (sealed)
 XLI | 4 | Wed 2018-10-31 | 69.88 | 72.39 | -3.47% | 4 | 120 days | Thu 2019-02-28 (recovered +4.16% above SMA) | -11.36% on Mon 2018-12-31 | no cross-source bar
-QQQ | 5 | Mon 2018-12-31 | 154.26 | 160.93 | -4.14% | 1 | 31 days | Thu 2019-01-31 (recovered +3.63% above SMA) | -4.14% on Mon 2018-12-31 | ref 154.26 OK (sealed)
-RSP | 6 | Mon 2018-12-31 | 91.40 | 99.27 | -7.92% | 1 | 31 days | Thu 2019-01-31 (recovered +0.69% above SMA) | -7.92% on Mon 2018-12-31 | ref 91.40 OK (sealed)
-SPYM | 7 | Mon 2018-12-31 | 29.21 | 31.08 | -6.03% | 1 | 31 days | Thu 2019-01-31 (recovered +1.40% above SMA) | -6.03% on Mon 2018-12-31 | ref 29.21 OK (sealed)
-VTI | 8 | Mon 2018-12-31 | 127.63 | 136.29 | -6.35% | 1 | 31 days | Thu 2019-01-31 (recovered +1.10% above SMA) | -6.35% on Mon 2018-12-31 | ref 127.63 OK (sealed)
-XLK | 9 | Mon 2018-12-31 | 30.99 | 32.63 | -5.01% | 1 | 31 days | Thu 2019-01-31 (recovered +0.82% above SMA) | -5.01% on Mon 2018-12-31 | ref 30.99 OK (sealed)
-XLP | 10 | Mon 2018-12-31 | 50.78 | 54.02 | -6.00% | 2 | 59 days | Thu 2019-02-28 (recovered +0.95% above SMA) | -6.00% on Mon 2018-12-31 | ref 50.78 OK (sealed)
-ACWI | 11 | Fri 2019-05-31 | 70.09 | 71.58 | -2.08% | 1 | 28 days | Fri 2019-06-28 (recovered +2.73% above SMA) | -2.08% on Fri 2019-05-31 | ref 70.09 OK (sealed)
-RSP | 12 | Fri 2019-05-31 | 100.69 | 101.78 | -1.07% | 1 | 28 days | Fri 2019-06-28 (recovered +5.34% above SMA) | -1.07% on Fri 2019-05-31 | ref 100.69 OK (sealed)
-SOXX | 13 | Fri 2019-05-31 | 19.61 | 19.90 | -1.44% | 1 | 28 days | Fri 2019-06-28 (recovered +10.00% above SMA) | -1.44% on Fri 2019-05-31 | ref 19.61 OK (sealed)
-XLI | 14 | Fri 2019-05-31 | 72.05 | 74.16 | -2.84% | 1 | 28 days | Fri 2019-06-28 (recovered +3.99% above SMA) | -2.84% on Fri 2019-05-31 | no cross-source bar
-ACWI | 15 | Fri 2020-02-28 | 72.26 | 72.88 | -0.85% | 3 | 91 days | Fri 2020-05-29 (recovered +0.32% above SMA) | -13.51% on Tue 2020-03-31 | ref 72.26 OK (sealed)
-RSP | 16 | Fri 2020-02-28 | 103.47 | 105.69 | -2.10% | 5 | 154 days | Fri 2020-07-31 (recovered +2.55% above SMA) | -19.71% on Tue 2020-03-31 | ref 103.47 OK (sealed)
-XLI | 17 | Fri 2020-02-28 | 73.08 | 75.86 | -3.67% | 6 | 185 days | Mon 2020-08-31 (recovered +4.64% above SMA) | -21.29% on Tue 2020-03-31 | no cross-source bar
-SPYM | 18 | Tue 2020-03-31 | 30.25 | 33.91 | -10.80% | 1 | 30 days | Thu 2020-04-30 (recovered +0.59% above SMA) | -10.80% on Tue 2020-03-31 | ref 30.25 OK (sealed)
-VTI | 19 | Tue 2020-03-31 | 128.91 | 147.40 | -12.55% | 2 | 59 days | Fri 2020-05-29 (recovered +4.28% above SMA) | -12.55% on Tue 2020-03-31 | ref 128.91 OK (sealed)
-XLP | 20 | Tue 2020-03-31 | 54.47 | 57.42 | -5.13% | 1 | 30 days | Thu 2020-04-30 (recovered +1.07% above SMA) | -5.13% on Tue 2020-03-31 | ref 54.47 OK (sealed)
-XLV | 21 | Tue 2020-03-31 | 88.58 | 92.53 | -4.27% | 1 | 30 days | Thu 2020-04-30 (recovered +7.38% above SMA) | -4.27% on Tue 2020-03-31 | ref 88.58 OK (sealed)
-ACWI | 22 | Fri 2022-04-29 | 91.73 | 96.30 | -4.74% | 14 | 427 days | Fri 2023-06-30 (recovered +4.47% above SMA) | -19.30% on Fri 2022-09-30 | ref 91.73 OK
-QQQ | 23 | Fri 2022-04-29 | 313.25 | 340.03 | -7.88% | 13 | 397 days | Wed 2023-05-31 (recovered +7.88% above SMA) | -21.35% on Fri 2022-09-30 | ref 313.25 OK
-SOXX | 24 | Fri 2022-04-29 | 44.53 | 47.98 | -7.20% | 11 | 336 days | Fri 2023-03-31 (recovered +4.87% above SMA) | -27.28% on Fri 2022-09-30 | ref 44.53 OK
-SPYM | 25 | Fri 2022-04-29 | 48.45 | 48.61 | -0.33% | 13 | 397 days | Wed 2023-05-31 (recovered +0.49% above SMA) | -15.54% on Fri 2022-09-30 | ref 48.45 OK
-VTI | 26 | Fri 2022-04-29 | 206.88 | 212.68 | -2.73% | 14 | 427 days | Fri 2023-06-30 (recovered +5.71% above SMA) | -16.92% on Fri 2022-09-30 | ref 206.88 OK
-XLI | 27 | Fri 2022-04-29 | 95.14 | 96.41 | -1.32% | 7 | 215 days | Wed 2022-11-30 (recovered +3.03% above SMA) | -15.79% on Fri 2022-09-30 | ref 95.14 OK
-XLK | 28 | Fri 2022-04-29 | 70.71 | 72.03 | -1.84% | 11 | 336 days | Fri 2023-03-31 (recovered +3.92% above SMA) | -19.12% on Fri 2022-09-30 | ref 70.71 OK
-RSP | 29 | Thu 2022-06-30 | 134.23 | 146.70 | -8.50% | 7 | 215 days | Tue 2023-01-31 (recovered +1.93% above SMA) | -14.32% on Fri 2022-09-30 | ref 134.23 OK
-XLV | 30 | Wed 2022-08-31 | 124.76 | 128.02 | -2.55% | 2 | 61 days | Mon 2022-10-31 (recovered +2.64% above SMA) | -5.62% on Fri 2022-09-30 | ref 124.76 OK
-XLP | 31 | Fri 2022-09-30 | 66.73 | 71.93 | -7.23% | 1 | 31 days | Mon 2022-10-31 (recovered +0.47% above SMA) | -7.23% on Fri 2022-09-30 | ref 66.73 OK
-RSP | 32 | Tue 2023-02-28 | 146.60 | 148.65 | -1.38% | 4 | 122 days | Fri 2023-06-30 (recovered +1.96% above SMA) | -5.14% on Wed 2023-05-31 | ref 146.60 OK
-XLP | 33 | Tue 2023-02-28 | 72.03 | 73.34 | -1.79% | 1 | 31 days | Fri 2023-03-31 (recovered +1.64% above SMA) | -1.79% on Tue 2023-02-28 | ref 72.03 OK
-XLV | 34 | Tue 2023-02-28 | 127.17 | 131.72 | -3.46% | 2 | 59 days | Fri 2023-04-28 (recovered +1.54% above SMA) | -3.46% on Tue 2023-02-28 | ref 127.17 OK
-SOXX | 35 | Fri 2023-04-28 | 45.79 | 46.80 | -2.15% | 1 | 33 days | Wed 2023-05-31 (recovered +12.76% above SMA) | -2.15% on Fri 2023-04-28 | ref 45.79 OK
-XLI | 36 | Wed 2023-05-31 | 96.85 | 97.92 | -1.09% | 1 | 30 days | Fri 2023-06-30 (recovered +9.44% above SMA) | -1.09% on Wed 2023-05-31 | ref 96.85 OK
-XLP | 37 | Wed 2023-05-31 | 72.67 | 73.96 | -1.74% | 1 | 30 days | Fri 2023-06-30 (recovered +0.09% above SMA) | -1.74% on Wed 2023-05-31 | ref 72.67 OK
-XLV | 38 | Wed 2023-05-31 | 127.83 | 131.53 | -2.81% | 1 | 30 days | Fri 2023-06-30 (recovered +0.95% above SMA) | -2.81% on Wed 2023-05-31 | ref 127.83 OK
-XLP | 39 | Thu 2023-08-31 | 72.76 | 74.16 | -1.88% | 5 | 153 days | Wed 2024-01-31 (recovered +0.13% above SMA) | -7.61% on Tue 2023-10-31 | ref 72.76 OK
-RSP | 40 | Fri 2023-09-29 | 141.69 | 145.50 | -2.62% | 2 | 62 days | Thu 2023-11-30 (recovered +2.91% above SMA) | -6.05% on Tue 2023-10-31 | ref 141.69 OK
-XLV | 41 | Fri 2023-09-29 | 128.74 | 131.19 | -1.87% | 2 | 62 days | Thu 2023-11-30 (recovered +0.52% above SMA) | -4.87% on Tue 2023-10-31 | ref 128.74 OK
-XLV | 42 | Tue 2024-12-31 | 137.57 | 140.22 | -1.89% | 1 | 31 days | Fri 2025-01-31 (recovered +4.04% above SMA) | -1.89% on Tue 2024-12-31 | ref 137.57 OK
-SOXX | 43 | Mon 2025-03-31 | 62.72 | 68.89 | -8.95% | 3 | 91 days | Mon 2025-06-30 (recovered +11.41% above SMA) | -11.33% on Wed 2025-04-30 | ref 62.72 OK
-XLV | 44 | Wed 2025-04-30 | 140.47 | 142.93 | -1.72% | 6 | 184 days | Fri 2025-10-31 (recovered +0.48% above SMA) | -9.17% on Thu 2025-07-31 | ref 140.47 OK
-XLP | 45 | Tue 2025-09-30 | 78.37 | 79.69 | -1.66% | 4 | 122 days | Fri 2026-01-30 (recovered +3.93% above SMA) | -4.39% on Fri 2025-10-31 | ref 78.37 OK
-XLP | 46 | Wed 2026-09-30 | 80.60 | 81.95 | -1.65% | 1 | 30 days | Fri 2026-10-30 (recovered +8.69% above SMA) | -1.65% on Wed 2026-09-30 | ref 80.60 OK
+ACWI | 5 | Fri 2020-02-28 | 72.26 | 72.88 | -0.85% | 3 | 91 days | Fri 2020-05-29 (recovered +0.32% above SMA) | -13.51% on Tue 2020-03-31 | ref 72.26 OK (sealed)
+RSP | 6 | Fri 2020-02-28 | 103.47 | 105.69 | -2.10% | 5 | 154 days | Fri 2020-07-31 (recovered +2.55% above SMA) | -19.71% on Tue 2020-03-31 | ref 103.47 OK (sealed)
+XLI | 7 | Fri 2020-02-28 | 73.08 | 75.86 | -3.67% | 6 | 185 days | Mon 2020-08-31 (recovered +4.64% above SMA) | -21.29% on Tue 2020-03-31 | no cross-source bar
+ACWI | 8 | Fri 2022-04-29 | 91.73 | 96.30 | -4.74% | 14 | 427 days | Fri 2023-06-30 (recovered +4.47% above SMA) | -19.30% on Fri 2022-09-30 | ref 91.73 OK
+QQQ | 9 | Fri 2022-04-29 | 313.25 | 340.03 | -7.88% | 13 | 397 days | Wed 2023-05-31 (recovered +7.88% above SMA) | -21.35% on Fri 2022-09-30 | ref 313.25 OK
+SOXX | 10 | Fri 2022-04-29 | 44.53 | 47.98 | -7.20% | 11 | 336 days | Fri 2023-03-31 (recovered +4.87% above SMA) | -27.28% on Fri 2022-09-30 | ref 44.53 OK
+SPYM | 11 | Fri 2022-04-29 | 48.45 | 48.61 | -0.33% | 13 | 397 days | Wed 2023-05-31 (recovered +0.49% above SMA) | -15.54% on Fri 2022-09-30 | ref 48.45 OK
+VTI | 12 | Fri 2022-04-29 | 206.88 | 212.68 | -2.73% | 14 | 427 days | Fri 2023-06-30 (recovered +5.71% above SMA) | -16.92% on Fri 2022-09-30 | ref 206.88 OK
+XLI | 13 | Fri 2022-04-29 | 95.14 | 96.41 | -1.32% | 7 | 215 days | Wed 2022-11-30 (recovered +3.03% above SMA) | -15.79% on Fri 2022-09-30 | ref 95.14 OK
+XLK | 14 | Fri 2022-04-29 | 70.71 | 72.03 | -1.84% | 11 | 336 days | Fri 2023-03-31 (recovered +3.92% above SMA) | -19.12% on Fri 2022-09-30 | ref 70.71 OK
+RSP | 15 | Thu 2022-06-30 | 134.23 | 146.70 | -8.50% | 7 | 215 days | Tue 2023-01-31 (recovered +1.93% above SMA) | -14.32% on Fri 2022-09-30 | ref 134.23 OK
+XLV | 16 | Wed 2022-08-31 | 124.76 | 128.02 | -2.55% | 2 | 61 days | Mon 2022-10-31 (recovered +2.64% above SMA) | -5.62% on Fri 2022-09-30 | ref 124.76 OK
+RSP | 17 | Tue 2023-02-28 | 146.60 | 148.65 | -1.38% | 4 | 122 days | Fri 2023-06-30 (recovered +1.96% above SMA) | -5.14% on Wed 2023-05-31 | ref 146.60 OK
+XLP | 18 | Thu 2023-08-31 | 72.76 | 74.16 | -1.88% | 5 | 153 days | Wed 2024-01-31 (recovered +0.13% above SMA) | -7.61% on Tue 2023-10-31 | ref 72.76 OK
+RSP | 19 | Fri 2023-09-29 | 141.69 | 145.50 | -2.62% | 2 | 62 days | Thu 2023-11-30 (recovered +2.91% above SMA) | -6.05% on Tue 2023-10-31 | ref 141.69 OK
+XLV | 20 | Fri 2023-09-29 | 128.74 | 131.19 | -1.87% | 2 | 62 days | Thu 2023-11-30 (recovered +0.52% above SMA) | -4.87% on Tue 2023-10-31 | ref 128.74 OK
+SOXX | 21 | Mon 2025-03-31 | 62.72 | 68.89 | -8.95% | 3 | 91 days | Mon 2025-06-30 (recovered +11.41% above SMA) | -11.33% on Wed 2025-04-30 | ref 62.72 OK
+XLV | 22 | Wed 2025-04-30 | 140.47 | 142.93 | -1.72% | 6 | 184 days | Fri 2025-10-31 (recovered +0.48% above SMA) | -9.17% on Thu 2025-07-31 | ref 140.47 OK
+XLP | 23 | Tue 2025-09-30 | 78.37 | 79.69 | -1.66% | 4 | 122 days | Fri 2026-01-30 (recovered +3.93% above SMA) | -4.39% on Fri 2025-10-31 | ref 78.37 OK
 
-Consolidated: 46 verified alerts across 10 of 10 ETFs (0 removed — failed the 20m > 50m > 200m rule, see removal section), 5 noise episode(s) excluded (monthly de-noise: depth <= -1% OR below for 2+ month-ends).
+Consolidated: 23 verified alerts across 10 of 10 ETFs (0 removed — failed the 20m > 50m > 200m rule, see removal section), 28 noise episode(s) excluded (monthly de-noise: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days).
 
 Post-50m-recovery anchors (from the consolidated 50m ledger):
 
-- XLP: 50m episodes since 2018-01-01 = 4 (4 verified after de-noise, 0 ongoing); last verified 50m recovery = Thu 2023-11-30; 20m ledger counted from Thu 2023-11-30
-- RSP: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2020-05-29; 20m ledger counted from Fri 2020-05-29
+- XLP: 50m episodes since 2018-01-01 = 4 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2018-06-29; 20m ledger counted from Fri 2018-06-29
+- RSP: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 - SOXX: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
-- QQQ: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Tue 2023-01-31; 20m ledger counted from Tue 2023-01-31
-- ACWI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise, 0 ongoing); last verified 50m recovery = Wed 2022-11-30; 20m ledger counted from Wed 2022-11-30
-- VTI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Thu 2020-04-30; 20m ledger counted from Thu 2020-04-30
+- QQQ: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
+- ACWI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Wed 2022-11-30; 20m ledger counted from Wed 2022-11-30
+- VTI: 50m episodes since 2018-01-01 = 2 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 - XLK: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 - SPYM: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 - XLV: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2025-08-29; 20m ledger counted from Fri 2025-08-29
-- XLI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise, 0 ongoing); last verified 50m recovery = Mon 2022-10-31; 20m ledger counted from Mon 2022-10-31
+- XLI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2020-07-31; 20m ledger counted from Fri 2020-07-31
 
 ## All 10 ETFs — consolidated 20-month SMA episode ledger (after the 50m recovery of all 10 ETFs → 2026-11-29)
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 SOXX | 1 | Wed 2018-10-31 | 18.11 | 18.56 | -2.44% | 3 | 92 days | Thu 2019-01-31 (recovered +1.06% above SMA) | -7.51% on Mon 2018-12-31 | ref 18.11 OK (sealed)
-SPYM | 2 | Mon 2018-12-31 | 29.21 | 31.08 | -6.03% | 1 | 31 days | Thu 2019-01-31 (recovered +1.40% above SMA) | -6.03% on Mon 2018-12-31 | ref 29.21 OK (sealed)
-XLK | 3 | Mon 2018-12-31 | 30.99 | 32.63 | -5.01% | 1 | 31 days | Thu 2019-01-31 (recovered +0.82% above SMA) | -5.01% on Mon 2018-12-31 | ref 30.99 OK (sealed)
-SOXX | 4 | Fri 2019-05-31 | 19.61 | 19.90 | -1.44% | 1 | 28 days | Fri 2019-06-28 (recovered +10.00% above SMA) | -1.44% on Fri 2019-05-31 | ref 19.61 OK (sealed)
-SPYM | 5 | Tue 2020-03-31 | 30.25 | 33.91 | -10.80% | 1 | 30 days | Thu 2020-04-30 (recovered +0.59% above SMA) | -10.80% on Tue 2020-03-31 | ref 30.25 OK (sealed)
-SOXX | 6 | Fri 2022-04-29 | 44.53 | 47.98 | -7.20% | 11 | 336 days | Fri 2023-03-31 (recovered +4.87% above SMA) | -27.28% on Fri 2022-09-30 | ref 44.53 OK
-SPYM | 7 | Fri 2022-04-29 | 48.45 | 48.61 | -0.33% | 13 | 397 days | Wed 2023-05-31 (recovered +0.49% above SMA) | -15.54% on Fri 2022-09-30 | ref 48.45 OK
-VTI | 8 | Fri 2022-04-29 | 206.88 | 212.68 | -2.73% | 14 | 427 days | Fri 2023-06-30 (recovered +5.71% above SMA) | -16.92% on Fri 2022-09-30 | ref 206.88 OK
-XLK | 9 | Fri 2022-04-29 | 70.71 | 72.03 | -1.84% | 11 | 336 days | Fri 2023-03-31 (recovered +3.92% above SMA) | -19.12% on Fri 2022-09-30 | ref 70.71 OK
-RSP | 10 | Thu 2022-06-30 | 134.23 | 146.70 | -8.50% | 7 | 215 days | Tue 2023-01-31 (recovered +1.93% above SMA) | -14.32% on Fri 2022-09-30 | ref 134.23 OK
-RSP | 11 | Tue 2023-02-28 | 146.60 | 148.65 | -1.38% | 4 | 122 days | Fri 2023-06-30 (recovered +1.96% above SMA) | -5.14% on Wed 2023-05-31 | ref 146.60 OK
-SOXX | 12 | Fri 2023-04-28 | 45.79 | 46.80 | -2.15% | 1 | 33 days | Wed 2023-05-31 (recovered +12.76% above SMA) | -2.15% on Fri 2023-04-28 | ref 45.79 OK
-XLI | 13 | Wed 2023-05-31 | 96.85 | 97.92 | -1.09% | 1 | 30 days | Fri 2023-06-30 (recovered +9.44% above SMA) | -1.09% on Wed 2023-05-31 | ref 96.85 OK
-RSP | 14 | Fri 2023-09-29 | 141.69 | 145.50 | -2.62% | 2 | 62 days | Thu 2023-11-30 (recovered +2.91% above SMA) | -6.05% on Tue 2023-10-31 | ref 141.69 OK
-SOXX | 15 | Mon 2025-03-31 | 62.72 | 68.89 | -8.95% | 3 | 91 days | Mon 2025-06-30 (recovered +11.41% above SMA) | -11.33% on Wed 2025-04-30 | ref 62.72 OK
-XLP | 16 | Tue 2025-09-30 | 78.37 | 79.69 | -1.66% | 4 | 122 days | Fri 2026-01-30 (recovered +3.93% above SMA) | -4.39% on Fri 2025-10-31 | ref 78.37 OK
-XLP | 17 | Wed 2026-09-30 | 80.60 | 81.95 | -1.65% | 1 | 30 days | Fri 2026-10-30 (recovered +8.69% above SMA) | -1.65% on Wed 2026-09-30 | ref 80.60 OK
+RSP | 2 | Fri 2020-02-28 | 103.47 | 105.69 | -2.10% | 5 | 154 days | Fri 2020-07-31 (recovered +2.55% above SMA) | -19.71% on Tue 2020-03-31 | ref 103.47 OK (sealed)
+QQQ | 3 | Fri 2022-04-29 | 313.25 | 340.03 | -7.88% | 13 | 397 days | Wed 2023-05-31 (recovered +7.88% above SMA) | -21.35% on Fri 2022-09-30 | ref 313.25 OK
+SOXX | 4 | Fri 2022-04-29 | 44.53 | 47.98 | -7.20% | 11 | 336 days | Fri 2023-03-31 (recovered +4.87% above SMA) | -27.28% on Fri 2022-09-30 | ref 44.53 OK
+SPYM | 5 | Fri 2022-04-29 | 48.45 | 48.61 | -0.33% | 13 | 397 days | Wed 2023-05-31 (recovered +0.49% above SMA) | -15.54% on Fri 2022-09-30 | ref 48.45 OK
+VTI | 6 | Fri 2022-04-29 | 206.88 | 212.68 | -2.73% | 14 | 427 days | Fri 2023-06-30 (recovered +5.71% above SMA) | -16.92% on Fri 2022-09-30 | ref 206.88 OK
+XLI | 7 | Fri 2022-04-29 | 95.14 | 96.41 | -1.32% | 7 | 215 days | Wed 2022-11-30 (recovered +3.03% above SMA) | -15.79% on Fri 2022-09-30 | ref 95.14 OK
+XLK | 8 | Fri 2022-04-29 | 70.71 | 72.03 | -1.84% | 11 | 336 days | Fri 2023-03-31 (recovered +3.92% above SMA) | -19.12% on Fri 2022-09-30 | ref 70.71 OK
+RSP | 9 | Thu 2022-06-30 | 134.23 | 146.70 | -8.50% | 7 | 215 days | Tue 2023-01-31 (recovered +1.93% above SMA) | -14.32% on Fri 2022-09-30 | ref 134.23 OK
+RSP | 10 | Tue 2023-02-28 | 146.60 | 148.65 | -1.38% | 4 | 122 days | Fri 2023-06-30 (recovered +1.96% above SMA) | -5.14% on Wed 2023-05-31 | ref 146.60 OK
+XLP | 11 | Thu 2023-08-31 | 72.76 | 74.16 | -1.88% | 5 | 153 days | Wed 2024-01-31 (recovered +0.13% above SMA) | -7.61% on Tue 2023-10-31 | ref 72.76 OK
+RSP | 12 | Fri 2023-09-29 | 141.69 | 145.50 | -2.62% | 2 | 62 days | Thu 2023-11-30 (recovered +2.91% above SMA) | -6.05% on Tue 2023-10-31 | ref 141.69 OK
+SOXX | 13 | Mon 2025-03-31 | 62.72 | 68.89 | -8.95% | 3 | 91 days | Mon 2025-06-30 (recovered +11.41% above SMA) | -11.33% on Wed 2025-04-30 | ref 62.72 OK
+XLP | 14 | Tue 2025-09-30 | 78.37 | 79.69 | -1.66% | 4 | 122 days | Fri 2026-01-30 (recovered +3.93% above SMA) | -4.39% on Fri 2025-10-31 | ref 78.37 OK
 
-Post-recovery consolidated: 17 verified alerts, 4 noise episode(s) excluded after the anchors above; 0 ETFs removed by the 20m > 50m > 200m rule gate.
+Post-recovery consolidated: 14 verified alerts, 21 noise episode(s) excluded after the anchors above; 0 ETFs removed by the 20m > 50m > 200m rule gate.
 
 ## All 10 ETFs — consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)
 
@@ -169,9 +143,32 @@ Noise episodes excluded (no alert fired):
 
 Ticker | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | ---
+QQQ | — | Mon 2018-12-31 | 154.26 | 160.93 | -4.14% | 1 | 31 days | Thu 2019-01-31 (recovered +3.63% above SMA) | -4.14% on Mon 2018-12-31 | ref 154.26 OK (sealed)
+RSP | — | Mon 2018-12-31 | 91.40 | 99.27 | -7.92% | 1 | 31 days | Thu 2019-01-31 (recovered +0.69% above SMA) | -7.92% on Mon 2018-12-31 | ref 91.40 OK (sealed)
+SPYM | — | Mon 2018-12-31 | 29.21 | 31.08 | -6.03% | 1 | 31 days | Thu 2019-01-31 (recovered +1.40% above SMA) | -6.03% on Mon 2018-12-31 | ref 29.21 OK (sealed)
+VTI | — | Mon 2018-12-31 | 127.63 | 136.29 | -6.35% | 1 | 31 days | Thu 2019-01-31 (recovered +1.10% above SMA) | -6.35% on Mon 2018-12-31 | ref 127.63 OK (sealed)
+XLK | — | Mon 2018-12-31 | 30.99 | 32.63 | -5.01% | 1 | 31 days | Thu 2019-01-31 (recovered +0.82% above SMA) | -5.01% on Mon 2018-12-31 | ref 30.99 OK (sealed)
+XLP | — | Mon 2018-12-31 | 50.78 | 54.02 | -6.00% | 2 | 59 days | Thu 2019-02-28 (recovered +0.95% above SMA) | -6.00% on Mon 2018-12-31 | ref 50.78 OK (sealed)
+ACWI | — | Fri 2019-05-31 | 70.09 | 71.58 | -2.08% | 1 | 28 days | Fri 2019-06-28 (recovered +2.73% above SMA) | -2.08% on Fri 2019-05-31 | ref 70.09 OK (sealed)
+RSP | — | Fri 2019-05-31 | 100.69 | 101.78 | -1.07% | 1 | 28 days | Fri 2019-06-28 (recovered +5.34% above SMA) | -1.07% on Fri 2019-05-31 | ref 100.69 OK (sealed)
+SOXX | — | Fri 2019-05-31 | 19.61 | 19.90 | -1.44% | 1 | 28 days | Fri 2019-06-28 (recovered +10.00% above SMA) | -1.44% on Fri 2019-05-31 | ref 19.61 OK (sealed)
+XLI | — | Fri 2019-05-31 | 72.05 | 74.16 | -2.84% | 1 | 28 days | Fri 2019-06-28 (recovered +3.99% above SMA) | -2.84% on Fri 2019-05-31 | no cross-source bar
 XLV | — | Fri 2019-05-31 | 87.28 | 87.38 | -0.11% | 1 | 28 days | Fri 2019-06-28 (recovered +5.33% above SMA) | -0.11% on Fri 2019-05-31 | ref 87.28 OK (sealed)
+SPYM | — | Tue 2020-03-31 | 30.25 | 33.91 | -10.80% | 1 | 30 days | Thu 2020-04-30 (recovered +0.59% above SMA) | -10.80% on Tue 2020-03-31 | ref 30.25 OK (sealed)
+VTI | — | Tue 2020-03-31 | 128.91 | 147.40 | -12.55% | 2 | 59 days | Fri 2020-05-29 (recovered +4.28% above SMA) | -12.55% on Tue 2020-03-31 | ref 128.91 OK (sealed)
+XLP | — | Tue 2020-03-31 | 54.47 | 57.42 | -5.13% | 1 | 30 days | Thu 2020-04-30 (recovered +1.07% above SMA) | -5.13% on Tue 2020-03-31 | ref 54.47 OK (sealed)
+XLV | — | Tue 2020-03-31 | 88.58 | 92.53 | -4.27% | 1 | 30 days | Thu 2020-04-30 (recovered +7.38% above SMA) | -4.27% on Tue 2020-03-31 | ref 88.58 OK (sealed)
+XLP | — | Fri 2022-09-30 | 66.73 | 71.93 | -7.23% | 1 | 31 days | Mon 2022-10-31 (recovered +0.47% above SMA) | -7.23% on Fri 2022-09-30 | ref 66.73 OK
 XLI | — | Fri 2022-12-30 | 98.21 | 98.54 | -0.33% | 1 | 32 days | Tue 2023-01-31 (recovered +3.53% above SMA) | -0.33% on Fri 2022-12-30 | ref 98.21 OK
+XLP | — | Tue 2023-02-28 | 72.03 | 73.34 | -1.79% | 1 | 31 days | Fri 2023-03-31 (recovered +1.64% above SMA) | -1.79% on Tue 2023-02-28 | ref 72.03 OK
+XLV | — | Tue 2023-02-28 | 127.17 | 131.72 | -3.46% | 2 | 59 days | Fri 2023-04-28 (recovered +1.54% above SMA) | -3.46% on Tue 2023-02-28 | ref 127.17 OK
+SOXX | — | Fri 2023-04-28 | 45.79 | 46.80 | -2.15% | 1 | 33 days | Wed 2023-05-31 (recovered +12.76% above SMA) | -2.15% on Fri 2023-04-28 | ref 45.79 OK
+XLI | — | Wed 2023-05-31 | 96.85 | 97.92 | -1.09% | 1 | 30 days | Fri 2023-06-30 (recovered +9.44% above SMA) | -1.09% on Wed 2023-05-31 | ref 96.85 OK
+XLP | — | Wed 2023-05-31 | 72.67 | 73.96 | -1.74% | 1 | 30 days | Fri 2023-06-30 (recovered +0.09% above SMA) | -1.74% on Wed 2023-05-31 | ref 72.67 OK
+XLV | — | Wed 2023-05-31 | 127.83 | 131.53 | -2.81% | 1 | 30 days | Fri 2023-06-30 (recovered +0.95% above SMA) | -2.81% on Wed 2023-05-31 | ref 127.83 OK
 ACWI | — | Tue 2023-10-31 | 90.02 | 90.37 | -0.39% | 1 | 30 days | Thu 2023-11-30 (recovered +8.57% above SMA) | -0.39% on Tue 2023-10-31 | ref 90.02 OK
 XLI | — | Tue 2023-10-31 | 98.36 | 98.62 | -0.26% | 1 | 30 days | Thu 2023-11-30 (recovered +8.32% above SMA) | -0.26% on Tue 2023-10-31 | ref 98.36 OK
+XLV | — | Tue 2024-12-31 | 137.57 | 140.22 | -1.89% | 1 | 31 days | Fri 2025-01-31 (recovered +4.04% above SMA) | -1.89% on Tue 2024-12-31 | ref 137.57 OK
 XLK | — | Mon 2025-03-31 | 103.24 | 103.58 | -0.32% | 1 | 30 days | Wed 2025-04-30 (recovered +0.53% above SMA) | -0.32% on Mon 2025-03-31 | ref 103.24 OK
+XLP | — | Wed 2026-09-30 | 80.60 | 81.95 | -1.65% | 1 | 30 days | Fri 2026-10-30 (recovered +8.69% above SMA) | -1.65% on Wed 2026-09-30 | ref 80.60 OK
 
