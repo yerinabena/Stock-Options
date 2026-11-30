@@ -32,9 +32,12 @@ from drift_guard import (
 )
 from etf_sma_monitor import ETF_TICKERS, TICKER_NAMES
 from sma_common import (
+    SMA200_WEEK_WINDOW,
     STOCKS,
     STOCK_NAMES,
     build_monthly_series,
+    build_weekly_series,
+    completed_weeks,
     month_end_map,
     monthly_sma20_completed,
     rising_check,
@@ -170,6 +173,65 @@ def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
     notes.append(
         f"joint anchor = {joint.strftime('%a %Y-%m-%d')} (latest recovery across all "
         f"{len(ETF_TICKERS)} ETFs — all recovered, stocks ledger counted from here)"
+    )
+    return joint, notes
+
+
+def etf_200w_joint_recovery_anchor() -> tuple[date | None, list[str]]:
+    """Date when ALL 10 ETFs had recovered from their 200-WEEK SMA episodes.
+
+    Weekly-timeframe sequencing gate for the all-stocks 20-month ledger:
+    per ETF the anchor is the latest recovery among ALL its 200w episodes
+    (verified + noise), computed on the daily-derived week-end series
+    (1d/20y, downsample-guarded) with the completed-weeks convention.
+    Returns (None, notes) if any ETF fetch fails, has a downsampled daily
+    series, or still has an ongoing 200w episode.
+    """
+    notes: list[str] = []
+    recoveries: list[date] = []
+    for ticker in ETF_TICKERS:
+        try:
+            daily = fetch_yahoo_closes(ticker, "1d", "20y")
+            weekly = fetch_yahoo_closes(ticker, "1wk", "20y")
+        except Exception as error:
+            notes.append(f"{ticker}: fetch failed ({error}) — anchor not established")
+            return None, notes
+        d_dates = [d for d, _ in daily]
+        downsampled = [1 for a, b in zip(d_dates, d_dates[1:]) if (b - a).days > 10]
+        if downsampled:
+            notes.append(
+                f"{ticker}: daily fetch DOWNSAMPLED ({len(downsampled)} gaps > 10d) "
+                "— anchor not established (fail-closed)"
+            )
+            return None, notes
+        w_series, _ = build_weekly_series(daily, weekly)
+        w_completed = completed_weeks(w_series)
+        w_dates = [d for d, _ in w_completed]
+        w_closes = [c for _, c in w_completed]
+        if len(w_closes) < SMA200_WEEK_WINDOW:
+            notes.append(
+                f"{ticker}: insufficient history for the 200w SMA "
+                f"({len(w_closes)} completed weekly bars) — anchor not established"
+            )
+            return None, notes
+        events = crossings(
+            w_dates, w_closes, CUTOFF, last_index=len(w_closes) - 1,
+            window=SMA200_WEEK_WINDOW,
+        )
+        if any(e["exit_date"] is None for e in events):
+            notes.append(f"{ticker}: 200w episode ONGOING — joint 200w recovery NOT done")
+            return None, notes
+        rec = [e["exit_date"] for e in events]
+        last = max(rec) if rec else CUTOFF
+        notes.append(
+            f"{ticker}: 200w episodes since 2018-01-01 = {len(events)}; last "
+            f"recovery = {last.strftime('%a %Y-%m-%d') if rec else 'never breached (full window from start)'}"
+        )
+        recoveries.append(last)
+    joint = max(recoveries)
+    notes.append(
+        f"joint 200w anchor = {joint.strftime('%a %Y-%m-%d')} (latest recovery across all "
+        f"{len(ETF_TICKERS)} ETFs — all recovered, stocks 20m ledger counted from here)"
     )
     return joint, notes
 
@@ -531,6 +593,59 @@ def main() -> int:
     lines.append("Anchor derivation (50m episodes per ETF, clean daily-derived series):")
     lines.append("")
     lines.extend(f"- {note}" for note in anchor_notes)
+    lines.append("")
+
+    anchor200, anchor200_notes = etf_200w_joint_recovery_anchor()
+    anchor200_label = (
+        anchor200.strftime("%a %Y-%m-%d") if anchor200 is not None else "NOT ESTABLISHED"
+    )
+    stocks_post200 = [
+        t for t in consolidated if anchor200 is not None and t[0] > anchor200
+    ]
+    stocks_post200_noise = [
+        t for t in consolidated_noise if anchor200 is not None and t[0] > anchor200
+    ]
+    lines.append(
+        "## All stocks — consolidated 20-month SMA episode ledger "
+        "(after the 200W recovery of all 10 ETFs → 2018-01-01 to date)"
+    )
+    lines.append("")
+    lines.append(
+        f"Ledger window: 2018-01-01 → {today.isoformat()}. The joint 200-WEEK "
+        "recovery of all 10 ETFs is the gate that switches this all-stocks "
+        f"ledger ON; its anchor is {anchor200_label}. Only episodes STARTING "
+        "after the anchor count. Tickers failing the pass rule are removed "
+        "(see removal section)."
+    )
+    lines.append("")
+    if anchor200 is None:
+        lines.append(
+            "WARNING: the joint 200w recovery of all 10 ETFs could not be "
+            "established — see notes below. The table below is issued "
+            "regardless, flagged for review."
+        )
+        lines.append("")
+    lines.append(HEADER)
+    lines.append(SEP)
+    if stocks_post200:
+        for n, (_, _, row_ticker, body) in enumerate(
+            sorted(stocks_post200, key=lambda t: (t[0], t[2])), 1
+        ):
+            lines.append(f"{row_ticker} | {n} | {body}")
+    else:
+        lines.append(
+            f"No stock month-end close slid below its 20m SMA after {anchor200_label}."
+        )
+    lines.append("")
+    lines.append(
+        f"Post-200W-recovery: {len(stocks_post200)} verified alerts, "
+        f"{len(stocks_post200_noise)} noise episode(s) excluded after "
+        f"{anchor200_label}."
+    )
+    lines.append("")
+    lines.append("Anchor derivation (200w episodes per ETF, daily-derived week-end series):")
+    lines.append("")
+    lines.extend(f"- {note}" for note in anchor200_notes)
     lines.append("")
 
     lines.append(

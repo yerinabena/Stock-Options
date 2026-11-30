@@ -149,6 +149,31 @@ Anchor derivation (50m episodes per ETF, clean daily-derived series):
 - XLI: 50m episodes since 2018-01-01 = 2; last recovery = Mon 2022-10-31
 - joint anchor = Fri 2025-08-29 (latest recovery across all 10 ETFs — all recovered, stocks ledger counted from here)
 
+## All stocks — consolidated 20-month SMA episode ledger (after the 200W recovery of all 10 ETFs → 2018-01-01 to date)
+
+Ledger window: 2018-01-01 → 2026-11-30. The joint 200-WEEK recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-10-03. Only episodes STARTING after the anchor count. Tickers failing the pass rule are removed (see removal section).
+
+Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+MSFT | 1 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
+MSFT | 2 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
+
+Post-200W-recovery: 2 verified alerts, 0 noise episode(s) excluded after Fri 2025-10-03.
+
+Anchor derivation (200w episodes per ETF, daily-derived week-end series):
+
+- XLP: 200w episodes since 2018-01-01 = 5; last recovery = Fri 2023-11-24
+- RSP: 200w episodes since 2018-01-01 = 4; last recovery = Fri 2023-11-03
+- SOXX: 200w episodes since 2018-01-01 = 4; last recovery = Fri 2025-04-25
+- QQQ: 200w episodes since 2018-01-01 = 3; last recovery = Fri 2023-01-13
+- ACWI: 200w episodes since 2018-01-01 = 8; last recovery = Fri 2023-11-03
+- VTI: 200w episodes since 2018-01-01 = 2; last recovery = Fri 2022-10-21
+- XLK: 200w episodes since 2018-01-01 = 0; last recovery = never breached (full window from start)
+- SPYM: 200w episodes since 2018-01-01 = 3; last recovery = Fri 2022-10-21
+- XLV: 200w episodes since 2018-01-01 = 5; last recovery = Fri 2025-10-03
+- XLI: 200w episodes since 2018-01-01 = 5; last recovery = Fri 2022-10-21
+- joint 200w anchor = Fri 2025-10-03 (latest recovery across all 10 ETFs — all recovered, stocks 20m ledger counted from here)
+
 ## Consolidated 50-month SMA episode ledger — all stocks (2018-01-01 to date)
 
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
