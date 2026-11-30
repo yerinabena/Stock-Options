@@ -553,21 +553,21 @@ Post-anchor: 3 verified alerts, 0 noise episode(s) excluded after Fri 2025-08-29
 
 Anchor derivation (50m episodes per ETF, clean daily-derived series):
 
-- XLP: 50m episodes since 2018-01-01 = 4; last recovery = Thu 2023-11-30
-- RSP: 50m episodes since 2018-01-01 = 1; last recovery = Fri 2020-05-29
-- SOXX: 50m episodes since 2018-01-01 = 0; last recovery = never breached (full window from start)
-- QQQ: 50m episodes since 2018-01-01 = 1; last recovery = Tue 2023-01-31
-- ACWI: 50m episodes since 2018-01-01 = 2; last recovery = Wed 2022-11-30
-- VTI: 50m episodes since 2018-01-01 = 2; last recovery = Mon 2022-10-31
-- XLK: 50m episodes since 2018-01-01 = 0; last recovery = never breached (full window from start)
-- SPYM: 50m episodes since 2018-01-01 = 1; last recovery = Thu 2020-04-30
-- XLV: 50m episodes since 2018-01-01 = 1; last recovery = Fri 2025-08-29
-- XLI: 50m episodes since 2018-01-01 = 2; last recovery = Mon 2022-10-31
+- XLP: 50m episodes since 2018-01-01 = 4 (4 verified after de-noise); last verified recovery = Thu 2023-11-30
+- RSP: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise); last verified recovery = Fri 2020-05-29
+- SOXX: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise); last verified recovery = never breached (full window from start)
+- QQQ: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise); last verified recovery = Tue 2023-01-31
+- ACWI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise); last verified recovery = Wed 2022-11-30
+- VTI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise); last verified recovery = Thu 2020-04-30
+- XLK: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise); last verified recovery = never breached (full window from start)
+- SPYM: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise); last verified recovery = never breached (full window from start)
+- XLV: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise); last verified recovery = Fri 2025-08-29
+- XLI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise); last verified recovery = Mon 2022-10-31
 - joint anchor = Fri 2025-08-29 (latest recovery across all 10 ETFs — all recovered, stocks ledger counted from here)
 
 ## All stocks — consolidated 20-month SMA episode ledger (after the 200W recovery of all 10 ETFs → 2018-01-01 to date)
 
-Ledger window: 2018-01-01 → 2026-11-30 (full window, as required). The joint 200-WEEK recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-10-03. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
+Ledger window: 2018-01-01 → 2026-11-30 (full window, as required). The joint 200-WEEK recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-22. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -595,30 +595,31 @@ TXN | 21 | Tue 2025-09-30 | 183.73 | 190.10 | -3.35% | 4 | 122 days | Fri 2026-0
 MSFT | 22 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
 MSFT | 23 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
 
-Full-window consolidated: 23 verified alerts (2018-01-01 → 2026-11-30), of which 2 began after the joint 200W recovery anchor Fri 2025-10-03 (broken out below); 15 tickers removed by the pass rule gate.
+Full-window consolidated: 23 verified alerts (2018-01-01 → 2026-11-30), of which 3 began after the joint 200W recovery anchor Fri 2025-08-22 (broken out below); 15 tickers removed by the pass rule gate.
 
-### Of which began after the joint 200W recovery anchor (Fri 2025-10-03)
+### Of which began after the joint 200W recovery anchor (Fri 2025-08-22)
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-MSFT | 1 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
-MSFT | 2 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
+TXN | 1 | Tue 2025-09-30 | 183.73 | 190.10 | -3.35% | 4 | 122 days | Fri 2026-01-30 (recovered +13.21% above SMA) | -14.93% on Fri 2025-10-31 | ref 183.73 OK
+MSFT | 2 | Fri 2026-01-30 | 430.29 | 449.32 | -4.24% | 4 | 119 days | Fri 2026-05-29 (recovered +1.24% above SMA) | -16.67% on Tue 2026-03-31 | ref 430.29 OK
+MSFT | 3 | Tue 2026-06-30 | 373.02 | 443.06 | -15.81% | 1 | 31 days | Fri 2026-07-31 (recovered +4.40% above SMA) | -15.81% on Tue 2026-06-30 | ref 373.02 OK
 
-Post-anchor: 2 verified alerts, 0 noise episode(s) excluded after Fri 2025-10-03.
+Post-anchor: 3 verified alerts, 0 noise episode(s) excluded after Fri 2025-08-22.
 
 Anchor derivation (200w episodes per ETF, daily-derived week-end series):
 
-- XLP: 200w episodes since 2018-01-01 = 5; last recovery = Fri 2023-11-24
-- RSP: 200w episodes since 2018-01-01 = 4; last recovery = Fri 2023-11-03
-- SOXX: 200w episodes since 2018-01-01 = 4; last recovery = Fri 2025-04-25
-- QQQ: 200w episodes since 2018-01-01 = 3; last recovery = Fri 2023-01-13
-- ACWI: 200w episodes since 2018-01-01 = 8; last recovery = Fri 2023-11-03
-- VTI: 200w episodes since 2018-01-01 = 2; last recovery = Fri 2022-10-21
-- XLK: 200w episodes since 2018-01-01 = 0; last recovery = never breached (full window from start)
-- SPYM: 200w episodes since 2018-01-01 = 3; last recovery = Fri 2022-10-21
-- XLV: 200w episodes since 2018-01-01 = 5; last recovery = Fri 2025-10-03
-- XLI: 200w episodes since 2018-01-01 = 5; last recovery = Fri 2022-10-21
-- joint 200w anchor = Fri 2025-10-03 (latest recovery across all 10 ETFs — all recovered, stocks 20m ledger counted from here)
+- XLP: 200w episodes since 2018-01-01 = 5 (4 verified after de-noise); last verified recovery = Fri 2023-11-24
+- RSP: 200w episodes since 2018-01-01 = 4 (2 verified after de-noise); last verified recovery = Fri 2023-11-03
+- SOXX: 200w episodes since 2018-01-01 = 4 (4 verified after de-noise); last verified recovery = Fri 2025-04-25
+- QQQ: 200w episodes since 2018-01-01 = 3 (3 verified after de-noise); last verified recovery = Fri 2023-01-13
+- ACWI: 200w episodes since 2018-01-01 = 8 (8 verified after de-noise); last verified recovery = Fri 2023-11-03
+- VTI: 200w episodes since 2018-01-01 = 2 (2 verified after de-noise); last verified recovery = Fri 2022-10-21
+- XLK: 200w episodes since 2018-01-01 = 0 (0 verified after de-noise); last verified recovery = never breached (full window from start)
+- SPYM: 200w episodes since 2018-01-01 = 3 (1 verified after de-noise); last verified recovery = Thu 2020-04-09
+- XLV: 200w episodes since 2018-01-01 = 5 (2 verified after de-noise); last verified recovery = Fri 2025-08-22
+- XLI: 200w episodes since 2018-01-01 = 5 (4 verified after de-noise); last verified recovery = Fri 2022-10-21
+- joint 200w anchor = Fri 2025-08-22 (latest recovery across all 10 ETFs — all recovered, stocks 20m ledger counted from here)
 
 ## Consolidated 50-month SMA episode ledger — all stocks (2018-01-01 to date)
 

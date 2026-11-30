@@ -6,8 +6,10 @@ the 20-month SMA to the same 10 ETFs over the same window and reports, in the
 user's attached episode-ledger format:
   1. the full consolidated 20m ledger (2018-01-01 -> date),
   2. the post-recovery consolidated ledger: per ETF, 20m episodes starting
-     after that ETF's last 50m recovery (anchor = latest recovery among ALL
-     50m episodes, verified + noise; ETFs never breached keep the full window),
+     after that ETF's last 50m recovery (anchor = latest recovery among its
+     VERIFIED 50m episodes only, de-noise rule applied; noise episodes are
+     excluded and ongoing episodes still block; ETFs never breached keep the
+     full window),
   3. the rolling forward ledger (2026-11-29 -> no end date),
   4. current status with the rule check: price above 20m, 50m below 20m.
 
@@ -76,10 +78,12 @@ def main() -> int:
         "above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below",
         "for 2+ month-ends. Month-end closes derived from the validated Yahoo daily",
         "series; Yahoo monthly bars only for pre-daily history, autopsied in overlap.",
-        "Post-recovery anchor per ETF = latest recovery among ALL its 50m episodes",
-        "(verified + noise) in the consolidated 50-month SMA episode ledger",
-        "(2018-01-01 -> 2026-11-29); ETFs never breached their 50m SMA keep the",
-        "full window from 2018-01-01.",
+        "Post-recovery anchor per ETF = latest recovery among its VERIFIED 50m",
+        "episodes only (de-noise rule: depth <= -1% OR 2+ months below; noise",
+        "episodes are excluded) in the consolidated 50-month SMA episode ledger",
+        "(2018-01-01 -> 2026-11-29); an ongoing 50m episode still blocks the",
+        "anchor; ETFs never breached their 50m SMA keep the full window from",
+        "2018-01-01.",
         "",
     ]
     if all_alarms:
@@ -126,18 +130,20 @@ def main() -> int:
         events50 = crossings(
             s_dates, s_closes, CUTOFF, last_index=len(s_closes) - 1, window=50
         )
-        recoveries = [
-            e["exit_date"] for e in events50 if e["exit_date"] is not None
+        rec50 = [
+            e["exit_date"] for e in events50
+            if e["exit_date"] is not None
+            and qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
         ]
-        anchor = max(recoveries) if recoveries else CUTOFF
+        anchor = max(rec50) if rec50 else CUTOFF
         ongoing50 = [e for e in events50 if e["exit_date"] is None]
         if ongoing50:
             anchor = CUTOFF
         anchors.append(
             f"{ticker}: 50m episodes since 2018-01-01 = {len(events50)} "
-            f"({sum(1 for e in events50 if e['exit_date'] is not None)} recovered, "
-            f"{len(ongoing50)} ongoing); last 50m recovery = "
-            f"{max(recoveries).strftime('%a %Y-%m-%d') if recoveries else 'none (never breached)'}; "
+            f"({len(rec50)} verified after de-noise, {len(ongoing50)} ongoing); "
+            f"last verified 50m recovery = "
+            f"{max(rec50).strftime('%a %Y-%m-%d') if rec50 else 'never breached (full window from start)'}; "
             f"20m ledger counted from {anchor.strftime('%a %Y-%m-%d')}"
         )
 
@@ -355,7 +361,8 @@ def main() -> int:
         "",
         f"Generated {today.isoformat()}; window {CUTOFF.isoformat()} to date. "
         "Month-end closes derived from the validated Yahoo daily series. "
-        "Post-recovery anchor = latest 50m recovery per ETF.",
+        "Post-recovery anchor = latest VERIFIED 50m recovery per ETF (de-noise",
+        "rule applied; noise episodes excluded; ongoing episodes block).",
         "",
         "## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)",
         "",

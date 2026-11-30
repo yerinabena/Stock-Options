@@ -1,6 +1,7 @@
 # 20-month SMA episode ledger — 10 ETFs (saved artifact)
 
-Generated 2026-11-30; window 2018-01-01 to date. Month-end closes derived from the validated Yahoo daily series. Post-recovery anchor = latest 50m recovery per ETF.
+Generated 2026-11-30; window 2018-01-01 to date. Month-end closes derived from the validated Yahoo daily series. Post-recovery anchor = latest VERIFIED 50m recovery per ETF (de-noise
+rule applied; noise episodes excluded; ongoing episodes block).
 
 ## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)
 
@@ -38,16 +39,16 @@ Passing (included in all consolidated tables): XLP, RSP, SOXX, QQQ, ACWI, VTI, X
 
 ## Post-50m-recovery anchors
 
-XLP: 50m episodes since 2018-01-01 = 4 (4 recovered, 0 ongoing); last 50m recovery = Thu 2023-11-30; 20m ledger counted from Thu 2023-11-30
-RSP: 50m episodes since 2018-01-01 = 1 (1 recovered, 0 ongoing); last 50m recovery = Fri 2020-05-29; 20m ledger counted from Fri 2020-05-29
-SOXX: 50m episodes since 2018-01-01 = 0 (0 recovered, 0 ongoing); last 50m recovery = none (never breached); 20m ledger counted from Mon 2018-01-01
-QQQ: 50m episodes since 2018-01-01 = 1 (1 recovered, 0 ongoing); last 50m recovery = Tue 2023-01-31; 20m ledger counted from Tue 2023-01-31
-ACWI: 50m episodes since 2018-01-01 = 2 (2 recovered, 0 ongoing); last 50m recovery = Wed 2022-11-30; 20m ledger counted from Wed 2022-11-30
-VTI: 50m episodes since 2018-01-01 = 2 (2 recovered, 0 ongoing); last 50m recovery = Mon 2022-10-31; 20m ledger counted from Mon 2022-10-31
-XLK: 50m episodes since 2018-01-01 = 0 (0 recovered, 0 ongoing); last 50m recovery = none (never breached); 20m ledger counted from Mon 2018-01-01
-SPYM: 50m episodes since 2018-01-01 = 1 (1 recovered, 0 ongoing); last 50m recovery = Thu 2020-04-30; 20m ledger counted from Thu 2020-04-30
-XLV: 50m episodes since 2018-01-01 = 1 (1 recovered, 0 ongoing); last 50m recovery = Fri 2025-08-29; 20m ledger counted from Fri 2025-08-29
-XLI: 50m episodes since 2018-01-01 = 2 (2 recovered, 0 ongoing); last 50m recovery = Mon 2022-10-31; 20m ledger counted from Mon 2022-10-31
+XLP: 50m episodes since 2018-01-01 = 4 (4 verified after de-noise, 0 ongoing); last verified 50m recovery = Thu 2023-11-30; 20m ledger counted from Thu 2023-11-30
+RSP: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2020-05-29; 20m ledger counted from Fri 2020-05-29
+SOXX: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
+QQQ: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Tue 2023-01-31; 20m ledger counted from Tue 2023-01-31
+ACWI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise, 0 ongoing); last verified 50m recovery = Wed 2022-11-30; 20m ledger counted from Wed 2022-11-30
+VTI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Thu 2020-04-30; 20m ledger counted from Thu 2020-04-30
+XLK: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
+SPYM: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
+XLV: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2025-08-29; 20m ledger counted from Fri 2025-08-29
+XLI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise, 0 ongoing); last verified 50m recovery = Mon 2022-10-31; 20m ledger counted from Mon 2022-10-31
 
 ## All 10 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)
 
@@ -104,37 +105,40 @@ Consolidated: 46 verified alerts across 10 of 10 ETFs (0 removed — failed the 
 
 Post-50m-recovery anchors (from the consolidated 50m ledger):
 
-- XLP: 50m episodes since 2018-01-01 = 4 (4 recovered, 0 ongoing); last 50m recovery = Thu 2023-11-30; 20m ledger counted from Thu 2023-11-30
-- RSP: 50m episodes since 2018-01-01 = 1 (1 recovered, 0 ongoing); last 50m recovery = Fri 2020-05-29; 20m ledger counted from Fri 2020-05-29
-- SOXX: 50m episodes since 2018-01-01 = 0 (0 recovered, 0 ongoing); last 50m recovery = none (never breached); 20m ledger counted from Mon 2018-01-01
-- QQQ: 50m episodes since 2018-01-01 = 1 (1 recovered, 0 ongoing); last 50m recovery = Tue 2023-01-31; 20m ledger counted from Tue 2023-01-31
-- ACWI: 50m episodes since 2018-01-01 = 2 (2 recovered, 0 ongoing); last 50m recovery = Wed 2022-11-30; 20m ledger counted from Wed 2022-11-30
-- VTI: 50m episodes since 2018-01-01 = 2 (2 recovered, 0 ongoing); last 50m recovery = Mon 2022-10-31; 20m ledger counted from Mon 2022-10-31
-- XLK: 50m episodes since 2018-01-01 = 0 (0 recovered, 0 ongoing); last 50m recovery = none (never breached); 20m ledger counted from Mon 2018-01-01
-- SPYM: 50m episodes since 2018-01-01 = 1 (1 recovered, 0 ongoing); last 50m recovery = Thu 2020-04-30; 20m ledger counted from Thu 2020-04-30
-- XLV: 50m episodes since 2018-01-01 = 1 (1 recovered, 0 ongoing); last 50m recovery = Fri 2025-08-29; 20m ledger counted from Fri 2025-08-29
-- XLI: 50m episodes since 2018-01-01 = 2 (2 recovered, 0 ongoing); last 50m recovery = Mon 2022-10-31; 20m ledger counted from Mon 2022-10-31
+- XLP: 50m episodes since 2018-01-01 = 4 (4 verified after de-noise, 0 ongoing); last verified 50m recovery = Thu 2023-11-30; 20m ledger counted from Thu 2023-11-30
+- RSP: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2020-05-29; 20m ledger counted from Fri 2020-05-29
+- SOXX: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
+- QQQ: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Tue 2023-01-31; 20m ledger counted from Tue 2023-01-31
+- ACWI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise, 0 ongoing); last verified 50m recovery = Wed 2022-11-30; 20m ledger counted from Wed 2022-11-30
+- VTI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Thu 2020-04-30; 20m ledger counted from Thu 2020-04-30
+- XLK: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
+- SPYM: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
+- XLV: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2025-08-29; 20m ledger counted from Fri 2025-08-29
+- XLI: 50m episodes since 2018-01-01 = 2 (2 verified after de-noise, 0 ongoing); last verified 50m recovery = Mon 2022-10-31; 20m ledger counted from Mon 2022-10-31
 
 ## All 10 ETFs — consolidated 20-month SMA episode ledger (after the 50m recovery of all 10 ETFs → 2026-11-29)
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 SOXX | 1 | Wed 2018-10-31 | 18.11 | 18.56 | -2.44% | 3 | 92 days | Thu 2019-01-31 (recovered +1.06% above SMA) | -7.51% on Mon 2018-12-31 | ref 18.11 OK (sealed)
-XLK | 2 | Mon 2018-12-31 | 30.99 | 32.63 | -5.01% | 1 | 31 days | Thu 2019-01-31 (recovered +0.82% above SMA) | -5.01% on Mon 2018-12-31 | ref 30.99 OK (sealed)
-SOXX | 3 | Fri 2019-05-31 | 19.61 | 19.90 | -1.44% | 1 | 28 days | Fri 2019-06-28 (recovered +10.00% above SMA) | -1.44% on Fri 2019-05-31 | ref 19.61 OK (sealed)
-SOXX | 4 | Fri 2022-04-29 | 44.53 | 47.98 | -7.20% | 11 | 336 days | Fri 2023-03-31 (recovered +4.87% above SMA) | -27.28% on Fri 2022-09-30 | ref 44.53 OK
-SPYM | 5 | Fri 2022-04-29 | 48.45 | 48.61 | -0.33% | 13 | 397 days | Wed 2023-05-31 (recovered +0.49% above SMA) | -15.54% on Fri 2022-09-30 | ref 48.45 OK
-XLK | 6 | Fri 2022-04-29 | 70.71 | 72.03 | -1.84% | 11 | 336 days | Fri 2023-03-31 (recovered +3.92% above SMA) | -19.12% on Fri 2022-09-30 | ref 70.71 OK
-RSP | 7 | Thu 2022-06-30 | 134.23 | 146.70 | -8.50% | 7 | 215 days | Tue 2023-01-31 (recovered +1.93% above SMA) | -14.32% on Fri 2022-09-30 | ref 134.23 OK
-RSP | 8 | Tue 2023-02-28 | 146.60 | 148.65 | -1.38% | 4 | 122 days | Fri 2023-06-30 (recovered +1.96% above SMA) | -5.14% on Wed 2023-05-31 | ref 146.60 OK
-SOXX | 9 | Fri 2023-04-28 | 45.79 | 46.80 | -2.15% | 1 | 33 days | Wed 2023-05-31 (recovered +12.76% above SMA) | -2.15% on Fri 2023-04-28 | ref 45.79 OK
-XLI | 10 | Wed 2023-05-31 | 96.85 | 97.92 | -1.09% | 1 | 30 days | Fri 2023-06-30 (recovered +9.44% above SMA) | -1.09% on Wed 2023-05-31 | ref 96.85 OK
-RSP | 11 | Fri 2023-09-29 | 141.69 | 145.50 | -2.62% | 2 | 62 days | Thu 2023-11-30 (recovered +2.91% above SMA) | -6.05% on Tue 2023-10-31 | ref 141.69 OK
-SOXX | 12 | Mon 2025-03-31 | 62.72 | 68.89 | -8.95% | 3 | 91 days | Mon 2025-06-30 (recovered +11.41% above SMA) | -11.33% on Wed 2025-04-30 | ref 62.72 OK
-XLP | 13 | Tue 2025-09-30 | 78.37 | 79.69 | -1.66% | 4 | 122 days | Fri 2026-01-30 (recovered +3.93% above SMA) | -4.39% on Fri 2025-10-31 | ref 78.37 OK
-XLP | 14 | Wed 2026-09-30 | 80.60 | 81.95 | -1.65% | 1 | 30 days | Fri 2026-10-30 (recovered +8.69% above SMA) | -1.65% on Wed 2026-09-30 | ref 80.60 OK
+SPYM | 2 | Mon 2018-12-31 | 29.21 | 31.08 | -6.03% | 1 | 31 days | Thu 2019-01-31 (recovered +1.40% above SMA) | -6.03% on Mon 2018-12-31 | ref 29.21 OK (sealed)
+XLK | 3 | Mon 2018-12-31 | 30.99 | 32.63 | -5.01% | 1 | 31 days | Thu 2019-01-31 (recovered +0.82% above SMA) | -5.01% on Mon 2018-12-31 | ref 30.99 OK (sealed)
+SOXX | 4 | Fri 2019-05-31 | 19.61 | 19.90 | -1.44% | 1 | 28 days | Fri 2019-06-28 (recovered +10.00% above SMA) | -1.44% on Fri 2019-05-31 | ref 19.61 OK (sealed)
+SPYM | 5 | Tue 2020-03-31 | 30.25 | 33.91 | -10.80% | 1 | 30 days | Thu 2020-04-30 (recovered +0.59% above SMA) | -10.80% on Tue 2020-03-31 | ref 30.25 OK (sealed)
+SOXX | 6 | Fri 2022-04-29 | 44.53 | 47.98 | -7.20% | 11 | 336 days | Fri 2023-03-31 (recovered +4.87% above SMA) | -27.28% on Fri 2022-09-30 | ref 44.53 OK
+SPYM | 7 | Fri 2022-04-29 | 48.45 | 48.61 | -0.33% | 13 | 397 days | Wed 2023-05-31 (recovered +0.49% above SMA) | -15.54% on Fri 2022-09-30 | ref 48.45 OK
+VTI | 8 | Fri 2022-04-29 | 206.88 | 212.68 | -2.73% | 14 | 427 days | Fri 2023-06-30 (recovered +5.71% above SMA) | -16.92% on Fri 2022-09-30 | ref 206.88 OK
+XLK | 9 | Fri 2022-04-29 | 70.71 | 72.03 | -1.84% | 11 | 336 days | Fri 2023-03-31 (recovered +3.92% above SMA) | -19.12% on Fri 2022-09-30 | ref 70.71 OK
+RSP | 10 | Thu 2022-06-30 | 134.23 | 146.70 | -8.50% | 7 | 215 days | Tue 2023-01-31 (recovered +1.93% above SMA) | -14.32% on Fri 2022-09-30 | ref 134.23 OK
+RSP | 11 | Tue 2023-02-28 | 146.60 | 148.65 | -1.38% | 4 | 122 days | Fri 2023-06-30 (recovered +1.96% above SMA) | -5.14% on Wed 2023-05-31 | ref 146.60 OK
+SOXX | 12 | Fri 2023-04-28 | 45.79 | 46.80 | -2.15% | 1 | 33 days | Wed 2023-05-31 (recovered +12.76% above SMA) | -2.15% on Fri 2023-04-28 | ref 45.79 OK
+XLI | 13 | Wed 2023-05-31 | 96.85 | 97.92 | -1.09% | 1 | 30 days | Fri 2023-06-30 (recovered +9.44% above SMA) | -1.09% on Wed 2023-05-31 | ref 96.85 OK
+RSP | 14 | Fri 2023-09-29 | 141.69 | 145.50 | -2.62% | 2 | 62 days | Thu 2023-11-30 (recovered +2.91% above SMA) | -6.05% on Tue 2023-10-31 | ref 141.69 OK
+SOXX | 15 | Mon 2025-03-31 | 62.72 | 68.89 | -8.95% | 3 | 91 days | Mon 2025-06-30 (recovered +11.41% above SMA) | -11.33% on Wed 2025-04-30 | ref 62.72 OK
+XLP | 16 | Tue 2025-09-30 | 78.37 | 79.69 | -1.66% | 4 | 122 days | Fri 2026-01-30 (recovered +3.93% above SMA) | -4.39% on Fri 2025-10-31 | ref 78.37 OK
+XLP | 17 | Wed 2026-09-30 | 80.60 | 81.95 | -1.65% | 1 | 30 days | Fri 2026-10-30 (recovered +8.69% above SMA) | -1.65% on Wed 2026-09-30 | ref 80.60 OK
 
-Post-recovery consolidated: 14 verified alerts, 4 noise episode(s) excluded after the anchors above; 0 ETFs removed by the 20m > 50m > 200m rule gate.
+Post-recovery consolidated: 17 verified alerts, 4 noise episode(s) excluded after the anchors above; 0 ETFs removed by the 20m > 50m > 200m rule gate.
 
 ## All 10 ETFs — consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)
 

@@ -138,11 +138,13 @@ def emit_removed_section(
 def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
     """Date when ALL 10 ETFs had recovered from their 50m SMA episodes.
 
-    Per ETF the anchor is the latest recovery among all its 50m episodes
-    (verified + noise), computed on the same clean daily-derived month-end
-    series as the ledgers. Returns (None, notes) if any ETF fetch fails or
-    still has an ongoing 50m episode — the caller then falls back to the
-    full window and says so explicitly.
+    Per ETF the anchor is the latest recovery among its VERIFIED 50m
+    episodes only (de-noise rule: depth <= -1% OR 2+ months below; noise
+    episodes are excluded), computed on the same clean daily-derived
+    month-end series as the ledgers. An ongoing episode still blocks the
+    gate regardless of noise status. Returns (None, notes) if any ETF
+    fetch fails or still has an ongoing 50m episode — the caller then
+    falls back to the full window and says so explicitly.
     """
     notes: list[str] = []
     recoveries: list[date] = []
@@ -162,11 +164,15 @@ def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
         if any(e["exit_date"] is None for e in events):
             notes.append(f"{ticker}: 50m episode ONGOING — joint recovery NOT done")
             return None, notes
-        rec = [e["exit_date"] for e in events]
+        rec = [
+            e["exit_date"] for e in events
+            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+        ]
         last = max(rec) if rec else CUTOFF
         notes.append(
-            f"{ticker}: 50m episodes since 2018-01-01 = {len(events)}; last "
-            f"recovery = {last.strftime('%a %Y-%m-%d') if rec else 'never breached (full window from start)'}"
+            f"{ticker}: 50m episodes since 2018-01-01 = {len(events)} "
+            f"({len(rec)} verified after de-noise); last verified recovery = "
+            f"{last.strftime('%a %Y-%m-%d') if rec else 'never breached (full window from start)'}"
         )
         recoveries.append(last)
     joint = max(recoveries)
@@ -181,9 +187,11 @@ def etf_200w_joint_recovery_anchor() -> tuple[date | None, list[str]]:
     """Date when ALL 10 ETFs had recovered from their 200-WEEK SMA episodes.
 
     Weekly-timeframe sequencing gate for the all-stocks 20-month ledger:
-    per ETF the anchor is the latest recovery among ALL its 200w episodes
-    (verified + noise), computed on the daily-derived week-end series
-    (1d/20y, downsample-guarded) with the completed-weeks convention.
+    per ETF the anchor is the latest recovery among its VERIFIED 200w
+    episodes only (de-noise rule: depth <= -1% OR 2+ weekly bars; noise
+    episodes are excluded), computed on the daily-derived week-end series
+    (1d/20y, downsample-guarded) with the completed-weeks convention. An
+    ongoing episode still blocks the gate regardless of noise status.
     Returns (None, notes) if any ETF fetch fails, has a downsampled daily
     series, or still has an ongoing 200w episode.
     """
@@ -221,11 +229,15 @@ def etf_200w_joint_recovery_anchor() -> tuple[date | None, list[str]]:
         if any(e["exit_date"] is None for e in events):
             notes.append(f"{ticker}: 200w episode ONGOING — joint 200w recovery NOT done")
             return None, notes
-        rec = [e["exit_date"] for e in events]
+        rec = [
+            e["exit_date"] for e in events
+            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+        ]
         last = max(rec) if rec else CUTOFF
         notes.append(
-            f"{ticker}: 200w episodes since 2018-01-01 = {len(events)}; last "
-            f"recovery = {last.strftime('%a %Y-%m-%d') if rec else 'never breached (full window from start)'}"
+            f"{ticker}: 200w episodes since 2018-01-01 = {len(events)} "
+            f"({len(rec)} verified after de-noise); last verified recovery = "
+            f"{last.strftime('%a %Y-%m-%d') if rec else 'never breached (full window from start)'}"
         )
         recoveries.append(last)
     joint = max(recoveries)
