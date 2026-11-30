@@ -611,11 +611,12 @@ def main() -> int:
     )
     lines.append("")
     lines.append(
-        f"Ledger window: 2018-01-01 → {today.isoformat()}. The joint 200-WEEK "
-        "recovery of all 10 ETFs is the gate that switches this all-stocks "
-        f"ledger ON; its anchor is {anchor200_label}. Only episodes STARTING "
-        "after the anchor count. Tickers failing the pass rule are removed "
-        "(see removal section)."
+        f"Ledger window: 2018-01-01 → {today.isoformat()} (full window, as "
+        "required). The joint 200-WEEK recovery of all 10 ETFs is the gate "
+        f"that switches this all-stocks ledger ON; its anchor is "
+        f"{anchor200_label}. Tickers whose PRICE is below the 20m/50m/200m "
+        "stack, or whose last 2 completed monthly bars are not both rising "
+        "(green), are removed (see removal section)."
     )
     lines.append("")
     if anchor200 is None:
@@ -625,6 +626,29 @@ def main() -> int:
             "regardless, flagged for review."
         )
         lines.append("")
+    lines.append(HEADER)
+    lines.append(SEP)
+    if consolidated:
+        for n, (_, _, row_ticker, body) in enumerate(
+            sorted(consolidated, key=lambda t: (t[0], t[2])), 1
+        ):
+            lines.append(f"{row_ticker} | {n} | {body}")
+    else:
+        lines.append(
+            f"No stock month-end close slid below its 20m SMA on or after {CUTOFF.isoformat()}."
+        )
+    lines.append("")
+    lines.append(
+        f"Full-window consolidated: {len(consolidated)} verified alerts "
+        f"(2018-01-01 → {today.isoformat()}), of which {len(stocks_post200)} began "
+        f"after the joint 200W recovery anchor {anchor200_label} (broken out "
+        f"below); {len(removed)} tickers removed by the pass rule gate."
+    )
+    lines.append("")
+    lines.append(
+        f"### Of which began after the joint 200W recovery anchor ({anchor200_label})"
+    )
+    lines.append("")
     lines.append(HEADER)
     lines.append(SEP)
     if stocks_post200:
@@ -638,9 +662,8 @@ def main() -> int:
         )
     lines.append("")
     lines.append(
-        f"Post-200W-recovery: {len(stocks_post200)} verified alerts, "
-        f"{len(stocks_post200_noise)} noise episode(s) excluded after "
-        f"{anchor200_label}."
+        f"Post-anchor: {len(stocks_post200)} verified alerts, "
+        f"{len(stocks_post200_noise)} noise episode(s) excluded after {anchor200_label}."
     )
     lines.append("")
     lines.append("Anchor derivation (200w episodes per ETF, daily-derived week-end series):")
