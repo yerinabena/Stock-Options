@@ -22,6 +22,7 @@ on:
 
 permissions:
   issues: write
+  contents: read
 
 concurrency:
   group: etf-sma-monitor
@@ -58,3 +59,15 @@ jobs:
           RECIPIENT: ${{ secrets.GMAIL_ADDRESS }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: python scripts/email_report.py
+      - name: Alert on failure (open a tracking issue so silence is impossible)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY="Monitor run FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (event: ${{ github.event_name }}).\n\nNo digest/recovery alert was delivered for this run. Check the run log; common causes: Yahoo/stockanalysis fetch failure, SMTP login rejection (GMAIL_APP_PASSWORD), or a data-quality abort (fail-closed by design)."
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --search "in:title MONITOR FAILURE" --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "MONITOR FAILURE — action needed" --body "$BODY"
+          fi

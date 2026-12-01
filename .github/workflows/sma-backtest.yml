@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: sma-backtest
@@ -75,3 +76,15 @@ jobs:
           git add data/baseline/month_end_closes.json backtest_results.md sma50m_episode_ledger.md backtest_20sma_results.md sma20m_stocks_episode_ledger.md sma50m_stocks_episode_ledger.md backtest_20sma_etf_results.md sma20m_etf_episode_ledger.md backtest_200w_results.md sma200w_episode_ledger.md
           git diff --cached --quiet || git commit -m "Backtest results: 2018-to-date 50-SMA crossings"
           git push origin HEAD:main || (git pull --rebase --autostash origin main && git push origin HEAD:main)
+      - name: Alert on failure (open a tracking issue so silence is impossible)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY="Backtest/verification run FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (event: ${{ github.event_name }}).\n\nThe four-eyes verifier, selftests, drift guard, or a data fetch aborted. Per fail-closed policy, no results were published. Check the run log."
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --search "in:title BACKTEST FAILURE" --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "BACKTEST FAILURE — action needed" --body "$BODY"
+          fi
