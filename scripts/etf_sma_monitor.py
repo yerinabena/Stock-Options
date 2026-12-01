@@ -16,6 +16,14 @@ sealed baseline snapshot (data/baseline/month_end_closes.json, append-only,
 maintained by scripts/seal_baseline.py). Any sealed bar that goes missing or
 changes value beyond tolerance is a DRIFT ALARM and disqualifies the signal
 (fail-closed) — sealed history can never silently mutate.
+
+Recovery watch ("when it is over"): every run also recomputes the ledger
+episodes (20m/50m monthly for all 28 tickers, 200w weekly) with the SAME
+crossing/de-noise engine the ledgers use, and alerts when an ongoing episode
+ENDS — the close is back at or above the SMA on the latest completed bar.
+Ongoing (still-below) episodes are listed in every digest until they are
+over. Each delivered recovery carries a RECOVERY-KEY line logged on the
+tracking issue, so an episode's "over" alert fires exactly once.
 """
 
 from __future__ import annotations
@@ -30,8 +38,11 @@ import urllib.request
 from datetime import date, datetime, timezone
 from email.message import EmailMessage
 
-from drift_guard import drift_alarms, load as load_baseline
+from drift_guard import drift_alarms, load as load_baseline, merged_with_seal
 from sma_common import (
+    SMA200_WEEK_WINDOW,
+    build_weekly_series,
+    completed_weeks,
     DENOISE_MIN_BARS_BELOW,
     DENOISE_MIN_BARS_BELOW_DAILY,
     DENOISE_MIN_GAP,
@@ -382,6 +393,150 @@ def failed_stock_eval(ticker: str, error: Exception) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# Recovery watch — "when it is over" alerts + ongoing-episode monitoring.
+# Uses the SAME crossing state machine and de-noise gate as the ledgers
+# (backtest_50sma.crossings + qualifies), so an episode is declared over
+# exactly when the ledger would close it: close at/above the SMA on the
+# latest completed bar, and the episode must pass the de-noise rule
+# (depth <= -1% OR 2+ bars, AND span >= 60 days on monthly/weekly tiers).
+# ---------------------------------------------------------------------------
+
+RECOVERY_PREFIX = "Recovery alert:"
+RECOVERY_KEY_PREFIX = "RECOVERY-KEY: "
+# Same ledger window as the backtest engines (backtest_20sma.CUTOFF). Imported
+# lazily below — backtest_50sma imports this module's selftest at its own top
+# level, so a module-level engine import would be circular.
+LEDGER_CUTOFF = date(2018, 1, 1)
+
+
+def _ledger_gates():
+    """Lazy import of the ledger crossing/de-noise gates (avoids import cycle)."""
+    from backtest_50sma import crossings, qualifies
+
+    return crossings, qualifies
+
+
+def fresh_recoveries(events: list[dict], last_bar_date: date | None) -> list[dict]:
+    """Episodes that ended exactly on the latest completed bar.
+
+    The monitor runs after Friday's close, so an episode that ended on the
+    most recent completed bar was still open at the previous run — this
+    stateless rule catches the 'it is over' moment on the first run after
+    the recovery bar completes. Repeats are deduped by the RECOVERY-KEY log
+    on the tracking issue.
+    """
+    if last_bar_date is None:
+        return []
+    return [
+        e
+        for e in events
+        if e["exit_date"] is not None and e["exit_date"] == last_bar_date
+    ]
+
+
+def qualifying_recoveries(
+    events: list[dict], last_bar_date: date | None, monthly: bool = True
+) -> list[dict]:
+    """Fresh recoveries of episodes that PASS the de-noise rule (never noise)."""
+    _, qualifies = _ledger_gates()
+    hits = []
+    for ep in fresh_recoveries(events, last_bar_date):
+        bars = ep["below_days"] if ep["below_days"] is not None else 0
+        if qualifies(ep, bars, ep.get("span_days"), monthly=monthly):
+            hits.append(ep)
+    return hits
+
+
+def ongoing_from_events(events: list[dict]) -> list[dict]:
+    """Ongoing (still-below) episodes that already pass the de-noise rule."""
+    _, qualifies = _ledger_gates()
+    out = []
+    for ep in events:
+        if ep["exit_date"] is None:
+            bars = ep["below_days"] if ep["below_days"] is not None else 0
+            if qualifies(ep, bars, ep.get("span_days"), monthly=True):
+                out.append(ep)
+    return out
+
+
+def monthly_recovery_scan(
+    dates: list[date], closes: list[float], windows: dict[str, int]
+) -> tuple[list[tuple[str, dict]], list[tuple[str, dict]]]:
+    """Fresh recoveries + ongoing episodes per ledger tier on a month-end series."""
+    fresh: list[tuple[str, dict]] = []
+    ongoing: list[tuple[str, dict]] = []
+    if not closes:
+        return fresh, ongoing
+    crossings, qualifies = _ledger_gates()
+    for label, window in windows.items():
+        events = crossings(
+            dates, closes, LEDGER_CUTOFF, last_index=len(closes) - 1, window=window
+        )
+        fresh.extend((label, ep) for ep in qualifying_recoveries(events, dates[-1]))
+        ongoing.extend((label, ep) for ep in ongoing_from_events(events))
+    return fresh, ongoing
+
+
+def weekly_200w_scan(
+    dates: list[date], closes: list[float]
+) -> tuple[list[tuple[str, dict]], list[tuple[str, dict]]]:
+    """Same scan on the weekly 200-week tier."""
+    if not closes or len(closes) < SMA200_WEEK_WINDOW:
+        return [], []
+    crossings, qualifies = _ledger_gates()
+    events = crossings(
+        dates, closes, LEDGER_CUTOFF, last_index=len(closes) - 1, window=SMA200_WEEK_WINDOW
+    )
+    fresh = [("200w", ep) for ep in qualifying_recoveries(events, dates[-1])]
+    ongoing = [("200w", ep) for ep in ongoing_from_events(events)]
+    return fresh, ongoing
+
+
+def episode_line(label: str, ticker: str, ep: dict) -> str:
+    """One human-readable line for an ongoing or just-ended ledger episode."""
+    gap_in = (ep["close"] - ep["sma"]) / ep["sma"]
+    if ep["exit_date"] is None:
+        return (
+            f"{ticker} [{label}] STILL BELOW since {ep['date']:%a %Y-%m-%d} "
+            f"(close {ep['close']:.2f} vs SMA {ep['sma']:.2f}, {gap_in:.2%}); "
+            f"{ep['below_days']} bar(s) so far; deepest {ep['max_depth']:.2%} "
+            f"on {ep['max_depth_date']:%a %Y-%m-%d}"
+        )
+    gap_out = (ep["exit_close"] - ep["exit_sma"]) / ep["exit_sma"]
+    return (
+        f"{ticker} [{label}] EPISODE OVER: slid below {ep['date']:%a %Y-%m-%d} "
+        f"(close {ep['close']:.2f} vs SMA {ep['sma']:.2f}, {gap_in:.2%}), "
+        f"recovered {ep['exit_date']:%a %Y-%m-%d} at {ep['exit_close']:.2f} "
+        f"(+{gap_out:.2%} above SMA), span {ep.get('span_days')} days, "
+        f"deepest {ep['max_depth']:.2%} on {ep['max_depth_date']:%a %Y-%m-%d}"
+    )
+
+
+def recovery_key(label: str, ticker: str, ep: dict) -> str:
+    """Stable identity of an episode for exactly-once recovery alerts."""
+    return f"{label}|{ticker}|{ep['date'].isoformat()}"
+
+
+def alerted_recovery_keys(repo: str, token: str, tracking_number: int) -> set[str]:
+    """Recovery keys already delivered, read back from the tracking issue log."""
+    keys: set[str] = set()
+    page = 1
+    while True:
+        comments = github_request(
+            "GET",
+            f"/repos/{repo}/issues/{tracking_number}/comments?per_page=100&page={page}",
+            token,
+        )
+        for comment in comments:
+            for line in comment.get("body", "").splitlines():
+                if line.startswith(RECOVERY_KEY_PREFIX):
+                    keys.add(line[len(RECOVERY_KEY_PREFIX) :].strip())
+        if len(comments) < 100:
+            return keys
+        page += 1
+
+
 def etf_section(evaluations: list[dict]) -> list[str]:
     fresh = [e for e in evaluations if e["fresh"]]
     with_issues = [e for e in evaluations if e["issues"]]
@@ -537,11 +692,47 @@ def stock_section(stock_evals: list[dict]) -> list[str]:
     return lines
 
 
-def compose_digest(etf_evals: list[dict], stock_evals: list[dict]) -> tuple[str, str]:
+def recovery_section(
+    fresh: list[tuple[str, str, dict]], ongoing: list[tuple[str, str, dict]]
+) -> list[str]:
+    lines = [
+        "Recovery watch — 'it is over' alerts (20m/50m monthly + 200w weekly, de-noised)",
+        "",
+    ]
+    if fresh:
+        lines.append("EPISODE(S) OVER — close back at/above the SMA on the latest completed bar:")
+        for label, ticker, ep in fresh:
+            lines.append("  " + episode_line(label, ticker, ep))
+    else:
+        lines.append("No episode ended on the latest completed bar.")
+    lines.append("")
+    if ongoing:
+        lines.append("Still below — monitored until over:")
+        for label, ticker, ep in ongoing:
+            lines.append("  " + episode_line(label, ticker, ep))
+    else:
+        lines.append("No verified episode is currently below its SMA.")
+    return lines
+
+
+def compose_digest(
+    etf_evals: list[dict],
+    stock_evals: list[dict],
+    recovery_fresh: list[tuple[str, str, dict]] | None = None,
+    recovery_ongoing: list[tuple[str, str, dict]] | None = None,
+) -> tuple[str, str]:
+    recovery_fresh = recovery_fresh or []
+    recovery_ongoing = recovery_ongoing or []
     etf_fresh = [e for e in etf_evals if e["fresh"]]
     stock_fresh = [e for e in stock_evals if e["fresh"]]
     with_issues = [e for e in etf_evals + stock_evals if e["issues"]]
-    if etf_fresh and stock_fresh:
+    if recovery_fresh:
+        subject = (
+            RECOVERY_PREFIX
+            + " episode over: "
+            + ", ".join(f"{t} [{lab}]" for lab, t, _ in recovery_fresh)
+        )
+    elif etf_fresh and stock_fresh:
         subject = (
             "ETF/Stocks weekly alert: "
             + ", ".join(e["ticker"] for e in etf_fresh + stock_fresh)
@@ -562,7 +753,13 @@ def compose_digest(etf_evals: list[dict], stock_evals: list[dict]) -> tuple[str,
         )
     else:
         subject = "SMA weekly status: all clear"
-    body = "\n".join(etf_section(etf_evals) + [""] + stock_section(stock_evals))
+    body = "\n".join(
+        etf_section(etf_evals)
+        + [""]
+        + stock_section(stock_evals)
+        + [""]
+        + recovery_section(recovery_fresh, recovery_ongoing)
+    )
     return subject, body
 
 
@@ -607,7 +804,12 @@ def list_open_issues(repo: str, token: str) -> list[dict]:
     return [i for i in issues if "pull_request" not in i]
 
 
-ALERT_PREFIXES = ("ETF weekly alert:", "Stocks weekly alert:", "ETF/Stocks weekly alert:")
+ALERT_PREFIXES = (
+    "ETF weekly alert:",
+    "Stocks weekly alert:",
+    "ETF/Stocks weekly alert:",
+    "Recovery alert:",
+)
 
 
 def alert_prefix(subject: str) -> str | None:
@@ -621,7 +823,9 @@ def deliver_github(subject: str, body: str) -> None:
     token = os.environ["GITHUB_TOKEN"]
     repo = os.environ["GITHUB_REPOSITORY"]
     prefix = alert_prefix(subject)
-    if prefix:
+    # Recovery subjects are handled by deliver_recovery_alert() (deduped by
+    # RECOVERY-KEY); the digest must not create a duplicate alert issue.
+    if prefix and not subject.startswith(RECOVERY_PREFIX):
         alert_title = ("ALERT:" + subject[len(prefix):]).strip()
         existing = {i["title"] for i in list_open_issues(repo, token)}
         if alert_title not in existing:
@@ -651,6 +855,67 @@ def deliver_github(subject: str, body: str) -> None:
             {"body": entry},
         )
         print(f"commented digest on issue #{tracking['number']}")
+
+
+def deliver_recovery_alert(
+    events: list[tuple[str, str, dict]],
+) -> list[tuple[str, str, dict]]:
+    """Deliver the 'it is over' alert exactly once per episode.
+
+    Dedupe: each delivered alert logs a RECOVERY-KEY line on the tracking
+    issue; keys already present are skipped. Returns the events that were
+    newly delivered.
+    """
+    token = os.environ["GITHUB_TOKEN"]
+    repo = os.environ["GITHUB_REPOSITORY"]
+    issues = list_open_issues(repo, token)
+    tracking = next((i for i in issues if i["title"] == TRACKING_TITLE), None)
+    seen = alerted_recovery_keys(repo, token, tracking["number"]) if tracking else set()
+    pending = [
+        (label, ticker, ep)
+        for label, ticker, ep in events
+        if recovery_key(label, ticker, ep) not in seen
+    ]
+    if not pending:
+        print("recovery: no new episodes ended (already alerted)")
+        return []
+    subject = (
+        RECOVERY_PREFIX
+        + " episode over: "
+        + ", ".join(f"{t} [{lab}]" for lab, t, _ in pending)
+    )
+    lines = [
+        "The following SMA ledger episodes are OVER — the close is back at or "
+        "above the SMA on the latest completed bar:",
+        "",
+    ]
+    for label, ticker, ep in pending:
+        lines.append("- " + episode_line(label, ticker, ep))
+        lines.append(f"  {RECOVERY_KEY_PREFIX}{recovery_key(label, ticker, ep)}")
+    body = "\n".join(lines)
+    alert_title = ("ALERT:" + subject[len(RECOVERY_PREFIX) :]).strip()
+    existing = {i["title"] for i in list_open_issues(repo, token)}
+    if alert_title not in existing:
+        github_request(
+            "POST", f"/repos/{repo}/issues", token, {"title": alert_title, "body": body}
+        )
+        print(f"opened recovery alert issue: {alert_title}")
+    issues = list_open_issues(repo, token)
+    tracking = next((i for i in issues if i["title"] == TRACKING_TITLE), None)
+    if tracking is None:
+        github_request(
+            "POST", f"/repos/{repo}/issues", token, {"title": TRACKING_TITLE, "body": body}
+        )
+        print("created tracking issue with first recovery alert")
+    else:
+        github_request(
+            "POST",
+            f"/repos/{repo}/issues/{tracking['number']}/comments",
+            token,
+            {"body": body},
+        )
+        print(f"logged recovery on issue #{tracking['number']}")
+    return pending
 
 
 def selftest() -> int:
@@ -787,7 +1052,38 @@ def selftest() -> int:
     assert alert_prefix("Stocks weekly alert: X") == "Stocks weekly alert:"
     assert alert_prefix("ETF weekly alert: X") == "ETF weekly alert:"
     assert alert_prefix("ETF/Stocks weekly alert: X") == "ETF/Stocks weekly alert:"
+    assert alert_prefix("Recovery alert: X") == "Recovery alert:"
     assert alert_prefix("SMA weekly status: all clear") is None
+
+    # --- recovery watch ("when it is over") ---
+    def ep(start: date, exit_day, close: float, sma: float,
+           bars: int, span, exit_close=None, exit_sma=None) -> dict:
+        return {
+            "date": start, "close": close, "sma": sma,
+            "below_days": bars, "exit_date": exit_day,
+            "exit_close": exit_close, "exit_sma": exit_sma,
+            "span_days": span, "max_depth": -0.05,
+            "max_depth_date": start,
+        }
+
+    deep = ep(day - timedelta(days=91), day, 95.0, 100.0, 3, 91, 101.0, 100.0)
+    older = ep(day - timedelta(days=200), day - timedelta(days=30), 95.0, 100.0, 3, 170, 101.0, 100.0)
+    assert len(fresh_recoveries([deep, older], day)) == 1, "only the episode that ended on the latest bar is fresh"
+    assert fresh_recoveries([older], day) == [], "an episode that ended weeks ago must not re-alert"
+    assert fresh_recoveries([deep], None) == [], "no bars -> no recoveries"
+    open_ep = ep(day - timedelta(days=91), None, 95.0, 100.0, 3, 91)
+    assert fresh_recoveries([open_ep], day) == [], "ongoing episodes have not recovered yet"
+    assert ongoing_from_events([open_ep, deep]) == [open_ep], "open qualifying episode is monitored until over"
+    assert qualifying_recoveries([deep], day) == [deep], "deep + 91d span recovery passes de-noise"
+    noise_span = ep(day - timedelta(days=30), day, 99.8, 100.0, 3, 30, 100.2, 100.0)
+    assert qualifying_recoveries([noise_span], day) == [], "span < 60 days is noise -> no 'over' alert"
+    shallow = ep(day - timedelta(days=91), day, 99.8, 100.0, 1, 91, 100.2, 100.0)
+    assert qualifying_recoveries([shallow], day) == [], "1 bar at -0.2% depth is noise -> no 'over' alert"
+    subj_r, body_r = compose_digest([], [], [("20m", "ORCL", deep)], [("20m", "IBM", open_ep)])
+    assert subj_r.startswith("Recovery alert:"), subj_r
+    assert "EPISODE OVER" in body_r and "STILL BELOW" in body_r
+    line = episode_line("20m", "ORCL", deep)
+    assert "EPISODE OVER" in line and "2026-11-27" in line, line
     print("selftest: all checks passed")
     return 0
 
@@ -810,6 +1106,9 @@ def main() -> int:
     sealed_month_end = baseline.get("month_end", {})
     sealed_daily = baseline.get("daily", {})
     evaluations = []
+    recovery_fresh: list[tuple[str, str, dict]] = []
+    recovery_ongoing: list[tuple[str, str, dict]] = []
+    monthly_windows = {"20m": SMA20_MONTH_WINDOW, "50m": 50}
     for ticker in ETF_TICKERS:
         try:
             data = collect(ticker, sealed_monthly.get(ticker), sealed_daily.get(ticker))
@@ -851,6 +1150,16 @@ def main() -> int:
         )
         for alarm in data["drift_alarms"]:
             print(f"DRIFT ALARM: {alarm}")
+        if not data["drift_alarms"]:
+            series_raw, _ = build_monthly_series(data["daily"], data["monthly"])
+            series_m = merged_with_seal(
+                sealed_month_end.get(ticker, {}), series_raw, monthly=True
+            )
+            m_dates = [d for d, _ in series_m]
+            m_closes = [c for _, c in series_m]
+            fresh, ongoing = monthly_recovery_scan(m_dates, m_closes, monthly_windows)
+            recovery_fresh.extend((label, ticker, ep) for label, ep in fresh)
+            recovery_ongoing.extend((label, ticker, ep) for label, ep in ongoing)
 
     stock_evaluations = []
     for ticker in STOCKS:
@@ -873,8 +1182,43 @@ def main() -> int:
             print(f"DRIFT ALARM: {alarm}")
         for line in data["autopsy"]:
             print(f"AUTOPSY: {ticker}: {line}")
+        if not data["drift_alarms"]:
+            series_m = merged_with_seal(
+                sealed_month_end.get(ticker, {}), data["series"], monthly=True
+            )
+            m_dates = [d for d, _ in series_m]
+            m_closes = [c for _, c in series_m]
+            fresh, ongoing = monthly_recovery_scan(m_dates, m_closes, monthly_windows)
+            recovery_fresh.extend((label, ticker, ep) for label, ep in fresh)
+            recovery_ongoing.extend((label, ticker, ep) for label, ep in ongoing)
 
-    subject, body = compose_digest(evaluations, stock_evaluations)
+    # 200-week tier: weekly series from the 20y daily fetch, sealed-merged,
+    # same crossings/de-noise gate as backtest_200w.py.
+    for ticker in tuple(ETF_TICKERS) + tuple(STOCKS):
+        try:
+            daily = fetch_yahoo_closes(ticker, "1d", "20y")
+            weekly = fetch_yahoo_closes(ticker, "1wk", "20y")
+        except (OSError, KeyError, IndexError, ValueError) as error:
+            print(f"recovery 200w fetch failed for {ticker}: {error}")
+            continue
+        daily_raw = daily
+        daily = merged_with_seal(sealed_daily.get(ticker, {}), daily)
+        w_series, _ = build_weekly_series(daily, weekly)
+        w_completed = completed_weeks(w_series)
+        w_dates = [d for d, _ in w_completed]
+        w_closes = [c for _, c in w_completed]
+        alarms = drift_alarms(ticker, daily_raw, sealed_daily.get(ticker, {}), flag_missing=False)
+        if alarms:
+            for alarm in alarms:
+                print(f"DRIFT ALARM: {alarm}")
+            continue
+        fresh, ongoing = weekly_200w_scan(w_dates, w_closes)
+        recovery_fresh.extend((label, ticker, ep) for label, ep in fresh)
+        recovery_ongoing.extend((label, ticker, ep) for label, ep in ongoing)
+
+    subject, body = compose_digest(
+        evaluations, stock_evaluations, recovery_fresh, recovery_ongoing
+    )
     if dry_run:
         print("DRY RUN — delivery target: " + ("GitHub issues" if has_github else "Gmail" if has_gmail else "stdout"))
         print(subject)
@@ -890,6 +1234,8 @@ def main() -> int:
         delivered = True
     if not delivered:
         send_email(subject, body)
+    if has_github and recovery_fresh:
+        deliver_recovery_alert(recovery_fresh)
     print(f"delivered: {subject}")
     return 0
 
