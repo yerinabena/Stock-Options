@@ -143,7 +143,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## XLP — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -213,7 +213,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## RSP — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -283,7 +283,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## SOXX — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -346,7 +346,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## QQQ — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -417,7 +417,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## ACWI — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -480,7 +480,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## VTI — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -542,7 +542,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## XLK — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -603,7 +603,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## SPYM — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -674,7 +674,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## XLV — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -749,7 +749,7 @@ Sealed daily history: 2016-12-01 → 2026-11-30 (2512 bars). Daily tier from 201
 
 ## XLI — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -820,7 +820,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## AAPL — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -888,7 +888,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## AMAT — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -963,7 +963,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## AMD — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1041,7 +1041,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## ANET — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1120,7 +1120,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## AVGO — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1181,7 +1181,7 @@ Sealed daily history: 2019-06-12 → 2026-11-30 (1878 bars). Daily tier from 201
 
 ## CRWD — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2019-06-14 → 2026-11-30 (391 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2019-06-14 → 2026-11-27 (390 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1257,7 +1257,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## CSCO — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1326,7 +1326,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## DELL — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1402,7 +1402,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## IBM — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1477,7 +1477,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## LRCX — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1543,7 +1543,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## MSFT — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1620,7 +1620,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## MU — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1691,7 +1691,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## NVDA — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1765,11 +1765,11 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## ORCL — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Fri 2026-09-18 | 12 | 73 | 147.61 | 149.98 | -1.58% | -33.42% (Fri 2026-11-20) | — | **ONGOING** |
+| 1 | Fri 2026-09-18 | 11 | 70 | 147.61 | 149.98 | -1.58% | -33.42% (Fri 2026-11-20) | — | **ONGOING** |
 
 ## PLTR — 20-month SMA ledger
 
@@ -1826,7 +1826,7 @@ Sealed daily history: 2020-09-30 → 2026-11-30 (1549 bars). Daily tier from 201
 
 ## PLTR — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2020-10-02 → 2026-11-30 (323 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2020-10-02 → 2026-11-27 (322 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1855,7 +1855,7 @@ Sealed daily history: 2026-07-10 → 2026-11-30 (100 bars). Daily tier from 2018
 
 ## SKHY — 200-week SMA (weekly bars)
 
-Skipped: sealed weekly history 22 weeks < 201 (200w SMA undefined).
+Skipped: sealed weekly history 21 weeks < 201 (200w SMA undefined).
 
 ## TSM — 20-month SMA ledger
 
@@ -1924,7 +1924,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## TSM — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2003,7 +2003,7 @@ Sealed daily history: 2016-11-28 → 2026-11-30 (2515 bars). Daily tier from 201
 
 ## TXN — 200-week SMA (weekly bars)
 
-Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-30 (523 weeks).
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 → 2026-11-27 (522 weeks).
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|

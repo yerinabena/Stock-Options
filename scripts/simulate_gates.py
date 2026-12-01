@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import drift_guard
 from backtest_50sma import crossings, qualifies
-from sma_common import ETF_TICKERS, STOCKS, monthly_sma_completed_window, rising_check
+from sma_common import ETF_TICKERS, STOCKS, completed_weeks, monthly_sma_completed_window, rising_check
 
 CUTOFF_MONTHLY = date(2018, 1, 1)
 CUTOFF_DAILY = date(2024, 1, 1)
@@ -329,7 +329,7 @@ def detail_report() -> int:
         if any(e["exit_date"] is None for e in dver):
             entry["ongoing"].append("50d")
         we = week_end_map(dpairs)
-        wpairs = sorted(we.values())
+        wpairs = completed_weeks(sorted(we.values()))
         if len(wpairs) >= 201:
             wdates = [d for d, _ in wpairs]
             wcloses = [c for _, c in wpairs]
@@ -400,7 +400,7 @@ def detail_report() -> int:
         out.append("")
 
         we = week_end_map(dpairs)
-        wpairs = sorted(we.values())
+        wpairs = completed_weeks(sorted(we.values()))
         wdates = [d for d, _ in wpairs]
         wcloses = [c for _, c in wpairs]
         if len(wcloses) >= 201:
