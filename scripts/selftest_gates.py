@@ -1,0 +1,369 @@
+"""Gate-level selftests for the pass rule, de-noise filters and the drift guard.
+
+Runs fully offline on synthetic fixtures and an isolated temporary baseline
+copy, so it is safe to wire into CI. Exit code 0 means every gate behaves as
+specified; any assertion failure fails the workflow run.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+import drift_guard
+from backtest_50sma import WINDOW, crossings, qualifies, sma_series
+from drift_guard import (
+    completed_months,
+    drift_alarms,
+    merged_with_seal,
+    new_bars,
+    seal_series,
+    verify_ref,
+)
+from sma_common import (
+    DENOISE_MIN_BARS_BELOW,
+    DENOISE_MIN_BARS_BELOW_DAILY,
+    DENOISE_MIN_GAP,
+    DENOISE_MIN_SPAN_DAYS,
+    build_monthly_series,
+    month_end_map,
+    monthly_sma20_completed,
+    monthly_sma_completed,
+    monthly_sma_completed_window,
+    rising_check,
+    rule_gate,
+    sma_series as shared_sma_series,
+)
+
+
+def test_rule_gate() -> None:
+    assert rule_gate(110.0, 100.0, 90.0, 120.0) == ([], [], False)
+    below20 = rule_gate(110.0, 100.0, 90.0, 105.0)
+    assert below20[0] == ["price below 20m SMA"] and not below20[2]
+    below50 = rule_gate(110.0, 100.0, 90.0, 95.0)
+    assert "price below 50m SMA" in below50[0]
+    below200 = rule_gate(110.0, 100.0, 90.0, 85.0)
+    assert "price below 200m SMA" in below200[0]
+    caveat = rule_gate(110.0, 100.0, None, 120.0)
+    assert caveat[2] and "price below" not in caveat[0]
+    warn_only = rule_gate(90.0, 100.0, 95.0, 120.0)
+    assert warn_only[0] == [] and len(warn_only[1]) == 2
+    not_green = rule_gate(110.0, 100.0, 90.0, 120.0, False, "last 2 monthly bars not both green")
+    assert any("green" in f for f in not_green[0])
+    insufficient = rule_gate(None, None, None, 100.0)
+    assert insufficient[0] == ["insufficient history (< 21 monthly bars)"]
+    insufficient50 = rule_gate(110.0, None, None, 120.0)
+    assert any("50m SMA" in f for f in insufficient50[0]) and insufficient50[2]
+
+
+def test_rising_check() -> None:
+    utc_today = datetime.now(timezone.utc).date()
+    green = [
+        (utc_today - timedelta(days=30 * (60 - i)), 40.0 + i)
+        for i in range(60)
+    ] + [(utc_today, 101.0)]
+    rising2, note = rising_check(green)
+    assert rising2 is True, note
+    red = green[:-3] + [
+        (utc_today - timedelta(days=60), 102.0),
+        (utc_today - timedelta(days=30), 101.0),
+        (utc_today, 101.5),
+    ]
+    rising2_red, _ = rising_check(red)
+    assert rising2_red is False
+    short = [(utc_today - timedelta(days=30), 40.0), (utc_today, 41.0)]
+    rising2_short, note_short = rising_check(short)
+    assert rising2_short is None and "insufficient" in note_short
+
+
+def test_rising_changes() -> None:
+    from sma_common import rising_changes
+
+    utc_today = datetime.now(timezone.utc).date()
+    series = [
+        (utc_today - timedelta(days=30 * (4 - i)), 40.0 + 10.0 * i)
+        for i in range(4)
+    ] + [(utc_today, 100.0)]
+    comp = completed_months(series)
+    cc = [c for _, c in comp]
+    expected = ((cc[-2] - cc[-3]) / cc[-3], (cc[-1] - cc[-2]) / cc[-2])
+    changes = rising_changes(series)
+    assert changes == expected, (changes, expected)
+    assert rising_changes([(utc_today - timedelta(days=30), 1.0), (utc_today, 1.1)]) is None
+
+
+def test_sma_conventions() -> None:
+    assert monthly_sma_completed_window([float(i) for i in range(60)], 50) == 33.5
+    assert monthly_sma_completed([float(i) for i in range(60)]) == 33.5
+    assert monthly_sma20_completed([float(i) for i in range(60)]) == 48.5
+    assert monthly_sma_completed([1.0] * 50) is None
+    assert monthly_sma_completed_window([1.0] * 200, 200) is None
+    assert monthly_sma20_completed([1.0] * 20) is None
+    daily = [(date(2024, 1, 1) + timedelta(days=i), 10.0 + i) for i in range(70)]
+    assert sma_series([float(i) for i in range(60)]) == shared_sma_series([float(i) for i in range(60)])
+    month_ends = month_end_map(daily)
+    assert len(month_ends) == 3
+    assert month_ends[(2024, 1)][0] == date(2024, 1, 31)
+    expected_daily_dates = sorted(d for d, _ in month_ends.values())
+    monthly = [(date(2023, m, 28), float(m)) for m in range(1, 13)]
+    series, autopsy = build_monthly_series(daily, monthly)
+    assert [d for d, _ in series if d.year == 2023] == [d for d, _ in monthly]
+    assert [d for d, _ in series if d.year == 2024] == expected_daily_dates
+    assert autopsy == []
+    dup = monthly + [(date(2023, 12, 29), 13.0)]
+    _, autopsy_dup = build_monthly_series(daily, dup)
+    assert any("extra bar" in line for line in autopsy_dup)
+
+
+def test_completed_months() -> None:
+    utc_today = datetime.now(timezone.utc).date()
+    first_of_month = utc_today.replace(day=1)
+    series = [
+        (first_of_month - timedelta(days=60), 10.0),
+        (first_of_month - timedelta(days=30), 11.0),
+        (utc_today, 12.0),
+    ]
+    comp = completed_months(series)
+    assert all(d < first_of_month for d, _ in comp)
+    assert len(comp) == 2
+
+
+def test_crossings_and_denoise() -> None:
+    dates = [date(2024, 1, 1) + timedelta(days=i) for i in range(70)]
+    closes = [100.0] * 58 + [95.0, 94.0, 93.0, 92.0, 91.0, 90.0]
+    events = crossings(dates, closes, date(2018, 1, 1), last_index=len(closes) - 1)
+    assert len(events) == 1
+    event = events[0]
+    bars_elapsed = event["below_days"] or 0
+    assert qualifies(event, bars_elapsed, event["span_days"]) is True
+
+    wiggle = [100.0] * 68 + [99.9, 100.1]
+    wiggle_events = crossings(dates, wiggle, date(2018, 1, 1), last_index=len(dates) - 1)
+    assert all(
+        not qualifies(e, e["below_days"], e.get("span_days")) for e in wiggle_events
+    ), "one-bar wiggles must never qualify"
+
+    shallow_daily = [100.0] * 66 + [99.9, 99.8, 99.7, 99.6]
+    events_daily = crossings(dates, shallow_daily, date(2018, 1, 1), last_index=len(dates) - 1)
+    assert len(events_daily) == 1
+    span_days = (dates[-1] - events_daily[0]["date"]).days
+    assert not qualifies(events_daily[0], 4, span_days), "4 bars over a 3-day span is noise"
+
+    assert DENOISE_MIN_BARS_BELOW == 2 and DENOISE_MIN_BARS_BELOW_DAILY == 4
+    assert DENOISE_MIN_GAP == 0.01 and DENOISE_MIN_SPAN_DAYS == 4
+    assert WINDOW == 50
+
+
+def test_denoise_boundaries() -> None:
+    """Exact boundary semantics of the de-noise filters (no off-by-one drift)."""
+    deep = {"close": 99.0, "sma": 100.0}
+    assert (deep["close"] - deep["sma"]) / deep["sma"] == -DENOISE_MIN_GAP
+    assert qualifies(deep, 1, 60, monthly=True) is True, "gap exactly -1% with span exactly 60d is verified"
+    assert qualifies(deep, 1, 59, monthly=True) is False, "span 59d is noise on the monthly tier"
+    shallow_span_ok = {"close": 99.99, "sma": 100.0}
+    assert qualifies(shallow_span_ok, 2, 60, monthly=True) is True, "2+ bars leg with span exactly 60d"
+    assert qualifies(shallow_span_ok, 1, 60, monthly=True) is False, "1 bar, shallow gap, is noise"
+    daily_edge = {"close": 99.0, "sma": 100.0}
+    assert qualifies(daily_edge, 4, 4) is True, "daily tier: 4 bars and 4-day span is the alert boundary"
+    assert qualifies(daily_edge, 3, 30) is False, "3 bars is noise on the daily tier"
+    assert qualifies(daily_edge, 4, 3) is False, "3-day span is noise on the daily tier"
+
+
+def test_close_equal_sma_not_below() -> None:
+    """A close exactly AT the SMA is a recovery, not a continuation below."""
+    dates = [date(2024, 1, 1) + timedelta(days=i) for i in range(5)]
+    closes = [100.0, 100.0, 95.0, 95.0, 100.0]
+    events = crossings(dates, closes, date(2018, 1, 1), last_index=len(closes) - 1, window=2)
+    assert len(events) == 1, events
+    event = events[0]
+    assert event["date"] == dates[2], "crossing starts on the first close below"
+    assert event["exit_date"] == dates[3], "close == SMA exits the episode on the equal bar"
+    assert event["exit_close"] == event["exit_sma"]
+
+
+def test_merged_with_seal() -> None:
+    """Sealed history wins; live fills only unknown bars; monthly collapse dedupes."""
+    sealed = {"2016-11-01": 50.58, "2016-11-30": 50.58, "2016-12-30": 51.71}
+    fresh = [
+        (date(2016, 11, 1), 50.58),
+        (date(2016, 12, 30), 51.71),
+        (date(2017, 1, 31), 55.0),
+    ]
+    merged = merged_with_seal(sealed, fresh, monthly=True)
+    assert merged == [
+        (date(2016, 11, 30), 50.58),
+        (date(2016, 12, 30), 51.71),
+        (date(2017, 1, 31), 55.0),
+    ], "one bar per month, sealed wins, latest sealed date represents the month"
+    merged_dates = merged_with_seal(sealed, fresh)
+    assert [d for d, _ in merged_dates] == [
+        date(2016, 11, 1),
+        date(2016, 11, 30),
+        date(2016, 12, 30),
+        date(2017, 1, 31),
+    ], "date-keyed mode keeps every sealed bar (daily kind)"
+    tampered_fresh = [(date(2016, 12, 30), 99.0), (date(2017, 1, 31), 55.0)]
+    guarded = merged_with_seal(sealed, tampered_fresh, monthly=True)
+    assert guarded[1] == (date(2016, 12, 30), 51.71), "a drifted live bar must not enter the computation"
+    assert merged_with_seal({}, fresh) == fresh, "no seal yet: live series used as-is"
+
+
+def test_drift_alarms() -> None:
+    ticker = "TEST"
+    series = [(date(2024, 1, 31), 100.0), (date(2024, 2, 29), 101.0)]
+    sealed = {"2024-01-31": 100.0, "2024-02-29": 101.0}
+    assert drift_alarms(ticker, series, sealed) == []
+    tampered = [(date(2024, 1, 31), 105.0), (date(2024, 2, 29), 101.0)]
+    alarms = drift_alarms(ticker, tampered, sealed)
+    assert len(alarms) == 1 and "DRIFT" in alarms[0]
+    missing = [(date(2024, 1, 31), 100.0)]
+    alarms_missing = drift_alarms(ticker, missing, sealed)
+    assert len(alarms_missing) == 1 and "missing" in alarms_missing[0]
+    assert drift_alarms(ticker, missing, sealed, flag_missing=False) == []
+    assert drift_alarms(ticker, series, {}) == []
+    edge = drift_alarms(
+        ticker,
+        [(date(2024, 2, 29), 101.0)],
+        sealed,
+        window_start=date(2024, 2, 1),
+    )
+    assert edge == [], "sealed bars older than the fetch window must be skipped"
+    in_window = drift_alarms(
+        ticker,
+        [(date(2024, 2, 29), 101.0)],
+        sealed,
+        window_start=date(2024, 1, 1),
+    )
+    assert len(in_window) == 1 and "missing" in in_window[0]
+    tiny = [(date(2024, 1, 31), 100.0004)]
+    assert drift_alarms(ticker, tiny, {"2024-01-31": 100.0}) == []
+    assert new_bars(series, sealed) == []
+    assert new_bars(series + [(date(2024, 3, 28), 102.0)], sealed) == [(date(2024, 3, 28), 102.0)]
+
+
+def test_verify_ref() -> None:
+    event_date = date(2024, 1, 31)
+    assert " OK" in verify_ref(event_date, 100.04, {event_date: 100.0}, {})
+    assert "MISMATCH" in verify_ref(event_date, 101.0, {event_date: 100.0}, {})
+    assert "sealed" in verify_ref(event_date, 100.04, {}, {"2024-01-31": 100.0})
+    assert verify_ref(event_date, 100.0, {}, {}) == "no cross-source bar"
+    assert " OK" in verify_ref(event_date, 100.04, {event_date: 100.0}, {"2024-01-31": 99.0})
+
+
+def test_seal_series_append_only() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        original = drift_guard.BASELINE_PATH
+        drift_guard.BASELINE_PATH = Path(tmp) / "data" / "baseline.json"
+        try:
+            series = [(date(2024, 1, 31), 100.0), (date(2024, 2, 29), 101.0)]
+            assert seal_series("month_end", "TEST", series) == []
+            with open(drift_guard.BASELINE_PATH) as handle:
+                payload = json.load(handle)
+            assert payload["series"]["month_end"]["TEST"]["2024-01-31"] == 100.0
+            assert seal_series("month_end", "TEST", series) == []
+            conflict = [(date(2024, 1, 31), 105.0), (date(2024, 2, 29), 101.0)]
+            notes = seal_series("month_end", "TEST", conflict)
+            assert len(notes) == 1 and "refused" in notes[0]
+            with open(drift_guard.BASELINE_PATH) as handle:
+                payload = json.load(handle)
+            assert payload["series"]["month_end"]["TEST"]["2024-01-31"] == 100.0
+            assert "reseals" not in payload["meta"]
+            notes = seal_series("month_end", "TEST", conflict, reseal=True)
+            assert len(notes) == 1 and "resealed" in notes[0]
+            with open(drift_guard.BASELINE_PATH) as handle:
+                payload = json.load(handle)
+            assert payload["series"]["month_end"]["TEST"]["2024-01-31"] == 105.0
+            assert len(payload["meta"]["reseals"]) == 1
+            added = [(date(2024, 3, 28), 102.0)]
+            assert seal_series("month_end", "TEST", added) == []
+            with open(drift_guard.BASELINE_PATH) as handle:
+                payload = json.load(handle)
+            assert payload["series"]["month_end"]["TEST"]["2024-03-28"] == 102.0
+            assert payload["series"]["month_end"]["TEST"]["2024-01-31"] == 105.0
+        finally:
+            drift_guard.BASELINE_PATH = original
+
+
+def test_weekly_series() -> None:
+    from sma_common import build_weekly_series, completed_weeks, week_end_map
+
+    daily = [
+        (date(2026, 11, 23), 100.0),
+        (date(2026, 11, 24), 101.0),
+        (date(2026, 11, 27), 105.0),
+        (date(2026, 11, 30), 106.0),
+    ]
+    we = week_end_map(daily)
+    assert len(we) == 2
+    assert we[(2026, 48)] == (date(2026, 11, 27), 105.0)
+    assert we[(2026, 49)] == (date(2026, 11, 30), 106.0)
+    yahoo_weekly = [
+        (date(2026, 11, 23), 105.0),
+        (date(2026, 11, 30), 106.0),
+        (date(2026, 11, 23), 999.0),
+    ]
+    series, autopsy = build_weekly_series(daily, yahoo_weekly)
+    assert series == [(date(2026, 11, 27), 105.0), (date(2026, 11, 30), 106.0)]
+    assert any("extra bar" in a for a in autopsy)
+    drifted, autopsy2 = build_weekly_series(
+        daily, [(date(2026, 11, 23), 200.0), (date(2026, 11, 30), 106.0)]
+    )
+    assert any("deviate >" in a for a in autopsy2)
+
+    utc_today = datetime.now(timezone.utc).date()
+    prev_week = utc_today - timedelta(days=7)
+    comp = completed_weeks([(prev_week, 100.0), (utc_today, 101.0)])
+    assert comp == [(prev_week, 100.0)]
+
+
+def test_weekly_crossings_denoise() -> None:
+    dates = [date(2018, 1, 5) + timedelta(weeks=i) for i in range(224)]
+    closes = [100.0] * 206 + [
+        99.8, 101.0, 95.0, 95.0, 95.0, 95.0, 95.0, 95.0, 95.0, 95.0,
+        95.0, 95.0, 101.0, 101.0, 101.0, 101.0, 101.0, 101.0,
+    ]
+    events = crossings(
+        dates, closes, date(2018, 1, 5), last_index=len(closes) - 1, window=200
+    )
+    assert len(events) == 2, events
+    shallow, deep = events
+    assert shallow["below_days"] == 1
+    assert qualifies(shallow, 1, monthly=True) is False
+    assert deep["below_days"] == 10
+    assert (deep["close"] - deep["sma"]) / deep["sma"] <= -0.01
+    assert deep["span_days"] >= 60
+    assert qualifies(deep, deep["below_days"], deep.get("span_days"), monthly=True) is True
+    short_deep = dict(deep)
+    short_deep["span_days"] = 7
+    assert (
+        qualifies(short_deep, 1, 7, monthly=True) is False
+    ), "deep episode with span < 60 days must be noise"
+
+
+def main() -> int:
+    test_rule_gate()
+    test_rising_check()
+    test_rising_changes()
+    test_sma_conventions()
+    test_completed_months()
+    test_crossings_and_denoise()
+    test_denoise_boundaries()
+    test_close_equal_sma_not_below()
+    test_merged_with_seal()
+    test_weekly_series()
+    test_weekly_crossings_denoise()
+    test_drift_alarms()
+    test_verify_ref()
+    test_seal_series_append_only()
+    print("selftest_gates: all checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

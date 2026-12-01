@@ -1,9 +1,12 @@
-# ETF 50-SMA Monitor
+# ETF & Stocks SMA Monitor
 
-Monitors 8 ETFs and emails weekly alerts when an ETF's price
-crosses below its 50-day or 50-month simple moving average (SMA).
+Monitors 10 ETFs and 18 stocks weekly. ETFs alert when the price crosses below
+its 50-day or 50-month SMA. Stocks are additionally evaluated against the pass
+rule (price ABOVE the 20m/50m/200m completed-month SMAs and the last 2
+completed monthly bars green) and alert on fresh 20-month SMA crossings.
 
-**Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM
+**Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI
+**Monitored stocks:** AAPL, AMAT, AMD, ANET, AVGO, CRWD, CSCO, DELL, IBM, LRCX, MSFT, MU, NVDA, ORCL, PLTR, SKHY, TSM, TXN
 **Alert recipient:** yerinabena@gmail.com
 
 ## Free hosting: GitHub Actions (recommended, $0, zero credentials)
@@ -37,12 +40,21 @@ Setup: merge/land this on `main` and enable Actions. That is all.
     trading days (2 month-ends for the 50-month SMA) and the bar before the
     streak was at or above its SMA. Daily tier: the episode must have lasted 4+
     trading bars below AND span 4+ calendar days; shorter episodes are noise
-    regardless of depth. Monthly tier (primary focus): deep (1%+ below) or
-    persistent (2+ months below).
+    regardless of depth. Monthly tier (primary focus), also applied to weekly
+    bars: deep (1%+ below) or persistent (2+ months below), AND a calendar span
+    of 60+ days — episodes with a span under 60 days are noise and are excluded
+    entirely (never rendered, never counted toward recovery anchors).
 - The forensic backtest (`.github/workflows/sma-backtest.yml`) saves the
   **50-month SMA episode ledger** as its own artifact (`sma50m_episode_ledger.md`)
   on every run — the primary analysis going forward — alongside the full
   `backtest_results.md` with bar-by-bar autopsies of ongoing episodes.
+- The weekly-timeframe ledger (`scripts/backtest_200w.py`) saves the
+  **200-week SMA episode ledger — passing tickers only** (`sma200w_episode_ledger.md`)
+  plus the full report (`backtest_200w_results.md`). Week-end closes are derived
+  from genuine daily bars (1d/20y — Yahoo's range=max is a silent downsampler and
+  is refused, fail-closed); weekly de-noise rule: depth <= -1% OR 2+ weekly bars
+  below, AND a calendar span of 60+ days (shorter spans are noise, excluded
+  entirely).
   - A standing condition never re-alerts; the weekly digest always shows the full
     status table.
 - Data-quality guards (a failing check produces a flagged issue, never a signal):
@@ -54,11 +66,27 @@ Setup: merge/land this on `main` and enable Actions. That is all.
 - The weekly digest email doubles as a dead-man's switch: no email means the monitor
   is not running.
 
+## Drift guard (sealed baseline)
+
+All ledgers and the weekly monitor are protected against silent data drift by a
+sealed, append-only baseline (`data/baseline/month_end_closes.json`): every run
+re-verifies every fetched bar against the sealed values, a change or coverage
+loss is a fail-closed DRIFT ALARM (results flagged invalid, signals suppressed,
+non-zero exit), and sealed values can only be changed by an explicit
+`python scripts/seal_baseline.py --reseal`, which is recorded in an audit
+trail. See `docs/drift-guard.md`.
+
 ## Layout
 
 - `apps/worker/src/worker/workflows/etf_sma_monitor.py` — the workflow
 - `apps/worker/tests/test_etf_sma_monitor.py` — logic and workflow tests
 - `deploy/docker/Dockerfile.worker` — worker image for the managed deployment
+- `scripts/sma_common.py` — canonical shared module (fetchers, SMA math, ticker
+  universe, month-end series builder, rising check, pass rule); one copy, no drift
+- `scripts/drift_guard.py` + `data/baseline/month_end_closes.json` — sealed anti-drift baseline
+- `scripts/seal_baseline.py` — append-only seal step (CI runs it before backtests)
+- `scripts/selftest_gates.py` — offline gate selftests (pass rule, de-noise,
+  drift guard negative tests); wired into both GitHub Actions workflows
 - `docs/weekly-task-runbook.md` — Vibe scheduled task alternative when managed
   deployments are unavailable (paste-ready weekly prompt)
 
