@@ -692,8 +692,39 @@ def stock_section(stock_evals: list[dict]) -> list[str]:
     return lines
 
 
+def weekly_watch_lines(watch: list[dict]) -> list[str]:
+    """Weekly intra-month price watch for ongoing monthly-tier episodes.
+
+    INDICATIVE ONLY: the ledger mechanic is unchanged — an episode is over
+    when a COMPLETED month-end close is at/above the SMA. This line just
+    shows, every Friday, where the live price stands against the same
+    completed-months SMA the month-end bar will be judged against.
+    """
+    if not watch:
+        return []
+    lines = [
+        "",
+        "Weekly price watch (indicative — official 'over' still requires the "
+        "month-end close at/above the SMA):",
+    ]
+    for w in watch:
+        gap = (w["close"] - w["sma"]) / w["sma"]
+        head = (
+            f"  {w['ticker']} [{w['label']}] {w['close_date']:%a %Y-%m-%d} close "
+            f"{w['close']:.2f} vs {w['label']} SMA {w['sma']:.2f}: {gap:+.2%}"
+        )
+        if gap < 0:
+            need = w["sma"] / w["close"] - 1
+            lines.append(head + f" (BELOW; needs +{need:.2%} to reach the line)")
+        else:
+            lines.append(head + " (AT/ABOVE — awaiting the month-end confirmation bar)")
+    return lines
+
+
 def recovery_section(
-    fresh: list[tuple[str, str, dict]], ongoing: list[tuple[str, str, dict]]
+    fresh: list[tuple[str, str, dict]],
+    ongoing: list[tuple[str, str, dict]],
+    weekly_watch: list[dict] | None = None,
 ) -> list[str]:
     lines = [
         "Recovery watch — 'it is over' alerts (20m/50m monthly + 200w weekly, de-noised)",
@@ -712,6 +743,7 @@ def recovery_section(
             lines.append("  " + episode_line(label, ticker, ep))
     else:
         lines.append("No verified episode is currently below its SMA.")
+    lines.extend(weekly_watch_lines(weekly_watch or []))
     return lines
 
 
@@ -720,6 +752,7 @@ def compose_digest(
     stock_evals: list[dict],
     recovery_fresh: list[tuple[str, str, dict]] | None = None,
     recovery_ongoing: list[tuple[str, str, dict]] | None = None,
+    weekly_watch: list[dict] | None = None,
 ) -> tuple[str, str]:
     recovery_fresh = recovery_fresh or []
     recovery_ongoing = recovery_ongoing or []
@@ -753,12 +786,19 @@ def compose_digest(
         )
     else:
         subject = "SMA weekly status: all clear"
+    if not recovery_fresh and recovery_ongoing:
+        # Make the standing watch visible from the inbox subject line.
+        tickers = sorted({t for _l, t, _e in recovery_ongoing})
+        subject += (
+            f" — {len(recovery_ongoing)} episode(s) still below"
+            f" ({', '.join(tickers)})"
+        )
     body = "\n".join(
         etf_section(etf_evals)
         + [""]
         + stock_section(stock_evals)
         + [""]
-        + recovery_section(recovery_fresh, recovery_ongoing)
+        + recovery_section(recovery_fresh, recovery_ongoing, weekly_watch)
     )
     return subject, body
 
@@ -1084,6 +1124,22 @@ def selftest() -> int:
     assert "EPISODE OVER" in body_r and "STILL BELOW" in body_r
     line = episode_line("20m", "ORCL", deep)
     assert "EPISODE OVER" in line and "2026-11-27" in line, line
+
+    # --- weekly price watch (indicative, mechanic unchanged) ---
+    watch = [
+        {"ticker": "ORCL", "label": "20m", "close_date": day, "close": 146.55, "sma": 188.19},
+        {"ticker": "XLP", "label": "50m", "close_date": day, "close": 92.0, "sma": 78.20},
+    ]
+    wlines = weekly_watch_lines(watch)
+    assert any("BELOW" in l and "+27.94%" not in l and "needs +" in l for l in wlines), wlines
+    assert any("AT/ABOVE" in l for l in wlines), wlines
+    below = [l for l in wlines if "BELOW" in l][0]
+    need = 188.19 / 146.55 - 1
+    assert f"needs +{need:.2%}" in below, below
+    assert weekly_watch_lines([]) == [], "no watch entries -> no lines"
+    subj_w, body_w = compose_digest([], [], [], [("20m", "ORCL", open_ep)], watch)
+    assert "1 episode(s) still below (ORCL)" in subj_w, subj_w
+    assert "Weekly price watch" in body_w and "month-end close at/above" in body_w
     print("selftest: all checks passed")
     return 0
 
@@ -1108,7 +1164,32 @@ def main() -> int:
     evaluations = []
     recovery_fresh: list[tuple[str, str, dict]] = []
     recovery_ongoing: list[tuple[str, str, dict]] = []
+    weekly_watch: list[dict] = []
     monthly_windows = {"20m": SMA20_MONTH_WINDOW, "50m": 50}
+
+    def register_watch(
+        ticker: str,
+        ongoing: list[tuple[str, dict]],
+        daily: list[tuple[date, float]],
+        m_closes: list[float],
+    ) -> None:
+        """Weekly intra-month price watch for tickers with ongoing monthly episodes."""
+        if not ongoing or not daily:
+            return
+        close_date, close = daily[-1]
+        for label, _ep in ongoing:
+            sma_c = monthly_sma_completed_window(m_closes, monthly_windows[label])
+            if sma_c is None:
+                continue
+            weekly_watch.append(
+                {
+                    "ticker": ticker,
+                    "label": label,
+                    "close_date": close_date,
+                    "close": close,
+                    "sma": sma_c,
+                }
+            )
     for ticker in ETF_TICKERS:
         try:
             data = collect(ticker, sealed_monthly.get(ticker), sealed_daily.get(ticker))
@@ -1160,6 +1241,7 @@ def main() -> int:
             fresh, ongoing = monthly_recovery_scan(m_dates, m_closes, monthly_windows)
             recovery_fresh.extend((label, ticker, ep) for label, ep in fresh)
             recovery_ongoing.extend((label, ticker, ep) for label, ep in ongoing)
+            register_watch(ticker, ongoing, data["daily"], m_closes)
 
     stock_evaluations = []
     for ticker in STOCKS:
@@ -1191,6 +1273,7 @@ def main() -> int:
             fresh, ongoing = monthly_recovery_scan(m_dates, m_closes, monthly_windows)
             recovery_fresh.extend((label, ticker, ep) for label, ep in fresh)
             recovery_ongoing.extend((label, ticker, ep) for label, ep in ongoing)
+            register_watch(ticker, ongoing, data["daily"], m_closes)
 
     # 200-week tier: weekly series from the 20y daily fetch, sealed-merged,
     # same crossings/de-noise gate as backtest_200w.py.
@@ -1217,7 +1300,7 @@ def main() -> int:
         recovery_ongoing.extend((label, ticker, ep) for label, ep in ongoing)
 
     subject, body = compose_digest(
-        evaluations, stock_evaluations, recovery_fresh, recovery_ongoing
+        evaluations, stock_evaluations, recovery_fresh, recovery_ongoing, weekly_watch
     )
     if dry_run:
         print("DRY RUN — delivery target: " + ("GitHub issues" if has_github else "Gmail" if has_gmail else "stdout"))
