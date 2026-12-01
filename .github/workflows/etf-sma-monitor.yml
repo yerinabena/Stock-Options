@@ -9,6 +9,10 @@ on:
         description: "Print the digest instead of delivering it"
         type: boolean
         default: false
+      send_ledgers:
+        description: "Email the committed ledger reports (all runs 2018-to-date)"
+        type: boolean
+        default: false
 
 permissions:
   issues: write
@@ -37,3 +41,11 @@ jobs:
           RECIPIENT: ${{ secrets.GMAIL_ADDRESS }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: python scripts/etf_sma_monitor.py
+      - name: Email committed ledger reports (all runs 2018-to-date)
+        if: inputs.send_ledgers == true
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT: ${{ secrets.GMAIL_ADDRESS }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: python scripts/email_report.py
