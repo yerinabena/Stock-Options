@@ -52,8 +52,12 @@ def test_rule_gate() -> None:
     assert "price below 200m SMA" in below200[0]
     caveat = rule_gate(110.0, 100.0, None, 120.0)
     assert caveat[2] and "price below" not in caveat[0]
-    warn_only = rule_gate(90.0, 100.0, 95.0, 120.0)
-    assert warn_only[0] == [] and len(warn_only[1]) == 2
+    disorder = rule_gate(90.0, 100.0, 95.0, 120.0)
+    assert not disorder[2], disorder
+    assert "20m SMA below 50m SMA" in disorder[0] and "20m SMA below 200m SMA" in disorder[0], disorder
+    assert disorder[1] == [], "ordering violations are failures, not warnings"
+    clean_stack = rule_gate(120.0, 100.0, 95.0, 130.0)
+    assert clean_stack == ([], [], False), clean_stack
     not_green = rule_gate(110.0, 100.0, 90.0, 120.0, False, "last 2 monthly bars not both green")
     assert any("green" in f for f in not_green[0])
     insufficient = rule_gate(None, None, None, 100.0)

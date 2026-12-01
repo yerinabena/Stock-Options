@@ -24,6 +24,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 REPORTS = [
+    ("simulation_gates_2018_to_date.md", "Gate simulation \u2014 full episode detail 2018-01-01 \u2192 date (all 28 tickers, all 4 tiers)"),
     ("backtest_results.md", "ETF 50m SMA backtest (PRIMARY FOCUS)"),
     ("sma50m_episode_ledger.md", "ETF 50m SMA episode ledger"),
     ("backtest_20sma_results.md", "Stocks 20m/50m SMA backtest"),

@@ -1031,8 +1031,10 @@ def selftest() -> int:
     assert "price below 200m SMA" in below200[0] and not below200[2], below200
     caveat = rule_gate(110.0, 100.0, None, 120.0)
     assert caveat[2] and "price below" not in caveat[0], caveat
-    warn_only = rule_gate(90.0, 100.0, 95.0, 120.0)
-    assert warn_only[0] == [] and len(warn_only[1]) == 2, warn_only
+    disorder = rule_gate(90.0, 100.0, 95.0, 120.0)
+    assert "20m SMA below 50m SMA" in disorder[0] and "20m SMA below 200m SMA" in disorder[0], disorder
+    assert disorder[1] == [], disorder
+    assert rule_gate(120.0, 100.0, 95.0, 130.0) == ([], [], False)
     not_green = rule_gate(110.0, 100.0, 90.0, 120.0, False, "last 2 monthly bars not both green")
     assert any("green" in f for f in not_green[0]), not_green
     insufficient = rule_gate(None, None, None, 100.0)

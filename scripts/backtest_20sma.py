@@ -74,8 +74,8 @@ def emit_removed_section(
         "completed monthly bars must be rising (green). A ticker failing "
         "either is REMOVED from every consolidated table below until it "
         "passes again; its per-ticker section keeps the full history. "
-        "SMA-ordering deviations (20m/50m vs 200m) are reported as warnings "
-        "but do not remove a ticker whose price is above all three."
+        "SMA-ordering violations (20m/50m vs 200m) FAIL the pass rule: the "
+        "full 20m > 50m > 200m stack order is required."
     )
     out.append("")
     out.append("Ticker | As of | Close | 20m SMA | 50m SMA | 200m SMA | Price vs stack | Last 2 bars | Verdict")
