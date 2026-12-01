@@ -43,6 +43,41 @@ Offline recomputation from the **sealed baseline** (`data/baseline/month_end_clo
 
 **Passing: 11/28** — XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI, AAPL. Failing: 17/28.
 
+## Per-ticker summary — verified episode counts 2018-01-01 → date
+
+| Ticker | 20m | 50m | 50d | 200w | Total | Deepest 20m | Deepest 50d | Now below |
+|---|---|---|---|---|---|---|---|---|
+| XLP | 3 | 1 | 38 | 0 | 42 | -7.9% | -20.8% | — |
+| RSP | 4 | 0 | 38 | 0 | 42 | -19.7% | -33.6% | — |
+| SOXX | 3 | 0 | 39 | 0 | 42 | -27.3% | -28.0% | 50d |
+| QQQ | 1 | 0 | 34 | 0 | 35 | -21.3% | -22.4% | 50d |
+| ACWI | 3 | 1 | 39 | 0 | 43 | -19.3% | -27.5% | 50d |
+| VTI | 1 | 0 | 34 | 0 | 35 | -16.9% | -28.6% | 50d |
+| XLK | 1 | 0 | 33 | 0 | 34 | -19.1% | -23.8% | 50d |
+| SPYM | 1 | 0 | 32 | 0 | 33 | -15.5% | -28.1% | 50d |
+| XLV | 3 | 1 | 39 | 1 | 44 | -9.2% | -23.9% | — |
+| XLI | 3 | 1 | 42 | 0 | 46 | -21.3% | -36.2% | 50d |
+| AAPL | 3 | 0 | 40 | 0 | 43 | -14.5% | -24.8% | — |
+| AMAT | 4 | 0 | 36 | 0 | 40 | -34.8% | -35.3% | 50d |
+| AMD | 3 | 2 | 42 | 1 | 48 | -39.6% | -37.7% | 50d |
+| ANET | 2 | 1 | 46 | 0 | 49 | -23.2% | -31.9% | 50d |
+| AVGO | 3 | 0 | 48 | 0 | 51 | -15.1% | -42.3% | 50d |
+| CRWD | 2 | 0 | 31 | 1 | 34 | -47.4% | -42.9% | 50d |
+| CSCO | 4 | 3 | 40 | 3 | 50 | -23.3% | -27.2% | 50d |
+| DELL | 3 | 0 | 35 | 0 | 38 | -29.9% | -41.0% | 50d |
+| IBM | 8 | 2 | 38 | 1 | 49 | -22.8% | -29.6% | 20m |
+| LRCX | 4 | 0 | 42 | 0 | 46 | -35.0% | -36.2% | 50d |
+| MSFT | 3 | 0 | 35 | 0 | 38 | -17.2% | -19.5% | 50d |
+| MU | 3 | 1 | 45 | 3 | 52 | -34.0% | -36.8% | 50d |
+| NVDA | 2 | 0 | 38 | 0 | 40 | -39.7% | -39.4% | 50d |
+| ORCL | 4 | 1 | 41 | 1 | 47 | -38.5% | -33.0% | 20m, 50m, 50d, 200w |
+| PLTR | 1 | 0 | 31 | 0 | 32 | -12.5% | -43.3% | 50d |
+| SKHY | 0 | 0 | 1 | 0 | 1 | — | -34.0% | 50d |
+| TSM | 4 | 2 | 38 | 2 | 46 | -40.7% | -24.5% | 50d |
+| TXN | 6 | 2 | 41 | 1 | 50 | -16.3% | -24.5% | 50d |
+
+Deepest columns show the single worst close-vs-SMA gap of any verified episode in that tier. 'Now below' lists tiers with an ONGOING episode as of the last sealed bar.
+
 ## XLP — 20-month SMA ledger
 
 Sealed month-end history: 1999-01-01 → 2026-11-30 (335 completed months). Judged on completed months only (live month excluded).

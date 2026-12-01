@@ -299,6 +299,60 @@ def detail_report() -> int:
     )
     out.append("")
 
+    # Per-ticker summary table (counts + worst depths + ongoing, no dates)
+    out.append("## Per-ticker summary \u2014 verified episode counts 2018-01-01 \u2192 date")
+    out.append("")
+    out.append("| Ticker | 20m | 50m | 50d | 200w | Total | Deepest 20m | Deepest 50d | Now below |")
+    out.append("|---|---|---|---|---|---|---|---|---|")
+    summary = {}
+    for ticker in all_tickers:
+        entry = {"counts": {"20m": 0, "50m": 0, "50d": 0, "200w": 0}, "worst": {}, "ongoing": []}
+        mpairs = sealed_pairs("month_end", ticker, collapse=True)
+        mdates = [d for d, _ in mpairs]
+        mcloses = [c for _, c in mpairs]
+        for win, key in ((20, "20m"), (50, "50m")):
+            raw = crossings(mdates, mcloses, CUTOFF_MONTHLY, last_index=len(mcloses) - 1, window=win)
+            ver = [e for e in raw if qualifies(e, e["below_days"] or 0, e.get("span_days"), monthly=True)]
+            entry["counts"][key] = len(ver)
+            if ver:
+                entry["worst"][key] = min((e["max_depth"] for e in ver if e.get("max_depth") is not None), default=None)
+            if any(e["exit_date"] is None for e in ver):
+                entry["ongoing"].append(key)
+        dpairs = sealed_pairs("daily", ticker, collapse=False)
+        ddates = [d for d, _ in dpairs]
+        dcloses = [c for _, c in dpairs]
+        draw = crossings(ddates, dcloses, CUTOFF_DAILY_SIM, last_index=len(dcloses) - 1, window=50)
+        dver = [e for e in draw if e["below_days"] >= 4 and (e.get("span_days") is None or e["span_days"] >= 4)]
+        entry["counts"]["50d"] = len(dver)
+        if dver:
+            entry["worst"]["50d"] = min((e["max_depth"] for e in dver if e.get("max_depth") is not None), default=None)
+        if any(e["exit_date"] is None for e in dver):
+            entry["ongoing"].append("50d")
+        we = week_end_map(dpairs)
+        wpairs = sorted(we.values())
+        if len(wpairs) >= 201:
+            wdates = [d for d, _ in wpairs]
+            wcloses = [c for _, c in wpairs]
+            wraw = crossings(wdates, wcloses, CUTOFF_MONTHLY, last_index=len(wcloses) - 1, window=200)
+            wver = [e for e in wraw if qualifies(e, e["below_days"] or 0, e.get("span_days"), monthly=True)]
+            entry["counts"]["200w"] = len(wver)
+            if wver:
+                entry["worst"]["200w"] = min((e["max_depth"] for e in wver if e.get("max_depth") is not None), default=None)
+            if any(e["exit_date"] is None for e in wver):
+                entry["ongoing"].append("200w")
+        summary[ticker] = entry
+        fmt2 = lambda v: f"{v:+.1%}" if v is not None else "\u2014"
+        tot = sum(entry["counts"].values())
+        out.append(
+            f"| {ticker} | {entry['counts']['20m']} | {entry['counts']['50m']} | {entry['counts']['50d']} | "
+            f"{entry['counts']['200w']} | {tot} | {fmt2(entry['worst'].get('20m'))} | "
+            f"{fmt2(entry['worst'].get('50d'))} | {', '.join(entry['ongoing']) or '\u2014'} |"
+        )
+    out.append("")
+    out.append("Deepest columns show the single worst close-vs-SMA gap of any verified episode in that tier. "
+               "'Now below' lists tiers with an ONGOING episode as of the last sealed bar.")
+    out.append("")
+
     totals = {"20m": 0, "50m": 0, "daily": 0, "200w": 0}
     ongoing_totals = {"20m": 0, "50m": 0, "daily": 0, "200w": 0}
 
