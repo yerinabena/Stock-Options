@@ -1140,8 +1140,26 @@ def selftest() -> int:
     subj_w, body_w = compose_digest([], [], [], [("20m", "ORCL", open_ep)], watch)
     assert "1 episode(s) still below (ORCL)" in subj_w, subj_w
     assert "Weekly price watch" in body_w and "month-end close at/above" in body_w
+
+    # --- daily instant-alert gating ---
+    assert should_notify(True, False), "Friday always sends the full digest"
+    assert should_notify(False, True), "a fresh recovery/crossing emails immediately"
+    assert not should_notify(False, False), "a quiet Mon-Thu run stays silent"
     print("selftest: all checks passed")
     return 0
+
+
+def should_notify(friday: bool, has_news: bool) -> bool:
+    """Daily-run email gate: Friday always reports; other days only on news.
+
+    The workflow runs every weekday after the US close. A Mon-Thu run has
+    nothing new most days — emailing then would be spam. But an episode
+    recovery can only be confirmed on the evening its confirming bar
+    completes (month-end for 20m/50m, Friday close for 200w), so the daily
+    run after that bar must email IMMEDIATELY instead of waiting for
+    Friday. Friday keeps the full digest + ledger report.
+    """
+    return friday or has_news
 
 
 def main() -> int:
@@ -1298,6 +1316,17 @@ def main() -> int:
         fresh, ongoing = weekly_200w_scan(w_dates, w_closes)
         recovery_fresh.extend((label, ticker, ep) for label, ep in fresh)
         recovery_ongoing.extend((label, ticker, ep) for label, ep in ongoing)
+
+    friday = bool(os.environ.get("FRIDAY")) or today.weekday() == 4
+    has_news = bool(recovery_fresh) or any(
+        e["fresh"] for e in evaluations + stock_evaluations
+    )
+    if not should_notify(friday, has_news):
+        print(
+            "daily check: no fresh crossings and no episode ended on the "
+            "latest bar — silent (no email); Friday sends the full digest"
+        )
+        return 0
 
     subject, body = compose_digest(
         evaluations, stock_evaluations, recovery_fresh, recovery_ongoing, weekly_watch
