@@ -14,6 +14,8 @@ on:
       - "scripts/seal_baseline.py"
       - "scripts/selftest_gates.py"
       - "scripts/verify_pipeline.py"
+      - "scripts/simulate_gates.py"
+      - "scripts/compare_sim_ledgers.py"
 
 permissions:
   contents: write
