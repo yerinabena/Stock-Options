@@ -1,13 +1,15 @@
-"""20-month SMA episode ledger for the 9 ETFs, counted from their 50m recovery.
+"""20-month SMA episode ledger for the 10 ETFs, counted from their 50m recovery.
 
 The consolidated 50-month SMA episode ledger (2018-01-01 -> 2026-11-29) shows
-every one of the 9 ETFs fully recovered above its 50m SMA. This ledger applies
-the 20-month SMA to the same 9 ETFs over the same window and reports, in the
+every one of the 10 ETFs fully recovered above its 50m SMA. This ledger applies
+the 20-month SMA to the same 10 ETFs over the same window and reports, in the
 user's attached episode-ledger format:
   1. the full consolidated 20m ledger (2018-01-01 -> date),
   2. the post-recovery consolidated ledger: per ETF, 20m episodes starting
-     after that ETF's last 50m recovery (anchor = latest recovery among ALL
-     50m episodes, verified + noise; ETFs never breached keep the full window),
+     after that ETF's last 50m recovery (anchor = latest recovery among its
+     VERIFIED 50m episodes only, de-noise rule applied; noise episodes are
+     excluded and ongoing episodes still block; ETFs never breached keep the
+     full window),
   3. the rolling forward ledger (2026-11-29 -> no end date),
   4. current status with the rule check: price above 20m, 50m below 20m.
 
@@ -26,14 +28,15 @@ from backtest_20sma import (
     CUTOFF,
     FORWARD_START,
     HEADER,
-    NOISE_HEADER,
-    NOISE_SEP,
     SEP,
     WINDOW,
     build_monthly_series,
+    emit_removed_section,
     monthly_sma20_completed,
     row_body,
+    rule_gate,
 )
+from drift_guard import drift_alarms, load as load_baseline, merged_with_seal
 from backtest_50sma import (
     audit_series,
     crossings,
@@ -51,16 +54,19 @@ ARTIFACT = "sma20m_etf_episode_ledger.md"
 def main() -> int:
     today = date.today()
     consolidated: list[tuple] = []
-    consolidated_noise: list[tuple] = []
     post: list[tuple] = []
-    post_noise: list[tuple] = []
     forward: list[tuple] = []
     anchors: list[str] = []
     status_rows: list[str] = []
     fetch_failures: list[str] = []
+    rule_status: dict[str, list[str]] = {}
+    rule_detail: dict[str, tuple[str, str, list[str], list[str], bool]] = {}
+    baseline = load_baseline()
+    sealed_month_end = baseline.get("month_end", {})
+    all_alarms: list[str] = []
 
     lines = [
-        "# 20-month SMA episode ledger — 9 ETFs (post-50m-recovery, rolling)",
+        "# 20-month SMA episode ledger — 10 ETFs (post-50m-recovery, rolling)",
         "",
         f"Window: {CUTOFF.isoformat()} to {today.isoformat()}. Same episode format and",
         "de-noise rule as the 50-month ETF ledger and the 20-month stock ledger.",
@@ -68,12 +74,19 @@ def main() -> int:
         "above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below",
         "for 2+ month-ends. Month-end closes derived from the validated Yahoo daily",
         "series; Yahoo monthly bars only for pre-daily history, autopsied in overlap.",
-        "Post-recovery anchor per ETF = latest recovery among ALL its 50m episodes",
-        "(verified + noise) in the consolidated 50-month SMA episode ledger",
-        "(2018-01-01 -> 2026-11-29); ETFs never breached their 50m SMA keep the",
-        "full window from 2018-01-01.",
+        "Post-recovery anchor per ETF = latest recovery among its VERIFIED 50m",
+        "episodes only (de-noise rule: depth <= -1% OR 2+ months below, AND span >= 60 days; noise",
+        "episodes are excluded) in the consolidated 50-month SMA episode ledger",
+        "(2018-01-01 -> 2026-11-29); an ongoing 50m episode still blocks the",
+        "anchor; ETFs never breached their 50m SMA keep the full window from",
+        "2018-01-01.",
         "",
     ]
+    if all_alarms:
+        lines.append(f"**DRIFT ALARM — {len(all_alarms)} sealed baseline violation(s); treat all numbers below as untrusted:**")
+        lines.append("")
+        lines.extend(f"- {a}" for a in all_alarms)
+        lines.append("")
 
     for ticker in ETF_TICKERS:
         try:
@@ -81,6 +94,7 @@ def main() -> int:
             daily = fetch_yahoo_closes(ticker, "1d", "10y")
         except Exception as error:
             fetch_failures.append(f"{ticker}: {error}")
+            rule_status[ticker] = [f"fetch failed: {error}"]
             lines.append(f"## {ticker} — {TICKER_NAMES[ticker]}")
             lines.append("")
             lines.append(f"FETCH FAILED: {error}")
@@ -90,6 +104,14 @@ def main() -> int:
         d_dates = [d for d, _ in daily]
         d_closes = [c for _, c in daily]
         series, autopsy = build_monthly_series(daily, monthly)
+        s_dates = [d for d, _ in series]
+        s_closes = [c for _, c in series]
+        sealed = sealed_month_end.get(ticker, {})
+        alarms = drift_alarms(
+            ticker, series, sealed, window_start=d_dates[0] if d_dates else None
+        )
+        all_alarms.extend(alarms)
+        series = merged_with_seal(sealed, series, monthly=True)
         s_dates = [d for d, _ in series]
         s_closes = [c for _, c in series]
         audit = audit_series(d_dates, "daily", 15) + audit_series(
@@ -107,18 +129,25 @@ def main() -> int:
         events50 = crossings(
             s_dates, s_closes, CUTOFF, last_index=len(s_closes) - 1, window=50
         )
-        recoveries = [
-            e["exit_date"] for e in events50 if e["exit_date"] is not None
+        rec50 = [
+            e["exit_date"] for e in events50
+            if e["exit_date"] is not None
+            and qualifies(
+                e,
+                e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
+                monthly=True,
+            )
         ]
-        anchor = max(recoveries) if recoveries else CUTOFF
+        anchor = max(rec50) if rec50 else CUTOFF
         ongoing50 = [e for e in events50 if e["exit_date"] is None]
         if ongoing50:
             anchor = CUTOFF
         anchors.append(
             f"{ticker}: 50m episodes since 2018-01-01 = {len(events50)} "
-            f"({sum(1 for e in events50 if e['exit_date'] is not None)} recovered, "
-            f"{len(ongoing50)} ongoing); last 50m recovery = "
-            f"{max(recoveries).strftime('%a %Y-%m-%d') if recoveries else 'none (never breached)'}; "
+            f"({len(rec50)} verified after de-noise, {len(ongoing50)} ongoing); "
+            f"last verified 50m recovery = "
+            f"{max(rec50).strftime('%a %Y-%m-%d') if rec50 else 'never breached (full window from start)'}; "
             f"20m ledger counted from {anchor.strftime('%a %Y-%m-%d')}"
         )
 
@@ -127,11 +156,14 @@ def main() -> int:
         )
         m_keep = [
             e for e in events
-            if qualifies(e, e["below_days"] if e["below_days"] is not None else 0, monthly=True)
+            if qualifies(
+                e,
+                e["below_days"] if e["below_days"] is not None else 0,
+                e.get("span_days"),
+                monthly=True,
+            )
         ]
-        m_noise = [e for e in events if e not in m_keep]
         m_post = [e for e in m_keep if e["date"] > anchor]
-        m_post_noise = [e for e in m_noise if e["date"] > anchor]
 
         lines.append(f"## {ticker} — {TICKER_NAMES[ticker]}")
         lines.append("")
@@ -141,19 +173,25 @@ def main() -> int:
             lines.append("- audit: daily and month-end series clean (monotonic, no gaps)")
         for line in autopsy:
             lines.append(f"- autopsy: {line}")
+        if sealed:
+            lines.append(
+                f"- drift-guard: {len(sealed)} sealed baseline bars, {len(alarms)} alarm(s)"
+            )
+        else:
+            lines.append("- drift-guard: no sealed baseline for this ticker yet")
         lines.append(f"- cross-source coverage: {coverage}")
         lines.append(f"- 50m recovery anchor: {anchors[-1]}")
         lines.append("")
         lines.append(
             f"### 20-month SMA episode ledger {CUTOFF.isoformat()} to date: "
-            f"{len(m_keep)} verified alert(s); {len(m_noise)} noise episode(s) excluded"
+            f"{len(m_keep)} verified alert(s)"
         )
         lines.append("")
         if m_keep:
             lines.append("# | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source")
             lines.append("--- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
             for n, e in enumerate(m_keep, 1):
-                lines.append(f"{n} | {row_body(e, last_daily_date, refs)}")
+                lines.append(f"{n} | {row_body(e, last_daily_date, refs, sealed)}")
         else:
             lines.append(
                 f"No month-end close slid below the 20m SMA on or after {CUTOFF.isoformat()}."
@@ -161,13 +199,9 @@ def main() -> int:
         lines.append("")
 
         for e in m_keep:
-            consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
-        for e in m_noise:
-            consolidated_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            consolidated.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
         for e in m_post:
-            post.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
-        for e in m_post_noise:
-            post_noise.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            post.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
 
         fwd = [
             e for e in m_keep
@@ -176,12 +210,25 @@ def main() -> int:
             or (e["exit_date"] is None and e["date"] < FORWARD_START)
         ]
         for e in fwd:
-            forward.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs)))
+            forward.append((e["date"], e["exit_date"], ticker, row_body(e, last_daily_date, refs, sealed)))
 
         sma20 = monthly_sma20_completed(s_closes)
         sma50 = monthly_sma_completed_window(s_closes, 50)
         sma200 = monthly_sma_completed_window(s_closes, 200)
         close = d_closes[-1]
+        failed, warnings, caveat200 = rule_gate(sma20, sma50, sma200, close)
+        rule_status[ticker] = failed
+        rule_detail[ticker] = (
+            last_daily_date.strftime("%a %Y-%m-%d"),
+            f"{close:.2f}",
+            failed,
+            warnings,
+            caveat200,
+            sma20,
+            sma50,
+            sma200,
+            None,
+        )
         if sma20 is None:
             status_rows.append(
                 f"{ticker} | {last_daily_date.strftime('%a %Y-%m-%d')} | {close:.2f} | "
@@ -231,14 +278,25 @@ def main() -> int:
             )
         lines.append("")
 
+    removed = [t for t in ETF_TICKERS if rule_status.get(t)]
+    passing = [t for t in ETF_TICKERS if not rule_status.get(t)]
+    consolidated = [t for t in consolidated if t[2] in passing]
+    post = [t for t in post if t[2] in passing]
+    forward = [t for t in forward if t[2] in passing]
+
+    removed_lines: list[str] = []
+    emit_removed_section(removed_lines, removed, passing, rule_detail, universe=list(ETF_TICKERS))
+    lines.extend(removed_lines)
+
     emit_consolidated(
-        "## All 9 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)",
+        "## All 10 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)",
         consolidated,
     )
     lines.append(
-        f"Consolidated: {len(consolidated)} verified alerts across {len(ETF_TICKERS)} ETFs, "
-        f"{len(consolidated_noise)} noise episode(s) excluded (monthly de-noise: depth <= -1% "
-        "OR below for 2+ month-ends)."
+        f"Consolidated: {len(consolidated)} verified alerts across {len(passing)} of "
+        f"{len(ETF_TICKERS)} ETFs ({len(removed)} removed — failed the 20m > 50m > 200m "
+        f"rule, see removal section). Monthly de-noise: depth <= -1% OR below for 2+ "
+        "month-ends, AND calendar span >= 60 days."
     )
     lines.append("")
     lines.append("Post-50m-recovery anchors (from the consolidated 50m ledger):")
@@ -246,16 +304,16 @@ def main() -> int:
     lines.extend(f"- {a}" for a in anchors)
     lines.append("")
     emit_consolidated(
-        "## All 9 ETFs — consolidated 20-month SMA episode ledger (after the 50m recovery of all 9 ETFs → 2026-11-29)",
+        "## All 10 ETFs — consolidated 20-month SMA episode ledger (after the 50m recovery of all 10 ETFs → 2026-11-29)",
         post,
     )
     lines.append(
-        f"Post-recovery consolidated: {len(post)} verified alerts, "
-        f"{len(post_noise)} noise episode(s) excluded after the anchors above."
+        f"Post-recovery consolidated: {len(post)} verified alerts after the anchors above; "
+        f"{len(removed)} ETFs removed by the 20m > 50m > 200m rule gate."
     )
     lines.append("")
     emit_consolidated(
-        "## All 9 ETFs — consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)",
+        "## All 10 ETFs — consolidated 20-month SMA episode ledger (2026-11-29 → rolling, no end date)",
         forward,
     )
     lines.append("## Current 20-month status (completed months, fresh data at run time)")
@@ -281,14 +339,6 @@ def main() -> int:
         )
     lines.append("")
 
-    if consolidated_noise or post_noise:
-        lines.append("Noise episodes excluded (no alert fired):")
-        lines.append("")
-        lines.append(NOISE_HEADER)
-        lines.append(NOISE_SEP)
-        for _, _, row_ticker, body in sorted(consolidated_noise, key=lambda t: (t[0], t[2])):
-            lines.append(f"{row_ticker} | — | {body}")
-        lines.append("")
 
     if fetch_failures:
         lines.append("Fetch failures (no data, no signals — needs investigation):")
@@ -301,32 +351,37 @@ def main() -> int:
         handle.write("\n".join(lines) + "\n")
 
     artifact = [
-        "# 20-month SMA episode ledger — 9 ETFs (saved artifact)",
+        "# 20-month SMA episode ledger — 10 ETFs (saved artifact)",
         "",
         f"Generated {today.isoformat()}; window {CUTOFF.isoformat()} to date. "
         "Month-end closes derived from the validated Yahoo daily series. "
-        "Post-recovery anchor = latest 50m recovery per ETF.",
+        "Post-recovery anchor = latest VERIFIED 50m recovery per ETF (de-noise",
+        "rule applied; noise episodes excluded; ongoing episodes block).",
         "",
         "## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)",
         "",
         "Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m",
-        "--- | --- | --- | --- | --- | --- | --- | ---",
+        "--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---",
         *status_rows,
         "",
+        *removed_lines,
         "## Post-50m-recovery anchors",
         "",
         *anchors,
         "",
     ]
-    artifact.extend(lines[lines.index("## All 9 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)"):])
+    artifact.extend(lines[lines.index("## All 10 ETFs — consolidated 20-month SMA episode ledger (2018-01-01 → 2026-11-29)"):])
     with open(ARTIFACT, "w") as handle:
         handle.write("\n".join(artifact) + "\n")
 
     print(f"wrote {REPORT} and {ARTIFACT}")
     print(
-        f"20m ETFs: {len(consolidated)} alerts full window, {len(post)} post-recovery, "
-        f"{len(consolidated_noise)} noise, {len(fetch_failures)} fetch failures"
+        f"20m ETFs: {len(consolidated)} verified alerts full window, {len(post)} post-recovery, "
+        f"{len(fetch_failures)} fetch failures"
     )
+    if all_alarms:
+        print(f"DRIFT ALARM: {len(all_alarms)} sealed baseline violation(s)")
+        return 1
     return 0
 
 

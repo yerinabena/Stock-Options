@@ -2,11 +2,21 @@ name: etf-sma-monitor
 
 on:
   schedule:
+    # Daily, right after the US close (21:35 UTC = 16:35 ET). Mon-Thu runs
+    # stay SILENT unless there is fresh news (a crossing or an episode
+    # recovery) — the confirming bar for the monthly tiers is a month-end,
+    # so the same-evening run after that bar is the fastest possible alert.
+    - cron: "35 21 * * 1-4"
+    # Friday: full weekly digest + ledger report emails (weekly, as agreed).
     - cron: "35 21 * * 5"
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Print the digest instead of delivering it"
+        type: boolean
+        default: false
+      send_ledgers:
+        description: "Email the committed ledger reports (all runs 2018-to-date)"
         type: boolean
         default: false
 
@@ -26,6 +36,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Gate selftests (pass rule, de-noise, drift guard)
+        run: python scripts/selftest_gates.py
       - name: Run ETF 50-SMA monitor
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -34,4 +46,15 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT: ${{ secrets.GMAIL_ADDRESS }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          FRIDAY: ${{ github.event.schedule == '35 21 * * 5' && '1' || '' }}
         run: python scripts/etf_sma_monitor.py
+      - name: Email committed ledger reports (all runs 2018-to-date)
+        # Automatic weekly: Friday's scheduled run emails the full ledger
+        # history. Manual dispatch opts in via the send_ledgers checkbox.
+        if: (github.event_name == 'schedule' && github.event.schedule == '35 21 * * 5') || inputs.send_ledgers == true
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT: ${{ secrets.GMAIL_ADDRESS }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: python scripts/email_report.py
