@@ -28,6 +28,7 @@ from backtest_50sma import (
 from drift_guard import (
     drift_alarms,
     load as load_baseline,
+    merged_with_seal,
     verify_ref,
 )
 from etf_sma_monitor import ETF_TICKERS
@@ -146,6 +147,7 @@ def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
     """
     notes: list[str] = []
     recoveries: list[date] = []
+    sealed_me = load_baseline().get("month_end", {})
     for ticker in ETF_TICKERS:
         try:
             monthly = fetch_yahoo_closes(ticker, "1mo", "max")
@@ -154,6 +156,7 @@ def etf_joint_recovery_anchor() -> tuple[date | None, list[str]]:
             notes.append(f"{ticker}: fetch failed ({error}) — anchor not established")
             return None, notes
         series, _ = build_monthly_series(daily, monthly)
+        series = merged_with_seal(sealed_me.get(ticker, {}), series, monthly=True)
         s_dates = [d for d, _ in series]
         s_closes = [c for _, c in series]
         events = crossings(
@@ -200,6 +203,7 @@ def etf_200w_joint_recovery_anchor() -> tuple[date | None, list[str]]:
     """
     notes: list[str] = []
     recoveries: list[date] = []
+    sealed_daily = load_baseline().get("daily", {})
     for ticker in ETF_TICKERS:
         try:
             daily = fetch_yahoo_closes(ticker, "1d", "20y")
@@ -207,6 +211,7 @@ def etf_200w_joint_recovery_anchor() -> tuple[date | None, list[str]]:
         except Exception as error:
             notes.append(f"{ticker}: fetch failed ({error}) — anchor not established")
             return None, notes
+        daily = merged_with_seal(sealed_daily.get(ticker, {}), daily)
         d_dates = [d for d, _ in daily]
         downsampled = [1 for a, b in zip(d_dates, d_dates[1:]) if (b - a).days > 10]
         if downsampled:
@@ -360,6 +365,9 @@ def main() -> int:
             ticker, series, sealed, window_start=d_dates[0] if d_dates else None
         )
         all_alarms.extend(alarms)
+        series = merged_with_seal(sealed, series, monthly=True)
+        s_dates = [d for d, _ in series]
+        s_closes = [c for _, c in series]
         events = crossings(
             s_dates, s_closes, CUTOFF, last_index=len(s_closes) - 1, window=WINDOW
         )

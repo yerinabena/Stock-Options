@@ -95,6 +95,46 @@ def new_bars(series: list[tuple[date, float]], sealed_map: dict) -> list[tuple[d
     return [(d, c) for d, c in series if d.isoformat() not in sealed_map]
 
 
+def merged_with_seal(
+    sealed_map: dict, fresh: list[tuple[date, float]], monthly: bool = False
+) -> list[tuple[date, float]]:
+    """Computation series: sealed history wins, live fetch fills only the rest.
+
+    The live window (Yahoo 10y/20y daily) slides forward over time and can
+    silently drop the oldest month-end bars, which shifts every SMA warm-up
+    window (autopsied: AMD/IBM/XLP 2018 ledgers moved because the 2016-11-30
+    month-end fell out of the live 10y window). Sealed bars are immutable and
+    win on any overlap; the live fetch contributes only bars the seal does not
+    know yet. Drift on overlapping bars is separately alarmed by
+    drift_alarms() on the RAW live fetch, so a mutated sealed date both loses
+    the computation slot and fails the run.
+
+    monthly=True collapses BOTH sides to one bar per calendar month (latest
+    date wins) before merging: the append-only seal can legitimately hold two
+    bars for one month (the old Yahoo month-start stamp and the later
+    daily-derived month-end, e.g. 2016-11-01 and 2016-11-30) and a SMA window
+    must never count that month twice.
+    """
+    if not sealed_map:
+        return list(fresh)
+    if monthly:
+        sealed_by_month: dict[tuple[int, int], tuple[date, float]] = {}
+        for iso, value in sealed_map.items():
+            d = date.fromisoformat(iso)
+            key = (d.year, d.month)
+            if key not in sealed_by_month or d > sealed_by_month[key][0]:
+                sealed_by_month[key] = (d, float(value))
+        merged_month: dict[tuple[int, int], tuple[date, float]] = {}
+        for d, c in fresh:
+            merged_month[(d.year, d.month)] = (d, c)
+        merged_month.update(sealed_by_month)
+        return sorted(merged_month.values())
+    merged = {d: c for d, c in fresh}
+    for iso, value in sealed_map.items():
+        merged[date.fromisoformat(iso)] = float(value)
+    return sorted(merged.items())
+
+
 def verify_ref(event_date: date, close: float, refs: dict, sealed_map: dict) -> str:
     """Cross-source verification with sealed-baseline fallback.
 

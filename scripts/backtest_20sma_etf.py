@@ -36,7 +36,7 @@ from backtest_20sma import (
     row_body,
     rule_gate,
 )
-from drift_guard import drift_alarms, load as load_baseline
+from drift_guard import drift_alarms, load as load_baseline, merged_with_seal
 from backtest_50sma import (
     audit_series,
     crossings,
@@ -111,6 +111,9 @@ def main() -> int:
             ticker, series, sealed, window_start=d_dates[0] if d_dates else None
         )
         all_alarms.extend(alarms)
+        series = merged_with_seal(sealed, series, monthly=True)
+        s_dates = [d for d, _ in series]
+        s_closes = [c for _, c in series]
         audit = audit_series(d_dates, "daily", 15) + audit_series(
             s_dates, "month-end series", 45
         )

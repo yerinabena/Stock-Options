@@ -24,7 +24,12 @@ import sys
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
-from drift_guard import drift_alarms, load as load_baseline, verify_ref
+from drift_guard import (
+    drift_alarms,
+    load as load_baseline,
+    merged_with_seal,
+    verify_ref,
+)
 from etf_sma_monitor import selftest as monitor_selftest
 from sma_common import (
     DENOISE_MIN_BARS_BELOW,
@@ -285,14 +290,16 @@ def main() -> int:
         except Exception as error:
             stooq = {}
             lines.append(f"note: stockanalysis fetch failed ({error}); events marked unverified")
-        d_dates = [d for d, _ in daily]
-        d_closes = [c for _, c in daily]
-        m_dates = [d for d, _ in monthly]
-        m_closes = [c for _, c in monthly]
         sealed = sealed_yahoo_monthly.get(ticker, {})
         sealed_d = sealed_daily.get(ticker, {})
         baseline_alarms.extend(drift_alarms(ticker, monthly, sealed))
         baseline_alarms.extend(drift_alarms(ticker, daily, sealed_d, flag_missing=False))
+        daily = merged_with_seal(sealed_d, daily)
+        monthly = merged_with_seal(sealed, monthly, monthly=True)
+        d_dates = [d for d, _ in daily]
+        d_closes = [c for _, c in daily]
+        m_dates = [d for d, _ in monthly]
+        m_closes = [c for _, c in monthly]
         if sealed:
             found = sum(1 for a in baseline_alarms if a.startswith(ticker))
             lines.append(
@@ -637,6 +644,8 @@ def main() -> int:
         except Exception as error:
             lines.append(f"{ticker} | FETCH FAILED: {error}")
             continue
+        daily = merged_with_seal(sealed_daily.get(ticker, {}), daily)
+        monthly = merged_with_seal(sealed_yahoo_monthly.get(ticker, {}), monthly, monthly=True)
         d_dates = [d for d, _ in daily]
         d_closes = [c for _, c in daily]
         m_closes = [c for _, c in monthly]

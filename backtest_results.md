@@ -1,6 +1,6 @@
 # 50-SMA Crossing Backtest 2018-to-date — Forensic Edition
 
-Window: 2018-01-01 to 2026-11-30.
+Window: 2018-01-01 to 2026-12-01.
 Crossing = close falls below its 50 SMA after being at or above it the prior bar.
 Alert = de-noised crossing. Daily tier: below for 4+ trading bars AND a span of 4+
 calendar days. Monthly tier (primary focus): depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days,
@@ -13,10 +13,10 @@ monthly (max); every event verified against stockanalysis.com full daily history
 ## XLP — Consumer Staples Select Sector SPDR Fund
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 334 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
-- XLP 50m SMA at 2026-11 (incl. live month): computed 79.08 (bar close 91.21) vs TradingView 78.71 (deviation 0.475%)
-- XLP 50m SMA at 2026-11 (completed months only): computed 78.71 (bar close 91.21) vs TradingView 78.71 (deviation 0.005%) MATCH
+- drift-guard: 336 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
+- XLP 50m SMA at 2026-11 (incl. live month): computed 78.68 (bar close 91.21) vs TradingView 78.71 (deviation 0.032%)
+- XLP 50m SMA at 2026-11 (completed months only): computed 78.20 (bar close 91.21) vs TradingView 78.71 (deviation 0.654%)
 - XLP 50m SMA at 2022-04 (incl. live month): computed 62.26 (bar close 77.64) vs TradingView 62.26 (deviation 0.001%) MATCH
 - XLP 50m SMA at 2022-04 (completed months only): computed 61.78 (bar close 77.64) vs TradingView 62.26 (deviation 0.777%)
 - XLP 50m SMA at 2023-04 (incl. live month): computed 67.22 (bar close 77.44) vs TradingView 67.22 (deviation 0.002%) MATCH
@@ -44,7 +44,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +0.55%
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +15.33% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +15.92% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 38 verified
 
@@ -120,39 +120,39 @@ Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
 Thu 2026-09-03 | 85.26 | 85.02 | +0.28% | no | 85.26 | +0.000%
 Fri 2026-09-04 | 84.58 | 85.03 | -0.53% | YES | 84.58 | +0.000%
-Tue 2026-09-08 | 84.02 | 85.02 | -1.17% | YES | 84.02 | -0.000%
+Tue 2026-09-08 | 84.02 | 85.02 | -1.17% | YES | 84.02 | +0.000%
 Wed 2026-09-09 | 83.05 | 84.99 | -2.28% | YES | 83.05 | +0.000%
-Thu 2026-09-10 | 83.09 | 84.99 | -2.24% | YES | 83.09 | -0.000%
-Fri 2026-09-11 | 83.38 | 84.99 | -1.90% | YES | 83.38 | -0.000%
-Mon 2026-09-14 | 84.42 | 84.98 | -0.66% | YES | 84.42 | -0.000%
+Thu 2026-09-10 | 83.09 | 84.99 | -2.24% | YES | 83.09 | +0.000%
+Fri 2026-09-11 | 83.38 | 84.99 | -1.90% | YES | 83.38 | +0.000%
+Mon 2026-09-14 | 84.42 | 84.98 | -0.66% | YES | 84.42 | +0.000%
 Tue 2026-09-15 | 83.73 | 84.98 | -1.47% | YES | 83.73 | +0.000%
 Wed 2026-09-16 | 83.33 | 84.94 | -1.90% | YES | 83.33 | +0.000%
-Thu 2026-09-17 | 83.49 | 84.93 | -1.69% | YES | 83.49 | -0.000%
+Thu 2026-09-17 | 83.49 | 84.93 | -1.69% | YES | 83.49 | +0.000%
 Fri 2026-09-18 | 82.80 | 84.92 | -2.49% | YES | 82.80 | +0.000%
-Mon 2026-09-21 | 81.92 | 84.87 | -3.48% | YES | 81.92 | -0.000%
+Mon 2026-09-21 | 81.92 | 84.87 | -3.48% | YES | 81.92 | +0.000%
 Tue 2026-09-22 | 82.73 | 84.84 | -2.48% | YES | 82.73 | +0.000%
 Wed 2026-09-23 | 82.43 | 84.82 | -2.81% | YES | 82.43 | +0.000%
-Thu 2026-09-24 | 81.70 | 84.78 | -3.64% | YES | 81.70 | -0.000%
-Fri 2026-09-25 | 82.06 | 84.71 | -3.13% | YES | 82.06 | -0.000%
-Mon 2026-09-28 | 82.28 | 84.65 | -2.80% | YES | 82.28 | -0.000%
-Tue 2026-09-29 | 81.85 | 84.59 | -3.24% | YES | 81.85 | -0.000%
-Wed 2026-09-30 | 80.60 | 84.52 | -4.64% | YES | 80.60 | -0.000%
+Thu 2026-09-24 | 81.70 | 84.78 | -3.64% | YES | 81.70 | +0.000%
+Fri 2026-09-25 | 82.06 | 84.71 | -3.13% | YES | 82.06 | +0.000%
+Mon 2026-09-28 | 82.28 | 84.65 | -2.80% | YES | 82.28 | +0.000%
+Tue 2026-09-29 | 81.85 | 84.59 | -3.24% | YES | 81.85 | +0.000%
+Wed 2026-09-30 | 80.60 | 84.52 | -4.64% | YES | 80.60 | +0.000%
 Thu 2026-10-01 | 80.33 | 84.44 | -4.87% | YES | 80.33 | +0.000%
-Fri 2026-10-02 | 80.53 | 84.38 | -4.57% | YES | 80.53 | -0.000%
+Fri 2026-10-02 | 80.53 | 84.39 | -4.57% | YES | 80.53 | +0.000%
 Mon 2026-10-05 | 81.04 | 84.32 | -3.89% | YES | 81.04 | +0.000%
 Tue 2026-10-06 | 81.80 | 84.25 | -2.91% | YES | 81.80 | +0.000%
-Wed 2026-10-07 | 81.70 | 84.14 | -2.91% | YES | 81.70 | -0.000%
-Thu 2026-10-08 | 83.42 | 84.07 | -0.77% | YES | 83.42 | -0.000%
+Wed 2026-10-07 | 81.70 | 84.14 | -2.91% | YES | 81.70 | +0.000%
+Thu 2026-10-08 | 83.42 | 84.07 | -0.77% | YES | 83.42 | +0.000%
 Fri 2026-10-09 | 83.43 | 84.03 | -0.71% | YES | 83.43 | +0.000%
 Mon 2026-10-12 | 84.41 | 84.01 | +0.47% | no | 84.41 | +0.000%
 
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 282 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
-- RSP 50m SMA at 2026-11 (incl. live month): computed 176.26 (bar close 217.70) vs TradingView 174.70 (deviation 0.896%)
-- RSP 50m SMA at 2026-11 (completed months only): computed 174.70 (bar close 217.70) vs TradingView 174.70 (deviation 0.001%) MATCH
+- drift-guard: 284 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
+- RSP 50m SMA at 2026-11 (incl. live month): computed 174.69 (bar close 217.70) vs TradingView 174.70 (deviation 0.007%)
+- RSP 50m SMA at 2026-11 (completed months only): computed 172.88 (bar close 217.70) vs TradingView 174.70 (deviation 1.042%)
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s)
 
@@ -176,7 +176,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +8.68%
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +23.51% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +24.62% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 38 verified
 
@@ -244,43 +244,43 @@ Episode from 2026-09-08 (recovered): prior bar + every bar of the episode:
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
 Fri 2026-09-04 | 219.00 | 217.12 | +0.87% | no | 219.00 | +0.000%
-Tue 2026-09-08 | 216.73 | 217.25 | -0.24% | YES | 216.73 | -0.000%
-Wed 2026-09-09 | 214.64 | 217.28 | -1.22% | YES | 214.64 | -0.000%
-Thu 2026-09-10 | 213.17 | 217.29 | -1.90% | YES | 213.17 | -0.000%
-Fri 2026-09-11 | 214.87 | 217.32 | -1.13% | YES | 214.87 | -0.000%
-Mon 2026-09-14 | 215.01 | 217.32 | -1.06% | YES | 215.01 | -0.000%
+Tue 2026-09-08 | 216.73 | 217.25 | -0.24% | YES | 216.73 | +0.000%
+Wed 2026-09-09 | 214.64 | 217.28 | -1.22% | YES | 214.64 | +0.000%
+Thu 2026-09-10 | 213.17 | 217.29 | -1.90% | YES | 213.17 | +0.000%
+Fri 2026-09-11 | 214.87 | 217.32 | -1.13% | YES | 214.87 | +0.000%
+Mon 2026-09-14 | 215.01 | 217.32 | -1.06% | YES | 215.01 | +0.000%
 Tue 2026-09-15 | 213.96 | 217.30 | -1.54% | YES | 213.96 | +0.000%
-Wed 2026-09-16 | 212.28 | 217.25 | -2.29% | YES | 212.28 | -0.000%
-Thu 2026-09-17 | 213.31 | 217.27 | -1.82% | YES | 213.31 | -0.000%
-Fri 2026-09-18 | 212.29 | 217.25 | -2.28% | YES | 212.29 | -0.000%
-Mon 2026-09-21 | 212.68 | 217.22 | -2.09% | YES | 212.68 | -0.000%
+Wed 2026-09-16 | 212.28 | 217.25 | -2.29% | YES | 212.28 | +0.000%
+Thu 2026-09-17 | 213.31 | 217.27 | -1.82% | YES | 213.31 | +0.000%
+Fri 2026-09-18 | 212.29 | 217.25 | -2.28% | YES | 212.29 | +0.000%
+Mon 2026-09-21 | 212.68 | 217.22 | -2.09% | YES | 212.68 | +0.000%
 Tue 2026-09-22 | 212.80 | 217.19 | -2.02% | YES | 212.80 | +0.000%
-Wed 2026-09-23 | 211.31 | 217.14 | -2.69% | YES | 211.31 | -0.000%
-Thu 2026-09-24 | 210.26 | 217.09 | -3.15% | YES | 210.26 | -0.000%
+Wed 2026-09-23 | 211.31 | 217.14 | -2.69% | YES | 211.31 | +0.000%
+Thu 2026-09-24 | 210.26 | 217.09 | -3.15% | YES | 210.26 | +0.000%
 Fri 2026-09-25 | 211.11 | 217.01 | -2.72% | YES | 211.11 | +0.000%
 Mon 2026-09-28 | 209.74 | 216.94 | -3.32% | YES | 209.74 | +0.000%
 Tue 2026-09-29 | 209.50 | 216.88 | -3.40% | YES | 209.50 | +0.000%
 Wed 2026-09-30 | 208.02 | 216.79 | -4.04% | YES | 208.02 | +0.000%
 Thu 2026-10-01 | 209.00 | 216.71 | -3.56% | YES | 209.00 | +0.000%
-Fri 2026-10-02 | 209.73 | 216.67 | -3.20% | YES | 209.73 | -0.000%
-Mon 2026-10-05 | 211.12 | 216.62 | -2.54% | YES | 211.12 | -0.000%
+Fri 2026-10-02 | 209.73 | 216.67 | -3.20% | YES | 209.73 | +0.000%
+Mon 2026-10-05 | 211.12 | 216.62 | -2.54% | YES | 211.12 | +0.000%
 Tue 2026-10-06 | 212.33 | 216.56 | -1.95% | YES | 212.33 | +0.000%
 Wed 2026-10-07 | 210.60 | 216.42 | -2.69% | YES | 210.60 | +0.000%
-Thu 2026-10-08 | 211.87 | 216.34 | -2.07% | YES | 211.87 | -0.000%
-Fri 2026-10-09 | 213.04 | 216.30 | -1.51% | YES | 213.04 | -0.000%
+Thu 2026-10-08 | 211.87 | 216.34 | -2.07% | YES | 211.87 | +0.000%
+Fri 2026-10-09 | 213.04 | 216.30 | -1.51% | YES | 213.04 | +0.000%
 Mon 2026-10-12 | 213.19 | 216.26 | -1.42% | YES | 213.19 | +0.000%
 Tue 2026-10-13 | 213.30 | 216.18 | -1.33% | YES | 213.30 | +0.000%
-Wed 2026-10-14 | 212.09 | 216.02 | -1.82% | YES | 212.09 | -0.000%
+Wed 2026-10-14 | 212.09 | 216.02 | -1.82% | YES | 212.09 | +0.000%
 Thu 2026-10-15 | 215.00 | 215.93 | -0.43% | YES | 215.00 | +0.000%
-Fri 2026-10-16 | 214.09 | 215.84 | -0.81% | YES | 214.09 | -0.000%
-Mon 2026-10-19 | 213.40 | 215.70 | -1.07% | YES | 213.40 | -0.000%
+Fri 2026-10-16 | 214.09 | 215.84 | -0.81% | YES | 214.09 | +0.000%
+Mon 2026-10-19 | 213.40 | 215.70 | -1.07% | YES | 213.40 | +0.000%
 Tue 2026-10-20 | 215.86 | 215.61 | +0.11% | no | 215.86 | +0.000%
 
 Episode from 2026-11-19 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Wed 2026-11-18 | 215.43 | 214.98 | +0.21% | no | 215.43 | -0.000%
+Wed 2026-11-18 | 215.43 | 214.98 | +0.21% | no | 215.43 | +0.000%
 Thu 2026-11-19 | 211.63 | 214.95 | -1.54% | YES | 211.63 | +0.000%
 Fri 2026-11-20 | 207.44 | 214.80 | -3.43% | YES | 207.44 | +0.000%
 Mon 2026-11-23 | 212.82 | 214.75 | -0.90% | YES | 212.82 | +0.000%
@@ -290,10 +290,10 @@ Wed 2026-11-25 | 215.74 | 214.82 | +0.43% | no | 215.74 | +0.000%
 ## SOXX — iShares Semiconductor ETF
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 303 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
-- SOXX 50m SMA at 2026-11 (incl. live month): computed 88.67 (bar close 137.91) vs TradingView 86.64 (deviation 2.344%)
-- SOXX 50m SMA at 2026-11 (completed months only): computed 86.64 (bar close 137.91) vs TradingView 86.64 (deviation 0.002%) MATCH
+- drift-guard: 305 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
+- SOXX 50m SMA at 2026-11 (incl. live month): computed 86.71 (bar close 137.91) vs TradingView 86.64 (deviation 0.087%)
+- SOXX 50m SMA at 2026-11 (completed months only): computed 84.67 (bar close 137.91) vs TradingView 86.64 (deviation 2.279%)
 - SOXX 50m SMA at 2016-04 (incl. live month): computed 8.30 (bar close 9.71) vs TradingView 8.30 (deviation 0.002%) MATCH
 - SOXX 50m SMA at 2016-04 (completed months only): computed 8.23 (bar close 9.71) vs TradingView 8.30 (deviation 0.793%)
 
@@ -317,7 +317,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +7.92%
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +55.53% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +59.04% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 39 verified
 
@@ -390,36 +390,36 @@ Episode from 2026-10-14 (ONGOING): prior bar + every bar of the episode:
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
 Tue 2026-10-13 | 181.30 | 179.63 | +0.93% | no | 181.30 | +0.000%
-Wed 2026-10-14 | 173.14 | 179.48 | -3.53% | YES | 173.14 | -0.000%
+Wed 2026-10-14 | 173.14 | 179.48 | -3.53% | YES | 173.14 | +0.000%
 Thu 2026-10-15 | 171.57 | 179.37 | -4.35% | YES | 171.57 | +0.000%
 Fri 2026-10-16 | 164.46 | 179.11 | -8.18% | YES | 164.46 | +0.000%
-Mon 2026-10-19 | 167.31 | 178.83 | -6.44% | YES | 167.31 | -0.000%
-Tue 2026-10-20 | 166.67 | 178.64 | -6.70% | YES | 166.67 | -0.000%
-Wed 2026-10-21 | 170.12 | 178.48 | -4.68% | YES | 170.12 | -0.000%
+Mon 2026-10-19 | 167.31 | 178.83 | -6.44% | YES | 167.31 | +0.000%
+Tue 2026-10-20 | 166.67 | 178.64 | -6.70% | YES | 166.67 | +0.000%
+Wed 2026-10-21 | 170.12 | 178.48 | -4.68% | YES | 170.12 | +0.000%
 Thu 2026-10-22 | 158.56 | 178.01 | -10.92% | YES | 158.56 | +0.000%
-Fri 2026-10-23 | 159.40 | 177.52 | -10.21% | YES | 159.40 | -0.000%
+Fri 2026-10-23 | 159.40 | 177.52 | -10.21% | YES | 159.40 | +0.000%
 Mon 2026-10-26 | 163.94 | 177.13 | -7.45% | YES | 163.94 | +0.000%
 Tue 2026-10-27 | 170.35 | 176.81 | -3.65% | YES | 170.35 | +0.000%
-Wed 2026-10-28 | 173.98 | 176.75 | -1.57% | YES | 173.98 | -0.000%
+Wed 2026-10-28 | 173.98 | 176.75 | -1.57% | YES | 173.98 | +0.000%
 Thu 2026-10-29 | 171.29 | 176.71 | -3.07% | YES | 171.29 | -0.000%
-Fri 2026-10-30 | 157.17 | 176.37 | -10.89% | YES | 157.17 | -0.000%
+Fri 2026-10-30 | 157.17 | 176.37 | -10.89% | YES | 157.17 | +0.000%
 Mon 2026-11-02 | 151.22 | 175.93 | -14.05% | YES | 151.22 | -0.000%
 Tue 2026-11-03 | 155.00 | 175.65 | -11.76% | YES | 155.00 | +0.000%
 Wed 2026-11-04 | 150.14 | 175.23 | -14.32% | YES | 150.14 | -0.000%
-Thu 2026-11-05 | 131.90 | 174.43 | -24.38% | YES | 131.90 | -0.000%
-Fri 2026-11-06 | 136.53 | 173.66 | -21.38% | YES | 136.53 | -0.000%
-Mon 2026-11-09 | 146.76 | 173.20 | -15.27% | YES | 146.76 | -0.000%
-Tue 2026-11-10 | 146.59 | 172.73 | -15.13% | YES | 146.59 | -0.000%
-Wed 2026-11-11 | 155.40 | 172.50 | -9.91% | YES | 155.40 | -0.000%
+Thu 2026-11-05 | 131.90 | 174.43 | -24.38% | YES | 131.90 | +0.000%
+Fri 2026-11-06 | 136.53 | 173.66 | -21.38% | YES | 136.53 | +0.000%
+Mon 2026-11-09 | 146.76 | 173.20 | -15.27% | YES | 146.76 | +0.000%
+Tue 2026-11-10 | 146.59 | 172.73 | -15.13% | YES | 146.59 | +0.000%
+Wed 2026-11-11 | 155.40 | 172.50 | -9.91% | YES | 155.40 | +0.000%
 Thu 2026-11-12 | 154.99 | 172.26 | -10.02% | YES | 154.99 | +0.000%
 Fri 2026-11-13 | 149.30 | 171.90 | -13.15% | YES | 149.30 | +0.000%
 Mon 2026-11-16 | 141.22 | 171.26 | -17.54% | YES | 141.22 | +0.000%
 Tue 2026-11-17 | 141.46 | 170.56 | -17.06% | YES | 141.46 | +0.000%
 Wed 2026-11-18 | 141.85 | 169.85 | -16.49% | YES | 141.85 | +0.000%
-Thu 2026-11-19 | 137.95 | 169.16 | -18.45% | YES | 137.95 | -0.000%
+Thu 2026-11-19 | 137.95 | 169.16 | -18.45% | YES | 137.95 | +0.000%
 Fri 2026-11-20 | 123.40 | 168.12 | -26.60% | YES | 123.40 | +0.000%
 Mon 2026-11-23 | 140.22 | 167.60 | -16.34% | YES | 140.22 | +0.000%
-Tue 2026-11-24 | 128.62 | 166.85 | -22.91% | YES | 128.62 | -0.000%
+Tue 2026-11-24 | 128.62 | 166.85 | -22.91% | YES | 128.62 | +0.000%
 Wed 2026-11-25 | 127.98 | 166.06 | -22.93% | YES | 127.98 | +0.000%
 Fri 2026-11-27 | 134.07 | 165.28 | -18.89% | YES | 134.07 | +0.000%
 Mon 2026-11-30 | 137.91 | 164.49 | -16.16% | YES | 137.91 | +0.000%
@@ -427,10 +427,10 @@ Mon 2026-11-30 | 137.91 | 164.49 | -16.16% | YES | 137.91 | +0.000%
 ## QQQ — Invesco QQQ Trust
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 331 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
-- QQQ 50m SMA at 2026-11 (incl. live month): computed 502.19 (bar close 658.15) vs TradingView 494.54 (deviation 1.547%)
-- QQQ 50m SMA at 2026-11 (completed months only): computed 494.58 (bar close 658.15) vs TradingView 494.54 (deviation 0.009%) MATCH
+- drift-guard: 333 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
+- QQQ 50m SMA at 2026-11 (incl. live month): computed 494.73 (bar close 658.15) vs TradingView 494.54 (deviation 0.038%)
+- QQQ 50m SMA at 2026-11 (completed months only): computed 486.91 (bar close 658.15) vs TradingView 494.54 (deviation 1.543%)
 - QQQ 50m SMA at 2025-11 (incl. live month): computed 414.28 (bar close 619.25) vs TradingView 494.54 (deviation 16.229%)
 - QQQ 50m SMA at 2025-11 (completed months only): computed 409.06 (bar close 619.25) vs TradingView 494.54 (deviation 17.285%)
 
@@ -454,7 +454,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +23.75
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +31.06% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +33.03% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 34 verified
 
@@ -521,49 +521,49 @@ Episode from 2026-10-16 (recovered): prior bar + every bar of the episode:
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
 Thu 2026-10-15 | 728.00 | 726.87 | +0.16% | no | 728.00 | +0.000%
-Fri 2026-10-16 | 709.80 | 726.77 | -2.34% | YES | 709.80 | -0.000%
-Mon 2026-10-19 | 718.36 | 726.68 | -1.14% | YES | 718.36 | -0.000%
+Fri 2026-10-16 | 709.80 | 726.77 | -2.34% | YES | 709.80 | +0.000%
+Mon 2026-10-19 | 718.36 | 726.68 | -1.14% | YES | 718.36 | +0.000%
 Tue 2026-10-20 | 717.63 | 726.62 | -1.24% | YES | 717.63 | +0.000%
 Wed 2026-10-21 | 725.20 | 726.75 | -0.21% | YES | 725.20 | +0.000%
-Thu 2026-10-22 | 704.47 | 726.37 | -3.01% | YES | 704.47 | -0.000%
+Thu 2026-10-22 | 704.47 | 726.37 | -3.01% | YES | 704.47 | +0.000%
 Fri 2026-10-23 | 704.40 | 725.81 | -2.95% | YES | 704.40 | +0.000%
 Mon 2026-10-26 | 712.20 | 725.43 | -1.82% | YES | 712.20 | +0.000%
 Tue 2026-10-27 | 721.25 | 725.26 | -0.55% | YES | 721.25 | +0.000%
-Wed 2026-10-28 | 725.61 | 725.42 | +0.03% | no | 725.61 | -0.000%
+Wed 2026-10-28 | 725.61 | 725.42 | +0.03% | no | 725.61 | +0.000%
 
 Episode from 2026-10-29 (ONGOING): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Wed 2026-10-28 | 725.61 | 725.42 | +0.03% | no | 725.61 | -0.000%
+Wed 2026-10-28 | 725.61 | 725.42 | +0.03% | no | 725.61 | +0.000%
 Thu 2026-10-29 | 715.34 | 725.41 | -1.39% | YES | 715.34 | +0.000%
-Fri 2026-10-30 | 690.49 | 725.00 | -4.76% | YES | 690.49 | -0.000%
+Fri 2026-10-30 | 690.49 | 725.00 | -4.76% | YES | 690.49 | +0.000%
 Mon 2026-11-02 | 681.09 | 724.35 | -5.97% | YES | 681.09 | +0.000%
 Tue 2026-11-03 | 685.28 | 723.93 | -5.34% | YES | 685.28 | +0.000%
 Wed 2026-11-04 | 691.95 | 723.56 | -4.37% | YES | 691.95 | +0.000%
-Thu 2026-11-05 | 647.05 | 722.27 | -10.41% | YES | 647.05 | -0.000%
-Fri 2026-11-06 | 656.10 | 720.97 | -9.00% | YES | 656.10 | -0.000%
-Mon 2026-11-09 | 679.35 | 720.23 | -5.68% | YES | 679.35 | -0.000%
+Thu 2026-11-05 | 647.05 | 722.27 | -10.41% | YES | 647.05 | +0.000%
+Fri 2026-11-06 | 656.10 | 720.97 | -9.00% | YES | 656.10 | +0.000%
+Mon 2026-11-09 | 679.35 | 720.23 | -5.68% | YES | 679.35 | +0.000%
 Tue 2026-11-10 | 674.76 | 719.39 | -6.20% | YES | 674.76 | +0.000%
 Wed 2026-11-11 | 690.38 | 719.04 | -3.99% | YES | 690.38 | +0.000%
-Thu 2026-11-12 | 688.17 | 718.62 | -4.24% | YES | 688.17 | -0.000%
+Thu 2026-11-12 | 688.17 | 718.62 | -4.24% | YES | 688.17 | +0.000%
 Fri 2026-11-13 | 679.89 | 717.87 | -5.29% | YES | 679.89 | +0.000%
 Mon 2026-11-16 | 661.75 | 716.72 | -7.67% | YES | 661.75 | +0.000%
 Tue 2026-11-17 | 656.95 | 715.49 | -8.18% | YES | 656.95 | +0.000%
 Wed 2026-11-18 | 659.51 | 714.36 | -7.68% | YES | 659.51 | +0.000%
-Thu 2026-11-19 | 645.04 | 713.09 | -9.54% | YES | 645.04 | -0.000%
+Thu 2026-11-19 | 645.04 | 713.09 | -9.54% | YES | 645.04 | +0.000%
 Fri 2026-11-20 | 608.45 | 710.96 | -14.42% | YES | 608.45 | +0.000%
 Mon 2026-11-23 | 651.03 | 709.79 | -8.28% | YES | 651.03 | +0.000%
-Tue 2026-11-24 | 638.10 | 708.47 | -9.93% | YES | 638.10 | -0.000%
-Wed 2026-11-25 | 633.93 | 707.05 | -10.34% | YES | 633.93 | -0.000%
-Fri 2026-11-27 | 650.99 | 705.73 | -7.76% | YES | 650.99 | -0.000%
-Mon 2026-11-30 | 658.15 | 704.47 | -6.57% | YES | 658.15 | +0.000%
+Tue 2026-11-24 | 638.10 | 708.47 | -9.93% | YES | 638.10 | +0.000%
+Wed 2026-11-25 | 633.93 | 707.05 | -10.34% | YES | 633.93 | +0.000%
+Fri 2026-11-27 | 650.99 | 705.73 | -7.76% | YES | 650.99 | +0.000%
+Mon 2026-11-30 | 658.15 | 704.46 | -6.57% | YES | 658.15 | +0.000%
 
 ## ACWI — iShares MSCI ACWI ETF
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 223 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
+- drift-guard: 225 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s)
 
@@ -587,7 +587,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +13.12
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +25.35% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +26.78% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 39 verified
 
@@ -655,19 +655,19 @@ Episode from 2026-09-29 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Mon 2026-09-28 | 159.68 | 159.39 | +0.18% | no | 159.68 | -0.000%
+Mon 2026-09-28 | 159.68 | 159.39 | +0.18% | no | 159.68 | +0.000%
 Tue 2026-09-29 | 159.46 | 159.49 | -0.02% | YES | 159.46 | +0.000%
 Wed 2026-09-30 | 158.77 | 159.54 | -0.48% | YES | 158.76 | +0.003%
 Thu 2026-10-01 | 158.74 | 159.59 | -0.53% | YES | 158.74 | +0.000%
-Fri 2026-10-02 | 160.09 | 159.71 | +0.24% | no | 160.09 | -0.000%
+Fri 2026-10-02 | 160.09 | 159.71 | +0.24% | no | 160.09 | +0.000%
 
 Episode from 2026-10-08 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
 Wed 2026-10-07 | 160.71 | 160.11 | +0.37% | no | 160.71 | +0.000%
-Thu 2026-10-08 | 159.79 | 160.26 | -0.29% | YES | 159.79 | -0.000%
-Fri 2026-10-09 | 160.90 | 160.36 | +0.33% | no | 160.90 | -0.000%
+Thu 2026-10-08 | 159.79 | 160.26 | -0.29% | YES | 159.79 | +0.000%
+Fri 2026-10-09 | 160.90 | 160.36 | +0.33% | no | 160.90 | +0.000%
 
 Episode from 2026-10-14 (ONGOING): prior bar + every bar of the episode:
 
@@ -675,44 +675,44 @@ Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
 Tue 2026-10-13 | 160.69 | 160.50 | +0.12% | no | 160.69 | +0.000%
 Wed 2026-10-14 | 158.75 | 160.46 | -1.07% | YES | 158.75 | +0.000%
-Thu 2026-10-15 | 159.23 | 160.44 | -0.75% | YES | 159.23 | -0.000%
+Thu 2026-10-15 | 159.23 | 160.44 | -0.75% | YES | 159.23 | +0.000%
 Fri 2026-10-16 | 157.74 | 160.39 | -1.65% | YES | 157.74 | +0.000%
-Mon 2026-10-19 | 158.12 | 160.33 | -1.38% | YES | 158.12 | -0.000%
+Mon 2026-10-19 | 158.12 | 160.33 | -1.38% | YES | 158.12 | +0.000%
 Tue 2026-10-20 | 158.77 | 160.28 | -0.94% | YES | 158.77 | +0.000%
-Wed 2026-10-21 | 159.56 | 160.25 | -0.43% | YES | 159.56 | -0.000%
+Wed 2026-10-21 | 159.56 | 160.25 | -0.43% | YES | 159.56 | +0.000%
 Thu 2026-10-22 | 157.41 | 160.17 | -1.72% | YES | 157.41 | +0.000%
 Fri 2026-10-23 | 156.80 | 160.05 | -2.03% | YES | 156.80 | +0.000%
 Mon 2026-10-26 | 157.57 | 159.96 | -1.49% | YES | 157.57 | +0.000%
 Tue 2026-10-27 | 158.61 | 159.90 | -0.80% | YES | 158.61 | +0.000%
 Wed 2026-10-28 | 159.22 | 159.88 | -0.41% | YES | 159.22 | +0.000%
-Thu 2026-10-29 | 158.81 | 159.84 | -0.64% | YES | 158.81 | -0.000%
-Fri 2026-10-30 | 156.04 | 159.76 | -2.33% | YES | 156.04 | -0.000%
-Mon 2026-11-02 | 155.84 | 159.66 | -2.39% | YES | 155.84 | -0.000%
-Tue 2026-11-03 | 155.87 | 159.58 | -2.32% | YES | 155.87 | -0.000%
-Wed 2026-11-04 | 158.48 | 159.52 | -0.65% | YES | 158.48 | -0.000%
-Thu 2026-11-05 | 152.43 | 159.35 | -4.35% | YES | 152.43 | -0.000%
-Fri 2026-11-06 | 152.37 | 159.17 | -4.27% | YES | 152.37 | -0.000%
+Thu 2026-10-29 | 158.81 | 159.84 | -0.64% | YES | 158.81 | +0.000%
+Fri 2026-10-30 | 156.04 | 159.76 | -2.33% | YES | 156.04 | +0.000%
+Mon 2026-11-02 | 155.84 | 159.66 | -2.39% | YES | 155.84 | +0.000%
+Tue 2026-11-03 | 155.87 | 159.58 | -2.32% | YES | 155.87 | +0.000%
+Wed 2026-11-04 | 158.48 | 159.52 | -0.65% | YES | 158.48 | +0.000%
+Thu 2026-11-05 | 152.43 | 159.35 | -4.35% | YES | 152.43 | +0.000%
+Fri 2026-11-06 | 152.37 | 159.17 | -4.27% | YES | 152.37 | +0.000%
 Mon 2026-11-09 | 156.35 | 159.08 | -1.71% | YES | 156.35 | +0.000%
-Tue 2026-11-10 | 155.62 | 158.98 | -2.11% | YES | 155.62 | -0.000%
-Wed 2026-11-11 | 157.43 | 158.94 | -0.95% | YES | 157.43 | -0.000%
-Thu 2026-11-12 | 156.53 | 158.86 | -1.47% | YES | 156.53 | -0.000%
+Tue 2026-11-10 | 155.62 | 158.98 | -2.11% | YES | 155.62 | +0.000%
+Wed 2026-11-11 | 157.43 | 158.94 | -0.95% | YES | 157.43 | +0.000%
+Thu 2026-11-12 | 156.53 | 158.86 | -1.47% | YES | 156.53 | +0.000%
 Fri 2026-11-13 | 156.10 | 158.75 | -1.67% | YES | 156.10 | +0.000%
 Mon 2026-11-16 | 153.00 | 158.57 | -3.51% | YES | 153.00 | +0.000%
-Tue 2026-11-17 | 151.34 | 158.37 | -4.44% | YES | 151.34 | -0.000%
-Wed 2026-11-18 | 150.68 | 158.18 | -4.74% | YES | 150.68 | -0.000%
+Tue 2026-11-17 | 151.34 | 158.37 | -4.44% | YES | 151.34 | +0.000%
+Wed 2026-11-18 | 150.68 | 158.18 | -4.74% | YES | 150.68 | +0.000%
 Thu 2026-11-19 | 147.74 | 157.96 | -6.47% | YES | 147.74 | +0.000%
-Fri 2026-11-20 | 142.59 | 157.61 | -9.53% | YES | 142.59 | -0.000%
+Fri 2026-11-20 | 142.59 | 157.61 | -9.53% | YES | 142.59 | +0.000%
 Mon 2026-11-23 | 148.94 | 157.41 | -5.38% | YES | 148.94 | +0.000%
-Tue 2026-11-24 | 148.14 | 157.21 | -5.77% | YES | 148.14 | -0.000%
-Wed 2026-11-25 | 148.00 | 157.01 | -5.74% | YES | 148.00 | +0.000%
+Tue 2026-11-24 | 148.14 | 157.21 | -5.77% | YES | 148.14 | +0.000%
+Wed 2026-11-25 | 148.00 | 157.02 | -5.74% | YES | 148.00 | +0.000%
 Fri 2026-11-27 | 150.58 | 156.84 | -3.99% | YES | 150.58 | +0.000%
 Mon 2026-11-30 | 151.55 | 156.68 | -3.27% | YES | 151.55 | +0.000%
 
 ## VTI — Vanguard Total Stock Market ETF
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 304 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
+- drift-guard: 306 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s)
 
@@ -734,7 +734,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +17.00
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +27.03% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +28.52% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 34 verified
 
@@ -800,12 +800,12 @@ Episode from 2026-09-28 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Fri 2026-09-25 | 379.77 | 375.71 | +1.08% | no | 379.77 | -0.000%
-Mon 2026-09-28 | 375.84 | 375.89 | -0.01% | YES | 375.84 | -0.000%
+Fri 2026-09-25 | 379.77 | 375.71 | +1.08% | no | 379.77 | +0.000%
+Mon 2026-09-28 | 375.84 | 375.89 | -0.01% | YES | 375.84 | +0.000%
 Tue 2026-09-29 | 375.26 | 376.07 | -0.21% | YES | 375.26 | +0.000%
-Wed 2026-09-30 | 374.24 | 376.16 | -0.51% | YES | 374.24 | -0.000%
-Thu 2026-10-01 | 375.18 | 376.29 | -0.29% | YES | 375.18 | -0.000%
-Fri 2026-10-02 | 377.99 | 376.56 | +0.38% | no | 377.99 | -0.000%
+Wed 2026-09-30 | 374.24 | 376.16 | -0.51% | YES | 374.24 | +0.000%
+Thu 2026-10-01 | 375.18 | 376.29 | -0.29% | YES | 375.18 | +0.000%
+Fri 2026-10-02 | 377.99 | 376.56 | +0.38% | no | 377.99 | +0.000%
 
 Episode from 2026-10-14 (recovered): prior bar + every bar of the episode:
 
@@ -816,53 +816,53 @@ Wed 2026-10-14 | 376.88 | 378.55 | -0.44% | YES | 376.88 | +0.000%
 Thu 2026-10-15 | 378.42 | 378.53 | -0.03% | YES | 378.42 | +0.000%
 Fri 2026-10-16 | 374.07 | 378.43 | -1.15% | YES | 374.07 | +0.000%
 Mon 2026-10-19 | 375.54 | 378.30 | -0.73% | YES | 375.54 | +0.000%
-Tue 2026-10-20 | 377.09 | 378.21 | -0.30% | YES | 377.09 | -0.000%
-Wed 2026-10-21 | 379.15 | 378.18 | +0.26% | no | 379.15 | -0.000%
+Tue 2026-10-20 | 377.09 | 378.21 | -0.30% | YES | 377.09 | +0.000%
+Wed 2026-10-21 | 379.15 | 378.18 | +0.26% | no | 379.15 | +0.000%
 
 Episode from 2026-10-22 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Wed 2026-10-21 | 379.15 | 378.18 | +0.26% | no | 379.15 | -0.000%
-Thu 2026-10-22 | 374.90 | 378.05 | -0.83% | YES | 374.90 | -0.000%
+Wed 2026-10-21 | 379.15 | 378.18 | +0.26% | no | 379.15 | +0.000%
+Thu 2026-10-22 | 374.90 | 378.05 | -0.83% | YES | 374.90 | +0.000%
 Fri 2026-10-23 | 373.01 | 377.82 | -1.27% | YES | 373.01 | +0.000%
-Mon 2026-10-26 | 375.59 | 377.65 | -0.55% | YES | 375.59 | -0.000%
+Mon 2026-10-26 | 375.59 | 377.65 | -0.55% | YES | 375.59 | +0.000%
 Tue 2026-10-27 | 377.92 | 377.57 | +0.09% | no | 377.92 | +0.000%
 
 Episode from 2026-10-30 (ONGOING): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Thu 2026-10-29 | 378.24 | 377.54 | +0.19% | no | 378.24 | -0.000%
+Thu 2026-10-29 | 378.24 | 377.54 | +0.19% | no | 378.24 | +0.000%
 Fri 2026-10-30 | 371.57 | 377.44 | -1.55% | YES | 371.57 | +0.000%
 Mon 2026-11-02 | 370.00 | 377.27 | -1.93% | YES | 370.00 | +0.000%
-Tue 2026-11-03 | 371.21 | 377.16 | -1.58% | YES | 371.21 | -0.000%
+Tue 2026-11-03 | 371.21 | 377.16 | -1.58% | YES | 371.21 | +0.000%
 Wed 2026-11-04 | 376.92 | 377.13 | -0.06% | YES | 376.92 | +0.000%
-Thu 2026-11-05 | 360.52 | 376.78 | -4.31% | YES | 360.52 | -0.000%
-Fri 2026-11-06 | 361.93 | 376.40 | -3.84% | YES | 361.93 | -0.000%
-Mon 2026-11-09 | 370.90 | 376.23 | -1.42% | YES | 370.90 | -0.000%
-Tue 2026-11-10 | 369.55 | 376.06 | -1.73% | YES | 369.55 | -0.000%
+Thu 2026-11-05 | 360.52 | 376.78 | -4.31% | YES | 360.52 | +0.000%
+Fri 2026-11-06 | 361.93 | 376.40 | -3.84% | YES | 361.93 | +0.000%
+Mon 2026-11-09 | 370.90 | 376.23 | -1.42% | YES | 370.90 | +0.000%
+Tue 2026-11-10 | 369.55 | 376.06 | -1.73% | YES | 369.55 | +0.000%
 Wed 2026-11-11 | 374.25 | 376.04 | -0.48% | YES | 374.25 | +0.000%
-Thu 2026-11-12 | 372.62 | 375.96 | -0.89% | YES | 372.62 | -0.000%
-Fri 2026-11-13 | 371.11 | 375.76 | -1.24% | YES | 371.11 | -0.000%
-Mon 2026-11-16 | 364.30 | 375.45 | -2.97% | YES | 364.30 | -0.000%
+Thu 2026-11-12 | 372.62 | 375.96 | -0.89% | YES | 372.62 | +0.000%
+Fri 2026-11-13 | 371.11 | 375.76 | -1.24% | YES | 371.11 | +0.000%
+Mon 2026-11-16 | 364.30 | 375.45 | -2.97% | YES | 364.30 | +0.000%
 Tue 2026-11-17 | 360.19 | 375.10 | -3.98% | YES | 360.19 | +0.000%
 Wed 2026-11-18 | 359.48 | 374.78 | -4.08% | YES | 359.48 | +0.000%
 Thu 2026-11-19 | 352.41 | 374.37 | -5.86% | YES | 352.41 | +0.000%
-Fri 2026-11-20 | 340.02 | 373.64 | -9.00% | YES | 340.02 | -0.000%
-Mon 2026-11-23 | 355.27 | 373.25 | -4.82% | YES | 355.27 | -0.000%
-Tue 2026-11-24 | 353.84 | 372.87 | -5.10% | YES | 353.84 | -0.000%
+Fri 2026-11-20 | 340.02 | 373.64 | -9.00% | YES | 340.02 | +0.000%
+Mon 2026-11-23 | 355.27 | 373.25 | -4.82% | YES | 355.27 | +0.000%
+Tue 2026-11-24 | 353.84 | 372.87 | -5.10% | YES | 353.84 | +0.000%
 Wed 2026-11-25 | 353.20 | 372.51 | -5.18% | YES | 353.20 | +0.000%
-Fri 2026-11-27 | 359.40 | 372.19 | -3.44% | YES | 359.40 | -0.000%
-Mon 2026-11-30 | 361.08 | 371.91 | -2.91% | YES | 361.08 | -0.000%
+Fri 2026-11-27 | 359.40 | 372.19 | -3.44% | YES | 359.40 | +0.000%
+Mon 2026-11-30 | 361.08 | 371.91 | -2.91% | YES | 361.08 | +0.000%
 
 ## XLK — Technology Select Sector SPDR Fund
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 334 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
-- XLK 50m SMA at 2026-11 (incl. live month): computed 119.02 (bar close 161.85) vs TradingView 117.06 (deviation 1.671%)
-- XLK 50m SMA at 2026-11 (completed months only): computed 117.06 (bar close 161.85) vs TradingView 117.06 (deviation 0.002%) MATCH
+- drift-guard: 336 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
+- XLK 50m SMA at 2026-11 (incl. live month): computed 117.09 (bar close 161.85) vs TradingView 117.06 (deviation 0.027%)
+- XLK 50m SMA at 2026-11 (completed months only): computed 115.04 (bar close 161.85) vs TradingView 117.06 (deviation 1.723%)
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s)
 
@@ -884,27 +884,27 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +20.62
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +35.99% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +38.22% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 33 verified
 
 Day | Date | Close | 50d SMA | Gap | Days below | Cross-source check
 --- | --- | --- | --- | --- | --- | ---
-Wed | 2018-02-07 | 32.35 | 32.76 | -1.28% | 5 | ref 32.34 OK (sealed)
+Wed | 2018-02-07 | 32.34 | 32.76 | -1.28% | 5 | ref 32.34 OK (sealed)
 Thu | 2018-03-22 | 33.02 | 33.77 | -2.22% | 16 | ref 33.02 OK (sealed)
 Fri | 2018-04-20 | 33.10 | 33.45 | -1.05% | 10 | ref 33.10 OK (sealed)
 Fri | 2018-10-05 | 36.81 | 36.99 | -0.48% | 71 | ref 36.81 OK (sealed)
 Fri | 2019-05-17 | 37.69 | 37.78 | -0.23% | 14 | ref 37.69 OK (sealed)
-Fri | 2019-08-23 | 38.58 | 39.67 | -2.74% | 4 | ref 38.59 OK (sealed)
-Mon | 2020-02-24 | 47.67 | 47.76 | -0.21% | 35 | ref 47.66 OK (sealed)
+Fri | 2019-08-23 | 38.59 | 39.67 | -2.74% | 4 | ref 38.59 OK (sealed)
+Mon | 2020-02-24 | 47.66 | 47.76 | -0.21% | 35 | ref 47.66 OK (sealed)
 Mon | 2020-10-26 | 57.94 | 58.82 | -1.50% | 7 | ref 57.94 OK (sealed)
 Wed | 2021-03-03 | 64.71 | 66.01 | -1.97% | 6 | ref 64.71 OK (sealed)
 Thu | 2021-03-18 | 65.00 | 66.17 | -1.77% | 6 | ref 65.00 OK (sealed)
 Mon | 2021-05-10 | 67.76 | 67.98 | -0.32% | 8 | ref 67.76 OK (sealed)
-Mon | 2021-09-27 | 77.60 | 77.66 | -0.08% | 14 | ref 77.59 OK (sealed)
+Mon | 2021-09-27 | 77.59 | 77.66 | -0.08% | 14 | ref 77.59 OK (sealed)
 Wed | 2022-01-05 | 84.16 | 84.39 | -0.27% | 52 | ref 84.16 OK
 Wed | 2022-04-06 | 77.17 | 77.43 | -0.34% | 70 | ref 77.17 OK
-Mon | 2022-08-29 | 69.01 | 69.10 | -0.13% | 9 | ref 69.02 OK
+Mon | 2022-08-29 | 69.02 | 69.10 | -0.13% | 9 | ref 69.02 OK
 Tue | 2022-09-13 | 66.00 | 69.73 | -5.35% | 33 | ref 66.00 OK
 Mon | 2022-10-31 | 63.94 | 64.20 | -0.42% | 8 | ref 63.94 OK
 Fri | 2022-12-16 | 63.74 | 63.78 | -0.06% | 16 | ref 63.74 OK
@@ -915,9 +915,9 @@ Fri | 2024-04-12 | 102.71 | 103.14 | -0.42% | 16 | ref 102.71 OK
 Wed | 2024-07-24 | 107.94 | 111.06 | -2.81% | 17 | ref 107.94 OK
 Wed | 2024-08-28 | 109.71 | 110.71 | -0.90% | 10 | ref 109.71 OK
 Tue | 2025-01-07 | 116.98 | 117.24 | -0.22% | 8 | ref 116.98 OK
-Mon | 2025-01-27 | 113.79 | 117.61 | -3.25% | 10 | ref 113.78 OK
-Fri | 2025-02-21 | 117.43 | 117.76 | -0.27% | 48 | ref 117.44 OK
-Mon | 2025-11-17 | 141.82 | 142.79 | -0.68% | 10 | ref 141.82 OK
+Mon | 2025-01-27 | 113.78 | 117.61 | -3.25% | 10 | ref 113.78 OK
+Fri | 2025-02-21 | 117.44 | 117.76 | -0.27% | 48 | ref 117.44 OK
+Mon | 2025-11-17 | 141.82 | 142.78 | -0.68% | 10 | ref 141.82 OK
 Fri | 2025-12-12 | 143.69 | 144.55 | -0.60% | 5 | ref 143.69 OK
 Tue | 2026-02-03 | 142.08 | 144.54 | -1.70% | 44 | ref 142.08 OK
 Wed | 2026-07-15 | 181.58 | 182.35 | -0.42% | 14 | ref 181.58 OK
@@ -932,9 +932,9 @@ Thu | 2026-10-29 | 188.74 | 189.76 | -0.54% | 22 | ref 188.74 OK
 2 | Wed 2024-07-24 | 107.94 | 111.06 | -2.81% | 17 | 23 days | Fri 2024-08-16 | -10.84% on Wed 2024-08-07 | ref 107.94 OK
 3 | Wed 2024-08-28 | 109.71 | 110.71 | -0.90% | 10 | 15 days | Thu 2024-09-12 | -7.12% on Fri 2024-09-06 | ref 109.71 OK
 4 | Tue 2025-01-07 | 116.98 | 117.24 | -0.22% | 8 | 14 days | Tue 2025-01-21 | -3.09% on Mon 2025-01-13 | ref 116.98 OK
-5 | Mon 2025-01-27 | 113.79 | 117.61 | -3.25% | 10 | 14 days | Mon 2025-02-10 | -3.25% on Mon 2025-01-27 | ref 113.78 OK
-6 | Fri 2025-02-21 | 117.43 | 117.76 | -0.27% | 48 | 69 days | Thu 2025-05-01 | -18.47% on Tue 2025-04-08 | ref 117.44 OK
-7 | Mon 2025-11-17 | 141.82 | 142.79 | -0.68% | 10 | 15 days | Tue 2025-12-02 | -4.87% on Thu 2025-11-20 | ref 141.82 OK
+5 | Mon 2025-01-27 | 113.78 | 117.61 | -3.25% | 10 | 14 days | Mon 2025-02-10 | -3.25% on Mon 2025-01-27 | ref 113.78 OK
+6 | Fri 2025-02-21 | 117.44 | 117.76 | -0.27% | 48 | 69 days | Thu 2025-05-01 | -18.47% on Tue 2025-04-08 | ref 117.44 OK
+7 | Mon 2025-11-17 | 141.82 | 142.78 | -0.68% | 10 | 15 days | Tue 2025-12-02 | -4.87% on Thu 2025-11-20 | ref 141.82 OK
 8 | Fri 2025-12-12 | 143.69 | 144.55 | -0.60% | 5 | 7 days | Fri 2025-12-19 | -3.51% on Wed 2025-12-17 | ref 143.69 OK
 9 | Tue 2026-02-03 | 142.08 | 144.54 | -1.70% | 44 | 64 days | Wed 2026-04-08 | -9.02% on Mon 2026-03-30 | ref 142.08 OK
 10 | Wed 2026-07-15 | 181.58 | 182.35 | -0.42% | 14 | 20 days | Tue 2026-08-04 | -8.93% on Wed 2026-07-29 | ref 181.58 OK
@@ -949,14 +949,14 @@ Episode from 2026-10-15 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Wed 2026-10-14 | 190.43 | 189.90 | +0.28% | no | 190.43 | -0.000%
+Wed 2026-10-14 | 190.43 | 189.90 | +0.28% | no | 190.43 | +0.000%
 Thu 2026-10-15 | 189.19 | 189.97 | -0.41% | YES | 189.19 | +0.000%
 Fri 2026-10-16 | 183.47 | 189.93 | -3.40% | YES | 183.47 | +0.000%
 Mon 2026-10-19 | 185.96 | 189.89 | -2.07% | YES | 185.96 | +0.000%
 Tue 2026-10-20 | 185.44 | 189.87 | -2.34% | YES | 185.44 | +0.000%
-Wed 2026-10-21 | 188.54 | 189.92 | -0.73% | YES | 188.54 | -0.000%
-Thu 2026-10-22 | 182.34 | 189.79 | -3.93% | YES | 182.34 | -0.000%
-Fri 2026-10-23 | 183.23 | 189.64 | -3.38% | YES | 183.23 | -0.000%
+Wed 2026-10-21 | 188.54 | 189.92 | -0.73% | YES | 188.54 | +0.000%
+Thu 2026-10-22 | 182.34 | 189.79 | -3.93% | YES | 182.34 | +0.000%
+Fri 2026-10-23 | 183.23 | 189.64 | -3.38% | YES | 183.23 | +0.000%
 Mon 2026-10-26 | 186.32 | 189.57 | -1.71% | YES | 186.32 | +0.000%
 Tue 2026-10-27 | 189.49 | 189.55 | -0.03% | YES | 189.49 | +0.000%
 Wed 2026-10-28 | 191.00 | 189.66 | +0.71% | no | 191.00 | +0.000%
@@ -967,9 +967,9 @@ Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
 Wed 2026-10-28 | 191.00 | 189.66 | +0.71% | no | 191.00 | +0.000%
 Thu 2026-10-29 | 188.74 | 189.76 | -0.54% | YES | 188.74 | +0.000%
-Fri 2026-10-30 | 179.51 | 189.69 | -5.37% | YES | 179.51 | -0.000%
+Fri 2026-10-30 | 179.51 | 189.69 | -5.37% | YES | 179.51 | +0.000%
 Mon 2026-11-02 | 174.22 | 189.51 | -8.07% | YES | 174.22 | +0.000%
-Tue 2026-11-03 | 176.51 | 189.44 | -6.82% | YES | 176.51 | -0.000%
+Tue 2026-11-03 | 176.51 | 189.44 | -6.82% | YES | 176.51 | +0.000%
 Wed 2026-11-04 | 176.50 | 189.33 | -6.78% | YES | 176.50 | +0.000%
 Thu 2026-11-05 | 162.38 | 188.92 | -14.05% | YES | 162.38 | +0.000%
 Fri 2026-11-06 | 164.74 | 188.45 | -12.58% | YES | 164.74 | +0.000%
@@ -977,23 +977,23 @@ Mon 2026-11-09 | 170.88 | 188.15 | -9.18% | YES | 170.88 | +0.000%
 Tue 2026-11-10 | 168.91 | 187.80 | -10.06% | YES | 168.91 | +0.000%
 Wed 2026-11-11 | 174.36 | 187.61 | -7.06% | YES | 174.36 | +0.000%
 Thu 2026-11-12 | 173.77 | 187.42 | -7.28% | YES | 173.77 | +0.000%
-Fri 2026-11-13 | 170.28 | 187.10 | -8.99% | YES | 170.28 | -0.000%
-Mon 2026-11-16 | 164.76 | 186.65 | -11.73% | YES | 164.76 | -0.000%
-Tue 2026-11-17 | 163.26 | 186.16 | -12.30% | YES | 163.26 | -0.000%
-Wed 2026-11-18 | 163.81 | 185.68 | -11.78% | YES | 163.81 | -0.000%
+Fri 2026-11-13 | 170.28 | 187.10 | -8.99% | YES | 170.28 | +0.000%
+Mon 2026-11-16 | 164.76 | 186.65 | -11.73% | YES | 164.76 | +0.000%
+Tue 2026-11-17 | 163.26 | 186.16 | -12.30% | YES | 163.26 | +0.000%
+Wed 2026-11-18 | 163.81 | 185.68 | -11.78% | YES | 163.81 | +0.000%
 Thu 2026-11-19 | 160.69 | 185.19 | -13.23% | YES | 160.69 | +0.000%
-Fri 2026-11-20 | 149.01 | 184.41 | -19.20% | YES | 149.01 | -0.000%
+Fri 2026-11-20 | 149.01 | 184.41 | -19.20% | YES | 149.01 | +0.000%
 Mon 2026-11-23 | 162.38 | 183.98 | -11.74% | YES | 162.38 | +0.000%
-Tue 2026-11-24 | 157.09 | 183.44 | -14.37% | YES | 157.09 | -0.000%
-Wed 2026-11-25 | 155.79 | 182.88 | -14.81% | YES | 155.79 | -0.000%
-Fri 2026-11-27 | 160.15 | 182.32 | -12.16% | YES | 160.15 | -0.000%
+Tue 2026-11-24 | 157.09 | 183.44 | -14.37% | YES | 157.09 | +0.000%
+Wed 2026-11-25 | 155.79 | 182.88 | -14.81% | YES | 155.79 | +0.000%
+Fri 2026-11-27 | 160.15 | 182.32 | -12.16% | YES | 160.15 | +0.000%
 Mon 2026-11-30 | 161.85 | 181.77 | -10.96% | YES | 161.85 | +0.000%
 
 ## SPYM — SPDR Portfolio S&P 500 ETF
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 251 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
+- drift-guard: 253 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s)
 
@@ -1015,7 +1015,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +19.13
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +27.37% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +28.91% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 32 verified
 
@@ -1077,42 +1077,42 @@ Episode from 2026-10-16 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Thu 2026-10-15 | 90.84 | 90.45 | +0.44% | no | 90.84 | -0.000%
+Thu 2026-10-15 | 90.84 | 90.45 | +0.44% | no | 90.84 | +0.000%
 Fri 2026-10-16 | 89.83 | 90.43 | -0.67% | YES | 89.83 | +0.000%
 Mon 2026-10-19 | 90.23 | 90.42 | -0.21% | YES | 90.23 | +0.000%
-Tue 2026-10-20 | 90.53 | 90.41 | +0.13% | no | 90.53 | -0.000%
+Tue 2026-10-20 | 90.53 | 90.41 | +0.13% | no | 90.53 | +0.000%
 
 Episode from 2026-10-22 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Wed 2026-10-21 | 90.99 | 90.41 | +0.64% | no | 90.99 | -0.000%
+Wed 2026-10-21 | 90.99 | 90.41 | +0.64% | no | 90.99 | +0.000%
 Thu 2026-10-22 | 89.93 | 90.39 | -0.51% | YES | 89.93 | +0.000%
-Fri 2026-10-23 | 89.45 | 90.35 | -1.00% | YES | 89.45 | -0.000%
-Mon 2026-10-26 | 90.06 | 90.32 | -0.29% | YES | 90.06 | -0.000%
-Tue 2026-10-27 | 90.60 | 90.32 | +0.31% | no | 90.60 | -0.000%
+Fri 2026-10-23 | 89.45 | 90.35 | -1.00% | YES | 89.45 | +0.000%
+Mon 2026-10-26 | 90.06 | 90.32 | -0.29% | YES | 90.06 | +0.000%
+Tue 2026-10-27 | 90.60 | 90.32 | +0.31% | no | 90.60 | +0.000%
 
 Episode from 2026-10-30 (ONGOING): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Thu 2026-10-29 | 90.59 | 90.33 | +0.29% | no | 90.59 | -0.000%
-Fri 2026-10-30 | 88.95 | 90.31 | -1.51% | YES | 88.95 | -0.000%
-Mon 2026-11-02 | 88.52 | 90.28 | -1.95% | YES | 88.52 | -0.000%
-Tue 2026-11-03 | 88.78 | 90.26 | -1.64% | YES | 88.78 | -0.000%
+Thu 2026-10-29 | 90.59 | 90.33 | +0.29% | no | 90.59 | +0.000%
+Fri 2026-10-30 | 88.95 | 90.31 | -1.51% | YES | 88.95 | +0.000%
+Mon 2026-11-02 | 88.52 | 90.28 | -1.95% | YES | 88.52 | +0.000%
+Tue 2026-11-03 | 88.78 | 90.26 | -1.64% | YES | 88.78 | +0.000%
 Wed 2026-11-04 | 90.25 | 90.26 | -0.01% | YES | 90.25 | +0.000%
 Thu 2026-11-05 | 86.30 | 90.18 | -4.31% | YES | 86.30 | +0.000%
-Fri 2026-11-06 | 86.56 | 90.10 | -3.93% | YES | 86.56 | -0.000%
-Mon 2026-11-09 | 88.59 | 90.06 | -1.63% | YES | 88.59 | -0.000%
-Tue 2026-11-10 | 88.28 | 90.02 | -1.93% | YES | 88.28 | -0.000%
-Wed 2026-11-11 | 89.42 | 90.02 | -0.66% | YES | 89.42 | -0.000%
-Thu 2026-11-12 | 89.13 | 90.00 | -0.96% | YES | 89.13 | -0.000%
-Fri 2026-11-13 | 88.77 | 89.95 | -1.31% | YES | 88.77 | -0.000%
-Mon 2026-11-16 | 87.10 | 89.88 | -3.09% | YES | 87.10 | -0.000%
+Fri 2026-11-06 | 86.56 | 90.10 | -3.93% | YES | 86.56 | +0.000%
+Mon 2026-11-09 | 88.59 | 90.06 | -1.63% | YES | 88.59 | +0.000%
+Tue 2026-11-10 | 88.28 | 90.02 | -1.93% | YES | 88.28 | +0.000%
+Wed 2026-11-11 | 89.42 | 90.02 | -0.66% | YES | 89.42 | +0.000%
+Thu 2026-11-12 | 89.13 | 90.00 | -0.96% | YES | 89.13 | +0.000%
+Fri 2026-11-13 | 88.77 | 89.95 | -1.31% | YES | 88.77 | +0.000%
+Mon 2026-11-16 | 87.10 | 89.88 | -3.09% | YES | 87.10 | +0.000%
 Tue 2026-11-17 | 86.22 | 89.80 | -3.99% | YES | 86.22 | +0.000%
 Wed 2026-11-18 | 85.97 | 89.73 | -4.19% | YES | 85.97 | +0.000%
 Thu 2026-11-19 | 84.26 | 89.63 | -5.99% | YES | 84.26 | +0.000%
-Fri 2026-11-20 | 81.27 | 89.46 | -9.15% | YES | 81.27 | -0.000%
+Fri 2026-11-20 | 81.27 | 89.46 | -9.15% | YES | 81.27 | +0.000%
 Mon 2026-11-23 | 85.04 | 89.37 | -4.85% | YES | 85.04 | +0.000%
 Tue 2026-11-24 | 84.61 | 89.29 | -5.24% | YES | 84.61 | +0.000%
 Wed 2026-11-25 | 84.37 | 89.20 | -5.42% | YES | 84.37 | +0.000%
@@ -1122,8 +1122,8 @@ Mon 2026-11-30 | 86.15 | 89.06 | -3.26% | YES | 86.15 | +0.000%
 ## XLV — Health Care Select Sector SPDR Fund
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 334 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
+- drift-guard: 336 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
 - XLV 50m SMA at 2018-01 (incl. live month): computed 70.65 (bar close 88.10) vs TradingView 70.76 (deviation 0.162%) MATCH
 - XLV 50m SMA at 2018-01 (completed months only): computed 69.99 (bar close 88.10) vs TradingView 70.76 (deviation 1.090%)
 
@@ -1153,7 +1153,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: -4.21%
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +25.79% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +26.69% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 39 verified
 
@@ -1221,26 +1221,26 @@ Episode from 2026-10-01 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Wed 2026-09-30 | 168.42 | 168.30 | +0.07% | no | 168.42 | -0.000%
-Thu 2026-10-01 | 166.20 | 168.44 | -1.33% | YES | 166.20 | -0.000%
-Fri 2026-10-02 | 166.18 | 168.53 | -1.40% | YES | 166.18 | -0.000%
-Mon 2026-10-05 | 167.37 | 168.63 | -0.75% | YES | 167.37 | -0.000%
-Tue 2026-10-06 | 167.09 | 168.70 | -0.96% | YES | 167.09 | -0.000%
-Wed 2026-10-07 | 168.81 | 168.73 | +0.05% | no | 168.81 | -0.000%
+Wed 2026-09-30 | 168.42 | 168.30 | +0.07% | no | 168.42 | +0.000%
+Thu 2026-10-01 | 166.20 | 168.44 | -1.33% | YES | 166.20 | +0.000%
+Fri 2026-10-02 | 166.18 | 168.53 | -1.40% | YES | 166.18 | +0.000%
+Mon 2026-10-05 | 167.37 | 168.63 | -0.75% | YES | 167.37 | +0.000%
+Tue 2026-10-06 | 167.09 | 168.70 | -0.96% | YES | 167.09 | +0.000%
+Wed 2026-10-07 | 168.81 | 168.73 | +0.05% | no | 168.81 | +0.000%
 
 Episode from 2026-10-08 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Wed 2026-10-07 | 168.81 | 168.73 | +0.05% | no | 168.81 | -0.000%
+Wed 2026-10-07 | 168.81 | 168.73 | +0.05% | no | 168.81 | +0.000%
 Thu 2026-10-08 | 168.16 | 168.77 | -0.36% | YES | 168.16 | +0.000%
-Fri 2026-10-09 | 170.81 | 168.92 | +1.12% | no | 170.81 | -0.000%
+Fri 2026-10-09 | 170.81 | 168.92 | +1.12% | no | 170.81 | +0.000%
 
 ## XLI — Industrial Select Sector SPDR Fund
 
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
-- drift-guard: 334 sealed baseline bars, 0 alarm(s) on this ticker
-- audit: daily and monthly series clean (monotonic dates, daily gaps <= 15d, monthly gaps <= 45d)
+- drift-guard: 336 sealed baseline bars, 0 alarm(s) on this ticker
+- audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s)
 
@@ -1264,7 +1264,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +19.58
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +22.99% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +24.29% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
 
 ### 50-day SMA alerts (de-noised): 42 verified
 
@@ -1338,58 +1338,58 @@ Episode from 2026-08-20 (recovered): prior bar + every bar of the episode:
 
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
-Wed 2026-08-19 | 181.95 | 181.50 | +0.25% | no | 181.95 | -0.000%
+Wed 2026-08-19 | 181.95 | 181.50 | +0.25% | no | 181.95 | +0.000%
 Thu 2026-08-20 | 179.77 | 181.59 | -1.00% | YES | 179.77 | +0.000%
 Fri 2026-08-21 | 180.25 | 181.80 | -0.85% | YES | 180.25 | +0.000%
 Mon 2026-08-24 | 179.00 | 181.88 | -1.58% | YES | 179.00 | +0.000%
-Tue 2026-08-25 | 178.40 | 181.92 | -1.94% | YES | 178.40 | -0.000%
-Wed 2026-08-26 | 180.34 | 181.95 | -0.89% | YES | 180.34 | -0.000%
+Tue 2026-08-25 | 178.40 | 181.92 | -1.94% | YES | 178.40 | +0.000%
+Wed 2026-08-26 | 180.34 | 181.95 | -0.89% | YES | 180.34 | +0.000%
 Thu 2026-08-27 | 178.80 | 181.93 | -1.72% | YES | 178.80 | +0.000%
-Fri 2026-08-28 | 177.14 | 181.88 | -2.61% | YES | 177.14 | -0.000%
+Fri 2026-08-28 | 177.14 | 181.88 | -2.61% | YES | 177.14 | +0.000%
 Mon 2026-08-31 | 175.13 | 181.77 | -3.65% | YES | 175.13 | +0.000%
-Tue 2026-09-01 | 172.73 | 181.59 | -4.88% | YES | 172.73 | -0.000%
-Wed 2026-09-02 | 172.78 | 181.48 | -4.79% | YES | 172.78 | -0.000%
-Thu 2026-09-03 | 174.56 | 181.37 | -3.75% | YES | 174.56 | -0.000%
+Tue 2026-09-01 | 172.73 | 181.59 | -4.88% | YES | 172.73 | +0.000%
+Wed 2026-09-02 | 172.78 | 181.48 | -4.79% | YES | 172.78 | +0.000%
+Thu 2026-09-03 | 174.56 | 181.37 | -3.75% | YES | 174.56 | +0.000%
 Fri 2026-09-04 | 175.27 | 181.19 | -3.27% | YES | 175.27 | +0.000%
-Tue 2026-09-08 | 174.42 | 181.05 | -3.66% | YES | 174.42 | -0.000%
-Wed 2026-09-09 | 171.79 | 180.83 | -5.00% | YES | 171.79 | -0.000%
+Tue 2026-09-08 | 174.42 | 181.05 | -3.66% | YES | 174.42 | +0.000%
+Wed 2026-09-09 | 171.79 | 180.83 | -5.00% | YES | 171.79 | +0.000%
 Thu 2026-09-10 | 170.55 | 180.54 | -5.53% | YES | 170.55 | +0.000%
-Fri 2026-09-11 | 172.37 | 180.32 | -4.41% | YES | 172.37 | -0.000%
-Mon 2026-09-14 | 169.93 | 180.04 | -5.62% | YES | 169.93 | -0.000%
+Fri 2026-09-11 | 172.37 | 180.32 | -4.41% | YES | 172.37 | +0.000%
+Mon 2026-09-14 | 169.93 | 180.04 | -5.62% | YES | 169.93 | +0.000%
 Tue 2026-09-15 | 168.85 | 179.71 | -6.04% | YES | 168.85 | +0.000%
 Wed 2026-09-16 | 168.71 | 179.43 | -5.98% | YES | 168.71 | +0.000%
-Thu 2026-09-17 | 169.01 | 179.20 | -5.69% | YES | 169.01 | -0.000%
+Thu 2026-09-17 | 169.01 | 179.20 | -5.69% | YES | 169.01 | +0.000%
 Fri 2026-09-18 | 169.75 | 178.98 | -5.16% | YES | 169.75 | +0.000%
-Mon 2026-09-21 | 169.98 | 178.74 | -4.90% | YES | 169.98 | -0.000%
+Mon 2026-09-21 | 169.98 | 178.74 | -4.90% | YES | 169.98 | +0.000%
 Tue 2026-09-22 | 170.27 | 178.54 | -4.63% | YES | 170.27 | +0.000%
 Wed 2026-09-23 | 170.10 | 178.33 | -4.62% | YES | 170.10 | +0.000%
 Thu 2026-09-24 | 168.83 | 178.11 | -5.21% | YES | 168.83 | +0.000%
-Fri 2026-09-25 | 170.43 | 177.91 | -4.20% | YES | 170.43 | -0.000%
-Mon 2026-09-28 | 168.78 | 177.70 | -5.02% | YES | 168.78 | -0.000%
+Fri 2026-09-25 | 170.43 | 177.91 | -4.20% | YES | 170.43 | +0.000%
+Mon 2026-09-28 | 168.78 | 177.70 | -5.02% | YES | 168.78 | +0.000%
 Tue 2026-09-29 | 169.13 | 177.52 | -4.73% | YES | 169.13 | +0.000%
-Wed 2026-09-30 | 166.98 | 177.28 | -5.81% | YES | 166.98 | -0.000%
-Thu 2026-10-01 | 168.64 | 177.08 | -4.77% | YES | 168.64 | -0.000%
-Fri 2026-10-02 | 169.95 | 176.84 | -3.90% | YES | 169.95 | -0.000%
+Wed 2026-09-30 | 166.98 | 177.28 | -5.81% | YES | 166.98 | +0.000%
+Thu 2026-10-01 | 168.64 | 177.08 | -4.77% | YES | 168.64 | +0.000%
+Fri 2026-10-02 | 169.95 | 176.84 | -3.90% | YES | 169.95 | +0.000%
 Mon 2026-10-05 | 170.10 | 176.59 | -3.68% | YES | 170.10 | +0.000%
 Tue 2026-10-06 | 171.58 | 176.36 | -2.71% | YES | 171.58 | +0.000%
-Wed 2026-10-07 | 167.84 | 176.06 | -4.67% | YES | 167.84 | -0.000%
-Thu 2026-10-08 | 168.40 | 175.90 | -4.26% | YES | 168.40 | -0.000%
+Wed 2026-10-07 | 167.84 | 176.06 | -4.67% | YES | 167.84 | +0.000%
+Thu 2026-10-08 | 168.40 | 175.90 | -4.26% | YES | 168.40 | +0.000%
 Fri 2026-10-09 | 169.25 | 175.72 | -3.68% | YES | 169.25 | +0.000%
-Mon 2026-10-12 | 169.15 | 175.50 | -3.62% | YES | 169.15 | -0.000%
-Tue 2026-10-13 | 168.67 | 175.21 | -3.73% | YES | 168.67 | -0.000%
-Wed 2026-10-14 | 167.04 | 174.83 | -4.45% | YES | 167.04 | -0.000%
-Thu 2026-10-15 | 167.89 | 174.46 | -3.76% | YES | 167.89 | -0.000%
-Fri 2026-10-16 | 167.76 | 174.12 | -3.65% | YES | 167.76 | -0.000%
-Mon 2026-10-19 | 166.68 | 173.75 | -4.07% | YES | 166.68 | -0.000%
+Mon 2026-10-12 | 169.15 | 175.50 | -3.62% | YES | 169.15 | +0.000%
+Tue 2026-10-13 | 168.67 | 175.21 | -3.73% | YES | 168.67 | +0.000%
+Wed 2026-10-14 | 167.04 | 174.83 | -4.45% | YES | 167.04 | +0.000%
+Thu 2026-10-15 | 167.89 | 174.46 | -3.76% | YES | 167.89 | +0.000%
+Fri 2026-10-16 | 167.76 | 174.12 | -3.65% | YES | 167.76 | +0.000%
+Mon 2026-10-19 | 166.68 | 173.75 | -4.07% | YES | 166.68 | +0.000%
 Tue 2026-10-20 | 166.80 | 173.39 | -3.80% | YES | 166.80 | +0.000%
-Wed 2026-10-21 | 168.31 | 173.04 | -2.73% | YES | 168.31 | -0.000%
-Thu 2026-10-22 | 166.73 | 172.66 | -3.43% | YES | 166.73 | -0.000%
-Fri 2026-10-23 | 164.62 | 172.24 | -4.42% | YES | 164.62 | -0.000%
+Wed 2026-10-21 | 168.31 | 173.04 | -2.73% | YES | 168.31 | +0.000%
+Thu 2026-10-22 | 166.73 | 172.66 | -3.43% | YES | 166.73 | +0.000%
+Fri 2026-10-23 | 164.62 | 172.24 | -4.42% | YES | 164.62 | +0.000%
 Mon 2026-10-26 | 166.96 | 171.85 | -2.84% | YES | 166.96 | +0.000%
-Tue 2026-10-27 | 167.92 | 171.48 | -2.07% | YES | 167.92 | -0.000%
+Tue 2026-10-27 | 167.92 | 171.48 | -2.07% | YES | 167.92 | +0.000%
 Wed 2026-10-28 | 168.49 | 171.18 | -1.57% | YES | 168.49 | +0.000%
 Thu 2026-10-29 | 170.13 | 170.94 | -0.47% | YES | 170.13 | +0.000%
-Fri 2026-10-30 | 167.40 | 170.69 | -1.93% | YES | 167.40 | -0.000%
+Fri 2026-10-30 | 167.40 | 170.69 | -1.93% | YES | 167.40 | +0.000%
 Mon 2026-11-02 | 169.71 | 170.48 | -0.45% | YES | 169.71 | +0.000%
 Tue 2026-11-03 | 171.32 | 170.33 | +0.58% | no | 171.32 | +0.000%
 
@@ -1400,9 +1400,9 @@ Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 Tue 2026-11-03 | 171.32 | 170.33 | +0.58% | no | 171.32 | +0.000%
 Wed 2026-11-04 | 169.46 | 170.15 | -0.40% | YES | 169.46 | +0.000%
 Thu 2026-11-05 | 162.47 | 169.79 | -4.31% | YES | 162.47 | +0.000%
-Fri 2026-11-06 | 162.67 | 169.47 | -4.01% | YES | 162.67 | -0.000%
-Mon 2026-11-09 | 168.89 | 169.30 | -0.24% | YES | 168.89 | -0.000%
-Tue 2026-11-10 | 168.73 | 169.18 | -0.26% | YES | 168.73 | -0.000%
+Fri 2026-11-06 | 162.67 | 169.47 | -4.01% | YES | 162.67 | +0.000%
+Mon 2026-11-09 | 168.89 | 169.30 | -0.24% | YES | 168.89 | +0.000%
+Tue 2026-11-10 | 168.73 | 169.18 | -0.26% | YES | 168.73 | +0.000%
 Wed 2026-11-11 | 170.97 | 169.14 | +1.08% | no | 170.97 | +0.000%
 
 Episode from 2026-11-13 (ONGOING): prior bar + every bar of the episode:
@@ -1410,17 +1410,17 @@ Episode from 2026-11-13 (ONGOING): prior bar + every bar of the episode:
 Date | Close | 50d SMA | Gap | Below? | stockanalysis close | Dev
 --- | --- | --- | --- | --- | --- | ---
 Thu 2026-11-12 | 169.44 | 169.07 | +0.22% | no | 169.44 | +0.000%
-Fri 2026-11-13 | 168.78 | 168.96 | -0.11% | YES | 168.78 | -0.000%
+Fri 2026-11-13 | 168.78 | 168.96 | -0.11% | YES | 168.78 | +0.000%
 Mon 2026-11-16 | 165.66 | 168.77 | -1.84% | YES | 165.66 | +0.000%
 Tue 2026-11-17 | 164.75 | 168.57 | -2.27% | YES | 164.75 | +0.000%
 Wed 2026-11-18 | 164.66 | 168.43 | -2.24% | YES | 164.66 | +0.000%
 Thu 2026-11-19 | 161.36 | 168.25 | -4.09% | YES | 161.36 | +0.000%
-Fri 2026-11-20 | 156.37 | 167.93 | -6.88% | YES | 156.37 | -0.000%
+Fri 2026-11-20 | 156.37 | 167.93 | -6.88% | YES | 156.37 | +0.000%
 Mon 2026-11-23 | 162.47 | 167.78 | -3.16% | YES | 162.47 | +0.000%
 Tue 2026-11-24 | 161.61 | 167.63 | -3.59% | YES | 161.61 | +0.000%
-Wed 2026-11-25 | 162.95 | 167.52 | -2.73% | YES | 162.95 | -0.000%
-Fri 2026-11-27 | 165.56 | 167.45 | -1.13% | YES | 165.56 | -0.000%
-Mon 2026-11-30 | 166.95 | 167.39 | -0.26% | YES | 166.95 | -0.000%
+Wed 2026-11-25 | 162.95 | 167.52 | -2.73% | YES | 162.95 | +0.000%
+Fri 2026-11-27 | 165.56 | 167.45 | -1.13% | YES | 165.56 | +0.000%
+Mon 2026-11-30 | 166.95 | 167.39 | -0.26% | YES | 166.95 | +0.000%
 
 ## All 10 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)
 
@@ -1439,23 +1439,23 @@ Window opens Sun 2026-11-29 and never closes; the first month-end captured is Mo
 
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-No 50-month SMA episode has begun on or after 2026-11-29. All 10 ETFs closed above their 50-month SMA; tightest current margin +15.87%. This table fills automatically the moment any month-end close crosses below.
+No 50-month SMA episode has begun on or after 2026-11-29. All 10 ETFs closed above their 50-month SMA; tightest current margin +16.64%. This table fills automatically the moment any month-end close crosses below.
 ## Current status (fresh data at run time)
 
 Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month and 200-month SMAs; the 20-month SMA must be ABOVE the 50-month SMA; and both the 20m and 50m SMAs must be ABOVE the 200-month SMA.
 
 Ticker | As of | Close | 50m SMA | Gap now | 20m SMA | Price>20m | Price>50m | 50m<20m | 200m SMA | Price>200m | 20m>200m | 50m>200m | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Mon 2026-11-30 | 91.21 | 78.71 | +15.87% | 82.82 | yes | yes | yes | 57.27 | yes | yes | yes | 91.21 (0.00%)
-RSP | Mon 2026-11-30 | 217.70 | 174.70 | +24.61% | 197.97 | yes | yes | yes | 109.51 | yes | yes | yes | 217.70 (0.00%)
-SOXX | Mon 2026-11-30 | 137.91 | 86.64 | +59.18% | 124.09 | yes | yes | yes | 35.41 | yes | yes | yes | 137.91 (0.00%)
-QQQ | Mon 2026-11-30 | 658.15 | 494.58 | +33.07% | 628.97 | yes | yes | yes | 237.28 | yes | yes | yes | 658.15 (0.00%)
-ACWI | Mon 2026-11-30 | 151.55 | 119.52 | +26.80% | 143.80 | yes | yes | yes | 78.35 | yes | yes | yes | 151.55 (0.00%)
-VTI | Mon 2026-11-30 | 361.08 | 280.91 | +28.54% | 338.97 | yes | yes | yes | 162.49 | yes | yes | yes | 361.08 (0.00%)
-XLK | Mon 2026-11-30 | 161.85 | 117.06 | +38.26% | 152.09 | yes | yes | yes | 53.14 | yes | yes | yes | 161.85 (0.00%)
-SPYM | Mon 2026-11-30 | 86.15 | 66.82 | +28.92% | 80.97 | yes | yes | yes | 37.85 | yes | yes | yes | 86.15 (0.00%)
-XLV | Mon 2026-11-30 | 183.30 | 144.70 | +26.67% | 152.89 | yes | yes | yes | 92.08 | yes | yes | yes | 183.30 (0.00%)
-XLI | Mon 2026-11-30 | 166.95 | 134.29 | +24.32% | 161.79 | yes | yes | yes | 79.75 | yes | yes | yes | 166.95 (0.00%)
+XLP | Mon 2026-11-30 | 91.21 | 78.20 | +16.64% | 82.27 | yes | yes | yes | 56.94 | yes | yes | yes | 91.21 (0.00%)
+RSP | Mon 2026-11-30 | 217.70 | 172.88 | +25.93% | 195.71 | yes | yes | yes | 108.63 | yes | yes | yes | 217.70 (0.00%)
+SOXX | Mon 2026-11-30 | 137.91 | 84.67 | +62.89% | 120.52 | yes | yes | yes | 34.76 | yes | yes | yes | 137.91 (0.00%)
+QQQ | Mon 2026-11-30 | 658.15 | 486.91 | +35.17% | 619.87 | yes | yes | yes | 234.27 | yes | yes | yes | 658.15 (0.00%)
+ACWI | Mon 2026-11-30 | 151.55 | 118.07 | +28.36% | 142.09 | yes | yes | yes | 77.81 | yes | yes | yes | 151.55 (0.00%)
+VTI | Mon 2026-11-30 | 361.08 | 277.31 | +30.21% | 334.74 | yes | yes | yes | 160.99 | yes | yes | yes | 361.08 (0.00%)
+XLK | Mon 2026-11-30 | 161.85 | 115.04 | +40.69% | 149.25 | yes | yes | yes | 52.40 | yes | yes | yes | 161.85 (0.00%)
+SPYM | Mon 2026-11-30 | 86.15 | 65.95 | +30.63% | 79.97 | yes | yes | yes | 37.48 | yes | yes | yes | 86.15 (0.00%)
+XLV | Mon 2026-11-30 | 183.30 | 143.44 | +27.79% | 150.98 | yes | yes | yes | 91.32 | yes | yes | yes | 183.30 (0.00%)
+XLI | Mon 2026-11-30 | 166.95 | 132.64 | +25.87% | 160.07 | yes | yes | yes | 79.08 | yes | yes | yes | 166.95 (0.00%)
 
 Rule check: all 10 ETFs hold price above the 20m, 50m and 200m SMAs, with the 20m SMA above the 50m SMA and both the 20m and 50m SMAs above the 200m SMA.
 
@@ -1478,7 +1478,8 @@ XLI | 79 | 42 | 2 | 1 | 38
 
 - engine selftest: PASS (fresh-cross 4+ bars/4+ day span, standing-below, short-span and shallow rejections, dedupe scenarios)
 - reconciliation: daily 368 verified of 758 raw crossings; monthly 5 verified of 14 raw crossings
-- TradingView anchors (per-anchor convention): XLP 2026-11 0.005% MATCH; XLP 2022-04 0.001% MATCH; XLP 2023-04 0.002% MATCH; RSP 2026-11 0.001% MATCH; SOXX 2026-11 0.002% MATCH; SOXX 2016-04 0.002% MATCH; QQQ 2026-11 0.009% MATCH; QQQ 2025-11 17.285% negative-control PASS; XLK 2026-11 0.002% MATCH; XLV 2018-01 0.162% MATCH
+- TradingView anchors (per-anchor convention): XLP 2026-11 0.654% VIOLATION; XLP 2022-04 0.001% MATCH; XLP 2023-04 0.002% MATCH; RSP 2026-11 1.042% VIOLATION; SOXX 2026-11 2.279% VIOLATION; SOXX 2016-04 0.002% MATCH; QQQ 2026-11 1.543% VIOLATION; QQQ 2025-11 17.285% negative-control PASS; XLK 2026-11 1.723% VIOLATION; XLV 2018-01 0.162% MATCH
 - cross-source: 494 verified OK, 0 mismatches, 0 unverified (pre-cap rows beyond the stockanalysis.com 5-year history limit)
 - parameters in force: SMA_WINDOW=50, MIN_HISTORY=51, DENOISE_MIN_GAP=1%, DENOISE_MIN_BARS_BELOW=2 (monthly), DENOISE_MIN_BARS_BELOW_DAILY=4, DENOISE_MIN_SPAN_DAYS=4, FRESH_WINDOW_DAILY=8, FRESH_WINDOW_MONTHLY=2, MAX_CROSS_SOURCE_DEVIATION=0.5%, ANCHOR_MATCH_MAX_DEVIATION=0.15%, MONTHLY_LEDGER_START=2023-01-01, MONTHLY_LEDGER_START_2024=2024-01-01
 
+**DRIFT ALARM: selftest, TradingView anchor or sealed-baseline check FAILED — results are NOT validated.**

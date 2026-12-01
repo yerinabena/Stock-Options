@@ -18,7 +18,14 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import drift_guard
 from backtest_50sma import WINDOW, crossings, qualifies, sma_series
-from drift_guard import completed_months, drift_alarms, new_bars, seal_series, verify_ref
+from drift_guard import (
+    completed_months,
+    drift_alarms,
+    merged_with_seal,
+    new_bars,
+    seal_series,
+    verify_ref,
+)
 from sma_common import (
     DENOISE_MIN_BARS_BELOW,
     DENOISE_MIN_BARS_BELOW_DAILY,
@@ -151,6 +158,60 @@ def test_crossings_and_denoise() -> None:
     assert DENOISE_MIN_BARS_BELOW == 2 and DENOISE_MIN_BARS_BELOW_DAILY == 4
     assert DENOISE_MIN_GAP == 0.01 and DENOISE_MIN_SPAN_DAYS == 4
     assert WINDOW == 50
+
+
+def test_denoise_boundaries() -> None:
+    """Exact boundary semantics of the de-noise filters (no off-by-one drift)."""
+    deep = {"close": 99.0, "sma": 100.0}
+    assert (deep["close"] - deep["sma"]) / deep["sma"] == -DENOISE_MIN_GAP
+    assert qualifies(deep, 1, 60, monthly=True) is True, "gap exactly -1% with span exactly 60d is verified"
+    assert qualifies(deep, 1, 59, monthly=True) is False, "span 59d is noise on the monthly tier"
+    shallow_span_ok = {"close": 99.99, "sma": 100.0}
+    assert qualifies(shallow_span_ok, 2, 60, monthly=True) is True, "2+ bars leg with span exactly 60d"
+    assert qualifies(shallow_span_ok, 1, 60, monthly=True) is False, "1 bar, shallow gap, is noise"
+    daily_edge = {"close": 99.0, "sma": 100.0}
+    assert qualifies(daily_edge, 4, 4) is True, "daily tier: 4 bars and 4-day span is the alert boundary"
+    assert qualifies(daily_edge, 3, 30) is False, "3 bars is noise on the daily tier"
+    assert qualifies(daily_edge, 4, 3) is False, "3-day span is noise on the daily tier"
+
+
+def test_close_equal_sma_not_below() -> None:
+    """A close exactly AT the SMA is a recovery, not a continuation below."""
+    dates = [date(2024, 1, 1) + timedelta(days=i) for i in range(5)]
+    closes = [100.0, 100.0, 95.0, 95.0, 100.0]
+    events = crossings(dates, closes, date(2018, 1, 1), last_index=len(closes) - 1, window=2)
+    assert len(events) == 1, events
+    event = events[0]
+    assert event["date"] == dates[2], "crossing starts on the first close below"
+    assert event["exit_date"] == dates[3], "close == SMA exits the episode on the equal bar"
+    assert event["exit_close"] == event["exit_sma"]
+
+
+def test_merged_with_seal() -> None:
+    """Sealed history wins; live fills only unknown bars; monthly collapse dedupes."""
+    sealed = {"2016-11-01": 50.58, "2016-11-30": 50.58, "2016-12-30": 51.71}
+    fresh = [
+        (date(2016, 11, 1), 50.58),
+        (date(2016, 12, 30), 51.71),
+        (date(2017, 1, 31), 55.0),
+    ]
+    merged = merged_with_seal(sealed, fresh, monthly=True)
+    assert merged == [
+        (date(2016, 11, 30), 50.58),
+        (date(2016, 12, 30), 51.71),
+        (date(2017, 1, 31), 55.0),
+    ], "one bar per month, sealed wins, latest sealed date represents the month"
+    merged_dates = merged_with_seal(sealed, fresh)
+    assert [d for d, _ in merged_dates] == [
+        date(2016, 11, 1),
+        date(2016, 11, 30),
+        date(2016, 12, 30),
+        date(2017, 1, 31),
+    ], "date-keyed mode keeps every sealed bar (daily kind)"
+    tampered_fresh = [(date(2016, 12, 30), 99.0), (date(2017, 1, 31), 55.0)]
+    guarded = merged_with_seal(sealed, tampered_fresh, monthly=True)
+    assert guarded[1] == (date(2016, 12, 30), 51.71), "a drifted live bar must not enter the computation"
+    assert merged_with_seal({}, fresh) == fresh, "no seal yet: live series used as-is"
 
 
 def test_drift_alarms() -> None:
@@ -292,6 +353,9 @@ def main() -> int:
     test_sma_conventions()
     test_completed_months()
     test_crossings_and_denoise()
+    test_denoise_boundaries()
+    test_close_equal_sma_not_below()
+    test_merged_with_seal()
     test_weekly_series()
     test_weekly_crossings_denoise()
     test_drift_alarms()

@@ -13,6 +13,7 @@ on:
       - "scripts/drift_guard.py"
       - "scripts/seal_baseline.py"
       - "scripts/selftest_gates.py"
+      - "scripts/verify_pipeline.py"
 
 permissions:
   contents: write
@@ -46,6 +47,8 @@ jobs:
         run: python scripts/backtest_20sma_etf.py
       - name: Run 200-week SMA ledger (passing tickers only)
         run: python scripts/backtest_200w.py
+      - name: Four-eyes verification (independent recomputation from the sealed baseline)
+        run: python scripts/verify_pipeline.py
       - name: Upload report artifact
         if: always()
         uses: actions/upload-artifact@v4

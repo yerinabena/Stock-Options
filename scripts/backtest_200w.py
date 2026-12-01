@@ -48,6 +48,7 @@ from backtest_50sma import (
 from drift_guard import (
     drift_alarms,
     load as load_baseline,
+    merged_with_seal,
     verify_ref,
 )
 from sma_common import (
@@ -144,6 +145,8 @@ def main() -> int:
             lines.append("")
             continue
 
+        daily_raw = daily
+        daily = merged_with_seal(sealed_daily.get(ticker, {}), daily)
         d_dates = [d for d, _ in daily]
         d_closes = [c for _, c in daily]
         close = d_closes[-1]
@@ -171,7 +174,8 @@ def main() -> int:
             lines.append("")
             continue
 
-        series, autopsy_m = build_monthly_series(daily, monthly)
+        series_raw, autopsy_m = build_monthly_series(daily_raw, monthly)
+        series = merged_with_seal(sealed_month_end.get(ticker, {}), series_raw, monthly=True)
         s_closes = [c for _, c in series]
         w_series, autopsy_w = build_weekly_series(daily, weekly)
         w_completed = completed_weeks(w_series)
@@ -197,7 +201,7 @@ def main() -> int:
             else (d_dates[0] if d_dates else None)
         )
         alarms = drift_alarms(
-            ticker, series, sealed, window_start=window_start
+            ticker, series_raw, sealed, window_start=window_start
         )
         all_alarms.extend(alarms)
 
