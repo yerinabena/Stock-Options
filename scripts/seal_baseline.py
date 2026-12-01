@@ -23,7 +23,15 @@ sys.path.insert(0, os.path.dirname(__file__))
 from backtest_20sma import STOCKS, build_monthly_series
 from backtest_50sma import fetch_stockanalysis_closes
 from datetime import date, datetime, timedelta, timezone
-from drift_guard import completed_months, drift_alarms, load, new_bars, seal_series
+from drift_guard import (
+    collapse_month_map,
+    collapse_month_pairs,
+    completed_months,
+    drift_alarms,
+    load,
+    new_bars,
+    seal_series,
+)
 from etf_sma_monitor import ETF_TICKERS, fetch_yahoo_closes
 
 
@@ -55,20 +63,27 @@ def main() -> int:
         daily_start = daily_done[0][0] if daily_done else None
         for kind, source, window_start in (
             ("month_end", series, daily_start),
-            ("yahoo_monthly", monthly, None),
+            # Yahoo's monthly feed can carry a stale duplicate bar for a just-
+            # completed month (e.g. a mid-month 2026-11-01 stamp next to the final
+            # 2026-11-30 bar). Collapse to one bar per month (latest wins) so the
+            # seal and the drift check only ever see the final bar for a month.
+            ("yahoo_monthly", collapse_month_pairs(monthly), None),
             ("daily", daily_done, daily_start),
         ):
+            sealed_map = sealed.get(kind, {}).get(ticker, {})
+            if kind == "yahoo_monthly":
+                sealed_map = collapse_month_map(sealed_map)
             alarms = drift_alarms(
                 ticker,
                 source,
-                sealed.get(kind, {}).get(ticker, {}),
+                sealed_map,
                 window_start=window_start,
             )
             if alarms:
                 for alarm in alarms:
                     print(f"DRIFT ALARM: {alarm}")
                 abort = True
-            added = new_bars(source, sealed.get(kind, {}).get(ticker, {}))
+            added = new_bars(source, sealed_map)
             notes = seal_series(kind, ticker, source, reseal=args.reseal)
             for note in notes:
                 print(f"seal: {note}")

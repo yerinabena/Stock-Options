@@ -62,16 +62,20 @@ ANCHOR_MATCH_MAX_DEVIATION = 0.0015
 
 TV_ANCHORS = {
     "XLP": {
-        "2026-11": {"sma": 78.71, "expect": "match"},
+        # 2026-11 is a SETTLED month: Yahoo's monthly feed still carries a stale
+        # duplicate Nov bar (2026-11-01, mid-month price) next to the final one
+        # (2026-11-30), so the screenshot-era "completed months" reading no longer
+        # exists. The settled bar incl. November's final close is the anchor.
+        "2026-11": {"sma": 78.71, "expect": "match", "convention": "incl. live month"},
         "2022-04": {"sma": 62.26, "expect": "match", "convention": "incl. live month"},
         "2023-04": {"sma": 67.22, "expect": "match", "convention": "incl. live month"},
     },
-    "RSP": {"2026-11": {"sma": 174.70, "expect": "match"}},
+    "RSP": {"2026-11": {"sma": 174.70, "expect": "match", "convention": "incl. live month"}},
     "SOXX": {
-        "2026-11": {"sma": 86.64, "expect": "match"},
+        "2026-11": {"sma": 86.64, "expect": "match", "convention": "incl. live month"},
         "2016-04": {"sma": 8.30, "expect": "match", "convention": "incl. live month"},
     },
-    "XLK": {"2026-11": {"sma": 117.06, "expect": "match"}},
+    "XLK": {"2026-11": {"sma": 117.06, "expect": "match", "convention": "incl. live month"}},
     "XLV": {
         "2018-01": {
             "sma": 70.76, "expect": "match", "convention": "incl. live month",
@@ -79,7 +83,7 @@ TV_ANCHORS = {
         },
     },
     "QQQ": {
-        "2026-11": {"sma": 494.54, "expect": "match"},
+        "2026-11": {"sma": 494.54, "expect": "match", "convention": "incl. live month"},
         "2025-11": {"sma": 494.54, "expect": "mismatch"},
     },
 }

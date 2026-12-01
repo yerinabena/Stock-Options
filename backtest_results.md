@@ -15,7 +15,7 @@ monthly (max); every event verified against stockanalysis.com full daily history
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
 - drift-guard: 336 sealed baseline bars, 0 alarm(s) on this ticker
 - audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
-- XLP 50m SMA at 2026-11 (incl. live month): computed 78.68 (bar close 91.21) vs TradingView 78.71 (deviation 0.032%)
+- XLP 50m SMA at 2026-11 (incl. live month): computed 78.68 (bar close 91.21) vs TradingView 78.71 (deviation 0.032%) MATCH
 - XLP 50m SMA at 2026-11 (completed months only): computed 78.20 (bar close 91.21) vs TradingView 78.71 (deviation 0.654%)
 - XLP 50m SMA at 2022-04 (incl. live month): computed 62.26 (bar close 77.64) vs TradingView 62.26 (deviation 0.001%) MATCH
 - XLP 50m SMA at 2022-04 (completed months only): computed 61.78 (bar close 77.64) vs TradingView 62.26 (deviation 0.777%)
@@ -151,7 +151,7 @@ Mon 2026-10-12 | 84.41 | 84.01 | +0.47% | no | 84.41 | +0.000%
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
 - drift-guard: 284 sealed baseline bars, 0 alarm(s) on this ticker
 - audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
-- RSP 50m SMA at 2026-11 (incl. live month): computed 174.69 (bar close 217.70) vs TradingView 174.70 (deviation 0.007%)
+- RSP 50m SMA at 2026-11 (incl. live month): computed 174.69 (bar close 217.70) vs TradingView 174.70 (deviation 0.007%) MATCH
 - RSP 50m SMA at 2026-11 (completed months only): computed 172.88 (bar close 217.70) vs TradingView 174.70 (deviation 1.042%)
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 1 verified alert(s)
@@ -292,7 +292,7 @@ Wed 2026-11-25 | 215.74 | 214.82 | +0.43% | no | 215.74 | +0.000%
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
 - drift-guard: 305 sealed baseline bars, 0 alarm(s) on this ticker
 - audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
-- SOXX 50m SMA at 2026-11 (incl. live month): computed 86.71 (bar close 137.91) vs TradingView 86.64 (deviation 0.087%)
+- SOXX 50m SMA at 2026-11 (incl. live month): computed 86.71 (bar close 137.91) vs TradingView 86.64 (deviation 0.087%) MATCH
 - SOXX 50m SMA at 2026-11 (completed months only): computed 84.67 (bar close 137.91) vs TradingView 86.64 (deviation 2.279%)
 - SOXX 50m SMA at 2016-04 (incl. live month): computed 8.30 (bar close 9.71) vs TradingView 8.30 (deviation 0.002%) MATCH
 - SOXX 50m SMA at 2016-04 (completed months only): computed 8.23 (bar close 9.71) vs TradingView 8.30 (deviation 0.793%)
@@ -429,7 +429,7 @@ Mon 2026-11-30 | 137.91 | 164.49 | -16.16% | YES | 137.91 | +0.000%
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
 - drift-guard: 333 sealed baseline bars, 0 alarm(s) on this ticker
 - audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
-- QQQ 50m SMA at 2026-11 (incl. live month): computed 494.73 (bar close 658.15) vs TradingView 494.54 (deviation 0.038%)
+- QQQ 50m SMA at 2026-11 (incl. live month): computed 494.73 (bar close 658.15) vs TradingView 494.54 (deviation 0.038%) MATCH
 - QQQ 50m SMA at 2026-11 (completed months only): computed 486.91 (bar close 658.15) vs TradingView 494.54 (deviation 1.543%)
 - QQQ 50m SMA at 2025-11 (incl. live month): computed 414.28 (bar close 619.25) vs TradingView 494.54 (deviation 16.229%)
 - QQQ 50m SMA at 2025-11 (completed months only): computed 409.06 (bar close 619.25) vs TradingView 494.54 (deviation 17.285%)
@@ -861,7 +861,7 @@ Mon 2026-11-30 | 361.08 | 371.91 | -2.91% | YES | 361.08 | +0.000%
 - cross-source coverage: 2021-11-30 to 2026-11-30 (stockanalysis range 10Y)
 - drift-guard: 336 sealed baseline bars, 0 alarm(s) on this ticker
 - audit: monthly: 1 calendar gaps > 45d (e.g. 2026-10-01 -> 2026-11-30)
-- XLK 50m SMA at 2026-11 (incl. live month): computed 117.09 (bar close 161.85) vs TradingView 117.06 (deviation 0.027%)
+- XLK 50m SMA at 2026-11 (incl. live month): computed 117.09 (bar close 161.85) vs TradingView 117.06 (deviation 0.027%) MATCH
 - XLK 50m SMA at 2026-11 (completed months only): computed 115.04 (bar close 161.85) vs TradingView 117.06 (deviation 1.723%)
 
 ### 50-month SMA episode ledger (PRIMARY FOCUS), 2018-01-01 to date: 0 verified alert(s)
@@ -1478,8 +1478,7 @@ XLI | 79 | 42 | 2 | 1 | 38
 
 - engine selftest: PASS (fresh-cross 4+ bars/4+ day span, standing-below, short-span and shallow rejections, dedupe scenarios)
 - reconciliation: daily 368 verified of 758 raw crossings; monthly 5 verified of 14 raw crossings
-- TradingView anchors (per-anchor convention): XLP 2026-11 0.654% VIOLATION; XLP 2022-04 0.001% MATCH; XLP 2023-04 0.002% MATCH; RSP 2026-11 1.042% VIOLATION; SOXX 2026-11 2.279% VIOLATION; SOXX 2016-04 0.002% MATCH; QQQ 2026-11 1.543% VIOLATION; QQQ 2025-11 17.285% negative-control PASS; XLK 2026-11 1.723% VIOLATION; XLV 2018-01 0.162% MATCH
+- TradingView anchors (per-anchor convention): XLP 2026-11 0.032% MATCH; XLP 2022-04 0.001% MATCH; XLP 2023-04 0.002% MATCH; RSP 2026-11 0.007% MATCH; SOXX 2026-11 0.087% MATCH; SOXX 2016-04 0.002% MATCH; QQQ 2026-11 0.038% MATCH; QQQ 2025-11 17.285% negative-control PASS; XLK 2026-11 0.027% MATCH; XLV 2018-01 0.162% MATCH
 - cross-source: 494 verified OK, 0 mismatches, 0 unverified (pre-cap rows beyond the stockanalysis.com 5-year history limit)
 - parameters in force: SMA_WINDOW=50, MIN_HISTORY=51, DENOISE_MIN_GAP=1%, DENOISE_MIN_BARS_BELOW=2 (monthly), DENOISE_MIN_BARS_BELOW_DAILY=4, DENOISE_MIN_SPAN_DAYS=4, FRESH_WINDOW_DAILY=8, FRESH_WINDOW_MONTHLY=2, MAX_CROSS_SOURCE_DEVIATION=0.5%, ANCHOR_MATCH_MAX_DEVIATION=0.15%, MONTHLY_LEDGER_START=2023-01-01, MONTHLY_LEDGER_START_2024=2024-01-01
 
-**DRIFT ALARM: selftest, TradingView anchor or sealed-baseline check FAILED — results are NOT validated.**

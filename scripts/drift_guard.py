@@ -135,6 +135,34 @@ def merged_with_seal(
     return sorted(merged.items())
 
 
+def collapse_month_map(sealed_map: dict) -> dict:
+    """One bar per calendar month (latest date wins) from a {iso: close} map.
+
+    The append-only seal can legitimately hold two bars for one month (the
+    old Yahoo month-start stamp next to the later daily-derived month-end,
+    e.g. 2016-11-01 and 2016-11-30) and Yahoo itself returns duplicate bars
+    for just-completed months. Any month-counted comparison must collapse
+    first or the month counts twice.
+    """
+    best: dict[tuple[int, int], tuple[date, float]] = {}
+    for iso, value in sealed_map.items():
+        d = date.fromisoformat(iso)
+        key = (d.year, d.month)
+        if key not in best or d > best[key][0]:
+            best[key] = (d, float(value))
+    return {d.isoformat(): v for _k, (d, v) in sorted(best.items())}
+
+
+def collapse_month_pairs(pairs) -> list[tuple[date, float]]:
+    """One bar per calendar month (latest date wins) from a (date, close) list."""
+    best: dict[tuple[int, int], tuple[date, float]] = {}
+    for d, c in pairs:
+        key = (d.year, d.month)
+        if key not in best or d > best[key][0]:
+            best[key] = (d, c)
+    return sorted(best.values())
+
+
 def verify_ref(event_date: date, close: float, refs: dict, sealed_map: dict) -> str:
     """Cross-source verification with sealed-baseline fallback.
 
@@ -178,7 +206,14 @@ def seal_series(kind: str, ticker: str, series: list[tuple[date, float]], reseal
     for d, close in sorted(series):
         iso = d.isoformat()
         if iso in bucket:
-            if abs(bucket[iso] - close) / bucket[iso] > DRIFT_TOLERANCE:
+            # Compare against the value that would actually be stored (the
+            # seal stores round(close, 4)); comparing the raw float against
+            # the rounded sealed value makes 4-dp rounding itself exceed the
+            # relative tolerance on sub-$0.05 pre-split bars (autopsied: NVDA
+            # 1999-05/06). Same rel+abs rule as drift_alarms().
+            fresh_val = round(close, 4)
+            deviation = abs(bucket[iso] - fresh_val) / bucket[iso]
+            if deviation > DRIFT_TOLERANCE and abs(bucket[iso] - fresh_val) > DRIFT_ABS_TOLERANCE:
                 if reseal:
                     old = bucket[iso]
                     bucket[iso] = round(close, 4)
