@@ -383,8 +383,9 @@ def rule_gate(
     rising2/rising_note from rising_check(): the last 2 completed monthly
     bars must be rising (green). Failing either (or insufficient history)
     removes the ticker from the consolidated analysis. SMA-vs-SMA ordering
-    violations (20m below 50m, 20m/50m below 200m) are warnings only — they
-    do not remove a ticker whose price is above all three SMAs. A missing
+    violations (20m below 50m, 20m/50m below 200m) FAIL the rule and remove
+    the ticker: the pass rule requires the full 20m > 50m > 200m stack order
+    (simulation-verified: zero current passers are affected). A missing
     200m SMA (young listing) passes with a caveat instead of failing.
     Callers that omit rising2 get the price-only gate (ETF ledgers).
 
@@ -410,9 +411,9 @@ def rule_gate(
         failed.append("price below 200m SMA")
     if sma50 is not None:
         if not (sma20 > sma50):
-            warnings.append("20m SMA below 50m SMA")
+            failed.append("20m SMA below 50m SMA")
         if not (sma50 > sma200):
-            warnings.append("50m SMA below 200m SMA")
+            failed.append("50m SMA below 200m SMA")
     if not (sma20 > sma200):
-        warnings.append("20m SMA below 200m SMA")
-    return failed, warnings, False
+        failed.append("20m SMA below 200m SMA")
+    return failed, [], False
