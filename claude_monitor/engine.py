@@ -2,7 +2,9 @@
 import json, urllib.request, sys, time
 from datetime import date, datetime, timedelta, timezone
 ETF=['XLP','RSP','SOXX','QQQ','ACWI','VTI','XLK','SPYM','XLV','XLI']
-STK=['AAPL','AMAT','AMD','ANET','AVGO','CRWD','CSCO','DELL','IBM','LRCX','MSFT','MU','NVDA','ORCL','PLTR','SKHY','TSM','TXN']
+STK=['AAPL','ADBE','ADI','ADSK','ALAB','AMAT','AMD','ANET','APH','ASTS','AVGO','CDNS','CIEN','COHR','CRM','CRWD','CRWV','CSCO','DDOG','DELL','ENTG','FFIV','FICO','FLEX','FROG','FSLR','FTNT','FTV','GEN','GLW','GWRE','HPE','HPQ','IBM','INTC','IONQ','IOT','JBL','KEYS','KLAC','LFUS','LITE','LRCX','LSCC','MCHP','MDB','MKSI','MPWR','MRVL','MSFT','MSTR','MTSI','MU','NET','NOW','NTAP','NTSK','NVDA','NXT','ON','ORCL','P','PLTR','Q','QCOM','RBRK','SITM','SKHY','SMCI','SMTC','SNDK','SNOW','SNPS','SNX','SSNC','STX','SWKS','TEAM','TER','TOST','TRMB','TSM','TWLO','TXN','U','UBER','VSAT','WDAY','WDC','XYZ','ZBRA']
+# Single-source tickers whose SMA could not be confirmed by a second source (audit 2026-12-02)
+UNVERIFIED={'SNDK'}
 START=date(2018,1,1)
 EPOCH=datetime(1970,1,1,tzinfo=timezone.utc)
 def fetch(t):
@@ -54,6 +56,18 @@ def episodes(bars, n, min_bars, min_span, complete_upto, pending=None):
     return out
 
 
+def live_status(d, m, w):
+    """Latest price vs SMAs that include the current unfinished bar (finviz-style). Informational only:
+    alerts still require a completed bar."""
+    px = d[-1][1]; out = {'price': px, 'date': str(d[-1][0])}
+    for key, bars, n in (('20m', m, 20), ('50m', m, 50), ('200w', w, 200)):
+        cl = [c for _, c in bars]
+        if len(cl) >= n:
+            sma = sum(cl[-n:]) / n
+            out[key] = {'sma': sma, 'above': px >= sma, 'gap': px / sma - 1}
+    return out
+
+
 def run_all():
     """Compute every ledger for every ticker using completed bars only."""
     now = datetime.now(timezone.utc).date()
@@ -69,7 +83,8 @@ def run_all():
         pend = {'50m': [], '20m': [], '200w': []}
         res[t] = {'50m': episodes(m, 50, 2, 60, lme, pend['50m']), '20m': episodes(m, 20, 2, 60, lme, pend['20m']),
                   '200w': episodes(w, 200, 2, 60, lwe, pend['200w']), 'pending': pend, '50d': episodes(d, 50, 4, 4, d[-1][0]),
-                  'last': str(d[-1][0]), 'last_month_end': str(lme), 'last_week_end': str(lwe)}
+                  'last': str(d[-1][0]), 'last_month_end': str(lme), 'last_week_end': str(lwe),
+                  'live': live_status(d, m, w)}
     return res
 
 

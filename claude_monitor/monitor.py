@@ -7,7 +7,7 @@ LOOKBACK days; a NEW episode is one whose crossing bar closed in that window
 """
 import json, html, sys
 from datetime import date, datetime, timedelta, timezone
-from engine import run_all, ETF, STK
+from engine import run_all, ETF, STK, UNVERIFIED
 
 LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'),
            ('A3', 'ETFs · 200-week SMA', ETF, '200w'), ('B1', 'Stocks · 20-month SMA', STK, '20m'),
@@ -24,11 +24,14 @@ def main():
         for t in tks:
             for e in res[t][k]:
                 row = dict(ledger=code, title=title, ticker=t, **{x: str(v) for x, v in e.items()})
+                lv = res[t]['live'].get(k); row['live'] = (f"{'ABOVE' if lv['above'] else 'below'} ({lv['gap']:+.1%}) @ {res[t]['live']['date']}" if lv else 'n/a')
                 if e['rec'] and e['rec'] > since: rec.append(row)
                 if e['qdate'] > since: new.append(row)   # first met the de-noise rule this week
                 if not e['rec']: ongoing.append(row)
             for e in res[t]['pending'][k]:                # crossed below, not yet confirmed
-                early.append(dict(ledger=code, title=title, ticker=t, **{x: str(v) for x, v in e.items()}))
+                row = dict(ledger=code, title=title, ticker=t, **{x: str(v) for x, v in e.items()})
+                lv = res[t]['live'].get(k); row['live'] = (f"{'ABOVE' if lv['above'] else 'below'} ({lv['gap']:+.1%}) @ {res[t]['live']['date']}" if lv else 'n/a')
+                early.append(row)
     out = dict(run_date=str(today), since=str(since), recoveries=rec, new_episodes=new, ongoing=ongoing, early_warning=early,
                last_month_end=res[ETF[0]]['last_month_end'], last_week_end=res[ETF[0]]['last_week_end'])
     json.dump(out, open('alert.json', 'w'), indent=1)
@@ -38,10 +41,11 @@ def main():
         b = ''.join('<tr>' + ''.join(f'<td>{html.escape(f(r))}</td>' for _, f in cols) + '</tr>' for r in rows)
         return f'<table border="1" cellpadding="5" style="border-collapse:collapse">{"<tr>"+h+"</tr>"}{b}</table>'
     pc = lambda x: f"{float(x)*100:+.2f}%"
-    cols = [('Ledger', lambda r: f"{r['ledger']} {r['title']}"), ('Ticker', lambda r: r['ticker']),
+    cols = [('Ledger', lambda r: f"{r['ledger']} {r['title']}"), ('Ticker', lambda r: r['ticker'] + (' ⚠ UNVERIFIED — confirm on chart' if r['ticker'] in UNVERIFIED else '')),
             ('Slid below', lambda r: r['date']), ('Gap at cross', lambda r: pc(r['gap'])),
             ('Bars below', lambda r: r['bars']), ('Deepest', lambda r: f"{pc(r['deep'])} ({r['deepd']})"),
-            ('Recovered', lambda r: f"{r['rec']} ({pc(r['recgap'])})" if r['rec'] != 'None' else 'ONGOING')]
+            ('Recovered', lambda r: f"{r['rec']} ({pc(r['recgap'])})" if r['rec'] != 'None' else 'ONGOING'),
+            ('Live now (not yet confirmed)', lambda r: r.get('live', 'n/a'))]
     body = (f"<h2>Weekly SMA recovery monitor — {today}</h2>"
             f"<p>Window: recoveries/new episodes closed after {since}. Completed bars only "
             f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>"
