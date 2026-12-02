@@ -427,6 +427,21 @@ def compare_row(
         if deepest_pct is None or deepest_date is None:
             REPORT.error(f"{label}: deepest point missing on the ongoing row: {cells[7]}")
             return
+        if deepest_date > last_sealed:
+            # Ongoing rows track the live (unsealed) close by design; a deepest
+            # point past the last sealed bar cannot be recomputed from the seal.
+            # It must still be at least as deep as the sealed-only recomputation.
+            if deepest_pct > ep["depth"] + GAP_TOL:
+                REPORT.error(
+                    f"{label}: live deepest {deepest_pct:.4%} on {deepest_date} is shallower "
+                    f"than sealed recomputation {ep['depth']:.4%}"
+                )
+            else:
+                REPORT.warn(
+                    f"{label}: deepest point {deepest_date} is past the last sealed bar "
+                    f"{last_sealed} (live close) — not recomputable from the seal"
+                )
+            return
         if abs(deepest_pct - ep["depth"]) > GAP_TOL:
             REPORT.error(
                 f"{label}: deepest {deepest_pct:.4%} vs recomputed {ep['depth']:.4%} "

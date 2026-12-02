@@ -296,7 +296,7 @@ def main() -> int:
             lines.append(f"note: stockanalysis fetch failed ({error}); events marked unverified")
         sealed = sealed_yahoo_monthly.get(ticker, {})
         sealed_d = sealed_daily.get(ticker, {})
-        baseline_alarms.extend(drift_alarms(ticker, monthly, sealed))
+        baseline_alarms.extend(drift_alarms(ticker, monthly, sealed, by_month=True))
         baseline_alarms.extend(drift_alarms(ticker, daily, sealed_d, flag_missing=False))
         daily = merged_with_seal(sealed_d, daily)
         monthly = merged_with_seal(sealed, monthly, monthly=True)
