@@ -23,25 +23,39 @@ Offline recomputation from the **sealed baseline** (`data/baseline/month_end_clo
 | XLV | 183.30 | 150.98 | 143.44 | 91.32 | OK | PASS |
 | XLI | 166.95 | 160.07 | 132.64 | 79.08 | OK | PASS |
 | AAPL | 354.00 | 265.49 | 219.42 | 87.42 | OK | PASS |
+| ALAB | 219.25 | 197.70 | n/a | n/a | — | FAIL (price/green) |
 | AMAT | 331.63 | 319.75 | 221.83 | 87.42 | OK | FAIL (price/green) |
 | AMD | 427.78 | 289.83 | 188.58 | 69.69 | OK | FAIL (price/green) |
 | ANET | 182.13 | 141.11 | 93.88 | n/a | — | FAIL (price/green) |
 | AVGO | 324.30 | 327.83 | 200.18 | 64.76 | OK | FAIL (price/green) |
+| BSY | 41.87 | 41.35 | 44.73 | n/a | — | FAIL (price/green) |
+| CDNS | 306.92 | 323.45 | 277.69 | 106.12 | OK | FAIL (price/green) |
+| CHYM | 33.66 | n/a | n/a | n/a | — | FAIL (price/green) |
 | CRWD | 235.24 | 144.29 | 92.67 | n/a | — | FAIL (price/green) |
 | CSCO | 98.13 | 84.39 | 64.45 | 41.10 | OK | FAIL (price/green) |
+| DDOG | 170.86 | 167.24 | 130.89 | n/a | — | FAIL (price/green) |
 | DELL | 328.40 | 227.31 | 139.59 | n/a | — | FAIL (price/green) |
+| ENTG | 146.33 | 110.71 | 106.43 | 52.70 | OK | FAIL (price/green) |
+| FTNT | 144.42 | 109.14 | 84.31 | 32.32 | OK | FAIL (price/green) |
+| GLW | 108.60 | 111.00 | 66.27 | 35.49 | OK | FAIL (price/green) |
 | IBM | 245.24 | 263.49 | 206.84 | 143.83 | OK | FAIL (price/green) |
+| IOT | 40.48 | 36.62 | 32.73 | n/a | — | FAIL (price/green) |
 | LRCX | 198.08 | 199.43 | 121.90 | 43.04 | OK | FAIL (price/green) |
+| LSCC | 114.41 | 87.55 | 76.21 | 30.52 | OK | FAIL (price/green) |
+| MDB | 327.89 | 304.07 | 299.44 | n/a | — | FAIL (price/green) |
 | MSFT | 487.20 | 460.55 | 396.36 | 170.23 | OK | FAIL (price/green) |
 | MU | 690.46 | 453.09 | 230.51 | 83.18 | OK | FAIL (price/green) |
 | NVDA | 152.55 | 181.16 | 113.88 | 32.16 | OK | FAIL (price/green) |
+| OKTA | 216.20 | 113.12 | 93.07 | n/a | — | FAIL (price/green) |
 | ORCL | 110.44 | 181.15 | 144.24 | 65.25 | OK | FAIL (price/green) |
+| PANW | 403.96 | 234.12 | 175.17 | n/a | — | FAIL (price/green) |
 | PLTR | 168.39 | 151.90 | 76.28 | n/a | — | FAIL (price/green) |
 | SKHY | 127.46 | n/a | n/a | n/a | — | FAIL (price/green) |
 | TSM | 365.37 | 320.86 | 202.84 | 80.63 | OK | FAIL (price/green) |
+| TWLO | 187.48 | 151.05 | 102.68 | n/a | — | FAIL (price/green) |
 | TXN | 284.44 | 221.25 | 195.57 | 107.26 | OK | FAIL (price/green) |
 
-**Passing: 11/28** — XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI, AAPL. Failing: 17/28.
+**Passing: 11/28** — XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI, AAPL. Failing: 31/28.
 
 ## Per-ticker summary — verified episode counts 2018-01-01 → date
 
@@ -58,22 +72,36 @@ Offline recomputation from the **sealed baseline** (`data/baseline/month_end_clo
 | XLV | 3 | 1 | 39 | 1 | 44 | -9.2% | -23.9% | — |
 | XLI | 3 | 1 | 42 | 0 | 46 | -21.3% | -36.2% | 50d |
 | AAPL | 3 | 0 | 40 | 0 | 43 | -14.5% | -24.8% | — |
+| ALAB | 0 | 0 | 8 | 0 | 8 | — | -41.0% | 50d |
 | AMAT | 4 | 0 | 36 | 0 | 40 | -34.8% | -35.3% | 50d |
 | AMD | 3 | 2 | 42 | 1 | 48 | -39.6% | -37.7% | 50d |
 | ANET | 2 | 1 | 46 | 0 | 49 | -23.2% | -31.9% | 50d |
 | AVGO | 3 | 0 | 48 | 0 | 51 | -15.1% | -42.3% | 50d |
+| BSY | 2 | 2 | 32 | 2 | 38 | -31.2% | -31.8% | 50m, 200w |
+| CDNS | 1 | 0 | 40 | 0 | 41 | -9.0% | -23.4% | 50d |
+| CHYM | 0 | 0 | 4 | 0 | 4 | — | -23.1% | — |
 | CRWD | 2 | 0 | 31 | 1 | 34 | -47.4% | -42.9% | 50d |
 | CSCO | 4 | 3 | 40 | 3 | 50 | -23.3% | -27.2% | 50d |
+| DDOG | 4 | 1 | 33 | 1 | 39 | -40.2% | -34.0% | 50d |
 | DELL | 3 | 0 | 35 | 0 | 38 | -29.9% | -41.0% | 50d |
+| ENTG | 4 | 3 | 55 | 3 | 65 | -41.3% | -35.2% | 50d |
+| FTNT | 5 | 0 | 35 | 0 | 40 | -15.7% | -32.1% | 50d |
+| GLW | 4 | 4 | 47 | 2 | 57 | -32.0% | -32.6% | 50d |
 | IBM | 8 | 2 | 38 | 1 | 49 | -22.8% | -29.6% | 20m |
+| IOT | 1 | 0 | 16 | 0 | 17 | -31.8% | -31.6% | 50d |
 | LRCX | 4 | 0 | 42 | 0 | 46 | -35.0% | -36.2% | 50d |
+| LSCC | 6 | 3 | 41 | 2 | 52 | -36.3% | -35.2% | — |
+| MDB | 2 | 2 | 42 | 4 | 50 | -56.2% | -37.6% | 50d |
 | MSFT | 3 | 0 | 35 | 0 | 38 | -17.2% | -19.5% | 50d |
 | MU | 3 | 1 | 45 | 3 | 52 | -34.0% | -36.8% | 50d |
 | NVDA | 2 | 0 | 38 | 0 | 40 | -39.7% | -39.4% | 50d |
+| OKTA | 3 | 1 | 34 | 3 | 41 | -69.5% | -41.9% | — |
 | ORCL | 4 | 1 | 41 | 1 | 47 | -38.5% | -33.0% | 20m, 50m, 50d, 200w |
+| PANW | 4 | 0 | 38 | 0 | 42 | -23.0% | -38.9% | — |
 | PLTR | 1 | 0 | 31 | 0 | 32 | -12.5% | -43.3% | 50d |
 | SKHY | 0 | 0 | 1 | 0 | 1 | — | -34.0% | 50d |
 | TSM | 4 | 2 | 38 | 2 | 46 | -40.7% | -24.5% | 50d |
+| TWLO | 2 | 2 | 28 | 2 | 34 | -76.6% | -39.9% | 50d |
 | TXN | 6 | 2 | 41 | 1 | 50 | -16.3% | -24.5% | 50d |
 
 Deepest columns show the single worst close-vs-SMA gap of any verified episode in that tier. 'Now below' lists tiers with an ONGOING episode as of the last sealed bar.
@@ -825,6 +853,39 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
 
+## ALAB — 20-month SMA ledger
+
+Sealed month-end history: 2024-03-28 → 2026-11-30 (33 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## ALAB — 50-month SMA ledger
+
+Sealed month-end history: 2024-03-28 → 2026-11-30 (33 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## ALAB — 50-day SMA (daily bars)
+
+Sealed daily history: 2024-03-20 → 2026-11-30 (677 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2025-01-24 | 67 | 97 | 115.55 | 119.20 | -3.06% | -41.01% (Mon 2025-03-10) | Thu 2025-05-01 | recovered |
+| 2 | Tue 2025-10-14 | 38 | 55 | 161.55 | 199.54 | -19.04% | -26.76% (Tue 2025-11-18) | Mon 2025-12-08 | recovered |
+| 3 | Fri 2025-12-12 | 5 | 7 | 148.85 | 167.55 | -11.16% | -14.20% (Wed 2025-12-17) | Fri 2025-12-19 | recovered |
+| 4 | Thu 2026-01-29 | 6 | 8 | 160.46 | 161.61 | -0.71% | -12.11% (Thu 2026-02-05) | Fri 2026-02-06 | recovered |
+| 5 | Wed 2026-02-11 | 40 | 58 | 143.71 | 164.10 | -12.43% | -29.64% (Tue 2026-03-03) | Fri 2026-04-10 | recovered |
+| 6 | Thu 2026-07-16 | 13 | 19 | 319.74 | 337.14 | -5.16% | -29.09% (Wed 2026-07-29) | Tue 2026-08-04 | recovered |
+| 7 | Wed 2026-08-05 | 32 | 47 | 318.43 | 357.38 | -10.90% | -20.51% (Mon 2026-08-24) | Mon 2026-09-21 | recovered |
+| 8 | Wed 2026-10-14 | 33 | 47 | 300.28 | 316.57 | -5.15% | -40.72% (Thu 2026-11-05) | — | **ONGOING** |
+
+## ALAB — 200-week SMA (weekly bars)
+
+Skipped: sealed weekly history 141 weeks < 201 (200w SMA undefined).
+
 ## AMAT — 20-month SMA ledger
 
 Sealed month-end history: 1984-12-01 → 2026-11-30 (249 completed months). Judged on completed months only (live month excluded).
@@ -1125,6 +1186,170 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
 
+## BSY — 20-month SMA ledger
+
+Sealed month-end history: 2020-09-30 → 2026-11-30 (75 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Thu 2024-10-31 | 8 | 242 | 48.26 | 50.04 | -3.56% | -20.07% (Mon 2025-03-31) | Mon 2025-06-30 | recovered |
+| 2 | Fri 2025-11-28 | 12 | 367 | 41.96 | 49.00 | -14.37% | -31.18% (Tue 2026-06-30) | Mon 2026-11-30 | recovered |
+
+## BSY — 50-month SMA ledger
+
+Sealed month-end history: 2020-09-30 → 2026-11-30 (75 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Tue 2024-12-31 | 5 | 150 | 46.70 | 46.98 | -0.61% | -16.79% (Mon 2025-03-31) | Fri 2025-05-30 | recovered |
+| 2 | Fri 2025-11-28 | 13 | 367 | 41.96 | 46.32 | -9.41% | -33.15% (Tue 2026-06-30) | — | **ONGOING** |
+
+## BSY — 50-day SMA (daily bars)
+
+Sealed daily history: 2020-09-23 → 2026-11-30 (1554 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Mon 2021-03-08 | 4 | 4 | 42.95 | 45.41 | -5.41% | -5.41% (Mon 2021-03-08) | Fri 2021-03-12 | recovered |
+| 2 | Mon 2021-03-15 | 11 | 15 | 45.99 | 46.03 | -0.10% | -8.91% (Fri 2021-03-19) | Tue 2021-03-30 | recovered |
+| 3 | Tue 2021-07-27 | 7 | 9 | 60.23 | 60.91 | -1.12% | -1.78% (Wed 2021-07-28) | Thu 2021-08-05 | recovered |
+| 4 | Mon 2021-09-27 | 119 | 171 | 62.77 | 64.15 | -2.15% | -21.60% (Tue 2022-01-18) | Thu 2022-03-17 | recovered |
+| 5 | Thu 2022-05-05 | 40 | 61 | 38.57 | 41.02 | -5.97% | -31.76% (Wed 2022-05-11) | Tue 2022-07-05 | recovered |
+| 6 | Tue 2022-08-30 | 6 | 9 | 36.69 | 37.15 | -1.25% | -6.41% (Tue 2022-09-06) | Thu 2022-09-08 | recovered |
+| 7 | Mon 2022-09-12 | 31 | 43 | 37.54 | 37.65 | -0.30% | -17.35% (Fri 2022-09-30) | Tue 2022-10-25 | recovered |
+| 8 | Tue 2022-11-01 | 5 | 7 | 34.20 | 34.38 | -0.53% | -6.51% (Wed 2022-11-02) | Tue 2022-11-08 | recovered |
+| 9 | Fri 2022-12-30 | 7 | 12 | 36.96 | 37.12 | -0.44% | -6.83% (Thu 2023-01-05) | Wed 2023-01-11 | recovered |
+| 10 | Wed 2023-08-02 | 40 | 57 | 51.79 | 51.92 | -0.25% | -12.52% (Thu 2023-08-17) | Thu 2023-09-28 | recovered |
+| 11 | Wed 2023-10-25 | 9 | 13 | 48.90 | 49.68 | -1.58% | -3.99% (Mon 2023-11-06) | Tue 2023-11-07 | recovered |
+| 12 | Thu 2023-12-07 | 4 | 6 | 50.64 | 51.30 | -1.28% | -1.70% (Mon 2023-12-11) | Wed 2023-12-13 | recovered |
+| 13 | Thu 2023-12-14 | 5 | 7 | 51.29 | 51.38 | -0.18% | -2.15% (Fri 2023-12-15) | Thu 2023-12-21 | recovered |
+| 14 | Tue 2024-01-02 | 13 | 20 | 49.36 | 51.11 | -3.42% | -8.23% (Fri 2024-01-05) | Mon 2024-01-22 | recovered |
+| 15 | Tue 2024-01-23 | 4 | 6 | 50.81 | 50.91 | -0.19% | -1.62% (Thu 2024-01-25) | Mon 2024-01-29 | recovered |
+| 16 | Tue 2024-03-05 | 11 | 15 | 48.08 | 50.64 | -5.05% | -5.05% (Tue 2024-03-05) | Wed 2024-03-20 | recovered |
+| 17 | Mon 2024-04-01 | 13 | 17 | 50.37 | 50.85 | -0.95% | -5.99% (Mon 2024-04-15) | Thu 2024-04-18 | recovered |
+| 18 | Wed 2024-05-29 | 52 | 76 | 51.97 | 52.43 | -0.88% | -9.88% (Mon 2024-08-05) | Tue 2024-08-13 | recovered |
+| 19 | Tue 2024-09-03 | 8 | 10 | 48.69 | 49.20 | -1.03% | -5.49% (Mon 2024-09-09) | Fri 2024-09-13 | recovered |
+| 20 | Fri 2024-10-04 | 4 | 6 | 48.88 | 49.30 | -0.86% | -3.12% (Mon 2024-10-07) | Thu 2024-10-10 | recovered |
+| 21 | Mon 2024-10-21 | 12 | 16 | 49.53 | 49.74 | -0.43% | -2.79% (Thu 2024-10-31) | Wed 2024-11-06 | recovered |
+| 22 | Fri 2024-11-08 | 11 | 17 | 48.58 | 49.48 | -1.82% | -5.68% (Fri 2024-11-15) | Mon 2024-11-25 | recovered |
+| 23 | Mon 2024-12-09 | 45 | 67 | 48.62 | 49.16 | -1.09% | -5.80% (Mon 2025-01-13) | Fri 2025-02-14 | recovered |
+| 24 | Thu 2025-02-20 | 39 | 55 | 46.53 | 46.93 | -0.84% | -11.87% (Thu 2025-03-13) | Wed 2025-04-16 | recovered |
+| 25 | Thu 2025-08-07 | 16 | 22 | 53.52 | 53.67 | -0.28% | -4.48% (Thu 2025-08-14) | Fri 2025-08-29 | recovered |
+| 26 | Tue 2025-09-02 | 22 | 30 | 54.30 | 55.29 | -1.80% | -5.49% (Tue 2025-09-16) | Thu 2025-10-02 | recovered |
+| 27 | Tue 2025-10-07 | 97 | 142 | 52.55 | 53.95 | -2.60% | -19.88% (Thu 2025-11-20) | Thu 2026-02-26 | recovered |
+| 28 | Wed 2026-03-25 | 46 | 68 | 35.09 | 36.50 | -3.85% | -12.03% (Fri 2026-04-10) | Mon 2026-06-01 | recovered |
+| 29 | Wed 2026-06-03 | 20 | 29 | 32.62 | 33.59 | -2.90% | -12.89% (Tue 2026-06-23) | Thu 2026-07-02 | recovered |
+| 30 | Wed 2026-07-08 | 6 | 8 | 31.65 | 31.94 | -0.92% | -2.21% (Tue 2026-07-14) | Thu 2026-07-16 | recovered |
+| 31 | Tue 2026-07-21 | 4 | 6 | 31.26 | 31.75 | -1.53% | -6.14% (Wed 2026-07-22) | Mon 2026-07-27 | recovered |
+| 32 | Fri 2026-09-04 | 20 | 31 | 33.71 | 34.11 | -1.18% | -9.53% (Fri 2026-09-11) | Mon 2026-10-05 | recovered |
+
+## BSY — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2020-09-25 → 2026-11-27 (323 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2025-01-03 | 18 | 126 | 47.07 | 47.38 | -0.65% | -17.69% (Fri 2025-04-04) | Fri 2025-05-09 | recovered |
+| 2 | Fri 2025-11-14 | 55 | 378 | 43.17 | 45.80 | -5.73% | -35.42% (Thu 2026-06-18) | — | **ONGOING** |
+
+## CDNS — 20-month SMA ledger
+
+Sealed month-end history: 1987-06-01 → 2026-11-30 (238 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2025-02-28 | 2 | 61 | 250.50 | 275.36 | -9.03% | -9.03% (Fri 2025-02-28) | Wed 2025-04-30 | recovered |
+
+## CDNS — 50-month SMA ledger
+
+Sealed month-end history: 1987-06-01 → 2026-11-30 (238 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## CDNS — 50-day SMA (daily bars)
+
+Sealed daily history: 2016-12-05 → 2026-11-30 (2510 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Thu 2018-02-01 | 52 | 76 | 42.23 | 43.95 | -3.91% | -15.04% (Thu 2018-02-08) | Wed 2018-04-18 | recovered |
+| 2 | Fri 2018-09-21 | 22 | 32 | 45.53 | 45.69 | -0.35% | -13.43% (Thu 2018-10-11) | Tue 2018-10-23 | recovered |
+| 3 | Mon 2018-11-19 | 6 | 9 | 42.77 | 44.10 | -3.02% | -3.06% (Tue 2018-11-20) | Wed 2018-11-28 | recovered |
+| 4 | Fri 2018-12-14 | 17 | 27 | 43.22 | 43.56 | -0.78% | -7.56% (Mon 2018-12-24) | Thu 2019-01-10 | recovered |
+| 5 | Wed 2019-05-22 | 12 | 19 | 64.72 | 65.37 | -0.99% | -6.05% (Mon 2019-06-03) | Mon 2019-06-10 | recovered |
+| 6 | Fri 2019-08-09 | 46 | 67 | 70.24 | 71.24 | -1.41% | -8.23% (Wed 2019-09-11) | Tue 2019-10-15 | recovered |
+| 7 | Wed 2019-10-16 | 10 | 14 | 66.82 | 67.27 | -0.67% | -5.94% (Tue 2019-10-22) | Wed 2019-10-30 | recovered |
+| 8 | Mon 2020-02-24 | 30 | 42 | 71.39 | 72.73 | -1.85% | -23.37% (Mon 2020-03-16) | Mon 2020-04-06 | recovered |
+| 9 | Tue 2020-09-08 | 17 | 23 | 100.44 | 105.50 | -4.80% | -6.24% (Wed 2020-09-23) | Thu 2020-10-01 | recovered |
+| 10 | Wed 2021-03-03 | 20 | 28 | 133.74 | 136.52 | -2.04% | -12.04% (Mon 2021-03-08) | Wed 2021-03-31 | recovered |
+| 11 | Tue 2021-04-27 | 38 | 55 | 132.75 | 136.33 | -2.63% | -9.13% (Tue 2021-05-18) | Mon 2021-06-21 | recovered |
+| 12 | Tue 2021-09-28 | 15 | 21 | 152.47 | 155.87 | -2.18% | -5.45% (Mon 2021-10-04) | Tue 2021-10-19 | recovered |
+| 13 | Tue 2022-01-04 | 50 | 72 | 178.30 | 180.78 | -1.37% | -20.62% (Thu 2022-01-27) | Thu 2022-03-17 | recovered |
+| 14 | Thu 2022-04-21 | 4 | 6 | 151.86 | 152.88 | -0.67% | -3.07% (Fri 2022-04-22) | Wed 2022-04-27 | recovered |
+| 15 | Thu 2022-05-05 | 16 | 22 | 149.40 | 154.80 | -3.49% | -11.86% (Wed 2022-05-11) | Fri 2022-05-27 | recovered |
+| 16 | Fri 2022-06-10 | 8 | 13 | 149.11 | 152.01 | -1.91% | -6.53% (Mon 2022-06-13) | Thu 2022-06-23 | recovered |
+| 17 | Thu 2022-09-01 | 5 | 8 | 170.04 | 171.71 | -0.97% | -2.58% (Tue 2022-09-06) | Fri 2022-09-09 | recovered |
+| 18 | Tue 2022-09-13 | 42 | 58 | 166.92 | 174.34 | -4.26% | -14.97% (Tue 2022-10-11) | Thu 2022-11-10 | recovered |
+| 19 | Tue 2023-01-03 | 4 | 6 | 159.64 | 160.54 | -0.56% | -2.30% (Thu 2023-01-05) | Mon 2023-01-09 | recovered |
+| 20 | Thu 2023-05-04 | 10 | 14 | 205.03 | 205.36 | -0.16% | -2.63% (Fri 2023-05-12) | Thu 2023-05-18 | recovered |
+| 21 | Wed 2023-08-02 | 15 | 21 | 228.74 | 231.55 | -1.21% | -5.11% (Thu 2023-08-17) | Wed 2023-08-23 | recovered |
+| 22 | Wed 2023-09-20 | 6 | 8 | 234.20 | 234.71 | -0.22% | -2.58% (Thu 2023-09-21) | Thu 2023-09-28 | recovered |
+| 23 | Wed 2023-10-25 | 4 | 6 | 231.03 | 237.42 | -2.69% | -3.00% (Thu 2023-10-26) | Tue 2023-10-31 | recovered |
+| 24 | Wed 2024-01-03 | 6 | 8 | 257.28 | 261.79 | -1.72% | -3.70% (Fri 2024-01-05) | Thu 2024-01-11 | recovered |
+| 25 | Fri 2024-04-12 | 31 | 46 | 305.85 | 306.18 | -0.11% | -9.28% (Wed 2024-05-01) | Tue 2024-05-28 | recovered |
+| 26 | Wed 2024-05-29 | 5 | 7 | 291.70 | 295.76 | -1.37% | -2.84% (Fri 2024-05-31) | Wed 2024-06-05 | recovered |
+| 27 | Wed 2024-07-17 | 43 | 62 | 288.12 | 301.43 | -4.41% | -16.50% (Mon 2024-08-05) | Tue 2024-09-17 | recovered |
+| 28 | Tue 2024-10-15 | 10 | 14 | 269.47 | 269.50 | -0.01% | -7.24% (Wed 2024-10-23) | Tue 2024-10-29 | recovered |
+| 29 | Fri 2025-01-10 | 5 | 7 | 299.00 | 302.53 | -1.17% | -3.37% (Mon 2025-01-13) | Fri 2025-01-17 | recovered |
+| 30 | Mon 2025-01-27 | 10 | 14 | 289.87 | 305.44 | -5.10% | -5.10% (Mon 2025-01-27) | Mon 2025-02-10 | recovered |
+| 31 | Tue 2025-02-11 | 44 | 63 | 303.87 | 304.66 | -0.26% | -18.68% (Mon 2025-03-10) | Tue 2025-04-15 | recovered |
+| 32 | Wed 2025-04-16 | 4 | 7 | 259.26 | 261.27 | -0.77% | -3.02% (Mon 2025-04-21) | Wed 2025-04-23 | recovered |
+| 33 | Tue 2025-10-07 | 14 | 20 | 345.48 | 353.33 | -2.22% | -7.35% (Wed 2025-10-15) | Mon 2025-10-27 | recovered |
+| 34 | Tue 2025-10-28 | 25 | 36 | 341.30 | 346.71 | -1.56% | -10.73% (Fri 2025-11-21) | Wed 2025-12-03 | recovered |
+| 35 | Fri 2025-12-12 | 18 | 28 | 323.22 | 327.73 | -1.38% | -6.44% (Mon 2026-01-05) | Fri 2026-01-09 | recovered |
+| 36 | Fri 2026-01-16 | 4 | 7 | 317.45 | 318.39 | -0.30% | -3.45% (Tue 2026-01-20) | Fri 2026-01-23 | recovered |
+| 37 | Thu 2026-01-29 | 23 | 34 | 302.67 | 317.37 | -4.63% | -15.04% (Tue 2026-02-03) | Wed 2026-03-04 | recovered |
+| 38 | Thu 2026-03-05 | 27 | 40 | 299.84 | 304.96 | -1.68% | -8.15% (Fri 2026-03-27) | Tue 2026-04-14 | recovered |
+| 39 | Wed 2026-07-15 | 50 | 71 | 371.50 | 375.06 | -0.95% | -17.11% (Tue 2026-09-15) | Thu 2026-09-24 | recovered |
+| 40 | Mon 2026-11-16 | 10 | 14 | 309.43 | 321.16 | -3.65% | -12.63% (Fri 2026-11-20) | — | **ONGOING** |
+
+## CDNS — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-09 → 2026-11-27 (521 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## CHYM — 20-month SMA ledger
+
+Sealed month-end history: 2025-06-30 → 2026-11-30 (18 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## CHYM — 50-month SMA ledger
+
+Sealed month-end history: 2025-06-30 → 2026-11-30 (18 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## CHYM — 50-day SMA (daily bars)
+
+Sealed daily history: 2025-06-12 → 2026-11-30 (369 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Tue 2025-11-11 | 11 | 15 | 20.39 | 20.82 | -2.07% | -10.59% (Thu 2025-11-20) | Wed 2025-11-26 | recovered |
+| 2 | Mon 2026-02-02 | 48 | 70 | 24.03 | 24.88 | -3.42% | -23.14% (Thu 2026-02-12) | Mon 2026-04-13 | recovered |
+| 3 | Thu 2026-05-07 | 34 | 50 | 19.01 | 21.07 | -9.78% | -16.82% (Wed 2026-06-10) | Fri 2026-06-26 | recovered |
+| 4 | Tue 2026-09-22 | 32 | 44 | 28.62 | 28.89 | -0.94% | -9.70% (Tue 2026-09-29) | Thu 2026-11-05 | recovered |
+
+## CHYM — 200-week SMA (weekly bars)
+
+Skipped: sealed weekly history 77 weeks < 201 (200w SMA undefined).
+
 ## CRWD — 20-month SMA ledger
 
 Sealed month-end history: 2019-06-28 → 2026-11-30 (90 completed months). Judged on completed months only (live month excluded).
@@ -1265,6 +1490,73 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 | 2 | Fri 2022-12-09 | 10 | 70 | 48.46 | 48.99 | -1.07% | -4.30% (Fri 2023-01-20) | Fri 2023-02-17 | recovered |
 | 3 | Fri 2024-04-05 | 20 | 140 | 48.55 | 49.60 | -2.11% | -8.94% (Fri 2024-08-09) | Fri 2024-08-23 | recovered |
 
+## DDOG — 20-month SMA ledger
+
+Sealed month-end history: 2019-09-30 → 2026-11-30 (87 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2022-04-29 | 15 | 458 | 120.78 | 122.27 | -1.22% | -40.15% (Fri 2023-04-28) | Mon 2023-07-31 | recovered |
+| 2 | Thu 2023-08-31 | 3 | 91 | 96.48 | 99.67 | -3.20% | -12.34% (Tue 2023-10-31) | Thu 2023-11-30 | recovered |
+| 3 | Fri 2025-02-28 | 4 | 122 | 116.55 | 119.83 | -2.74% | -16.60% (Mon 2025-03-31) | Mon 2025-06-30 | recovered |
+| 4 | Fri 2026-01-30 | 3 | 90 | 129.32 | 130.93 | -1.23% | -13.90% (Fri 2026-02-27) | Thu 2026-04-30 | recovered |
+
+## DDOG — 50-month SMA ledger
+
+Sealed month-end history: 2019-09-30 → 2026-11-30 (87 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Mon 2025-03-31 | 2 | 60 | 99.21 | 112.98 | -12.19% | -12.19% (Mon 2025-03-31) | Fri 2025-05-30 | recovered |
+
+## DDOG — 50-day SMA (daily bars)
+
+Sealed daily history: 2019-09-19 → 2026-11-30 (1809 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Mon 2020-03-09 | 28 | 39 | 38.82 | 43.21 | -10.15% | -32.51% (Mon 2020-03-16) | Fri 2020-04-17 | recovered |
+| 2 | Fri 2020-08-07 | 26 | 39 | 75.28 | 85.39 | -11.84% | -11.84% (Fri 2020-08-07) | Tue 2020-09-15 | recovered |
+| 3 | Mon 2020-11-09 | 14 | 21 | 94.89 | 95.91 | -1.06% | -10.92% (Fri 2020-11-13) | Mon 2020-11-30 | recovered |
+| 4 | Mon 2021-02-22 | 35 | 50 | 99.70 | 104.19 | -4.31% | -23.78% (Mon 2021-03-08) | Tue 2021-04-13 | recovered |
+| 5 | Fri 2021-04-16 | 6 | 10 | 90.34 | 92.72 | -2.57% | -8.36% (Tue 2021-04-20) | Mon 2021-04-26 | recovered |
+| 6 | Fri 2021-04-30 | 14 | 20 | 85.77 | 87.92 | -2.45% | -17.01% (Thu 2021-05-06) | Thu 2021-05-20 | recovered |
+| 7 | Mon 2022-01-03 | 27 | 38 | 163.83 | 175.81 | -6.81% | -25.34% (Fri 2022-01-21) | Thu 2022-02-10 | recovered |
+| 8 | Thu 2022-03-03 | 11 | 15 | 148.46 | 153.99 | -3.59% | -19.44% (Mon 2022-03-14) | Fri 2022-03-18 | recovered |
+| 9 | Tue 2022-04-05 | 55 | 80 | 146.90 | 148.05 | -0.77% | -31.59% (Tue 2022-05-24) | Fri 2022-06-24 | recovered |
+| 10 | Tue 2022-06-28 | 4 | 7 | 97.32 | 104.10 | -6.52% | -7.18% (Thu 2022-06-30) | Tue 2022-07-05 | recovered |
+| 11 | Tue 2022-07-12 | 6 | 8 | 97.32 | 100.07 | -2.75% | -7.18% (Mon 2022-07-18) | Wed 2022-07-20 | recovered |
+| 12 | Fri 2022-07-22 | 5 | 7 | 93.79 | 97.51 | -3.81% | -11.72% (Tue 2022-07-26) | Fri 2022-07-29 | recovered |
+| 13 | Thu 2022-09-01 | 6 | 11 | 97.14 | 103.66 | -6.29% | -10.60% (Tue 2022-09-06) | Mon 2022-09-12 | recovered |
+| 14 | Tue 2022-09-13 | 45 | 63 | 96.63 | 103.24 | -6.40% | -22.99% (Fri 2022-10-14) | Tue 2022-11-15 | recovered |
+| 15 | Wed 2022-11-16 | 18 | 27 | 82.44 | 85.33 | -3.39% | -14.33% (Tue 2022-12-06) | Tue 2022-12-13 | recovered |
+| 16 | Thu 2022-12-22 | 19 | 32 | 72.95 | 76.98 | -5.24% | -15.75% (Thu 2023-01-05) | Mon 2023-01-23 | recovered |
+| 17 | Tue 2023-03-07 | 41 | 58 | 74.82 | 75.27 | -0.60% | -13.26% (Fri 2023-03-10) | Thu 2023-05-04 | recovered |
+| 18 | Tue 2023-08-08 | 23 | 34 | 88.04 | 101.94 | -13.63% | -14.78% (Wed 2023-08-09) | Mon 2023-09-11 | recovered |
+| 19 | Tue 2023-09-12 | 40 | 56 | 98.22 | 100.84 | -2.60% | -12.34% (Thu 2023-11-02) | Tue 2023-11-07 | recovered |
+| 20 | Tue 2024-03-05 | 26 | 37 | 123.53 | 126.39 | -2.26% | -4.95% (Fri 2024-03-15) | Thu 2024-04-11 | recovered |
+| 21 | Wed 2024-04-17 | 4 | 6 | 123.55 | 126.44 | -2.29% | -4.80% (Fri 2024-04-19) | Tue 2024-04-23 | recovered |
+| 22 | Tue 2024-05-07 | 13 | 17 | 112.40 | 124.71 | -9.87% | -9.87% (Tue 2024-05-07) | Fri 2024-05-24 | recovered |
+| 23 | Tue 2024-05-28 | 20 | 29 | 122.11 | 123.18 | -0.87% | -11.00% (Tue 2024-06-04) | Wed 2024-06-26 | recovered |
+| 24 | Wed 2024-07-24 | 40 | 57 | 117.32 | 120.91 | -2.97% | -12.50% (Mon 2024-08-05) | Thu 2024-09-19 | recovered |
+| 25 | Tue 2025-01-07 | 13 | 21 | 141.40 | 142.65 | -0.88% | -5.15% (Thu 2025-01-16) | Tue 2025-01-28 | recovered |
+| 26 | Wed 2025-01-29 | 10 | 14 | 145.72 | 146.83 | -0.76% | -3.58% (Fri 2025-02-07) | Wed 2025-02-12 | recovered |
+| 27 | Thu 2025-02-13 | 53 | 77 | 135.89 | 147.16 | -7.66% | -26.55% (Fri 2025-04-04) | Thu 2025-05-01 | recovered |
+| 28 | Fri 2025-08-08 | 14 | 20 | 130.91 | 134.16 | -2.42% | -7.73% (Thu 2025-08-14) | Thu 2025-08-28 | recovered |
+| 29 | Fri 2025-08-29 | 6 | 11 | 136.68 | 136.85 | -0.13% | -3.86% (Thu 2025-09-04) | Tue 2025-09-09 | recovered |
+| 30 | Fri 2025-11-21 | 70 | 105 | 157.55 | 158.79 | -0.78% | -22.60% (Thu 2026-02-05) | Fri 2026-03-06 | recovered |
+| 31 | Fri 2026-03-27 | 12 | 19 | 114.48 | 122.44 | -6.50% | -12.21% (Fri 2026-04-10) | Wed 2026-04-15 | recovered |
+| 32 | Mon 2026-08-17 | 24 | 35 | 247.32 | 248.88 | -0.63% | -16.16% (Wed 2026-09-02) | Mon 2026-09-21 | recovered |
+| 33 | Fri 2026-10-30 | 21 | 31 | 235.27 | 251.27 | -6.37% | -33.96% (Fri 2026-11-20) | — | **ONGOING** |
+
+## DDOG — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2019-09-20 → 2026-11-27 (376 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2025-03-07 | 10 | 70 | 109.63 | 114.28 | -4.06% | -23.20% (Fri 2025-04-04) | Fri 2025-05-16 | recovered |
+
 ## DELL — 20-month SMA ledger
 
 Sealed month-end history: 2016-09-01 → 2026-11-30 (123 completed months). Judged on completed months only (live month excluded).
@@ -1330,6 +1622,252 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
+
+## ENTG — 20-month SMA ledger
+
+Sealed month-end history: 2000-08-01 → 2026-11-30 (316 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2018-09-28 | 4 | 125 | 28.95 | 29.49 | -1.81% | -10.80% (Wed 2018-10-31) | Thu 2019-01-31 | recovered |
+| 2 | Fri 2022-04-29 | 13 | 397 | 111.39 | 114.42 | -2.64% | -41.32% (Fri 2022-12-30) | Wed 2023-05-31 | recovered |
+| 3 | Fri 2023-09-29 | 2 | 62 | 93.91 | 96.50 | -2.69% | -6.72% (Tue 2023-10-31) | Thu 2023-11-30 | recovered |
+| 4 | Thu 2024-10-31 | 15 | 456 | 104.71 | 111.44 | -6.04% | -37.33% (Fri 2025-05-30) | Fri 2026-01-30 | recovered |
+
+## ENTG — 50-month SMA ledger
+
+Sealed month-end history: 2000-08-01 → 2026-11-30 (316 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Wed 2022-11-30 | 3 | 90 | 77.29 | 79.54 | -2.83% | -18.34% (Fri 2022-12-30) | Tue 2023-02-28 | recovered |
+| 2 | Fri 2023-03-31 | 2 | 61 | 82.01 | 83.47 | -1.75% | -11.09% (Fri 2023-04-28) | Wed 2023-05-31 | recovered |
+| 3 | Thu 2024-10-31 | 15 | 456 | 104.71 | 107.92 | -2.98% | -36.18% (Fri 2025-05-30) | Fri 2026-01-30 | recovered |
+
+## ENTG — 50-day SMA (daily bars)
+
+Sealed daily history: 2016-12-05 → 2026-11-30 (2510 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Wed 2018-02-07 | 5 | 7 | 31.60 | 31.76 | -0.49% | -6.49% (Thu 2018-02-08) | Wed 2018-02-14 | recovered |
+| 2 | Thu 2018-04-19 | 13 | 19 | 34.65 | 34.69 | -0.11% | -7.83% (Mon 2018-04-30) | Tue 2018-05-08 | recovered |
+| 3 | Fri 2018-05-18 | 7 | 12 | 34.20 | 35.19 | -2.80% | -2.80% (Fri 2018-05-18) | Wed 2018-05-30 | recovered |
+| 4 | Fri 2018-06-22 | 10 | 17 | 35.35 | 35.60 | -0.70% | -4.88% (Wed 2018-06-27) | Mon 2018-07-09 | recovered |
+| 5 | Tue 2018-07-10 | 5 | 7 | 35.40 | 35.54 | -0.40% | -4.85% (Wed 2018-07-11) | Tue 2018-07-17 | recovered |
+| 6 | Fri 2018-07-27 | 6 | 10 | 35.20 | 36.05 | -2.35% | -3.62% (Mon 2018-07-30) | Mon 2018-08-06 | recovered |
+| 7 | Thu 2018-08-09 | 75 | 109 | 36.10 | 36.18 | -0.23% | -18.69% (Thu 2018-10-11) | Mon 2018-11-26 | recovered |
+| 8 | Fri 2018-12-07 | 14 | 21 | 26.70 | 27.38 | -2.49% | -9.15% (Mon 2018-12-24) | Fri 2018-12-28 | recovered |
+| 9 | Thu 2019-05-16 | 24 | 35 | 37.81 | 37.96 | -0.40% | -9.76% (Tue 2019-05-28) | Thu 2019-06-20 | recovered |
+| 10 | Fri 2019-06-21 | 4 | 6 | 37.81 | 37.95 | -0.36% | -1.65% (Mon 2019-06-24) | Thu 2019-06-27 | recovered |
+| 11 | Wed 2019-07-03 | 9 | 14 | 36.60 | 37.52 | -2.47% | -5.04% (Mon 2019-07-08) | Wed 2019-07-17 | recovered |
+| 12 | Wed 2019-11-20 | 5 | 7 | 47.01 | 47.67 | -1.39% | -3.63% (Thu 2019-11-21) | Wed 2019-11-27 | recovered |
+| 13 | Fri 2019-11-29 | 8 | 12 | 47.32 | 47.65 | -0.70% | -2.95% (Tue 2019-12-03) | Wed 2019-12-11 | recovered |
+| 14 | Tue 2020-02-25 | 4 | 6 | 53.00 | 53.74 | -1.38% | -4.68% (Thu 2020-02-27) | Mon 2020-03-02 | recovered |
+| 15 | Fri 2020-03-06 | 26 | 39 | 52.60 | 54.21 | -2.97% | -26.30% (Fri 2020-03-20) | Tue 2020-04-14 | recovered |
+| 16 | Mon 2020-07-13 | 5 | 7 | 57.65 | 58.66 | -1.72% | -2.15% (Thu 2020-07-16) | Mon 2020-07-20 | recovered |
+| 17 | Tue 2020-09-08 | 4 | 6 | 62.51 | 66.31 | -5.73% | -5.73% (Tue 2020-09-08) | Mon 2020-09-14 | recovered |
+| 18 | Fri 2020-09-18 | 4 | 6 | 66.56 | 67.47 | -1.35% | -1.58% (Wed 2020-09-23) | Thu 2020-09-24 | recovered |
+| 19 | Wed 2021-02-03 | 6 | 8 | 95.46 | 98.22 | -2.81% | -4.13% (Fri 2021-02-05) | Thu 2021-02-11 | recovered |
+| 20 | Thu 2021-03-04 | 5 | 7 | 97.22 | 101.50 | -4.22% | -7.38% (Mon 2021-03-08) | Thu 2021-03-11 | recovered |
+| 21 | Mon 2021-05-10 | 8 | 10 | 108.20 | 109.99 | -1.63% | -7.57% (Wed 2021-05-12) | Thu 2021-05-20 | recovered |
+| 22 | Wed 2021-08-11 | 12 | 16 | 116.24 | 118.31 | -1.75% | -5.60% (Wed 2021-08-18) | Fri 2021-08-27 | recovered |
+| 23 | Mon 2021-10-04 | 5 | 7 | 120.15 | 121.75 | -1.31% | -1.31% (Mon 2021-10-04) | Mon 2021-10-11 | recovered |
+| 24 | Thu 2021-12-16 | 41 | 61 | 133.43 | 142.04 | -6.06% | -21.01% (Thu 2022-01-27) | Tue 2022-02-15 | recovered |
+| 25 | Tue 2022-03-01 | 11 | 15 | 123.04 | 129.93 | -5.30% | -10.82% (Mon 2022-03-07) | Wed 2022-03-16 | recovered |
+| 26 | Fri 2022-04-01 | 42 | 62 | 125.13 | 127.43 | -1.81% | -15.61% (Wed 2022-05-11) | Thu 2022-06-02 | recovered |
+| 27 | Fri 2022-06-03 | 31 | 47 | 111.68 | 114.46 | -2.43% | -16.82% (Fri 2022-07-01) | Wed 2022-07-20 | recovered |
+| 28 | Mon 2022-08-29 | 7 | 10 | 96.31 | 99.89 | -3.59% | -7.79% (Fri 2022-09-02) | Thu 2022-09-08 | recovered |
+| 29 | Tue 2022-09-13 | 81 | 118 | 95.39 | 99.98 | -4.59% | -27.16% (Wed 2022-11-02) | Mon 2023-01-09 | recovered |
+| 30 | Tue 2023-03-21 | 32 | 45 | 81.57 | 82.36 | -0.96% | -13.15% (Tue 2023-04-25) | Fri 2023-05-05 | recovered |
+| 31 | Wed 2023-08-02 | 48 | 69 | 103.55 | 106.89 | -3.12% | -11.20% (Thu 2023-08-17) | Tue 2023-10-10 | recovered |
+| 32 | Wed 2023-10-18 | 17 | 23 | 95.07 | 95.57 | -0.52% | -8.55% (Thu 2023-11-02) | Fri 2023-11-10 | recovered |
+| 33 | Fri 2024-04-12 | 11 | 17 | 132.87 | 134.61 | -1.30% | -9.83% (Fri 2024-04-19) | Mon 2024-04-29 | recovered |
+| 34 | Tue 2024-04-30 | 25 | 36 | 132.92 | 135.58 | -1.96% | -8.89% (Wed 2024-05-01) | Wed 2024-06-05 | recovered |
+| 35 | Wed 2024-07-17 | 50 | 71 | 133.81 | 133.92 | -0.08% | -24.67% (Wed 2024-08-07) | Thu 2024-09-26 | recovered |
+| 36 | Mon 2024-10-07 | 5 | 7 | 110.14 | 110.98 | -0.76% | -1.91% (Thu 2024-10-10) | Mon 2024-10-14 | recovered |
+| 37 | Tue 2024-10-15 | 28 | 38 | 102.63 | 110.36 | -7.00% | -9.32% (Fri 2024-11-15) | Fri 2024-11-22 | recovered |
+| 38 | Wed 2024-12-18 | 18 | 29 | 102.23 | 105.56 | -3.15% | -7.03% (Thu 2024-12-19) | Thu 2025-01-16 | recovered |
+| 39 | Mon 2025-01-27 | 7 | 9 | 98.52 | 103.73 | -5.02% | -5.98% (Tue 2025-01-28) | Wed 2025-02-05 | recovered |
+| 40 | Thu 2025-02-27 | 6 | 8 | 97.48 | 103.01 | -5.37% | -5.92% (Mon 2025-03-03) | Fri 2025-03-07 | recovered |
+| 41 | Mon 2025-03-10 | 63 | 91 | 97.59 | 102.50 | -4.79% | -35.24% (Tue 2025-04-08) | Mon 2025-06-09 | recovered |
+| 42 | Wed 2025-07-30 | 16 | 22 | 79.34 | 81.07 | -2.13% | -11.20% (Mon 2025-08-11) | Thu 2025-08-21 | recovered |
+| 43 | Tue 2025-09-02 | 7 | 9 | 81.94 | 83.14 | -1.44% | -4.48% (Wed 2025-09-03) | Thu 2025-09-11 | recovered |
+| 44 | Tue 2025-11-04 | 21 | 30 | 86.46 | 90.02 | -3.96% | -23.19% (Thu 2025-11-20) | Thu 2025-12-04 | recovered |
+| 45 | Wed 2025-12-17 | 6 | 9 | 85.03 | 86.21 | -1.37% | -2.03% (Fri 2025-12-19) | Fri 2025-12-26 | recovered |
+| 46 | Wed 2026-03-11 | 9 | 13 | 116.18 | 117.21 | -0.88% | -8.33% (Fri 2026-03-13) | Tue 2026-03-24 | recovered |
+| 47 | Thu 2026-03-26 | 8 | 13 | 115.75 | 121.69 | -4.88% | -10.79% (Mon 2026-03-30) | Wed 2026-04-08 | recovered |
+| 48 | Mon 2026-05-18 | 4 | 4 | 127.21 | 131.64 | -3.37% | -5.74% (Tue 2026-05-19) | Fri 2026-05-22 | recovered |
+| 49 | Fri 2026-06-05 | 4 | 6 | 125.41 | 136.84 | -8.35% | -8.35% (Fri 2026-06-05) | Thu 2026-06-11 | recovered |
+| 50 | Thu 2026-07-02 | 22 | 33 | 146.66 | 147.91 | -0.85% | -25.50% (Wed 2026-07-29) | Tue 2026-08-04 | recovered |
+| 51 | Wed 2026-08-19 | 14 | 21 | 144.28 | 146.90 | -1.78% | -10.12% (Tue 2026-09-01) | Wed 2026-09-09 | recovered |
+| 52 | Mon 2026-09-14 | 4 | 4 | 128.52 | 139.12 | -7.62% | -7.62% (Mon 2026-09-14) | Fri 2026-09-18 | recovered |
+| 53 | Thu 2026-10-15 | 4 | 6 | 146.87 | 147.87 | -0.68% | -6.13% (Fri 2026-10-16) | Wed 2026-10-21 | recovered |
+| 54 | Wed 2026-11-04 | 5 | 7 | 142.87 | 146.85 | -2.71% | -14.85% (Thu 2026-11-05) | Wed 2026-11-11 | recovered |
+| 55 | Fri 2026-11-13 | 11 | 17 | 147.41 | 147.59 | -0.12% | -15.47% (Fri 2026-11-20) | — | **ONGOING** |
+
+## ENTG — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-09 → 2026-11-27 (521 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2022-10-14 | 20 | 140 | 73.79 | 81.83 | -9.83% | -22.53% (Fri 2022-11-04) | Fri 2023-03-03 | recovered |
+| 2 | Fri 2023-03-10 | 9 | 63 | 79.17 | 86.22 | -8.18% | -17.25% (Fri 2023-04-14) | Fri 2023-05-12 | recovered |
+| 3 | Fri 2024-12-13 | 56 | 392 | 106.66 | 109.37 | -2.48% | -39.68% (Fri 2025-04-04) | Fri 2026-01-09 | recovered |
+
+## FTNT — 20-month SMA ledger
+
+Sealed month-end history: 2009-12-01 → 2026-11-30 (204 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Wed 2022-08-31 | 2 | 61 | 48.69 | 54.58 | -10.78% | -11.61% (Fri 2022-09-30) | Mon 2022-10-31 | recovered |
+| 2 | Wed 2022-11-30 | 3 | 90 | 53.16 | 57.57 | -7.66% | -15.66% (Fri 2022-12-30) | Tue 2023-02-28 | recovered |
+| 3 | Thu 2023-08-31 | 5 | 153 | 60.21 | 60.49 | -0.46% | -11.02% (Thu 2023-11-30) | Wed 2024-01-31 | recovered |
+| 4 | Fri 2024-05-31 | 3 | 91 | 59.32 | 61.68 | -3.83% | -6.51% (Wed 2024-07-31) | Fri 2024-08-30 | recovered |
+| 5 | Fri 2025-11-28 | 6 | 182 | 81.13 | 85.50 | -5.11% | -10.54% (Fri 2026-02-27) | Fri 2026-05-29 | recovered |
+
+## FTNT — 50-month SMA ledger
+
+Sealed month-end history: 2009-12-01 → 2026-11-30 (204 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## FTNT — 50-day SMA (daily bars)
+
+Sealed daily history: 2016-12-05 → 2026-11-30 (2510 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Wed 2018-10-10 | 61 | 91 | 15.91 | 16.51 | -3.60% | -18.14% (Tue 2018-11-20) | Wed 2019-01-09 | recovered |
+| 2 | Fri 2019-05-03 | 45 | 67 | 17.19 | 17.44 | -1.44% | -18.21% (Mon 2019-06-03) | Tue 2019-07-09 | recovered |
+| 3 | Fri 2019-08-23 | 43 | 62 | 16.07 | 16.22 | -0.92% | -5.93% (Fri 2019-09-27) | Thu 2019-10-24 | recovered |
+| 4 | Mon 2020-02-24 | 30 | 42 | 21.74 | 22.77 | -4.54% | -32.13% (Thu 2020-03-12) | Mon 2020-04-06 | recovered |
+| 5 | Mon 2020-07-13 | 14 | 18 | 26.22 | 27.25 | -3.76% | -7.51% (Thu 2020-07-16) | Fri 2020-07-31 | recovered |
+| 6 | Fri 2020-08-07 | 13 | 19 | 26.20 | 27.40 | -4.36% | -7.20% (Mon 2020-08-10) | Wed 2020-08-26 | recovered |
+| 7 | Thu 2020-08-27 | 30 | 43 | 26.41 | 26.97 | -2.05% | -13.40% (Tue 2020-09-08) | Fri 2020-10-09 | recovered |
+| 8 | Wed 2020-10-28 | 21 | 30 | 23.79 | 24.77 | -3.96% | -10.39% (Fri 2020-10-30) | Fri 2020-11-27 | recovered |
+| 9 | Tue 2021-09-28 | 6 | 8 | 57.58 | 59.61 | -3.41% | -3.68% (Mon 2021-10-04) | Wed 2021-10-06 | recovered |
+| 10 | Wed 2021-12-01 | 7 | 9 | 61.05 | 64.51 | -5.37% | -9.37% (Mon 2021-12-06) | Fri 2021-12-10 | recovered |
+| 11 | Mon 2022-01-03 | 26 | 37 | 66.62 | 66.84 | -0.32% | -16.66% (Thu 2022-01-27) | Wed 2022-02-09 | recovered |
+| 12 | Thu 2022-02-17 | 5 | 8 | 62.11 | 63.77 | -2.61% | -10.30% (Wed 2022-02-23) | Fri 2022-02-25 | recovered |
+| 13 | Mon 2022-03-07 | 9 | 11 | 58.27 | 63.33 | -7.98% | -12.17% (Tue 2022-03-08) | Fri 2022-03-18 | recovered |
+| 14 | Tue 2022-04-26 | 29 | 42 | 61.30 | 64.07 | -4.33% | -22.33% (Mon 2022-05-09) | Tue 2022-06-07 | recovered |
+| 15 | Fri 2022-06-10 | 9 | 14 | 57.66 | 60.47 | -4.64% | -11.42% (Mon 2022-06-13) | Fri 2022-06-24 | recovered |
+| 16 | Thu 2022-08-04 | 26 | 39 | 52.61 | 58.50 | -10.06% | -13.77% (Mon 2022-08-29) | Mon 2022-09-12 | recovered |
+| 17 | Tue 2022-09-13 | 15 | 21 | 51.87 | 55.24 | -6.11% | -9.59% (Mon 2022-09-26) | Tue 2022-10-04 | recovered |
+| 18 | Fri 2022-10-07 | 7 | 11 | 51.47 | 51.91 | -0.85% | -5.97% (Wed 2022-10-12) | Tue 2022-10-18 | recovered |
+| 19 | Thu 2022-11-03 | 5 | 7 | 45.93 | 51.27 | -10.42% | -10.42% (Thu 2022-11-03) | Thu 2022-11-10 | recovered |
+| 20 | Thu 2022-12-15 | 26 | 41 | 52.17 | 52.62 | -0.86% | -8.95% (Thu 2023-01-05) | Wed 2023-01-25 | recovered |
+| 21 | Thu 2023-04-27 | 6 | 8 | 63.06 | 63.15 | -0.15% | -4.32% (Wed 2023-05-03) | Fri 2023-05-05 | recovered |
+| 22 | Fri 2023-08-04 | 90 | 130 | 56.77 | 73.33 | -22.58% | -22.58% (Fri 2023-08-04) | Tue 2023-12-12 | recovered |
+| 23 | Mon 2024-04-08 | 59 | 85 | 68.39 | 68.69 | -0.44% | -12.92% (Thu 2024-05-09) | Tue 2024-07-02 | recovered |
+| 24 | Wed 2024-07-10 | 20 | 28 | 59.59 | 60.18 | -0.98% | -6.25% (Mon 2024-08-05) | Wed 2024-08-07 | recovered |
+| 25 | Tue 2025-01-14 | 4 | 7 | 92.49 | 93.82 | -1.42% | -1.42% (Tue 2025-01-14) | Tue 2025-01-21 | recovered |
+| 26 | Thu 2025-03-06 | 34 | 49 | 101.72 | 101.80 | -0.08% | -17.19% (Fri 2025-04-04) | Thu 2025-04-24 | recovered |
+| 27 | Wed 2025-07-30 | 44 | 63 | 101.71 | 103.52 | -1.75% | -26.87% (Fri 2025-08-08) | Wed 2025-10-01 | recovered |
+| 28 | Wed 2025-11-12 | 15 | 22 | 82.14 | 83.47 | -1.59% | -6.67% (Thu 2025-11-20) | Thu 2025-12-04 | recovered |
+| 29 | Mon 2025-12-08 | 31 | 46 | 83.53 | 83.56 | -0.03% | -6.69% (Fri 2026-01-16) | Fri 2026-01-23 | recovered |
+| 30 | Fri 2026-02-20 | 7 | 11 | 80.00 | 80.64 | -0.80% | -6.38% (Tue 2026-02-24) | Tue 2026-03-03 | recovered |
+| 31 | Tue 2026-03-24 | 5 | 7 | 79.34 | 81.13 | -2.20% | -3.72% (Fri 2026-03-27) | Tue 2026-03-31 | recovered |
+| 32 | Thu 2026-04-09 | 5 | 7 | 80.66 | 81.77 | -1.36% | -6.08% (Fri 2026-04-10) | Thu 2026-04-16 | recovered |
+| 33 | Wed 2026-08-19 | 5 | 7 | 152.85 | 155.50 | -1.71% | -3.19% (Thu 2026-08-20) | Wed 2026-08-26 | recovered |
+| 34 | Wed 2026-09-02 | 7 | 12 | 154.54 | 158.43 | -2.45% | -2.45% (Wed 2026-09-02) | Mon 2026-09-14 | recovered |
+| 35 | Thu 2026-10-29 | 22 | 32 | 139.10 | 171.64 | -18.96% | -29.29% (Fri 2026-11-06) | — | **ONGOING** |
+
+## FTNT — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-09 → 2026-11-27 (521 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## GLW — 20-month SMA ledger
+
+Sealed month-end history: 1984-12-01 → 2026-11-30 (248 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Mon 2018-04-30 | 3 | 92 | 27.02 | 27.98 | -3.45% | -3.99% (Thu 2018-05-31) | Tue 2018-07-31 | recovered |
+| 2 | Wed 2019-07-31 | 12 | 366 | 30.75 | 31.20 | -1.45% | -32.02% (Tue 2020-03-31) | Fri 2020-07-31 | recovered |
+| 3 | Thu 2022-03-31 | 15 | 456 | 36.91 | 38.21 | -3.40% | -23.70% (Fri 2022-09-30) | Fri 2023-06-30 | recovered |
+| 4 | Mon 2023-07-31 | 6 | 184 | 33.94 | 34.71 | -2.23% | -19.48% (Tue 2023-10-31) | Wed 2024-01-31 | recovered |
+
+## GLW — 50-month SMA ledger
+
+Sealed month-end history: 1984-12-01 → 2026-11-30 (248 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2020-01-31 | 6 | 182 | 26.69 | 27.79 | -3.95% | -26.29% (Tue 2020-03-31) | Fri 2020-07-31 | recovered |
+| 2 | Fri 2022-09-30 | 2 | 61 | 29.02 | 33.46 | -13.26% | -13.26% (Fri 2022-09-30) | Wed 2022-11-30 | recovered |
+| 3 | Fri 2023-04-28 | 2 | 63 | 33.22 | 33.54 | -0.94% | -8.00% (Wed 2023-05-31) | Fri 2023-06-30 | recovered |
+| 4 | Thu 2023-08-31 | 9 | 274 | 32.82 | 33.65 | -2.46% | -20.41% (Tue 2023-10-31) | Fri 2024-05-31 | recovered |
+
+## GLW — 50-day SMA (daily bars)
+
+Sealed daily history: 2016-12-05 → 2026-11-30 (2510 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Tue 2018-01-30 | 71 | 101 | 32.33 | 32.87 | -1.65% | -12.89% (Thu 2018-02-08) | Fri 2018-05-11 | recovered |
+| 2 | Thu 2018-05-24 | 5 | 8 | 27.33 | 27.61 | -1.01% | -4.02% (Wed 2018-05-30) | Fri 2018-06-01 | recovered |
+| 3 | Mon 2018-06-25 | 7 | 10 | 27.73 | 27.73 | -0.01% | -2.61% (Thu 2018-06-28) | Thu 2018-07-05 | recovered |
+| 4 | Wed 2018-10-10 | 20 | 28 | 32.32 | 33.97 | -4.85% | -10.05% (Wed 2018-10-24) | Wed 2018-11-07 | recovered |
+| 5 | Mon 2018-11-12 | 14 | 21 | 31.71 | 33.50 | -5.36% | -7.52% (Wed 2018-11-21) | Mon 2018-12-03 | recovered |
+| 6 | Tue 2018-12-04 | 36 | 56 | 32.15 | 32.65 | -1.54% | -11.60% (Mon 2018-12-24) | Tue 2019-01-29 | recovered |
+| 7 | Thu 2019-04-25 | 37 | 54 | 33.56 | 34.36 | -2.33% | -12.05% (Mon 2019-05-13) | Tue 2019-06-18 | recovered |
+| 8 | Tue 2019-07-30 | 31 | 44 | 31.40 | 31.97 | -1.80% | -14.47% (Thu 2019-08-15) | Thu 2019-09-12 | recovered |
+| 9 | Tue 2019-09-17 | 17 | 23 | 28.23 | 29.90 | -5.57% | -7.04% (Thu 2019-09-19) | Thu 2019-10-10 | recovered |
+| 10 | Mon 2019-11-18 | 4 | 4 | 29.02 | 29.10 | -0.28% | -1.67% (Thu 2019-11-21) | Fri 2019-11-22 | recovered |
+| 11 | Fri 2019-11-29 | 9 | 13 | 29.04 | 29.07 | -0.11% | -4.83% (Thu 2019-12-05) | Thu 2019-12-12 | recovered |
+| 12 | Fri 2019-12-13 | 12 | 20 | 28.74 | 29.15 | -1.39% | -3.02% (Wed 2019-12-18) | Thu 2020-01-02 | recovered |
+| 13 | Mon 2020-01-27 | 12 | 16 | 28.56 | 29.11 | -1.88% | -7.93% (Fri 2020-01-31) | Wed 2020-02-12 | recovered |
+| 14 | Thu 2020-02-13 | 51 | 75 | 28.71 | 28.81 | -0.35% | -32.40% (Mon 2020-03-23) | Tue 2020-04-28 | recovered |
+| 15 | Fri 2020-05-01 | 5 | 7 | 20.66 | 21.66 | -4.63% | -5.21% (Mon 2020-05-04) | Fri 2020-05-08 | recovered |
+| 16 | Tue 2020-05-12 | 4 | 6 | 20.41 | 21.01 | -2.87% | -6.21% (Wed 2020-05-13) | Mon 2020-05-18 | recovered |
+| 17 | Tue 2020-10-27 | 5 | 7 | 32.85 | 33.08 | -0.68% | -4.05% (Wed 2020-10-28) | Tue 2020-11-03 | recovered |
+| 18 | Wed 2021-01-27 | 6 | 8 | 35.23 | 36.89 | -4.49% | -4.49% (Wed 2021-01-27) | Thu 2021-02-04 | recovered |
+| 19 | Tue 2021-05-18 | 50 | 72 | 43.38 | 43.70 | -0.74% | -11.97% (Fri 2021-06-18) | Thu 2021-07-29 | recovered |
+| 20 | Thu 2021-08-05 | 10 | 14 | 40.89 | 41.28 | -0.96% | -1.63% (Thu 2021-08-12) | Thu 2021-08-19 | recovered |
+| 21 | Mon 2021-08-30 | 39 | 56 | 40.06 | 40.70 | -1.56% | -8.23% (Thu 2021-09-30) | Mon 2021-10-25 | recovered |
+| 22 | Tue 2021-10-26 | 8 | 10 | 36.58 | 38.46 | -4.90% | -7.75% (Wed 2021-10-27) | Fri 2021-11-05 | recovered |
+| 23 | Tue 2021-11-30 | 4 | 6 | 37.09 | 37.59 | -1.33% | -1.94% (Wed 2021-12-01) | Mon 2021-12-06 | recovered |
+| 24 | Mon 2021-12-13 | 15 | 22 | 36.93 | 37.59 | -1.77% | -3.97% (Mon 2021-12-20) | Tue 2022-01-04 | recovered |
+| 25 | Fri 2022-01-14 | 7 | 12 | 37.09 | 37.71 | -1.65% | -6.59% (Fri 2022-01-21) | Wed 2022-01-26 | recovered |
+| 26 | Fri 2022-03-04 | 42 | 61 | 38.85 | 39.34 | -1.24% | -13.72% (Mon 2022-04-11) | Wed 2022-05-04 | recovered |
+| 27 | Mon 2022-05-09 | 6 | 8 | 35.76 | 36.48 | -1.99% | -3.97% (Wed 2022-05-11) | Tue 2022-05-17 | recovered |
+| 28 | Wed 2022-05-18 | 7 | 9 | 34.06 | 36.00 | -5.38% | -7.55% (Fri 2022-05-20) | Fri 2022-05-27 | recovered |
+| 29 | Thu 2022-06-09 | 26 | 40 | 34.26 | 35.20 | -2.67% | -9.77% (Thu 2022-06-16) | Tue 2022-07-19 | recovered |
+| 30 | Wed 2022-08-31 | 39 | 56 | 34.32 | 34.49 | -0.49% | -15.06% (Fri 2022-09-30) | Wed 2022-10-26 | recovered |
+| 31 | Fri 2022-12-16 | 11 | 19 | 32.30 | 32.67 | -1.13% | -4.38% (Wed 2022-12-28) | Wed 2023-01-04 | recovered |
+| 32 | Fri 2023-02-24 | 5 | 7 | 34.31 | 34.58 | -0.79% | -1.86% (Tue 2023-02-28) | Fri 2023-03-03 | recovered |
+| 33 | Tue 2023-03-07 | 17 | 23 | 34.44 | 34.87 | -1.22% | -6.46% (Wed 2023-03-15) | Thu 2023-03-30 | recovered |
+| 34 | Wed 2023-04-19 | 36 | 51 | 34.00 | 34.35 | -1.02% | -7.94% (Tue 2023-05-16) | Fri 2023-06-09 | recovered |
+| 35 | Fri 2023-08-04 | 82 | 118 | 33.10 | 33.53 | -1.27% | -12.37% (Mon 2023-10-23) | Thu 2023-11-30 | recovered |
+| 36 | Wed 2024-04-10 | 14 | 20 | 31.95 | 32.43 | -1.48% | -4.41% (Tue 2024-04-16) | Tue 2024-04-30 | recovered |
+| 37 | Thu 2024-08-01 | 14 | 20 | 40.04 | 40.09 | -0.12% | -5.98% (Mon 2024-08-05) | Wed 2024-08-21 | recovered |
+| 38 | Tue 2024-09-03 | 6 | 8 | 40.67 | 41.36 | -1.66% | -1.99% (Fri 2024-09-06) | Wed 2024-09-11 | recovered |
+| 39 | Wed 2024-12-18 | 4 | 6 | 46.51 | 47.68 | -2.45% | -2.45% (Wed 2024-12-18) | Tue 2024-12-24 | recovered |
+| 40 | Fri 2024-12-27 | 5 | 10 | 47.78 | 47.83 | -0.11% | -2.40% (Thu 2025-01-02) | Mon 2025-01-06 | recovered |
+| 41 | Tue 2025-01-07 | 5 | 8 | 47.85 | 47.91 | -0.13% | -2.75% (Mon 2025-01-13) | Wed 2025-01-15 | recovered |
+| 42 | Mon 2025-03-03 | 15 | 21 | 48.25 | 50.01 | -3.52% | -9.87% (Tue 2025-03-11) | Mon 2025-03-24 | recovered |
+| 43 | Tue 2025-03-25 | 27 | 38 | 48.99 | 49.84 | -1.71% | -20.25% (Fri 2025-04-04) | Fri 2025-05-02 | recovered |
+| 44 | Thu 2025-11-13 | 14 | 21 | 82.36 | 83.13 | -0.93% | -6.96% (Thu 2025-11-20) | Thu 2025-12-04 | recovered |
+| 45 | Mon 2026-07-13 | 40 | 57 | 183.11 | 191.44 | -4.35% | -32.62% (Wed 2026-07-29) | Tue 2026-09-08 | recovered |
+| 46 | Mon 2026-09-14 | 5 | 7 | 143.60 | 158.40 | -9.35% | -9.35% (Mon 2026-09-14) | Mon 2026-09-21 | recovered |
+| 47 | Mon 2026-10-12 | 35 | 49 | 147.28 | 155.64 | -5.37% | -30.38% (Fri 2026-11-20) | — | **ONGOING** |
+
+## GLW — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-09 → 2026-11-27 (521 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2022-09-02 | 10 | 70 | 33.15 | 33.66 | -1.52% | -13.74% (Fri 2022-09-30) | Fri 2022-11-11 | recovered |
+| 2 | Fri 2023-07-14 | 44 | 308 | 33.56 | 34.04 | -1.40% | -22.23% (Fri 2023-10-27) | Fri 2024-05-17 | recovered |
 
 ## IBM — 20-month SMA ledger
 
@@ -1408,6 +1946,51 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Fri 2021-10-22 | 9 | 62 | 122.26 | 129.27 | -5.43% | -9.79% (Fri 2021-11-26) | Thu 2021-12-23 | recovered |
 
+## IOT — 20-month SMA ledger
+
+Sealed month-end history: 2021-12-31 → 2026-11-30 (60 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Mon 2025-06-30 | 14 | 427 | 39.78 | 40.16 | -0.94% | -31.81% (Fri 2026-01-30) | Mon 2026-08-31 | recovered |
+
+## IOT — 50-month SMA ledger
+
+Sealed month-end history: 2021-12-31 → 2026-11-30 (60 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## IOT — 50-day SMA (daily bars)
+
+Sealed daily history: 2021-12-15 → 2026-11-30 (1244 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Thu 2022-09-01 | 64 | 92 | 12.94 | 14.55 | -11.07% | -27.56% (Wed 2022-11-09) | Fri 2022-12-02 | recovered |
+| 2 | Fri 2023-04-28 | 7 | 11 | 18.05 | 18.97 | -4.84% | -11.34% (Wed 2023-05-03) | Tue 2023-05-09 | recovered |
+| 3 | Fri 2023-08-04 | 18 | 26 | 25.86 | 26.41 | -2.07% | -14.86% (Thu 2023-08-17) | Wed 2023-08-30 | recovered |
+| 4 | Wed 2023-09-20 | 39 | 55 | 25.22 | 26.80 | -5.90% | -13.94% (Wed 2023-10-25) | Tue 2023-11-14 | recovered |
+| 5 | Wed 2024-04-03 | 15 | 21 | 34.48 | 34.62 | -0.41% | -13.09% (Fri 2024-04-19) | Wed 2024-04-24 | recovered |
+| 6 | Thu 2024-05-30 | 22 | 33 | 35.26 | 36.32 | -2.92% | -20.24% (Fri 2024-06-14) | Tue 2024-07-02 | recovered |
+| 7 | Mon 2024-12-09 | 31 | 49 | 50.13 | 50.38 | -0.50% | -14.89% (Thu 2024-12-19) | Mon 2025-01-27 | recovered |
+| 8 | Thu 2025-02-27 | 45 | 64 | 47.36 | 49.02 | -3.39% | -29.84% (Mon 2025-03-10) | Fri 2025-05-02 | recovered |
+| 9 | Thu 2025-06-12 | 58 | 85 | 40.69 | 41.84 | -2.74% | -17.63% (Mon 2025-08-11) | Fri 2025-09-05 | recovered |
+| 10 | Thu 2025-11-13 | 13 | 20 | 38.72 | 38.86 | -0.37% | -9.04% (Thu 2025-11-20) | Wed 2025-12-03 | recovered |
+| 11 | Tue 2025-12-16 | 54 | 80 | 38.98 | 39.00 | -0.04% | -31.59% (Thu 2026-02-05) | Fri 2026-03-06 | recovered |
+| 12 | Wed 2026-04-08 | 6 | 8 | 29.30 | 29.62 | -1.07% | -12.25% (Fri 2026-04-10) | Thu 2026-04-16 | recovered |
+| 13 | Thu 2026-04-23 | 6 | 8 | 29.28 | 30.01 | -2.44% | -5.00% (Thu 2026-04-30) | Fri 2026-05-01 | recovered |
+| 14 | Tue 2026-05-05 | 9 | 13 | 30.45 | 30.52 | -0.22% | -10.06% (Wed 2026-05-13) | Mon 2026-05-18 | recovered |
+| 15 | Fri 2026-09-25 | 4 | 6 | 37.96 | 38.75 | -2.03% | -2.09% (Mon 2026-09-28) | Thu 2026-10-01 | recovered |
+| 16 | Mon 2026-11-16 | 10 | 14 | 40.85 | 40.97 | -0.29% | -8.46% (Fri 2026-11-20) | — | **ONGOING** |
+
+## IOT — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2021-12-17 → 2026-11-27 (259 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
 ## LRCX — 20-month SMA ledger
 
 Sealed month-end history: 1984-05-01 → 2026-11-30 (251 completed months). Judged on completed months only (live month excluded).
@@ -1481,6 +2064,164 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
+
+## LSCC — 20-month SMA ledger
+
+Sealed month-end history: 1989-12-01 → 2026-11-30 (444 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Wed 2018-02-28 | 4 | 121 | 6.01 | 6.43 | -6.52% | -14.92% (Mon 2018-04-30) | Fri 2018-06-29 | recovered |
+| 2 | Wed 2018-10-31 | 2 | 61 | 6.01 | 6.42 | -6.40% | -7.98% (Fri 2018-11-30) | Mon 2018-12-31 | recovered |
+| 3 | Fri 2022-04-29 | 3 | 91 | 48.04 | 53.86 | -10.80% | -12.91% (Thu 2022-06-30) | Fri 2022-07-29 | recovered |
+| 4 | Wed 2022-08-31 | 3 | 91 | 53.90 | 57.08 | -5.56% | -15.71% (Mon 2022-10-31) | Wed 2022-11-30 | recovered |
+| 5 | Tue 2023-10-31 | 4 | 121 | 55.61 | 70.17 | -20.75% | -20.75% (Tue 2023-10-31) | Thu 2024-02-29 | recovered |
+| 6 | Tue 2024-04-30 | 16 | 486 | 68.60 | 74.52 | -7.94% | -36.32% (Fri 2024-08-30) | Fri 2025-08-29 | recovered |
+
+## LSCC — 50-month SMA ledger
+
+Sealed month-end history: 1989-12-01 → 2026-11-30 (444 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Wed 2018-02-28 | 4 | 121 | 6.01 | 6.37 | -5.66% | -14.28% (Mon 2018-04-30) | Fri 2018-06-29 | recovered |
+| 2 | Wed 2018-10-31 | 2 | 61 | 6.01 | 6.23 | -3.56% | -5.47% (Fri 2018-11-30) | Mon 2018-12-31 | recovered |
+| 3 | Fri 2024-06-28 | 14 | 427 | 57.99 | 60.57 | -4.26% | -30.09% (Fri 2025-05-30) | Fri 2025-08-29 | recovered |
+
+## LSCC — 50-day SMA (daily bars)
+
+Sealed daily history: 2016-12-05 → 2026-11-30 (2510 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Thu 2018-02-08 | 11 | 18 | 5.66 | 6.04 | -6.26% | -9.48% (Wed 2018-02-14) | Mon 2018-02-26 | recovered |
+| 2 | Tue 2018-02-27 | 4 | 6 | 6.03 | 6.03 | -0.01% | -3.24% (Thu 2018-03-01) | Mon 2018-03-05 | recovered |
+| 3 | Thu 2018-03-22 | 39 | 56 | 5.92 | 6.14 | -3.52% | -12.72% (Mon 2018-04-09) | Thu 2018-05-17 | recovered |
+| 4 | Mon 2018-05-21 | 5 | 8 | 5.56 | 5.60 | -0.77% | -0.93% (Thu 2018-05-24) | Tue 2018-05-29 | recovered |
+| 5 | Thu 2018-10-18 | 33 | 49 | 7.82 | 7.83 | -0.13% | -25.22% (Mon 2018-10-29) | Thu 2018-12-06 | recovered |
+| 6 | Fri 2018-12-07 | 5 | 7 | 6.69 | 6.79 | -1.47% | -3.62% (Mon 2018-12-10) | Fri 2018-12-14 | recovered |
+| 7 | Fri 2019-05-17 | 11 | 18 | 12.33 | 12.95 | -4.79% | -11.44% (Mon 2019-05-20) | Tue 2019-06-04 | recovered |
+| 8 | Fri 2019-09-27 | 5 | 7 | 18.27 | 18.98 | -3.74% | -6.45% (Tue 2019-10-01) | Fri 2019-10-04 | recovered |
+| 9 | Mon 2019-10-07 | 6 | 8 | 18.95 | 19.22 | -1.42% | -5.50% (Tue 2019-10-08) | Tue 2019-10-15 | recovered |
+| 10 | Mon 2019-10-21 | 7 | 9 | 18.64 | 19.35 | -3.65% | -6.77% (Wed 2019-10-23) | Wed 2019-10-30 | recovered |
+| 11 | Fri 2019-11-15 | 6 | 10 | 19.26 | 19.41 | -0.78% | -3.77% (Fri 2019-11-22) | Mon 2019-11-25 | recovered |
+| 12 | Fri 2019-11-29 | 5 | 7 | 18.89 | 19.15 | -1.36% | -3.37% (Wed 2019-12-04) | Fri 2019-12-06 | recovered |
+| 13 | Fri 2020-01-31 | 8 | 12 | 18.60 | 19.99 | -6.96% | -8.45% (Mon 2020-02-03) | Wed 2020-02-12 | recovered |
+| 14 | Tue 2020-02-18 | 34 | 48 | 19.81 | 20.16 | -1.75% | -26.34% (Mon 2020-03-23) | Mon 2020-04-06 | recovered |
+| 15 | Thu 2020-09-03 | 19 | 28 | 28.70 | 29.76 | -3.57% | -10.08% (Tue 2020-09-08) | Thu 2020-10-01 | recovered |
+| 16 | Mon 2021-01-25 | 6 | 8 | 41.62 | 42.84 | -2.85% | -11.67% (Wed 2021-01-27) | Tue 2021-02-02 | recovered |
+| 17 | Thu 2021-03-04 | 6 | 8 | 42.11 | 44.63 | -5.64% | -11.28% (Mon 2021-03-08) | Fri 2021-03-12 | recovered |
+| 18 | Mon 2021-05-10 | 7 | 9 | 46.69 | 48.13 | -2.99% | -8.15% (Thu 2021-05-13) | Wed 2021-05-19 | recovered |
+| 19 | Thu 2021-12-16 | 5 | 7 | 70.73 | 74.71 | -5.32% | -6.11% (Mon 2021-12-20) | Thu 2021-12-23 | recovered |
+| 20 | Tue 2022-01-04 | 50 | 72 | 74.23 | 77.01 | -3.61% | -32.18% (Thu 2022-01-27) | Thu 2022-03-17 | recovered |
+| 21 | Tue 2022-04-05 | 37 | 52 | 54.61 | 58.35 | -6.42% | -18.48% (Mon 2022-05-09) | Fri 2022-05-27 | recovered |
+| 22 | Thu 2022-06-09 | 10 | 15 | 49.88 | 50.69 | -1.60% | -9.58% (Thu 2022-06-16) | Fri 2022-06-24 | recovered |
+| 23 | Thu 2022-06-30 | 4 | 7 | 48.50 | 49.17 | -1.35% | -7.70% (Fri 2022-07-01) | Thu 2022-07-07 | recovered |
+| 24 | Tue 2022-08-30 | 44 | 63 | 54.90 | 56.17 | -2.26% | -17.07% (Fri 2022-10-14) | Tue 2022-11-01 | recovered |
+| 25 | Tue 2023-04-25 | 33 | 48 | 85.18 | 89.77 | -5.11% | -13.35% (Wed 2023-05-24) | Mon 2023-06-12 | recovered |
+| 26 | Thu 2023-08-10 | 7 | 11 | 87.65 | 89.31 | -1.86% | -4.47% (Fri 2023-08-11) | Mon 2023-08-21 | recovered |
+| 27 | Fri 2023-09-08 | 4 | 6 | 91.66 | 91.67 | -0.01% | -2.75% (Tue 2023-09-12) | Thu 2023-09-14 | recovered |
+| 28 | Fri 2023-09-15 | 62 | 89 | 87.45 | 91.25 | -4.16% | -33.77% (Wed 2023-11-01) | Wed 2023-12-13 | recovered |
+| 29 | Fri 2024-01-26 | 9 | 13 | 62.53 | 64.55 | -3.13% | -5.94% (Wed 2024-01-31) | Thu 2024-02-08 | recovered |
+| 30 | Fri 2024-04-12 | 11 | 17 | 74.76 | 74.83 | -0.09% | -12.66% (Mon 2024-04-22) | Mon 2024-04-29 | recovered |
+| 31 | Tue 2024-04-30 | 16 | 22 | 68.60 | 75.58 | -9.23% | -10.98% (Wed 2024-05-01) | Wed 2024-05-22 | recovered |
+| 32 | Mon 2024-06-03 | 72 | 105 | 62.74 | 73.30 | -14.41% | -29.13% (Wed 2024-08-07) | Mon 2024-09-16 | recovered |
+| 33 | Wed 2024-11-13 | 6 | 8 | 50.62 | 51.14 | -1.03% | -6.07% (Tue 2024-11-19) | Thu 2024-11-21 | recovered |
+| 34 | Tue 2025-01-07 | 5 | 8 | 55.50 | 56.08 | -1.04% | -1.40% (Tue 2025-01-14) | Wed 2025-01-15 | recovered |
+| 35 | Mon 2025-01-27 | 11 | 15 | 55.34 | 57.02 | -2.95% | -7.82% (Fri 2025-02-07) | Tue 2025-02-11 | recovered |
+| 36 | Thu 2025-03-27 | 31 | 46 | 59.15 | 60.29 | -1.89% | -35.25% (Tue 2025-04-08) | Mon 2025-05-12 | recovered |
+| 37 | Mon 2025-05-19 | 13 | 18 | 50.46 | 51.34 | -1.72% | -8.62% (Fri 2025-05-30) | Fri 2025-06-06 | recovered |
+| 38 | Tue 2025-11-04 | 16 | 22 | 63.23 | 69.87 | -9.50% | -11.17% (Mon 2025-11-17) | Wed 2025-11-26 | recovered |
+| 39 | Fri 2026-07-10 | 51 | 74 | 137.44 | 137.53 | -0.07% | -18.62% (Wed 2026-07-29) | Tue 2026-09-22 | recovered |
+| 40 | Tue 2026-10-13 | 19 | 27 | 121.15 | 121.62 | -0.39% | -19.37% (Fri 2026-10-30) | Mon 2026-11-09 | recovered |
+| 41 | Fri 2026-11-13 | 10 | 17 | 112.35 | 113.99 | -1.44% | -13.09% (Fri 2026-11-20) | Mon 2026-11-30 | recovered |
+
+## LSCC — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-09 → 2026-11-27 (521 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2024-06-07 | 37 | 259 | 60.77 | 62.64 | -2.98% | -34.99% (Fri 2024-09-06) | Fri 2025-02-21 | recovered |
+| 2 | Fri 2025-02-28 | 26 | 182 | 62.34 | 65.37 | -4.64% | -40.42% (Fri 2025-04-04) | Fri 2025-08-29 | recovered |
+
+## MDB — 20-month SMA ledger
+
+Sealed month-end history: 2017-10-31 → 2026-11-30 (110 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2022-04-29 | 14 | 427 | 354.93 | 371.84 | -4.55% | -56.21% (Wed 2022-11-30) | Fri 2023-06-30 | recovered |
+| 2 | Fri 2024-05-31 | 15 | 455 | 236.06 | 313.09 | -24.60% | -44.40% (Mon 2025-03-31) | Fri 2025-08-29 | recovered |
+
+## MDB — 50-month SMA ledger
+
+Sealed month-end history: 2017-10-31 → 2026-11-30 (110 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2022-09-30 | 8 | 243 | 198.56 | 246.08 | -19.31% | -38.86% (Wed 2022-11-30) | Wed 2023-05-31 | recovered |
+| 2 | Fri 2024-05-31 | 15 | 455 | 236.06 | 322.25 | -26.75% | -46.01% (Wed 2025-04-30) | Fri 2025-08-29 | recovered |
+
+## MDB — 50-day SMA (daily bars)
+
+Sealed daily history: 2017-10-19 → 2026-11-30 (2290 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Wed 2018-01-03 | 6 | 8 | 29.15 | 29.16 | -0.04% | -0.85% (Mon 2018-01-08) | Thu 2018-01-11 | recovered |
+| 2 | Mon 2018-01-22 | 16 | 22 | 28.81 | 28.86 | -0.17% | -9.06% (Tue 2018-02-06) | Tue 2018-02-13 | recovered |
+| 3 | Mon 2018-04-23 | 8 | 10 | 36.75 | 37.06 | -0.83% | -6.63% (Wed 2018-04-25) | Thu 2018-05-03 | recovered |
+| 4 | Mon 2018-10-08 | 16 | 22 | 70.86 | 71.69 | -1.15% | -12.75% (Thu 2018-10-11) | Tue 2018-10-30 | recovered |
+| 5 | Fri 2018-11-09 | 4 | 6 | 75.42 | 75.97 | -0.72% | -8.56% (Tue 2018-11-13) | Thu 2018-11-15 | recovered |
+| 6 | Thu 2019-01-10 | 6 | 8 | 75.20 | 80.43 | -6.50% | -8.25% (Mon 2019-01-14) | Fri 2019-01-18 | recovered |
+| 7 | Mon 2019-07-29 | 23 | 31 | 144.89 | 154.64 | -6.31% | -12.01% (Mon 2019-08-05) | Thu 2019-08-29 | recovered |
+| 8 | Fri 2019-09-06 | 26 | 38 | 140.63 | 149.75 | -6.09% | -17.28% (Fri 2019-09-27) | Mon 2019-10-14 | recovered |
+| 9 | Tue 2019-10-15 | 11 | 15 | 134.90 | 137.04 | -1.56% | -14.61% (Tue 2019-10-22) | Wed 2019-10-30 | recovered |
+| 10 | Thu 2019-10-31 | 8 | 12 | 127.77 | 131.92 | -3.15% | -4.81% (Thu 2019-11-07) | Tue 2019-11-12 | recovered |
+| 11 | Mon 2019-12-09 | 5 | 7 | 131.01 | 131.32 | -0.23% | -5.31% (Thu 2019-12-12) | Mon 2019-12-16 | recovered |
+| 12 | Tue 2019-12-17 | 4 | 6 | 129.39 | 131.58 | -1.67% | -1.85% (Wed 2019-12-18) | Mon 2019-12-23 | recovered |
+| 13 | Fri 2020-03-06 | 26 | 39 | 150.11 | 154.18 | -2.64% | -35.09% (Mon 2020-03-16) | Tue 2020-04-14 | recovered |
+| 14 | Thu 2020-07-23 | 4 | 6 | 206.54 | 213.96 | -3.47% | -6.07% (Tue 2020-07-28) | Wed 2020-07-29 | recovered |
+| 15 | Thu 2020-08-06 | 9 | 13 | 213.75 | 216.15 | -1.11% | -10.80% (Mon 2020-08-10) | Wed 2020-08-19 | recovered |
+| 16 | Fri 2020-09-04 | 9 | 14 | 214.51 | 216.74 | -1.03% | -4.22% (Wed 2020-09-16) | Fri 2020-09-18 | recovered |
+| 17 | Tue 2021-03-02 | 59 | 84 | 379.93 | 380.63 | -0.18% | -27.62% (Mon 2021-03-29) | Tue 2021-05-25 | recovered |
+| 18 | Tue 2021-11-30 | 6 | 8 | 498.10 | 510.00 | -2.33% | -15.14% (Mon 2021-12-06) | Wed 2021-12-08 | recovered |
+| 19 | Fri 2021-12-10 | 7 | 11 | 507.73 | 509.44 | -0.34% | -6.26% (Tue 2021-12-14) | Tue 2021-12-21 | recovered |
+| 20 | Mon 2022-01-03 | 52 | 74 | 487.56 | 521.44 | -6.50% | -32.57% (Mon 2022-03-07) | Fri 2022-03-18 | recovered |
+| 21 | Thu 2022-04-21 | 44 | 64 | 377.87 | 392.07 | -3.62% | -37.57% (Tue 2022-05-24) | Fri 2022-06-24 | recovered |
+| 22 | Tue 2022-06-28 | 4 | 7 | 278.35 | 291.10 | -4.38% | -9.10% (Thu 2022-06-30) | Tue 2022-07-05 | recovered |
+| 23 | Thu 2022-09-01 | 67 | 97 | 241.11 | 317.73 | -24.12% | -36.46% (Mon 2022-09-26) | Wed 2022-12-07 | recovered |
+| 24 | Wed 2023-04-05 | 4 | 7 | 213.09 | 216.49 | -1.57% | -2.42% (Tue 2023-04-11) | Wed 2023-04-12 | recovered |
+| 25 | Tue 2023-08-08 | 18 | 24 | 370.19 | 388.06 | -4.60% | -10.44% (Fri 2023-08-18) | Fri 2023-09-01 | recovered |
+| 26 | Tue 2023-09-12 | 21 | 29 | 374.57 | 388.15 | -3.50% | -13.92% (Tue 2023-09-26) | Wed 2023-10-11 | recovered |
+| 27 | Wed 2023-10-18 | 14 | 20 | 358.68 | 359.21 | -0.15% | -8.31% (Thu 2023-10-26) | Tue 2023-11-07 | recovered |
+| 28 | Tue 2024-01-02 | 6 | 8 | 383.69 | 386.58 | -0.75% | -6.48% (Thu 2024-01-04) | Wed 2024-01-10 | recovered |
+| 29 | Tue 2024-03-05 | 37 | 52 | 405.00 | 423.08 | -4.27% | -17.26% (Wed 2024-04-03) | Fri 2024-04-26 | recovered |
+| 30 | Mon 2024-04-29 | 12 | 16 | 371.94 | 379.87 | -2.09% | -3.98% (Wed 2024-05-08) | Wed 2024-05-15 | recovered |
+| 31 | Thu 2024-05-23 | 55 | 82 | 355.18 | 358.02 | -0.79% | -34.05% (Thu 2024-06-13) | Tue 2024-08-13 | recovered |
+| 32 | Tue 2024-10-22 | 5 | 7 | 264.44 | 270.61 | -2.28% | -3.69% (Wed 2024-10-23) | Tue 2024-10-29 | recovered |
+| 33 | Thu 2024-10-31 | 4 | 6 | 270.40 | 273.34 | -1.08% | -2.50% (Mon 2024-11-04) | Wed 2024-11-06 | recovered |
+| 34 | Thu 2024-12-12 | 29 | 47 | 288.61 | 291.71 | -1.06% | -18.39% (Tue 2024-12-31) | Tue 2025-01-28 | recovered |
+| 35 | Thu 2025-03-06 | 46 | 67 | 192.98 | 261.71 | -26.26% | -36.99% (Tue 2025-04-08) | Mon 2025-05-12 | recovered |
+| 36 | Fri 2025-08-08 | 5 | 7 | 209.18 | 214.52 | -2.49% | -6.41% (Mon 2025-08-11) | Fri 2025-08-15 | recovered |
+| 37 | Thu 2025-11-20 | 7 | 12 | 329.09 | 332.96 | -1.16% | -3.49% (Fri 2025-11-21) | Tue 2025-12-02 | recovered |
+| 38 | Thu 2026-01-29 | 65 | 95 | 374.02 | 396.96 | -5.78% | -34.42% (Wed 2026-03-04) | Mon 2026-05-04 | recovered |
+| 39 | Thu 2026-07-16 | 11 | 15 | 328.60 | 332.48 | -1.17% | -10.93% (Fri 2026-07-24) | Fri 2026-07-31 | recovered |
+| 40 | Fri 2026-09-04 | 5 | 10 | 368.74 | 373.45 | -1.26% | -4.89% (Tue 2026-09-08) | Mon 2026-09-14 | recovered |
+| 41 | Mon 2026-09-28 | 20 | 28 | 334.68 | 386.47 | -13.40% | -14.54% (Fri 2026-10-16) | Mon 2026-10-26 | recovered |
+| 42 | Fri 2026-10-30 | 21 | 31 | 352.96 | 382.82 | -7.80% | -20.28% (Fri 2026-11-20) | — | **ONGOING** |
+
+## MDB — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2017-10-20 → 2026-11-27 (476 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2022-09-16 | 35 | 245 | 220.58 | 258.39 | -14.63% | -44.49% (Fri 2022-11-04) | Fri 2023-05-19 | recovered |
+| 2 | Fri 2024-05-31 | 25 | 175 | 236.06 | 332.70 | -29.05% | -31.83% (Fri 2024-06-14) | Fri 2024-11-22 | recovered |
+| 3 | Fri 2024-12-13 | 37 | 259 | 267.19 | 330.29 | -19.11% | -52.43% (Fri 2025-04-04) | Fri 2025-08-29 | recovered |
+| 4 | Fri 2026-03-06 | 9 | 63 | 270.47 | 291.83 | -7.32% | -22.45% (Fri 2026-04-10) | Fri 2026-05-08 | recovered |
 
 ## MSFT — 20-month SMA ledger
 
@@ -1696,6 +2437,75 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
 
+## OKTA — 20-month SMA ledger
+
+Sealed month-end history: 2017-04-28 → 2026-11-30 (116 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Tue 2021-11-30 | 25 | 759 | 215.23 | 229.76 | -6.33% | -69.47% (Fri 2022-09-30) | Fri 2023-12-29 | recovered |
+| 2 | Fri 2024-08-30 | 5 | 154 | 78.73 | 83.46 | -5.67% | -13.94% (Thu 2024-10-31) | Fri 2025-01-31 | recovered |
+| 3 | Tue 2025-09-30 | 8 | 241 | 91.70 | 92.50 | -0.86% | -18.45% (Fri 2026-02-27) | Fri 2026-05-29 | recovered |
+
+## OKTA — 50-month SMA ledger
+
+Sealed month-end history: 2017-04-28 → 2026-11-30 (116 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Thu 2022-03-31 | 50 | 1520 | 150.96 | 152.52 | -1.02% | -66.10% (Wed 2022-11-30) | Fri 2026-05-29 | recovered |
+
+## OKTA — 50-day SMA (daily bars)
+
+Sealed daily history: 2017-04-07 → 2026-11-30 (2425 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Mon 2018-10-08 | 37 | 52 | 61.31 | 62.42 | -1.77% | -22.10% (Tue 2018-11-20) | Thu 2018-11-29 | recovered |
+| 2 | Wed 2019-08-14 | 4 | 6 | 126.87 | 130.80 | -3.01% | -3.96% (Mon 2019-08-19) | Tue 2019-08-20 | recovered |
+| 3 | Thu 2019-08-29 | 50 | 71 | 127.18 | 131.60 | -3.36% | -21.36% (Fri 2019-09-27) | Fri 2019-11-08 | recovered |
+| 4 | Fri 2020-03-06 | 21 | 31 | 125.97 | 128.36 | -1.87% | -24.59% (Mon 2020-03-16) | Mon 2020-04-06 | recovered |
+| 5 | Mon 2020-08-10 | 6 | 8 | 199.66 | 203.00 | -1.65% | -3.28% (Tue 2020-08-11) | Tue 2020-08-18 | recovered |
+| 6 | Thu 2020-09-03 | 12 | 19 | 208.78 | 209.90 | -0.53% | -7.51% (Fri 2020-09-11) | Tue 2020-09-22 | recovered |
+| 7 | Tue 2021-03-02 | 28 | 41 | 259.06 | 267.38 | -3.11% | -20.76% (Mon 2021-03-08) | Mon 2021-04-12 | recovered |
+| 8 | Wed 2021-05-05 | 13 | 19 | 242.06 | 243.49 | -0.59% | -7.55% (Thu 2021-05-13) | Mon 2021-05-24 | recovered |
+| 9 | Thu 2021-05-27 | 18 | 27 | 222.40 | 242.00 | -8.10% | -12.90% (Thu 2021-06-03) | Wed 2021-06-23 | recovered |
+| 10 | Tue 2021-08-10 | 10 | 14 | 232.70 | 238.83 | -2.57% | -4.99% (Wed 2021-08-18) | Tue 2021-08-24 | recovered |
+| 11 | Mon 2021-09-27 | 12 | 16 | 241.46 | 249.75 | -3.32% | -9.39% (Mon 2021-10-04) | Wed 2021-10-13 | recovered |
+| 12 | Fri 2021-11-19 | 154 | 228 | 240.68 | 250.30 | -3.84% | -41.90% (Wed 2022-05-18) | Tue 2022-07-05 | recovered |
+| 13 | Fri 2022-08-19 | 4 | 6 | 96.21 | 96.98 | -0.80% | -3.62% (Tue 2022-08-23) | Thu 2022-08-25 | recovered |
+| 14 | Fri 2022-08-26 | 66 | 96 | 93.48 | 97.81 | -4.43% | -38.49% (Mon 2022-09-26) | Wed 2022-11-30 | recovered |
+| 15 | Mon 2023-04-10 | 20 | 28 | 78.01 | 79.15 | -1.44% | -12.90% (Fri 2023-04-28) | Mon 2023-05-08 | recovered |
+| 16 | Tue 2023-05-09 | 6 | 8 | 76.03 | 78.67 | -3.35% | -3.35% (Tue 2023-05-09) | Wed 2023-05-17 | recovered |
+| 17 | Thu 2023-06-01 | 40 | 60 | 74.69 | 78.75 | -5.16% | -9.00% (Fri 2023-06-23) | Mon 2023-07-31 | recovered |
+| 18 | Fri 2023-10-20 | 36 | 53 | 75.57 | 80.34 | -5.93% | -17.71% (Mon 2023-10-30) | Tue 2023-12-12 | recovered |
+| 19 | Tue 2024-02-20 | 4 | 6 | 83.66 | 84.13 | -0.55% | -3.71% (Wed 2024-02-21) | Mon 2024-02-26 | recovered |
+| 20 | Mon 2024-04-15 | 23 | 31 | 94.23 | 97.65 | -3.51% | -7.04% (Fri 2024-04-26) | Thu 2024-05-16 | recovered |
+| 21 | Thu 2024-05-23 | 24 | 36 | 98.74 | 99.43 | -0.70% | -11.11% (Tue 2024-06-04) | Fri 2024-06-28 | recovered |
+| 22 | Thu 2024-08-01 | 7 | 11 | 91.38 | 92.67 | -1.39% | -9.96% (Mon 2024-08-05) | Mon 2024-08-12 | recovered |
+| 23 | Thu 2024-08-29 | 48 | 69 | 79.51 | 93.09 | -14.59% | -22.05% (Mon 2024-09-09) | Wed 2024-11-06 | recovered |
+| 24 | Fri 2024-11-15 | 4 | 6 | 73.66 | 74.52 | -1.16% | -2.25% (Mon 2024-11-18) | Thu 2024-11-21 | recovered |
+| 25 | Thu 2025-04-03 | 4 | 6 | 100.27 | 101.41 | -1.13% | -10.14% (Mon 2025-04-07) | Wed 2025-04-09 | recovered |
+| 26 | Thu 2025-04-10 | 10 | 15 | 101.63 | 101.84 | -0.20% | -9.61% (Mon 2025-04-21) | Fri 2025-04-25 | recovered |
+| 27 | Wed 2025-05-28 | 78 | 113 | 105.22 | 110.50 | -4.78% | -15.23% (Fri 2025-07-11) | Thu 2025-09-18 | recovered |
+| 28 | Mon 2025-09-22 | 5 | 7 | 92.38 | 93.00 | -0.66% | -3.34% (Wed 2025-09-24) | Mon 2025-09-29 | recovered |
+| 29 | Fri 2025-10-10 | 15 | 21 | 89.35 | 91.95 | -2.83% | -4.47% (Wed 2025-10-22) | Fri 2025-10-31 | recovered |
+| 30 | Tue 2025-11-04 | 23 | 34 | 86.97 | 90.79 | -4.21% | -11.85% (Thu 2025-11-20) | Mon 2025-12-08 | recovered |
+| 31 | Tue 2026-02-03 | 5 | 7 | 82.31 | 87.77 | -6.22% | -6.58% (Thu 2026-02-05) | Tue 2026-02-10 | recovered |
+| 32 | Wed 2026-02-11 | 47 | 69 | 88.18 | 88.54 | -0.41% | -20.92% (Mon 2026-02-23) | Tue 2026-04-21 | recovered |
+| 33 | Thu 2026-08-20 | 5 | 7 | 134.16 | 137.38 | -2.35% | -5.59% (Tue 2026-08-25) | Thu 2026-08-27 | recovered |
+| 34 | Mon 2026-11-02 | 13 | 17 | 184.87 | 193.78 | -4.60% | -14.29% (Fri 2026-11-06) | Thu 2026-11-19 | recovered |
+
+## OKTA — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2017-04-07 → 2026-11-27 (504 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2022-03-25 | 162 | 1134 | 138.11 | 160.68 | -14.05% | -72.83% (Fri 2022-11-04) | Fri 2025-05-02 | recovered |
+| 2 | Fri 2025-05-30 | 28 | 196 | 103.17 | 107.95 | -4.43% | -12.54% (Fri 2025-11-21) | Fri 2025-12-12 | recovered |
+| 3 | Fri 2026-02-20 | 13 | 91 | 74.29 | 85.07 | -12.67% | -25.36% (Fri 2026-04-10) | Fri 2026-05-22 | recovered |
+
 ## ORCL — 20-month SMA ledger
 
 Sealed month-end history: 1986-03-01 → 2026-11-30 (244 completed months). Judged on completed months only (live month excluded).
@@ -1770,6 +2580,76 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 | # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Fri 2026-09-18 | 11 | 70 | 147.61 | 149.98 | -1.58% | -33.42% (Fri 2026-11-20) | — | **ONGOING** |
+
+## PANW — 20-month SMA ledger
+
+Sealed month-end history: 2012-08-01 → 2026-11-30 (172 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2019-08-30 | 2 | 62 | 33.94 | 34.21 | -0.79% | -1.78% (Mon 2019-09-30) | Thu 2019-10-31 | recovered |
+| 2 | Fri 2020-02-28 | 3 | 91 | 30.77 | 35.79 | -14.03% | -23.04% (Tue 2020-03-31) | Fri 2020-05-29 | recovered |
+| 3 | Fri 2022-12-30 | 2 | 60 | 69.77 | 83.07 | -16.01% | -16.01% (Fri 2022-12-30) | Tue 2023-02-28 | recovered |
+| 4 | Fri 2026-01-30 | 4 | 119 | 176.97 | 185.45 | -4.57% | -19.25% (Fri 2026-02-27) | Fri 2026-05-29 | recovered |
+
+## PANW — 50-month SMA ledger
+
+Sealed month-end history: 2012-08-01 → 2026-11-30 (172 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+
+## PANW — 50-day SMA (daily bars)
+
+Sealed daily history: 2016-12-05 → 2026-11-30 (2510 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2018-07-27 | 4 | 6 | 34.66 | 34.84 | -0.50% | -6.35% (Mon 2018-07-30) | Thu 2018-08-02 | recovered |
+| 2 | Thu 2018-10-04 | 47 | 69 | 36.55 | 36.78 | -0.60% | -20.08% (Mon 2018-11-19) | Wed 2018-12-12 | recovered |
+| 3 | Fri 2018-12-14 | 8 | 13 | 30.67 | 31.08 | -1.31% | -6.76% (Mon 2018-12-24) | Thu 2018-12-27 | recovered |
+| 4 | Tue 2019-05-07 | 45 | 65 | 39.70 | 40.40 | -1.73% | -16.28% (Mon 2019-06-03) | Thu 2019-07-11 | recovered |
+| 5 | Fri 2019-08-16 | 14 | 21 | 33.21 | 35.47 | -6.37% | -6.98% (Mon 2019-08-19) | Fri 2019-09-06 | recovered |
+| 6 | Tue 2019-09-17 | 13 | 17 | 35.45 | 35.61 | -0.44% | -4.52% (Fri 2019-09-27) | Fri 2019-10-04 | recovered |
+| 7 | Mon 2020-02-24 | 37 | 52 | 39.55 | 39.77 | -0.54% | -38.94% (Wed 2020-03-18) | Thu 2020-04-16 | recovered |
+| 8 | Thu 2020-09-03 | 25 | 36 | 40.37 | 41.75 | -3.32% | -6.75% (Tue 2020-09-08) | Fri 2020-10-09 | recovered |
+| 9 | Thu 2020-10-15 | 15 | 21 | 41.97 | 41.98 | -0.03% | -9.94% (Fri 2020-10-30) | Thu 2020-11-05 | recovered |
+| 10 | Tue 2021-03-02 | 28 | 41 | 59.11 | 61.31 | -3.59% | -12.64% (Fri 2021-03-19) | Mon 2021-04-12 | recovered |
+| 11 | Wed 2021-05-05 | 4 | 6 | 56.86 | 57.36 | -0.86% | -1.76% (Thu 2021-05-06) | Tue 2021-05-11 | recovered |
+| 12 | Wed 2021-05-12 | 6 | 8 | 55.85 | 56.99 | -2.00% | -5.17% (Thu 2021-05-13) | Thu 2021-05-20 | recovered |
+| 13 | Tue 2021-08-10 | 10 | 14 | 62.83 | 63.34 | -0.80% | -5.01% (Wed 2021-08-18) | Tue 2021-08-24 | recovered |
+| 14 | Thu 2022-01-13 | 18 | 27 | 83.10 | 88.17 | -5.75% | -10.05% (Tue 2022-01-25) | Wed 2022-02-09 | recovered |
+| 15 | Thu 2022-02-17 | 4 | 7 | 83.19 | 87.07 | -4.45% | -8.62% (Tue 2022-02-22) | Thu 2022-02-24 | recovered |
+| 16 | Fri 2022-04-29 | 44 | 67 | 93.55 | 96.73 | -3.29% | -23.15% (Thu 2022-05-19) | Tue 2022-07-05 | recovered |
+| 17 | Thu 2022-08-04 | 4 | 6 | 83.62 | 83.68 | -0.07% | -0.41% (Tue 2022-08-09) | Wed 2022-08-10 | recovered |
+| 18 | Wed 2022-09-21 | 10 | 14 | 85.56 | 87.36 | -2.05% | -7.52% (Fri 2022-09-23) | Wed 2022-10-05 | recovered |
+| 19 | Thu 2022-10-06 | 31 | 43 | 87.38 | 87.50 | -0.14% | -16.34% (Fri 2022-11-04) | Fri 2022-11-18 | recovered |
+| 20 | Thu 2022-12-08 | 32 | 49 | 80.39 | 82.13 | -2.12% | -14.63% (Thu 2023-01-05) | Thu 2023-01-26 | recovered |
+| 21 | Tue 2023-04-25 | 9 | 13 | 91.28 | 94.40 | -3.30% | -6.86% (Tue 2023-05-02) | Mon 2023-05-08 | recovered |
+| 22 | Fri 2023-08-04 | 11 | 17 | 109.16 | 118.92 | -8.21% | -12.68% (Thu 2023-08-17) | Mon 2023-08-21 | recovered |
+| 23 | Tue 2023-08-22 | 6 | 8 | 117.28 | 119.11 | -1.54% | -4.52% (Thu 2023-08-24) | Wed 2023-08-30 | recovered |
+| 24 | Wed 2023-09-20 | 6 | 8 | 117.65 | 117.88 | -0.20% | -3.67% (Mon 2023-09-25) | Thu 2023-09-28 | recovered |
+| 25 | Mon 2023-11-06 | 4 | 4 | 118.50 | 121.62 | -2.57% | -2.57% (Mon 2023-11-06) | Fri 2023-11-10 | recovered |
+| 26 | Wed 2024-02-21 | 44 | 63 | 130.99 | 162.53 | -19.41% | -19.41% (Wed 2024-02-21) | Wed 2024-04-24 | recovered |
+| 27 | Thu 2024-08-01 | 6 | 8 | 157.81 | 160.55 | -1.71% | -8.27% (Mon 2024-08-05) | Fri 2024-08-09 | recovered |
+| 28 | Wed 2024-12-18 | 25 | 41 | 188.76 | 191.58 | -1.47% | -11.97% (Mon 2025-01-13) | Tue 2025-01-28 | recovered |
+| 29 | Wed 2025-01-29 | 7 | 9 | 185.42 | 189.18 | -1.99% | -3.08% (Mon 2025-02-03) | Fri 2025-02-07 | recovered |
+| 30 | Mon 2025-03-03 | 12 | 16 | 183.68 | 187.21 | -1.88% | -6.63% (Mon 2025-03-10) | Wed 2025-03-19 | recovered |
+| 31 | Wed 2025-03-26 | 22 | 33 | 184.96 | 186.88 | -1.03% | -17.44% (Mon 2025-04-07) | Mon 2025-04-28 | recovered |
+| 32 | Thu 2025-07-10 | 5 | 7 | 192.07 | 194.52 | -1.26% | -3.67% (Fri 2025-07-11) | Thu 2025-07-17 | recovered |
+| 33 | Tue 2025-07-29 | 22 | 30 | 193.84 | 196.45 | -1.33% | -13.79% (Fri 2025-08-08) | Thu 2025-08-28 | recovered |
+| 34 | Thu 2025-11-13 | 85 | 126 | 204.77 | 208.86 | -1.96% | -20.16% (Tue 2026-02-24) | Thu 2026-03-19 | recovered |
+| 35 | Fri 2026-03-20 | 9 | 13 | 162.95 | 168.28 | -3.17% | -10.80% (Fri 2026-03-27) | Thu 2026-04-02 | recovered |
+| 36 | Wed 2026-09-02 | 7 | 12 | 328.48 | 347.57 | -5.49% | -5.49% (Wed 2026-09-02) | Mon 2026-09-14 | recovered |
+| 37 | Thu 2026-10-15 | 6 | 8 | 370.27 | 373.62 | -0.90% | -8.54% (Tue 2026-10-20) | Fri 2026-10-23 | recovered |
+| 38 | Fri 2026-10-30 | 19 | 28 | 365.87 | 372.14 | -1.69% | -15.63% (Tue 2026-11-17) | Fri 2026-11-27 | recovered |
+
+## PANW — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-09 → 2026-11-27 (521 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## PLTR — 20-month SMA ledger
 
@@ -1931,6 +2811,68 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 | 1 | Fri 2022-09-16 | 9 | 63 | 77.89 | 80.03 | -2.67% | -23.39% (Fri 2022-10-28) | Fri 2022-11-18 | recovered |
 | 2 | Fri 2023-09-08 | 9 | 63 | 89.64 | 91.68 | -2.22% | -7.37% (Fri 2023-10-27) | Fri 2023-11-10 | recovered |
 
+## TWLO — 20-month SMA ledger
+
+Sealed month-end history: 2016-07-01 → 2026-11-30 (125 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2021-10-29 | 26 | 791 | 291.36 | 294.13 | -0.94% | -76.56% (Wed 2022-11-30) | Fri 2023-12-29 | recovered |
+| 2 | Thu 2024-02-29 | 6 | 183 | 59.59 | 64.27 | -7.28% | -7.44% (Fri 2024-05-31) | Fri 2024-08-30 | recovered |
+
+## TWLO — 50-month SMA ledger
+
+Sealed month-end history: 2016-07-01 → 2026-11-30 (125 completed months). Judged on completed months only (live month excluded).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Mon 2022-02-28 | 40 | 1218 | 174.80 | 184.60 | -5.31% | -74.38% (Wed 2022-11-30) | Mon 2025-06-30 | recovered |
+| 2 | Fri 2025-08-29 | 2 | 63 | 105.61 | 113.52 | -6.96% | -7.36% (Tue 2025-09-30) | Fri 2025-10-31 | recovered |
+
+## TWLO — 50-day SMA (daily bars)
+
+Sealed daily history: 2016-12-05 → 2026-11-30 (2510 bars). Daily tier from 2018-01-01 (simulation scope; the committed daily ledger uses the 2024-01-01 cutoff).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2018-02-02 | 6 | 10 | 25.55 | 25.58 | -0.10% | -6.01% (Thu 2018-02-08) | Mon 2018-02-12 | recovered |
+| 2 | Fri 2018-10-05 | 23 | 33 | 76.62 | 78.15 | -1.96% | -19.15% (Wed 2018-10-24) | Wed 2018-11-07 | recovered |
+| 3 | Tue 2019-07-30 | 103 | 147 | 140.00 | 140.11 | -0.08% | -18.41% (Tue 2019-09-10) | Tue 2019-12-24 | recovered |
+| 4 | Tue 2020-02-25 | 36 | 51 | 112.31 | 114.85 | -2.21% | -37.30% (Mon 2020-03-16) | Thu 2020-04-16 | recovered |
+| 5 | Thu 2020-09-03 | 19 | 28 | 248.39 | 248.78 | -0.16% | -10.89% (Thu 2020-09-17) | Thu 2020-10-01 | recovered |
+| 6 | Wed 2021-03-03 | 10 | 14 | 364.52 | 382.09 | -4.60% | -15.67% (Mon 2021-03-08) | Wed 2021-03-17 | recovered |
+| 7 | Thu 2021-03-18 | 17 | 26 | 352.05 | 383.02 | -8.09% | -16.96% (Mon 2021-03-29) | Tue 2021-04-13 | recovered |
+| 8 | Fri 2021-04-30 | 30 | 45 | 367.80 | 368.25 | -0.12% | -20.35% (Thu 2021-05-13) | Mon 2021-06-14 | recovered |
+| 9 | Tue 2021-08-10 | 46 | 65 | 366.69 | 369.80 | -0.84% | -13.02% (Wed 2021-09-29) | Thu 2021-10-14 | recovered |
+| 10 | Thu 2021-10-28 | 104 | 152 | 284.93 | 343.93 | -17.15% | -34.20% (Mon 2022-03-14) | Tue 2022-03-29 | recovered |
+| 11 | Tue 2022-04-05 | 82 | 120 | 165.67 | 169.35 | -2.17% | -33.79% (Wed 2022-05-11) | Wed 2022-08-03 | recovered |
+| 12 | Fri 2022-08-05 | 41 | 60 | 84.92 | 91.50 | -7.19% | -21.07% (Tue 2022-09-06) | Tue 2022-10-04 | recovered |
+| 13 | Mon 2022-10-10 | 9 | 11 | 71.99 | 76.51 | -5.91% | -14.90% (Fri 2022-10-14) | Fri 2022-10-21 | recovered |
+| 14 | Wed 2022-11-02 | 46 | 69 | 67.39 | 71.88 | -6.25% | -39.86% (Fri 2022-11-04) | Tue 2023-01-10 | recovered |
+| 15 | Thu 2023-03-23 | 6 | 8 | 62.38 | 62.83 | -0.72% | -2.46% (Fri 2023-03-24) | Fri 2023-03-31 | recovered |
+| 16 | Tue 2023-04-04 | 33 | 48 | 64.19 | 64.38 | -0.30% | -23.31% (Fri 2023-05-12) | Mon 2023-05-22 | recovered |
+| 17 | Mon 2023-07-24 | 4 | 4 | 61.35 | 62.20 | -1.37% | -3.28% (Tue 2023-07-25) | Fri 2023-07-28 | recovered |
+| 18 | Wed 2023-08-02 | 21 | 29 | 60.98 | 64.27 | -5.12% | -9.29% (Tue 2023-08-08) | Thu 2023-08-31 | recovered |
+| 19 | Fri 2023-09-15 | 40 | 56 | 62.72 | 62.90 | -0.28% | -15.07% (Fri 2023-10-27) | Fri 2023-11-10 | recovered |
+| 20 | Wed 2024-01-31 | 58 | 84 | 70.33 | 71.06 | -1.02% | -21.35% (Wed 2024-02-21) | Wed 2024-04-24 | recovered |
+| 21 | Tue 2024-05-21 | 36 | 55 | 60.45 | 60.88 | -0.70% | -10.58% (Tue 2024-06-18) | Mon 2024-07-15 | recovered |
+| 22 | Fri 2024-09-06 | 5 | 7 | 58.10 | 59.18 | -1.83% | -3.34% (Tue 2024-09-10) | Fri 2024-09-13 | recovered |
+| 23 | Wed 2025-02-19 | 51 | 72 | 121.23 | 121.79 | -0.46% | -30.02% (Tue 2025-04-08) | Fri 2025-05-02 | recovered |
+| 24 | Fri 2025-08-08 | 40 | 59 | 98.67 | 121.83 | -19.01% | -23.81% (Mon 2025-08-11) | Mon 2025-10-06 | recovered |
+| 25 | Tue 2026-01-13 | 8 | 13 | 129.83 | 132.14 | -1.75% | -9.36% (Fri 2026-01-16) | Mon 2026-01-26 | recovered |
+| 26 | Thu 2026-01-29 | 24 | 35 | 123.72 | 131.29 | -5.77% | -16.56% (Thu 2026-02-05) | Thu 2026-03-05 | recovered |
+| 27 | Tue 2026-07-21 | 13 | 17 | 196.22 | 202.55 | -3.13% | -9.30% (Wed 2026-07-22) | Fri 2026-08-07 | recovered |
+| 28 | Tue 2026-10-27 | 24 | 34 | 254.56 | 256.08 | -0.59% | -30.70% (Fri 2026-11-20) | — | **ONGOING** |
+
+## TWLO — 200-week SMA (weekly bars)
+
+Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-09 → 2026-11-27 (521 weeks).
+
+| # | Slid below | Bars | Span (d) | Close | SMA | Gap | Deepest | Recovered | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Fri 2022-01-21 | 157 | 1099 | 192.06 | 193.42 | -0.70% | -78.79% (Fri 2022-11-04) | Fri 2025-01-24 | recovered |
+| 2 | Fri 2025-02-14 | 13 | 91 | 125.17 | 127.43 | -1.77% | -30.03% (Fri 2025-04-04) | Fri 2025-05-16 | recovered |
+
 ## TXN — 20-month SMA ledger
 
 Sealed month-end history: 1984-12-01 → 2026-11-30 (249 completed months). Judged on completed months only (live month excluded).
@@ -2013,10 +2955,10 @@ Week-ends derived from sealed daily (last trading day per ISO week): 2016-12-02 
 
 | Tier | Verified episodes | Ongoing |
 |---|---|---|
-| 20-month SMA (monthly bars) | 82 | 2 |
-| 50-month SMA (monthly bars) | 18 | 1 |
-| 50-day SMA (daily bars) | 1036 | 23 |
-| 200-week SMA (weekly bars) | 14 | 1 |
+| 20-month SMA (monthly bars) | 120 | 2 |
+| 50-month SMA (monthly bars) | 36 | 2 |
+| 50-day SMA (daily bars) | 1489 | 32 |
+| 200-week SMA (weekly bars) | 33 | 2 |
 
 Reconciliation with the committed ledgers (exact, row by row): 20m: stocks 59 + ETF 23 = 82 = this simulation's 20m total — exact. 50m stocks: 14 = 14 — exact. 50m ETFs: ledger 5 vs simulation 4 — the single divergence is RSP Tue 2020-03-31 (gap −13.04%): the engine computes on raw Yahoo monthly bars stamped at month START (2020-03-01 → 2020-05-01 = 61 days ≥ 60, verified), while this simulation uses the sealed real close dates (2020-03-31 → 2020-05-29 = 59 days < 60, noise). This is a date-stamp convention divergence, not a data error; it is flagged for human review. 200w: ledger 21 vs simulation 14 — exact: the sealed daily begins 2016-11-28, so the simulation's 200-week SMA is defined only from Fri 2020-09-25 (the verifier's availability boundary); the 7 ledger rows before it (XLP 1, RSP 1, XLI 1, CSCO 1, IBM 3) are outside the simulation's sealed reach and are counted-not-judged there. Every row the simulation CAN reach reconciles: CSCO 3+1, IBM 1+3, MU 3, TSM 2, XLV/AMD/CRWD/ORCL/TXN 1 each.
 

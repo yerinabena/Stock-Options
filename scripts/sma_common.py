@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import statistics
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 
 from drift_guard import completed_months
 
@@ -54,9 +54,10 @@ TICKER_NAMES = {
     "XLV": "Health Care Select Sector SPDR Fund",
 }
 STOCKS = (
-    "AAPL", "AMAT", "AMD", "ANET", "AVGO", "CRWD", "CSCO", "DELL",
-    "IBM", "LRCX", "MSFT", "MU", "NVDA", "ORCL", "PLTR", "SKHY",
-    "TSM", "TXN",
+    "AAPL", "ALAB", "AMAT", "AMD", "ANET", "AVGO", "BSY", "CDNS",
+    "CHYM", "CRWD", "CSCO", "DDOG", "DELL", "ENTG", "FTNT", "GLW",
+    "IBM", "IOT", "LRCX", "LSCC", "MDB", "MSFT", "MU", "NVDA",
+    "OKTA", "ORCL", "PANW", "PLTR", "SKHY", "TSM", "TWLO", "TXN",
 )
 STOCK_NAMES = {
     "AAPL": "Apple Inc.",
@@ -77,6 +78,21 @@ STOCK_NAMES = {
     "SKHY": "SKHY (as provided by user)",
     "TSM": "Taiwan Semiconductor Manufacturing ADR",
     "TXN": "Texas Instruments Inc.",
+    # 2026-12 universe expansion: finviz technology screener additions
+    "ALAB": "Astera Labs Inc.",
+    "BSY": "Bentley Systems Inc.",
+    "CDNS": "Cadence Design Systems Inc.",
+    "CHYM": "Chime Financial Inc.",
+    "DDOG": "Datadog Inc.",
+    "ENTG": "Entegris Inc.",
+    "FTNT": "Fortinet Inc.",
+    "GLW": "Corning Inc.",
+    "IOT": "Samsara Inc.",
+    "LSCC": "Lattice Semiconductor Corp.",
+    "MDB": "MongoDB Inc.",
+    "OKTA": "Okta Inc.",
+    "PANW": "Palo Alto Networks Inc.",
+    "TWLO": "Twilio Inc.",
 }
 
 
@@ -101,7 +117,7 @@ def fetch_yahoo_closes(ticker: str, interval: str, rng: str) -> list[tuple[date,
             continue
         series.append(
             (
-                (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=stamp)).date(),  # portable: pre-1970 stamps fail on Windows
+                datetime.fromtimestamp(stamp, tz=timezone.utc).date(),
                 float(close),
             )
         )

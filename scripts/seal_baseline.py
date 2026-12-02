@@ -74,13 +74,17 @@ def main() -> int:
             sealed_map = sealed.get(kind, {}).get(ticker, {})
             if kind == "yahoo_monthly":
                 sealed_map = collapse_month_map(sealed_map)
+            stamp_notes: list[str] = []
             alarms = drift_alarms(
                 ticker,
                 source,
                 sealed_map,
                 window_start=window_start,
                 by_month=(kind == "yahoo_monthly"),
+                notes=stamp_notes,
             )
+            for note in stamp_notes:
+                print(f"STAMP NOTE (Yahoo reshuffle, not drift): {note}")
             if alarms:
                 for alarm in alarms:
                     print(f"DRIFT ALARM: {alarm}")

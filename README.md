@@ -6,7 +6,7 @@ rule (price ABOVE the 20m/50m/200m completed-month SMAs and the last 2
 completed monthly bars green) and alert on fresh 20-month SMA crossings.
 
 **Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI
-**Monitored stocks:** AAPL, AMAT, AMD, ANET, AVGO, CRWD, CSCO, DELL, IBM, LRCX, MSFT, MU, NVDA, ORCL, PLTR, SKHY, TSM, TXN
+**Monitored stocks (32):** AAPL, ALAB, AMAT, AMD, ANET, AVGO, BSY, CDNS, CHYM, CRWD, CSCO, DDOG, DELL, ENTG, FTNT, GLW, IBM, IOT, LRCX, LSCC, MDB, MSFT, MU, NVDA, OKTA, ORCL, PANW, PLTR, SKHY, TSM, TWLO, TXN
 **Alert recipient:** yerinabena@gmail.com
 
 ## Free hosting: GitHub Actions (recommended, $0, zero credentials)

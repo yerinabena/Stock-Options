@@ -249,6 +249,26 @@ def test_drift_alarms() -> None:
     assert drift_alarms(ticker, tiny, {"2024-01-31": 100.0}) == []
     assert new_bars(series, sealed) == []
     assert new_bars(series + [(date(2024, 3, 28), 102.0)], sealed) == [(date(2024, 3, 28), 102.0)]
+    # Yahoo stamp reshuffle (autopsied: TXN 2026-12): November's monthly close
+    # reappearing at an older stamp while its own stamp vanishes is NOT drift.
+    notes: list[str] = []
+    reshuffled = [(date(2024, 1, 31), 101.0)]  # Feb's value now sits at Jan's stamp
+    assert drift_alarms(ticker, reshuffled, sealed, notes=notes) == [], (
+        "an exact value relocation must not raise a DRIFT alarm"
+    )
+    assert len(notes) == 2 and all("reshuffle" in n for n in notes), (
+        "both the moved-value stamp and the vanished stamp must be noted"
+    )
+    # Genuine value change (no relocation anywhere) stays fatal.
+    notes2: list[str] = []
+    alarms_changed = drift_alarms(ticker, [(date(2024, 1, 31), 105.0), (date(2024, 2, 29), 101.0)], sealed, notes=notes2)
+    assert len(alarms_changed) == 1 and "DRIFT" in alarms_changed[0] and not notes2
+    # Missing sealed bar whose value relocated -> note, not coverage loss
+    # (isolated: only the relocated bar is sealed, so no unrelated bar alarms).
+    notes3: list[str] = []
+    moved = [(date(2024, 3, 28), 101.0)]  # Feb's value at a brand-new stamp
+    assert drift_alarms(ticker, moved, {"2024-02-29": 101.0}, notes=notes3) == []
+    assert len(notes3) == 1 and "reappeared" in notes3[0]
 
 
 def test_verify_ref() -> None:
