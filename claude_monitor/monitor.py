@@ -72,9 +72,19 @@ def main():
                  "In 2018–2026 data on today's stocks (in-sample; ⭐ was chosen after testing about 20 filters on the same data), ⭐ recoveries fell back "
                  "below the SMA within 3 months (13 weeks for 200w) 20% of the time vs 41% for unstarred. Part of this is mechanical "
                  "(a close 5% above the SMA must fall further to cross back). No evidence that ⭐ stocks beat unstarred ones over 12 months.</p>")
+    # ETF status: always shown (ETFs have no rows above when they are all above their SMAs)
+    def etf_cell(t, k):
+        lv = res[t]['live'].get(k)
+        if not lv: return 'n/a'
+        below_best = any(not e['rec'] for e in res[t]['best'][k])
+        return f"{'✅ above' if lv['above'] else '🔴 below'} ({lv['gap']:+.1%}){' · in episode' if below_best else ''}"
+    etf_rows = ''.join(f"<tr><td><b>{t}</b></td><td>{res[t]['live']['price']:.2f}</td><td>{etf_cell(t, '20m')}</td><td>{etf_cell(t, '50m')}</td><td>{etf_cell(t, '200w')}</td></tr>" for t in ETF)
+    etf_table = ("<h3>A. ETF status — all 10 ETFs (live price vs SMA)</h3>"
+                 "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Price</th><th>A2 · 20-month</th><th>A1 · 50-month</th><th>A3 · 200-week</th></tr>"
+                 + etf_rows + "</table><p>ETFs appear in the tables below only when they have a recovery, new episode, ongoing episode or early warning.</p>")
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{star_note}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{star_note}{etf_table}"
             + section('current') + section('best') +
             "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)
