@@ -45,11 +45,13 @@ def main():
         b = ''.join('<tr>' + ''.join(f'<td>{html.escape(f(r))}</td>' for _, f in cols) + '</tr>' for r in rows)
         return f'<table border="1" cellpadding="5" style="border-collapse:collapse">{"<tr>"+h+"</tr>"}{b}</table>'
     pc = lambda x: f"{float(x)*100:+.2f}%"
-    cols = [('Rule', lambda r: r['rule'].upper()), ('Ledger', lambda r: f"{r['ledger']} {r['title']}"), ('Ticker', lambda r: r['ticker'] + (' (repeat — reported last week)' if r.get('repeat') else '') + (' ⚠ UNVERIFIED — confirm on chart' if r['ticker'] in UNVERIFIED else '')),
+    cols = [('Rule', lambda r: r['rule'].upper()), ('Ledger', lambda r: f"{r['ledger']} {r['title']}"), ('Ticker', lambda r: ('⭐ ' if r.get('star') == 'True' else '') + r['ticker'] + (' (repeat — reported last week)' if r.get('repeat') else '') + (' ⚠ UNVERIFIED — confirm on chart' if r['ticker'] in UNVERIFIED else '')),
             ('Slid below', lambda r: r['date']), ('Gap at cross', lambda r: pc(r['gap'])),
             ('Bars below', lambda r: r['bars']), ('Deepest', lambda r: f"{pc(r['deep'])} ({r['deepd']})"),
             ('First close above', lambda r: r.get('first_above', 'n/a') if r.get('first_above') != 'None' else '—'),
             ('Recovered', lambda r: f"{r['rec']} ({pc(r['recgap'])})" if r['rec'] != 'None' else 'ONGOING'),
+            ('Beat market 6m', lambda r: (f"{float(r['rs']):+.1%}" if r.get('rs') not in (None, 'None') else 'n/a')),
+            ('Volume vs before (info)', lambda r: (f"{float(r['vol_ratio']):.2f}x" if r.get('vol_ratio') not in (None, 'None') else 'n/a')),
             ('Live now (not yet confirmed)', lambda r: r.get('live', 'n/a'))]
     DESC = {'current': "CURRENT rules — drop ≤ −1% or ≥2 bars below, span ≥ 60 days; recovery = 1 completed close above the SMA.",
             'best': ("BEST rules (simulation) — 20-month: ≤ −2% or ≥2 bars, ≥30 days, 2 month-end closes above; "
@@ -66,9 +68,11 @@ def main():
     summary = ("<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th></th><th>Recoveries</th><th>New episodes</th><th>Still below</th><th>Early warning</th></tr>"
                + ''.join(f"<tr><td><b>{rn.upper()}</b></td><td>{cnt(rec, rn)}</td><td>{cnt(new, rn)}</td><td>{cnt(ongoing, rn)}</td><td>{cnt(early, rn)}</td></tr>" for rn in ('current', 'best'))
                + "</table>")
+    star_note = ("<p>⭐ = higher-confidence recovery: closed ≥5% above the SMA <b>and</b> the stock beat the market (VTI) over the prior 6 months. "
+                 "In 2018–2026 testing this cut failed recoveries by 9–16% versus unstarred. It is a quality mark, not a guarantee.</p>")
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{star_note}"
             + section('current') + section('best') +
             "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)

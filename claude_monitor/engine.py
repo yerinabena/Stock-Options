@@ -7,14 +7,19 @@ STK=['AAPL','ADBE','ADI','ADSK','ALAB','AMAT','AMD','ANET','APH','ASTS','AVGO','
 UNVERIFIED={'SNDK'}
 START=date(2018,1,1)
 EPOCH=datetime(1970,1,1,tzinfo=timezone.utc)
+VOLUME = {}  # ticker -> [(date, daily volume)], filled by fetch()
 def fetch(t):
     u=f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?period1=0&period2={int(time.time())}&interval=1d"
     for i in range(3):
         try:
             r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=60))['chart']['result'][0]
             out={}
-            for s,c in zip(r['timestamp'],r['indicators']['quote'][0]['close']):
-                if c is not None: out[(EPOCH+timedelta(seconds=s)).date()]=c
+            q=r['indicators']['quote'][0]; vv={}
+            for s,c,v in zip(r['timestamp'],q['close'],q.get('volume') or [None]*len(q['close'])):
+                if c is not None:
+                    dd=(EPOCH+timedelta(seconds=s)).date(); out[dd]=c
+                    if v is not None: vv[dd]=v
+            VOLUME[t]=sorted(vv.items())
             return sorted(out.items())
         except Exception as e: err=e; time.sleep(2)
     raise err
@@ -91,9 +96,9 @@ def live_status(d, m, w):
 def run_all():
     """Compute every ledger for every ticker using completed bars only."""
     now = datetime.now(timezone.utc).date()
-    res = {}
+    res = {}; daily_all = {}
     for t in ETF + STK:
-        d = fetch(t)
+        d = fetch(t); daily_all[t] = d
         m = period_ends(d, lambda x: (x.year, x.month))
         w = period_ends(d, lambda x: x.isocalendar()[:2])
         # completed bars: drop the current (unfinished) month / ISO week
@@ -111,7 +116,39 @@ def run_all():
                              '200w': led(w, 200, '200w', lwe), 'pending': pend}
         res[t].update({
                   'live': live_status(d, m, w)})
+    annotate_quality(res, daily_all)
     return res
+
+
+def _close_on(d, t):
+    v = None
+    for dd, c in d:
+        if dd > t: break
+        v = c
+    return v
+
+
+def annotate_quality(res, daily_all):
+    """Add star / rs / margin / vol_ratio to every episode row (both rule sets).
+    STAR (filter study 2026-12-02): recovery closed >= 5% above the SMA AND the stock beat VTI over the
+    prior 6 months. Cut failures 9-16% on all three lists. Volume ratio is informational only."""
+    vti = daily_all.get('VTI')
+    for t, r in res.items():
+        d = daily_all[t]; vol = dict(VOLUME.get(t, []))
+        for rn in RULESETS:
+            for key in ('20m', '50m', '200w'):
+                for e in r[rn][key] + r[rn]['pending'][key]:
+                    ref = e['rec'] or d[-1][0]; b0 = ref - timedelta(days=182)
+                    s0, s1 = _close_on(d, b0), _close_on(d, ref)
+                    rs = None
+                    if vti and s0 and _close_on(vti, b0):
+                        rs = (s1 / s0) - (_close_on(vti, ref) / _close_on(vti, b0))
+                    e['rs'] = rs
+                    e['star'] = bool(e['rec'] and e['recgap'] is not None and e['recgap'] >= 0.05 and rs is not None and rs > 0)
+                    # volume: avg daily volume over the 30 days to ref vs the 120 days before the episode began
+                    recent = [v for dd, v in vol.items() if ref - timedelta(days=30) < dd <= ref]
+                    before = [v for dd, v in vol.items() if e['date'] - timedelta(days=120) <= dd < e['date']]
+                    e['vol_ratio'] = (sum(recent) / len(recent)) / (sum(before) / len(before)) if recent and before and sum(before) else None
 
 
 if __name__ == "__main__":

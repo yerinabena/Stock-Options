@@ -3,3 +3,4 @@ results.json
 alert.json
 alert.html
 daily_cache.pkl
+extra_cache.pkl
