@@ -68,8 +68,10 @@ def main():
     summary = ("<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th></th><th>Recoveries</th><th>New episodes</th><th>Still below</th><th>Early warning</th></tr>"
                + ''.join(f"<tr><td><b>{rn.upper()}</b></td><td>{cnt(rec, rn)}</td><td>{cnt(new, rn)}</td><td>{cnt(ongoing, rn)}</td><td>{cnt(early, rn)}</td></tr>" for rn in ('current', 'best'))
                + "</table>")
-    star_note = ("<p>⭐ = higher-confidence recovery: closed ≥5% above the SMA <b>and</b> the stock beat the market (VTI) over the prior 6 months. "
-                 "In 2018–2026 testing this cut failed recoveries by 9–16% versus unstarred. It is a quality mark, not a guarantee.</p>")
+    star_note = ("<p>⭐ = recovery closed ≥5% above the SMA <b>and</b> the stock beat the market (VTI) over the prior 6 months. "
+                 "In 2018–2026 data on today's stocks (in-sample; ⭐ was chosen after testing about 20 filters on the same data), ⭐ recoveries fell back "
+                 "below the SMA within 3 months (13 weeks for 200w) 20% of the time vs 41% for unstarred. Part of this is mechanical "
+                 "(a close 5% above the SMA must fall further to cross back). No evidence that ⭐ stocks beat unstarred ones over 12 months.</p>")
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
             f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{star_note}"
