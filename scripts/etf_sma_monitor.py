@@ -789,8 +789,10 @@ def compose_digest(
     if not recovery_fresh and recovery_ongoing:
         # Make the standing watch visible from the inbox subject line.
         tickers = sorted({t for _l, t, _e in recovery_ongoing})
+        # Separate, labelled clause: the watch list is unrelated to any fresh
+        # breach named earlier in the subject (issue #6 read as "NVDA ... (IBM, ORCL)").
         subject += (
-            f" — {len(recovery_ongoing)} episode(s) still below"
+            f" | Recovery watch: {len(recovery_ongoing)} episode(s) still below SMA"
             f" ({', '.join(tickers)})"
         )
     body = "\n".join(
@@ -1140,7 +1142,7 @@ def selftest() -> int:
     assert f"needs +{need:.2%}" in below, below
     assert weekly_watch_lines([]) == [], "no watch entries -> no lines"
     subj_w, body_w = compose_digest([], [], [], [("20m", "ORCL", open_ep)], watch)
-    assert "1 episode(s) still below (ORCL)" in subj_w, subj_w
+    assert "| Recovery watch: 1 episode(s) still below SMA (ORCL)" in subj_w, subj_w
     assert "Weekly price watch" in body_w and "month-end close at/above" in body_w
 
     # --- daily instant-alert gating ---
