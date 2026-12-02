@@ -28,16 +28,18 @@ def run(bars, daily, n, depth, minb, span_min, confirm, whip_w):
     j = n
     while j < len(bars):
         if sma[j-1] and cl[j-1] >= sma[j-1] and cl[j] < sma[j]:
-            k = j; deep = 0.0
-            while k < len(bars) and cl[k] < sma[k]: deep = min(deep, cl[k]/sma[k]-1); k += 1
-            # recovery requires `confirm` consecutive closes >= SMA
+            k = j
+            while k < len(bars) and cl[k] < sma[k]: k += 1
             r = k
             while r < len(bars):
                 if all(r + q < len(bars) and cl[r+q] >= sma[r+q] for q in range(confirm)): break
                 r += 1
             rec_i = r + confirm - 1 if r < len(bars) and r + confirm - 1 < len(bars) else None
+            stop = rec_i if rec_i is not None else len(bars)
+            below = [x for x in range(j, stop) if cl[x] < sma[x]]
+            deep = min(cl[x]/sma[x]-1 for x in below)
             end = bars[rec_i][0] if rec_i is not None else bars[-1][0]
-            span = (end - bars[j][0]).days; nb = k - j
+            span = (end - bars[j][0]).days; nb = len(below)
             ok = (deep <= depth or nb >= minb) and span >= span_min
             if bars[j][0] >= START and ok:
                 rec = None
@@ -47,10 +49,9 @@ def run(bars, daily, n, depth, minb, span_min, confirm, whip_w):
                     fwd = None
                     if rd + timedelta(days=FWD) <= TODAY:
                         p1 = price_on_or_after(daily, rd + timedelta(days=FWD)); fwd = p1 / cl[rec_i] - 1 if p1 else None
-                    lat = (rd - bars[k][0]).days  # delay vs first close back above
-                    rec = dict(date=rd, whip=whip, fwd=fwd, lat=lat)
+                    rec = dict(date=rd, whip=whip, fwd=fwd, lat=(rd - bars[k][0]).days)
                 res.append(dict(deep=deep, rec=rec))
-            j = max(k, j + 1)
+            j = (rec_i + 1) if rec_i is not None else len(bars)
         else: j += 1
     return res
 
