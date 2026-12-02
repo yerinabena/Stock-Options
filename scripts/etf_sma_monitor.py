@@ -264,7 +264,7 @@ def collect(ticker: str, sealed_monthly: dict | None = None, sealed_daily: dict 
     daily = fetch_yahoo_closes(ticker, "1d", "2y")
     monthly = fetch_yahoo_closes(ticker, "1mo", "max")
     ref_closes = fetch_stockanalysis_closes(ticker)
-    alarms = drift_alarms(ticker, monthly, sealed_monthly or {})
+    alarms = drift_alarms(ticker, monthly, sealed_monthly or {}, by_month=True)
     alarms += drift_alarms(ticker, daily, sealed_daily or {}, flag_missing=False)
     return {
         "daily": daily,

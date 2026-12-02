@@ -58,6 +58,7 @@ def drift_alarms(
     sealed_map: dict,
     flag_missing: bool = True,
     window_start: date | None = None,
+    by_month: bool = False,
 ) -> list[str]:
     """Compare the live series against the sealed bars; return alarm strings.
 
@@ -69,6 +70,19 @@ def drift_alarms(
     """
     if not sealed_map:
         return []
+    if by_month:
+        # Monthly bars are identified by calendar month, not stamp date: Yahoo
+        # re-stamps the last bar of a month (e.g. a transient 2026-11-30 "today"
+        # row that becomes 2026-11-01 next month). Exact-date matching turned
+        # every such re-stamp into a false "coverage loss" alarm.
+        def _month(iso: str) -> str:
+            return iso[:7]
+        live_by_month = {d.isoformat()[:7]: c for d, c in collapse_month_pairs(completed_months(series))}
+        sealed_by_month = {}
+        for iso, value in sorted(collapse_month_map(sealed_map).items()):
+            sealed_by_month[_month(iso)] = value
+        series = [(date.fromisoformat(m + "-01"), c) for m, c in live_by_month.items()]
+        sealed_map = {m + "-01": v for m, v in sealed_by_month.items()}
     live = {d.isoformat(): c for d, c in series}
     alarms: list[str] = []
     for iso, sealed in sorted(sealed_map.items()):
