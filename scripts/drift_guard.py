@@ -58,6 +58,7 @@ def drift_alarms(
     sealed_map: dict,
     flag_missing: bool = True,
     window_start: date | None = None,
+    by_month: bool = False,
 ) -> list[str]:
     """Compare the live series against the sealed bars; return alarm strings.
 
@@ -69,6 +70,19 @@ def drift_alarms(
     """
     if not sealed_map:
         return []
+    if by_month:
+        # Yahoo "monthly" bars are period-start stamped (YYYY-MM-01) and their
+        # close keeps moving until the period ends. Some feeds are quarterly
+        # (e.g. AAPL 09-01 covers Sep-Nov) and the open period can also appear
+        # as a transient "today" row (e.g. 2026-11-30). Only a bar followed by a
+        # later period-start bar is final, so compare closed bars only, skip
+        # non-period-start sealed keys, and skip sealed keys past the last
+        # closed live bar (their period cannot be judged yet).
+        series = closed_period_bars(series)
+        last_closed = series[-1][0].isoformat() if series else ""
+        sealed_map = {
+            k: v for k, v in sealed_map.items() if k.endswith("-01") and k <= last_closed
+        }
     live = {d.isoformat(): c for d, c in series}
     alarms: list[str] = []
     for iso, sealed in sorted(sealed_map.items()):
@@ -88,6 +102,13 @@ def drift_alarms(
                 f"({deviation:.2%} > {DRIFT_TOLERANCE:.2%})"
             )
     return alarms
+
+
+def closed_period_bars(series: list[tuple[date, float]]) -> list[tuple[date, float]]:
+    """Period-start (day 1) bars whose period has ended, i.e. a later day-1 bar exists."""
+    starts = [d for d, _ in series if d.day == 1]
+    last_start = max(starts) if starts else None
+    return [(d, c) for d, c in series if d.day == 1 and d < last_start]
 
 
 def new_bars(series: list[tuple[date, float]], sealed_map: dict) -> list[tuple[date, float]]:

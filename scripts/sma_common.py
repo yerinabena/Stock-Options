@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import statistics
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from drift_guard import completed_months
 
@@ -101,7 +101,7 @@ def fetch_yahoo_closes(ticker: str, interval: str, rng: str) -> list[tuple[date,
             continue
         series.append(
             (
-                datetime.fromtimestamp(stamp, tz=timezone.utc).date(),
+                (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=stamp)).date(),  # portable: pre-1970 stamps fail on Windows
                 float(close),
             )
         )
