@@ -1,29 +1,29 @@
 # 20-month SMA episode ledger — attached stocks (saved artifact)
 
-Generated 2026-12-01; window 2018-01-01 to date. Same format and de-noise rules as the 50-month ETF ledger. Month-end closes derived from the validated Yahoo daily series.
+Generated 2026-12-02; window 2018-01-01 to date. Same format and de-noise rules as the 50-month ETF ledger. Month-end closes derived from the validated Yahoo daily series.
 
 ## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)
 
 Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-AAPL | Mon 2026-11-30 | 354.00 | 265.49 | +33.34% | 219.42 | yes | yes | yes | 87.42 | yes | yes | yes
-AMAT | Mon 2026-11-30 | 331.63 | 319.75 | +3.71% | 221.83 | yes | yes | yes | 87.42 | yes | yes | yes
-AMD | Mon 2026-11-30 | 427.78 | 289.83 | +47.60% | 188.58 | yes | yes | yes | 69.69 | yes | yes | yes
-ANET | Mon 2026-11-30 | 182.13 | 141.11 | +29.07% | 93.88 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-AVGO | Mon 2026-11-30 | 324.30 | 327.83 | -1.08% | 200.18 | NO — BELOW 20m | yes | yes | 64.76 | yes | yes | yes
-CRWD | Mon 2026-11-30 | 235.24 | 144.29 | +63.03% | 92.67 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-CSCO | Mon 2026-11-30 | 98.13 | 84.39 | +16.27% | 64.45 | yes | yes | yes | 41.10 | yes | yes | yes
-DELL | Mon 2026-11-30 | 328.40 | 227.31 | +44.47% | 139.59 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-IBM | Mon 2026-11-30 | 245.24 | 263.49 | -6.93% | 206.84 | NO — BELOW 20m | yes | yes | 143.83 | yes | yes | yes
-LRCX | Mon 2026-11-30 | 198.08 | 199.43 | -0.68% | 121.90 | NO — BELOW 20m | yes | yes | 43.04 | yes | yes | yes
-MSFT | Mon 2026-11-30 | 487.20 | 460.55 | +5.79% | 396.36 | yes | yes | yes | 170.23 | yes | yes | yes
-MU | Mon 2026-11-30 | 690.46 | 453.09 | +52.39% | 230.51 | yes | yes | yes | 83.18 | yes | yes | yes
-NVDA | Mon 2026-11-30 | 152.55 | 181.16 | -15.79% | 113.88 | NO — BELOW 20m | yes | yes | 32.16 | yes | yes | yes
-ORCL | Mon 2026-11-30 | 110.44 | 181.15 | -39.04% | 144.24 | NO — BELOW 20m | NO — BELOW 50m | yes | 65.25 | yes | yes | yes
-PLTR | Mon 2026-11-30 | 168.39 | 151.90 | +10.85% | 76.28 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-SKHY | Mon 2026-11-30 | 127.46 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
-TSM | Mon 2026-11-30 | 365.37 | 320.86 | +13.87% | 202.84 | yes | yes | yes | 80.63 | yes | yes | yes
-TXN | Mon 2026-11-30 | 284.44 | 221.25 | +28.56% | 195.57 | yes | yes | yes | 107.26 | yes | yes | yes
+AAPL | Tue 2026-12-01 | 351.19 | 272.08 | +29.08% | 223.73 | yes | yes | yes | 89.19 | yes | yes | yes
+AMAT | Tue 2026-12-01 | 345.56 | 329.08 | +5.01% | 226.82 | yes | yes | yes | 89.05 | yes | yes | yes
+AMD | Tue 2026-12-01 | 463.70 | 306.08 | +51.50% | 195.86 | yes | yes | yes | 71.73 | yes | yes | yes
+ANET | Tue 2026-12-01 | 195.71 | 146.34 | +33.74% | 96.96 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+AVGO | Tue 2026-12-01 | 341.86 | 335.67 | +1.84% | 205.78 | yes | yes | yes | 66.37 | yes | yes | yes
+CRWD | Tue 2026-12-01 | 232.97 | 151.65 | +53.62% | 96.55 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+CSCO | Tue 2026-12-01 | 101.68 | 86.22 | +17.94% | 65.61 | yes | yes | yes | 41.46 | yes | yes | yes
+DELL | Tue 2026-12-01 | 353.01 | 239.17 | +47.60% | 145.47 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+IBM | Tue 2026-12-01 | 246.54 | 263.32 | -6.37% | 209.37 | NO — BELOW 20m | yes | yes | 144.89 | yes | yes | yes
+LRCX | Tue 2026-12-01 | 207.14 | 205.70 | +0.70% | 125.13 | yes | yes | yes | 44.03 | yes | yes | yes
+MSFT | Tue 2026-12-01 | 475.46 | 466.14 | +2.00% | 401.44 | yes | yes | yes | 172.61 | yes | yes | yes
+MU | Tue 2026-12-01 | 731.58 | 483.27 | +51.38% | 243.32 | yes | yes | yes | 86.54 | yes | yes | yes
+NVDA | Tue 2026-12-01 | 156.67 | 183.36 | -14.56% | 116.69 | NO — BELOW 20m | yes | yes | 32.92 | yes | yes | yes
+ORCL | Tue 2026-12-01 | 109.23 | 179.69 | -39.21% | 145.22 | NO — BELOW 20m | NO — BELOW 50m | yes | 65.78 | yes | yes | yes
+PLTR | Tue 2026-12-01 | 180.55 | 156.10 | +15.66% | 79.49 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+SKHY | Tue 2026-12-01 | 133.98 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
+TSM | Tue 2026-12-01 | 378.32 | 330.83 | +14.36% | 208.78 | yes | yes | yes | 82.41 | yes | yes | yes
+TXN | Tue 2026-12-01 | 295.00 | 226.48 | +30.25% | 198.17 | yes | yes | yes | 108.64 | yes | yes | yes
 
 ## Removed from analysis — FAILED the pass rule (price above 20m > 50m > 200m + last 2 monthly bars green)
 
@@ -31,24 +31,24 @@ Pass rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of 
 
 Ticker | As of | Close | 20m SMA | 50m SMA | 200m SMA | Price vs stack | Last 2 bars | Verdict
 --- | --- | --- | --- | --- | --- | --- | --- | ---
-AAPL | Mon 2026-11-30 | 354.00 | 265.49 | 219.42 | 87.42 | above all 3 | +3.49% then +2.72% | PASS
-AMAT | Mon 2026-11-30 | 331.63 | 319.75 | 221.83 | 87.42 | above all 3 | -23.72% then -14.99% | FAIL: last 2 monthly bars not both green (-23.72% then -14.99%)
-AMD | Mon 2026-11-30 | 427.78 | 289.83 | 188.58 | 69.69 | above all 3 | -17.48% then -15.26% | FAIL: last 2 monthly bars not both green (-17.48% then -15.26%)
-ANET | Mon 2026-11-30 | 182.13 | 141.11 | 93.88 | n/a | above 20m and 50m (no 200m yet) | -17.06% then +7.86% | FAIL: last 2 monthly bars not both green (-17.06% then +7.86%)
-AVGO | Mon 2026-11-30 | 324.30 | 327.83 | 200.18 | 64.76 | below 20m | -7.15% then -0.55% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-7.15% then -0.55%)
-CRWD | Mon 2026-11-30 | 235.24 | 144.29 | 92.67 | n/a | above 20m and 50m (no 200m yet) | -5.41% then -6.07% | FAIL: last 2 monthly bars not both green (-5.41% then -6.07%)
-CSCO | Mon 2026-11-30 | 98.13 | 84.39 | 64.45 | 41.10 | above all 3 | -2.90% then -6.10% | FAIL: last 2 monthly bars not both green (-2.90% then -6.10%)
-DELL | Mon 2026-11-30 | 328.40 | 227.31 | 139.59 | n/a | above 20m and 50m (no 200m yet) | -21.13% then -22.60% | FAIL: last 2 monthly bars not both green (-21.13% then -22.60%)
-IBM | Mon 2026-11-30 | 245.24 | 263.49 | 206.84 | 143.83 | below 20m | +17.22% then -4.88% | FAIL: price below 20m SMA; last 2 monthly bars not both green (+17.22% then -4.88%)
-LRCX | Mon 2026-11-30 | 198.08 | 199.43 | 121.90 | 43.04 | below 20m | -27.21% then -17.16% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-27.21% then -17.16%)
-MSFT | Mon 2026-11-30 | 487.20 | 460.55 | 396.36 | 170.23 | above all 3 | +1.76% then -6.65% | FAIL: last 2 monthly bars not both green (+1.76% then -6.65%)
-MU | Mon 2026-11-30 | 690.46 | 453.09 | 230.51 | 83.18 | above all 3 | -16.93% then -21.96% | FAIL: last 2 monthly bars not both green (-16.93% then -21.96%)
-NVDA | Mon 2026-11-30 | 152.55 | 181.16 | 113.88 | 32.16 | below 20m | -10.39% then -25.45% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-10.39% then -25.45%)
-ORCL | Mon 2026-11-30 | 110.44 | 181.15 | 144.24 | 65.25 | below 20m, 50m | -4.83% then -15.48% | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-4.83% then -15.48%)
-PLTR | Mon 2026-11-30 | 168.39 | 151.90 | 76.28 | n/a | above 20m and 50m (no 200m yet) | -1.57% then -8.54% | FAIL: last 2 monthly bars not both green (-1.57% then -8.54%)
-SKHY | Mon 2026-11-30 | 127.46 | n/a | n/a | n/a | n/a (insufficient history) | -18.97% then -14.58% | FAIL: insufficient history (< 21 monthly bars)
-TSM | Mon 2026-11-30 | 365.37 | 320.86 | 202.84 | 80.63 | above all 3 | -10.97% then -10.04% | FAIL: last 2 monthly bars not both green (-10.97% then -10.04%)
-TXN | Mon 2026-11-30 | 284.44 | 221.25 | 195.57 | 107.26 | above all 3 | +7.41% then -5.45% | FAIL: last 2 monthly bars not both green (+7.41% then -5.45%)
+AAPL | Tue 2026-12-01 | 351.19 | 272.08 | 223.73 | 89.19 | above all 3 | +3.49% then +2.72% | PASS
+AMAT | Tue 2026-12-01 | 345.56 | 329.08 | 226.82 | 89.05 | above all 3 | -23.72% then -14.99% | FAIL: last 2 monthly bars not both green (-23.72% then -14.99%)
+AMD | Tue 2026-12-01 | 463.70 | 306.08 | 195.86 | 71.73 | above all 3 | -17.48% then -15.26% | FAIL: last 2 monthly bars not both green (-17.48% then -15.26%)
+ANET | Tue 2026-12-01 | 195.71 | 146.34 | 96.96 | n/a | above 20m and 50m (no 200m yet) | -17.06% then +7.86% | FAIL: last 2 monthly bars not both green (-17.06% then +7.86%)
+AVGO | Tue 2026-12-01 | 341.86 | 335.67 | 205.78 | 66.37 | above all 3 | -7.15% then -0.55% | FAIL: last 2 monthly bars not both green (-7.15% then -0.55%)
+CRWD | Tue 2026-12-01 | 232.97 | 151.65 | 96.55 | n/a | above 20m and 50m (no 200m yet) | -5.41% then -6.07% | FAIL: last 2 monthly bars not both green (-5.41% then -6.07%)
+CSCO | Tue 2026-12-01 | 101.68 | 86.22 | 65.61 | 41.46 | above all 3 | -2.90% then -6.10% | FAIL: last 2 monthly bars not both green (-2.90% then -6.10%)
+DELL | Tue 2026-12-01 | 353.01 | 239.17 | 145.47 | n/a | above 20m and 50m (no 200m yet) | -21.13% then -22.60% | FAIL: last 2 monthly bars not both green (-21.13% then -22.60%)
+IBM | Tue 2026-12-01 | 246.54 | 263.32 | 209.37 | 144.89 | below 20m | +17.22% then -4.88% | FAIL: price below 20m SMA; last 2 monthly bars not both green (+17.22% then -4.88%)
+LRCX | Tue 2026-12-01 | 207.14 | 205.70 | 125.13 | 44.03 | above all 3 | -27.21% then -17.16% | FAIL: last 2 monthly bars not both green (-27.21% then -17.16%)
+MSFT | Tue 2026-12-01 | 475.46 | 466.14 | 401.44 | 172.61 | above all 3 | +1.76% then -6.65% | FAIL: last 2 monthly bars not both green (+1.76% then -6.65%)
+MU | Tue 2026-12-01 | 731.58 | 483.27 | 243.32 | 86.54 | above all 3 | -16.93% then -21.96% | FAIL: last 2 monthly bars not both green (-16.93% then -21.96%)
+NVDA | Tue 2026-12-01 | 156.67 | 183.36 | 116.69 | 32.92 | below 20m | -10.39% then -25.45% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-10.39% then -25.45%)
+ORCL | Tue 2026-12-01 | 109.23 | 179.69 | 145.22 | 65.78 | below 20m, 50m | -4.83% then -15.48% | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-4.83% then -15.48%)
+PLTR | Tue 2026-12-01 | 180.55 | 156.10 | 79.49 | n/a | above 20m and 50m (no 200m yet) | -1.57% then -8.54% | FAIL: last 2 monthly bars not both green (-1.57% then -8.54%)
+SKHY | Tue 2026-12-01 | 133.98 | n/a | n/a | n/a | n/a (insufficient history) | -18.97% then -14.58% | FAIL: insufficient history (< 21 monthly bars)
+TSM | Tue 2026-12-01 | 378.32 | 330.83 | 208.78 | 82.41 | above all 3 | -10.97% then -10.04% | FAIL: last 2 monthly bars not both green (-10.97% then -10.04%)
+TXN | Tue 2026-12-01 | 295.00 | 226.48 | 198.17 | 108.64 | above all 3 | +7.41% then -5.45% | FAIL: last 2 monthly bars not both green (+7.41% then -5.45%)
 
 Passing (included in all consolidated tables): AAPL.
 
@@ -68,7 +68,7 @@ AAPL | 1 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08
 
 ## All stocks — consolidated 20-month SMA episode ledger (after the 50m recovery of all 10 ETFs → 2018-01-01 to date)
 
-Ledger window: 2018-01-01 → 2026-12-01 (full window, as required). The joint 50m recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-29. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
+Ledger window: 2018-01-01 → 2026-12-02 (full window, as required). The joint 50m recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-29. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -76,7 +76,7 @@ AAPL | 1 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-
 AAPL | 2 | Wed 2022-11-30 | 148.03 | 152.10 | -2.67% | 4 | 121 days | Fri 2023-03-31 (recovered +6.75% above SMA) | -14.53% on Fri 2022-12-30 | ref 148.03 OK
 AAPL | 3 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08-29 (recovered +8.84% above SMA) | -3.76% on Fri 2025-05-30 | ref 200.85 OK
 
-Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-01), of which 0 began after the joint 50m recovery anchor Fri 2025-08-29 (broken out below); 17 tickers removed by the pass rule gate.
+Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-02), of which 0 began after the joint 50m recovery anchor Fri 2025-08-29 (broken out below); 17 tickers removed by the pass rule gate.
 
 ### Of which began after the joint 50m recovery anchor (Fri 2025-08-29)
 
@@ -102,7 +102,7 @@ Anchor derivation (50m episodes per ETF, clean daily-derived series):
 
 ## All stocks — consolidated 20-month SMA episode ledger (after the 200W recovery of all 10 ETFs → 2018-01-01 to date)
 
-Ledger window: 2018-01-01 → 2026-12-01 (full window, as required). The joint 200-WEEK recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-22. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
+Ledger window: 2018-01-01 → 2026-12-02 (full window, as required). The joint 200-WEEK recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-22. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -110,7 +110,7 @@ AAPL | 1 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-
 AAPL | 2 | Wed 2022-11-30 | 148.03 | 152.10 | -2.67% | 4 | 121 days | Fri 2023-03-31 (recovered +6.75% above SMA) | -14.53% on Fri 2022-12-30 | ref 148.03 OK
 AAPL | 3 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08-29 (recovered +8.84% above SMA) | -3.76% on Fri 2025-05-30 | ref 200.85 OK
 
-Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-01), of which 0 began after the joint 200W recovery anchor Fri 2025-08-22 (broken out below); 17 tickers removed by the pass rule gate.
+Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-02), of which 0 began after the joint 200W recovery anchor Fri 2025-08-22 (broken out below); 17 tickers removed by the pass rule gate.
 
 ### Of which began after the joint 200W recovery anchor (Fri 2025-08-22)
 
@@ -162,24 +162,24 @@ Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month a
 
 Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-AAPL | Mon 2026-11-30 | 354.00 | 265.49 | +33.34% | 219.42 | yes | yes | yes | 87.42 | yes | yes | yes
-AMAT | Mon 2026-11-30 | 331.63 | 319.75 | +3.71% | 221.83 | yes | yes | yes | 87.42 | yes | yes | yes
-AMD | Mon 2026-11-30 | 427.78 | 289.83 | +47.60% | 188.58 | yes | yes | yes | 69.69 | yes | yes | yes
-ANET | Mon 2026-11-30 | 182.13 | 141.11 | +29.07% | 93.88 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-AVGO | Mon 2026-11-30 | 324.30 | 327.83 | -1.08% | 200.18 | NO — BELOW 20m | yes | yes | 64.76 | yes | yes | yes
-CRWD | Mon 2026-11-30 | 235.24 | 144.29 | +63.03% | 92.67 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-CSCO | Mon 2026-11-30 | 98.13 | 84.39 | +16.27% | 64.45 | yes | yes | yes | 41.10 | yes | yes | yes
-DELL | Mon 2026-11-30 | 328.40 | 227.31 | +44.47% | 139.59 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-IBM | Mon 2026-11-30 | 245.24 | 263.49 | -6.93% | 206.84 | NO — BELOW 20m | yes | yes | 143.83 | yes | yes | yes
-LRCX | Mon 2026-11-30 | 198.08 | 199.43 | -0.68% | 121.90 | NO — BELOW 20m | yes | yes | 43.04 | yes | yes | yes
-MSFT | Mon 2026-11-30 | 487.20 | 460.55 | +5.79% | 396.36 | yes | yes | yes | 170.23 | yes | yes | yes
-MU | Mon 2026-11-30 | 690.46 | 453.09 | +52.39% | 230.51 | yes | yes | yes | 83.18 | yes | yes | yes
-NVDA | Mon 2026-11-30 | 152.55 | 181.16 | -15.79% | 113.88 | NO — BELOW 20m | yes | yes | 32.16 | yes | yes | yes
-ORCL | Mon 2026-11-30 | 110.44 | 181.15 | -39.04% | 144.24 | NO — BELOW 20m | NO — BELOW 50m | yes | 65.25 | yes | yes | yes
-PLTR | Mon 2026-11-30 | 168.39 | 151.90 | +10.85% | 76.28 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-SKHY | Mon 2026-11-30 | 127.46 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
-TSM | Mon 2026-11-30 | 365.37 | 320.86 | +13.87% | 202.84 | yes | yes | yes | 80.63 | yes | yes | yes
-TXN | Mon 2026-11-30 | 284.44 | 221.25 | +28.56% | 195.57 | yes | yes | yes | 107.26 | yes | yes | yes
+AAPL | Tue 2026-12-01 | 351.19 | 272.08 | +29.08% | 223.73 | yes | yes | yes | 89.19 | yes | yes | yes
+AMAT | Tue 2026-12-01 | 345.56 | 329.08 | +5.01% | 226.82 | yes | yes | yes | 89.05 | yes | yes | yes
+AMD | Tue 2026-12-01 | 463.70 | 306.08 | +51.50% | 195.86 | yes | yes | yes | 71.73 | yes | yes | yes
+ANET | Tue 2026-12-01 | 195.71 | 146.34 | +33.74% | 96.96 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+AVGO | Tue 2026-12-01 | 341.86 | 335.67 | +1.84% | 205.78 | yes | yes | yes | 66.37 | yes | yes | yes
+CRWD | Tue 2026-12-01 | 232.97 | 151.65 | +53.62% | 96.55 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+CSCO | Tue 2026-12-01 | 101.68 | 86.22 | +17.94% | 65.61 | yes | yes | yes | 41.46 | yes | yes | yes
+DELL | Tue 2026-12-01 | 353.01 | 239.17 | +47.60% | 145.47 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+IBM | Tue 2026-12-01 | 246.54 | 263.32 | -6.37% | 209.37 | NO — BELOW 20m | yes | yes | 144.89 | yes | yes | yes
+LRCX | Tue 2026-12-01 | 207.14 | 205.70 | +0.70% | 125.13 | yes | yes | yes | 44.03 | yes | yes | yes
+MSFT | Tue 2026-12-01 | 475.46 | 466.14 | +2.00% | 401.44 | yes | yes | yes | 172.61 | yes | yes | yes
+MU | Tue 2026-12-01 | 731.58 | 483.27 | +51.38% | 243.32 | yes | yes | yes | 86.54 | yes | yes | yes
+NVDA | Tue 2026-12-01 | 156.67 | 183.36 | -14.56% | 116.69 | NO — BELOW 20m | yes | yes | 32.92 | yes | yes | yes
+ORCL | Tue 2026-12-01 | 109.23 | 179.69 | -39.21% | 145.22 | NO — BELOW 20m | NO — BELOW 50m | yes | 65.78 | yes | yes | yes
+PLTR | Tue 2026-12-01 | 180.55 | 156.10 | +15.66% | 79.49 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+SKHY | Tue 2026-12-01 | 133.98 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
+TSM | Tue 2026-12-01 | 378.32 | 330.83 | +14.36% | 208.78 | yes | yes | yes | 82.41 | yes | yes | yes
+TXN | Tue 2026-12-01 | 295.00 | 226.48 | +30.25% | 198.17 | yes | yes | yes | 108.64 | yes | yes | yes
 
-Rule breaches: 5 — see NO rows above.
+Rule breaches: 3 — see NO rows above.
 
