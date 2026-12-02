@@ -22,35 +22,55 @@ def period_ends(daily,key):
     last={}
     for d,c in daily: last[key(d)]=(d,c)
     return [last[k] for k in sorted(last)]
-def episodes(bars, n, min_bars, min_span, complete_upto, pending=None):
-    """De-noised SMA episodes. Each has qdate = the bar on which it first met the rule.
-    If a list is passed as `pending`, crossings that have not (yet) qualified are appended to it."""
+# Alert rules (simulation 2026-12-02, approved by owner): (depth, min_bars, min_span_days, confirm_closes)
+RULES = {'20m': (-0.02, 2, 30, 2), '50m': (-0.01, 2, 30, 2), '200w': (-0.02, 3, 0, 8)}
+CURRENT_RULES = {'20m': (-0.01, 2, 60, 1), '50m': (-0.01, 2, 60, 1), '200w': (-0.01, 2, 60, 1)}
+# Owner asked (2026-12-02) to run both side by side before switching.
+RULESETS = {'current': CURRENT_RULES, 'best': RULES}
+
+
+def episodes(bars, n, min_bars, min_span, complete_upto, pending=None, depth=-0.01, confirm=1):
+    """De-noised SMA episodes.
+    An episode starts when a completed close falls below its SMA (prior close at/above) and lasts until
+    `confirm` consecutive completed closes are back at/above the SMA (the confirmed recovery). Dips during an
+    unconfirmed bounce stay in the same episode. qdate = bar on which the episode first met the rule
+    (depth <= `depth` or >= `min_bars` bars below, and span >= `min_span` days). Daily tier (min_bars >= 4):
+    >= min_bars bars below and span >= min_span. Unqualified, unrecovered crossings go to `pending`."""
     bars = [b for b in bars if b[0] <= complete_upto]
     cl = [c for _, c in bars]; out = []
     sma = [None] * len(bars); s = sum(cl[:n - 1]) if len(cl) >= n else 0
     for j in range(n - 1, len(cl)):
         s += cl[j]; sma[j] = s / n; s -= cl[j - n + 1]
-    def meets(depth, nbars, span):
-        if min_bars == 2: return (depth <= -0.01 or nbars >= 2) and span >= min_span
-        return nbars >= min_bars and span >= min_span
+    daily = min_bars >= 4
+    def meets(dp, nbars, span):
+        if daily: return nbars >= min_bars and span >= min_span
+        return (dp <= depth or nbars >= min_bars) and span >= min_span
     j = n
     while j < len(bars):
         if sma[j - 1] and sma[j] and cl[j - 1] >= sma[j - 1] and cl[j] < sma[j]:
-            k = j; deep = (cl[j] / sma[j] - 1, bars[j][0]); qdate = None
-            while k < len(bars) and cl[k] < sma[k]:
-                deep = min(deep, (cl[k] / sma[k] - 1, bars[k][0]))
-                if qdate is None and meets(deep[0], k - j + 1, (bars[k][0] - bars[j][0]).days): qdate = bars[k][0]
-                k += 1
-            rec = bars[k] if k < len(bars) else None
-            nb = k - j; end = rec[0] if rec else bars[-1][0]; span = (end - bars[j][0]).days
+            k = j
+            while k < len(bars) and cl[k] < sma[k]: k += 1            # first close back above
+            r = k
+            while r < len(bars) and not all(r + q < len(bars) and cl[r + q] >= sma[r + q] for q in range(confirm)):
+                r += 1
+            ri = r + confirm - 1 if r < len(bars) else None           # confirmed recovery bar
+            stop = ri if ri is not None else len(bars)
+            deep = (0.0, bars[j][0]); nb = 0; qdate = None
+            for x in range(j, stop):
+                if cl[x] < sma[x]:
+                    nb += 1; deep = min(deep, (cl[x] / sma[x] - 1, bars[x][0]))
+                if qdate is None and meets(deep[0], nb, (bars[x][0] - bars[j][0]).days): qdate = bars[x][0]
+            rec = bars[ri] if ri is not None else None
+            end = rec[0] if rec else bars[-1][0]; span = (end - bars[j][0]).days
             if qdate is None and rec and meets(deep[0], nb, span): qdate = rec[0]
             row = dict(date=bars[j][0], close=cl[j], sma=sma[j], gap=cl[j] / sma[j] - 1, bars=nb, span=span,
-                       rec=rec[0] if rec else None, recgap=(rec[1] / sma[k] - 1) if rec else None,
+                       first_above=bars[k][0] if k < len(bars) else None,
+                       rec=rec[0] if rec else None, recgap=(rec[1] / sma[ri] - 1) if rec else None,
                        deep=deep[0], deepd=deep[1], qdate=qdate)
             if bars[j][0] >= START:
                 if qdate: out.append(row)
                 elif pending is not None and not rec: pending.append(row)
-            j = k
+            j = (ri + 1) if ri is not None else len(bars)
         else:
             j += 1
     return out
@@ -80,15 +100,21 @@ def run_all():
         lme = m[-2][0] if (m[-1][0].year, m[-1][0].month) == (now.year, now.month) else m[-1][0]
         # the current ISO week is complete once Friday has closed (run on Sat/Sun)
         lwe = w[-2][0] if (w[-1][0].isocalendar()[:2] == now.isocalendar()[:2] and now.weekday() < 5) else w[-1][0]
-        pend = {'50m': [], '20m': [], '200w': []}
-        res[t] = {'50m': episodes(m, 50, 2, 60, lme, pend['50m']), '20m': episodes(m, 20, 2, 60, lme, pend['20m']),
-                  '200w': episodes(w, 200, 2, 60, lwe, pend['200w']), 'pending': pend, '50d': episodes(d, 50, 4, 4, d[-1][0]),
-                  'last': str(d[-1][0]), 'last_month_end': str(lme), 'last_week_end': str(lwe),
-                  'live': live_status(d, m, w)}
+        res[t] = {'50d': episodes(d, 50, 4, 4, d[-1][0]), 'last': str(d[-1][0]),
+                  'last_month_end': str(lme), 'last_week_end': str(lwe)}
+        for rname, rules in RULESETS.items():
+            pend = {'50m': [], '20m': [], '200w': []}
+            def led(bars, n, key, upto):
+                dp, mb, sp, cf = rules[key]
+                return episodes(bars, n, mb, sp, upto, pend[key], depth=dp, confirm=cf)
+            res[t][rname] = {'50m': led(m, 50, '50m', lme), '20m': led(m, 20, '20m', lme),
+                             '200w': led(w, 200, '200w', lwe), 'pending': pend}
+        res[t].update({
+                  'live': live_status(d, m, w)})
     return res
 
 
 if __name__ == "__main__":
     res = run_all()
     json.dump(res, open('results.json', 'w'), default=str, indent=0)
-    print({t: {k: len(v) for k, v in r.items() if isinstance(v, list)} for t, r in res.items()})
+    print({rn: {k: sum(len(r[rn][k]) for r in res.values()) for k in ('50m', '20m', '200w')} for rn in RULESETS})
