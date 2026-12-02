@@ -27,6 +27,7 @@ from drift_guard import (
     collapse_month_map,
     collapse_month_pairs,
     completed_months,
+    closed_period_bars,
     drift_alarms,
     load,
     new_bars,
@@ -40,7 +41,7 @@ def build(ticker: str) -> tuple[list, list, list, list[str]]:
     monthly = fetch_yahoo_closes(ticker, "1mo", "max")
     series, autopsy = build_monthly_series(daily, monthly)
     daily_done = [(d, c) for d, c in daily if d < datetime.now(timezone.utc).date().replace(day=1)]
-    return completed_months(series), completed_months(monthly), daily_done, autopsy
+    return completed_months(series), monthly, daily_done, autopsy
 
 
 def main() -> int:
@@ -67,7 +68,7 @@ def main() -> int:
             # completed month (e.g. a mid-month 2026-11-01 stamp next to the final
             # 2026-11-30 bar). Collapse to one bar per month (latest wins) so the
             # seal and the drift check only ever see the final bar for a month.
-            ("yahoo_monthly", collapse_month_pairs(monthly), None),
+            ("yahoo_monthly", closed_period_bars(monthly), None),
             ("daily", daily_done, daily_start),
         ):
             sealed_map = sealed.get(kind, {}).get(ticker, {})
@@ -78,6 +79,7 @@ def main() -> int:
                 source,
                 sealed_map,
                 window_start=window_start,
+                by_month=(kind == "yahoo_monthly"),
             )
             if alarms:
                 for alarm in alarms:
