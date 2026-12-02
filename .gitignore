@@ -2,3 +2,4 @@ __pycache__/
 results.json
 alert.json
 alert.html
+daily_cache.pkl
