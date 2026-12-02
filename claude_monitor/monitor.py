@@ -19,15 +19,17 @@ def main():
     today = datetime.now(timezone.utc).date()
     since = today - timedelta(days=LOOKBACK)
     res = run_all()
-    rec, new, ongoing = [], [], []
+    rec, new, ongoing, early = [], [], [], []
     for code, title, tks, k in LEDGERS:
         for t in tks:
             for e in res[t][k]:
                 row = dict(ledger=code, title=title, ticker=t, **{x: str(v) for x, v in e.items()})
                 if e['rec'] and e['rec'] > since: rec.append(row)
-                if e['date'] > since: new.append(row)
+                if e['qdate'] > since: new.append(row)   # first met the de-noise rule this week
                 if not e['rec']: ongoing.append(row)
-    out = dict(run_date=str(today), since=str(since), recoveries=rec, new_episodes=new, ongoing=ongoing,
+            for e in res[t]['pending'][k]:                # crossed below, not yet confirmed
+                early.append(dict(ledger=code, title=title, ticker=t, **{x: str(v) for x, v in e.items()}))
+    out = dict(run_date=str(today), since=str(since), recoveries=rec, new_episodes=new, ongoing=ongoing, early_warning=early,
                last_month_end=res[ETF[0]]['last_month_end'], last_week_end=res[ETF[0]]['last_week_end'])
     json.dump(out, open('alert.json', 'w'), indent=1)
     def tbl(rows, cols):
@@ -46,9 +48,10 @@ def main():
             f"<h3>✅ Recoveries this week ({len(rec)})</h3>{tbl(rec, cols)}"
             f"<h3>⚠️ New episodes this week ({len(new)})</h3>{tbl(new, cols)}"
             f"<h3>Still below — recovery watch ({len(ongoing)})</h3>{tbl(ongoing, cols)}"
+            f"<h3>👀 Early warning — crossed below, not yet confirmed ({len(early)})</h3>{tbl(early, cols)}"
             "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)
-    print(json.dumps({'recoveries': len(rec), 'new': len(new), 'ongoing': len(ongoing)}))
+    print(json.dumps({'recoveries': len(rec), 'new': len(new), 'ongoing': len(ongoing), 'early_warning': len(early)}))
 
 
 if __name__ == '__main__':
