@@ -4,3 +4,5 @@ alert.json
 alert.html
 daily_cache.pkl
 extra_cache.pkl
+instant.json
+instant.html

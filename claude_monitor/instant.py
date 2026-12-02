@@ -1,0 +1,32 @@
+"""Instant recovery alert: run after the US close on Fridays and month-end days.
+Writes instant.json / instant.html ONLY if a recovery was confirmed on today's close (either rule set)."""
+import json, html, os
+from datetime import datetime, timezone
+from engine import run_all, ETF, STK, UNVERIFIED
+LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'), ('A3', 'ETFs · 200-week SMA', ETF, '200w'),
+           ('B1', 'Stocks · 20-month SMA', STK, '20m'), ('B2', 'Stocks · 50-month SMA', STK, '50m'), ('B3', 'Stocks · 200-week SMA', STK, '200w')]
+today = datetime.now(timezone.utc).date()
+for f in ('instant.json', 'instant.html'):
+    if os.path.exists(f): os.remove(f)
+res = run_all(); hits = []
+for rn in ('current', 'best'):
+    for code, title, tks, k in LEDGERS:
+        for t in tks:
+            for e in res[t][rn][k]:
+                if e['rec'] == today:
+                    hits.append(dict(rule=rn, ledger=code, title=title, ticker=t, star=e.get('star'), date=str(e['date']),
+                                     first_above=str(e['first_above']), rec=str(e['rec']), recgap=e['recgap'], deep=e['deep'], deepd=str(e['deepd']), rs=e.get('rs')))
+print(json.dumps({'date': str(today), 'confirmed_today': len(hits), 'tickers': sorted({(h['ticker'], h['ledger'], h['rule'].upper()) for h in hits})}))
+if hits:
+    json.dump(hits, open('instant.json', 'w'), indent=1)
+    pc = lambda x: f"{x*100:+.1f}%"
+    rows = ''.join(f"<tr><td>{h['rule'].upper()}</td><td>{h['ledger']} {h['title']}</td><td>{'⭐ ' if h['star'] else ''}{h['ticker']}{' ⚠ UNVERIFIED' if h['ticker'] in UNVERIFIED else ''}</td>"
+                   f"<td>{h['date']}</td><td>{pc(h['deep'])} ({h['deepd']})</td><td>{h['first_above']}</td><td><b>{h['rec']}</b> ({pc(h['recgap'])})</td>"
+                   f"<td>{pc(h['rs']) if h['rs'] is not None else 'n/a'}</td></tr>" for h in hits)
+    open('instant.html', 'w', encoding='utf-8').write(
+        f"<h2>✅ Recovery confirmed on today's close — {today}</h2>"
+        "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule</th><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
+        "<th>First close above</th><th>Recovery confirmed (margin)</th><th>Beat market 6m</th></tr>" + rows + "</table>"
+        "<p>Confirmed on a completed close (month-end for 20/50-month lists, Friday for 200-week). ⭐ = closed ≥5% above the SMA and beat VTI over 6 months "
+        "(in-sample: fell back within 3 months 20% vs 41% unstarred; no evidence of better 12-month returns). It will also appear in Saturday's weekly report. "
+        "Signal history only, not investment advice.</p>")

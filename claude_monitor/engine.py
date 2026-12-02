@@ -102,9 +102,14 @@ def run_all():
         m = period_ends(d, lambda x: (x.year, x.month))
         w = period_ends(d, lambda x: x.isocalendar()[:2])
         # completed bars: drop the current (unfinished) month / ISO week
-        lme = m[-2][0] if (m[-1][0].year, m[-1][0].month) == (now.year, now.month) else m[-1][0]
+        # A period is complete once its last trading day has closed. Runs happen after the US close
+        # (22:30 UTC), so a bar dated today is the final close. Month: no weekday left in the month.
+        closed_today = d[-1][0] == now
+        month_done = closed_today and all((now + timedelta(days=k)).month != now.month or (now + timedelta(days=k)).weekday() >= 5 for k in range(1, 4))
+        lme = m[-2][0] if ((m[-1][0].year, m[-1][0].month) == (now.year, now.month) and not month_done) else m[-1][0]
         # the current ISO week is complete once Friday has closed (run on Sat/Sun)
-        lwe = w[-2][0] if (w[-1][0].isocalendar()[:2] == now.isocalendar()[:2] and now.weekday() < 5) else w[-1][0]
+        week_done = now.weekday() >= 5 or (closed_today and now.weekday() == 4)
+        lwe = w[-2][0] if (w[-1][0].isocalendar()[:2] == now.isocalendar()[:2] and not week_done) else w[-1][0]
         res[t] = {'50d': episodes(d, 50, 4, 4, d[-1][0]), 'last': str(d[-1][0]),
                   'last_month_end': str(lme), 'last_week_end': str(lwe)}
         for rname, rules in RULESETS.items():
