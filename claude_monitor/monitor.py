@@ -83,10 +83,18 @@ def main():
         if not lv: return 'n/a'
         below_best = any(not e['rec'] for e in res[t]['best'][k])
         return f"{'✅ above' if lv['above'] else '🔴 below'} ({lv['gap']:+.1%}){' · in episode' if below_best else ''}"
-    etf_rows = ''.join(f"<tr><td><b>{t}</b></td><td>{(res[t]['live']['price'] if t in res else float('nan')):.2f}</td><td>{etf_cell(t, '20m')}</td><td>{etf_cell(t, '50m')}</td><td>{etf_cell(t, '200w')}</td></tr>" for t in ETF)
+    from engine import BROAD
+    def touch_cell(t):
+        if t not in res or t not in BROAD: return '—'
+        parts = []
+        for lab in ('this month', 'last month'):
+            x = res[t]['touch'].get(lab)
+            if x: parts.append(f"{lab}: low {x['low_gap']:+.1%}" + (' 🟡 touched, ' + ('held' if x['close_above'] else 'closed below') if x['touched'] else ''))
+        return '<br>'.join(parts)
+    etf_rows = ''.join(f"<tr><td><b>{t}</b>{' (broad)' if t in BROAD else ''}</td><td>{(res[t]['live']['price'] if t in res else float('nan')):.2f}</td><td>{etf_cell(t, '20m')}</td><td>{etf_cell(t, '50m')}</td><td>{etf_cell(t, '200w')}</td><td>{touch_cell(t)}</td></tr>" for t in ETF)
     etf_table = ("<h3>A. ETF status — all 10 ETFs (live price vs SMA)</h3>"
-                 "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Price</th><th>A2 · 20-month</th><th>A1 · 50-month</th><th>A3 · 200-week</th></tr>"
-                 + etf_rows + "</table><p>ETFs appear in the tables below only when they have a recovery, new episode, ongoing episode or early warning.</p>")
+                 "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Price</th><th>A2 · 20-month</th><th>A1 · 50-month</th><th>A3 · 200-week</th><th>20-month SMA support test (broad ETFs, info only)</th></tr>"
+                 + etf_rows + "</table><p>🟡 = the month's low came within 1% of (or below) the 20-month SMA. Broad ETFs 2003–2026: after a touch, 82% were higher 12 months later vs 81% for any random month (no edge), and 19% fell more than 20% within the year vs 13% random. The confirmed close-based recovery was stronger: 92% higher, worst −27% (51 cases). ETFs appear in the tables below only when they have a recovery, new episode, ongoing episode or early warning.</p>")
     # ---------- LEADING ALERTS (before the close that decides) ----------
     import calendar
     import engine as _eng

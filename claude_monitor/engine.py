@@ -2,11 +2,13 @@
 import json, urllib.request, sys, time
 from datetime import date, datetime, timedelta, timezone
 ETF=['XLP','RSP','SOXX','QQQ','ACWI','VTI','XLK','SPYM','XLV','XLI','SPY','VOO']
+BROAD=['SPY','VOO','SPYM','VTI','QQQ','RSP','ACWI']   # broad-market ETFs (owner focus 2026-12-03)
 STK=['AAPL','ADBE','ADI','ADSK','ALAB','AMAT','AMD','ANET','APH','ASTS','AVGO','CDNS','CIEN','COHR','CRM','CRWD','CRWV','CSCO','DDOG','DELL','ENTG','FFIV','FICO','FLEX','FROG','FSLR','FTNT','FTV','GEN','GLW','GWRE','HPE','HPQ','IBM','INTC','IONQ','IOT','JBL','KEYS','KLAC','LFUS','LITE','LRCX','LSCC','MCHP','MDB','MKSI','MPWR','MRVL','MSFT','MSTR','MTSI','MU','NET','NOW','NTAP','NTSK','NVDA','NXT','ON','ORCL','P','PLTR','Q','QCOM','RBRK','SITM','SKHY','SMCI','SMTC','SNDK','SNOW','SNPS','SNX','SSNC','STX','SWKS','TEAM','TER','TOST','TRMB','TSM','TWLO','TXN','U','UBER','VSAT','WDAY','WDC','XYZ','ZBRA']
 # Single-source tickers whose SMA could not be confirmed by a second source (audit 2026-12-02)
 UNVERIFIED={'SNDK'}
 START=date(2018,1,1)
 EPOCH=datetime(1970,1,1,tzinfo=timezone.utc)
+LOWS = {}    # ticker -> [(date, daily low)], filled by fetch()
 VOLUME = {}  # ticker -> [(date, daily volume)], filled by fetch()
 def fetch(t):
     u=f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?period1=0&period2={int(time.time())}&interval=1d"
@@ -14,12 +16,13 @@ def fetch(t):
         try:
             r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=60))['chart']['result'][0]
             out={}
-            q=r['indicators']['quote'][0]; vv={}
-            for s,c,v in zip(r['timestamp'],q['close'],q.get('volume') or [None]*len(q['close'])):
+            q=r['indicators']['quote'][0]; vv={}; ll={}
+            for s,c,v,lo in zip(r['timestamp'],q['close'],q.get('volume') or [None]*len(q['close']),q.get('low') or [None]*len(q['close'])):
                 if c is not None:
                     dd=(EPOCH+timedelta(seconds=s)).date(); out[dd]=c
                     if v is not None: vv[dd]=v
-            VOLUME[t]=sorted(vv.items())
+                    if lo is not None: ll[dd]=lo
+            VOLUME[t]=sorted(vv.items()); LOWS[t]=sorted(ll.items())
             return sorted(out.items())
         except Exception as e: err=e; time.sleep(2)
     raise err
@@ -158,6 +161,23 @@ def proximity(d, m, w, lme, lwe, now):
     return out
 
 
+def touch_status(t, m, now):
+    """20-month SMA support test for the current and the last completed month: month LOW vs the SMA, and whether the
+    close (or live price) is still at/above it. Information only: 2003-2026 testing on broad ETFs found touches no better
+    than a random entry (82% vs 81% higher after 12m) and riskier (19% vs 13% fell >20% within a year)."""
+    lows = {}
+    for dd, lo in LOWS.get(t, []):
+        k = (dd.year, dd.month); lows[k] = min(lows.get(k, lo), lo)
+    cl = [c for _, c in m]; out = {}
+    for label, i in (('this month', len(m) - 1), ('last month', len(m) - 2)):
+        if i < 20: continue
+        k = (m[i][0].year, m[i][0].month); lo = lows.get(k)
+        if lo is None: continue
+        sma = sum(cl[i - 19:i + 1]) / 20
+        out[label] = dict(low_gap=lo / sma - 1, touched=lo <= sma * 1.01, close_above=cl[i] >= sma)
+    return out
+
+
 def run_all():
     """Compute every ledger for every ticker using completed bars only."""
     now = market_today()
@@ -191,7 +211,7 @@ def run_all():
                 res[t][rname] = {'50m': led(m, 50, '50m', lme), '20m': led(m, 20, '20m', lme),
                                  '200w': led(w, 200, '200w', lwe), 'pending': pend}
             res[t].update({
-                      'live': live_status(d, m, w), 'prox': proximity(d, m, w, lme, lwe, now), '_mbars': [b for b in m if b[0] <= lme], '_wbars': [b for b in w if b[0] <= lwe]})
+                      'live': live_status(d, m, w), 'prox': proximity(d, m, w, lme, lwe, now), 'touch': touch_status(t, m, now), '_mbars': [b for b in m if b[0] <= lme], '_wbars': [b for b in w if b[0] <= lwe]})
         except Exception as e:                       # one bad ticker must never break the whole run
             PROBLEMS[t] = f'fetch/compute failed: {type(e).__name__}: {e}'
             res.pop(t, None); daily_all.pop(t, None)
