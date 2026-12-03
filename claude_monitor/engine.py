@@ -1,7 +1,7 @@
 """Independent SMA episode engine (Claude). Uses only the written rules; no repo code."""
 import json, urllib.request, sys, time
 from datetime import date, datetime, timedelta, timezone
-ETF=['XLP','RSP','SOXX','QQQ','ACWI','VTI','XLK','SPYM','XLV','XLI']
+ETF=['XLP','RSP','SOXX','QQQ','ACWI','VTI','XLK','SPYM','XLV','XLI','SPY','VOO']
 STK=['AAPL','ADBE','ADI','ADSK','ALAB','AMAT','AMD','ANET','APH','ASTS','AVGO','CDNS','CIEN','COHR','CRM','CRWD','CRWV','CSCO','DDOG','DELL','ENTG','FFIV','FICO','FLEX','FROG','FSLR','FTNT','FTV','GEN','GLW','GWRE','HPE','HPQ','IBM','INTC','IONQ','IOT','JBL','KEYS','KLAC','LFUS','LITE','LRCX','LSCC','MCHP','MDB','MKSI','MPWR','MRVL','MSFT','MSTR','MTSI','MU','NET','NOW','NTAP','NTSK','NVDA','NXT','ON','ORCL','P','PLTR','Q','QCOM','RBRK','SITM','SKHY','SMCI','SMTC','SNDK','SNOW','SNPS','SNX','SSNC','STX','SWKS','TEAM','TER','TOST','TRMB','TSM','TWLO','TXN','U','UBER','VSAT','WDAY','WDC','XYZ','ZBRA']
 # Single-source tickers whose SMA could not be confirmed by a second source (audit 2026-12-02)
 UNVERIFIED={'SNDK'}
