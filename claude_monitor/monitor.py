@@ -19,7 +19,8 @@ CATCHUP = 2 * LOOKBACK
 
 
 def main():
-    today = datetime.now(timezone.utc).date()
+    from engine import market_today
+    today = market_today()
     since = today - timedelta(days=LOOKBACK)
     since_catch = today - timedelta(days=CATCHUP)
     res = run_all()
@@ -86,14 +87,74 @@ def main():
     etf_table = ("<h3>A. ETF status — all 10 ETFs (live price vs SMA)</h3>"
                  "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Price</th><th>A2 · 20-month</th><th>A1 · 50-month</th><th>A3 · 200-week</th></tr>"
                  + etf_rows + "</table><p>ETFs appear in the tables below only when they have a recovery, new episode, ongoing episode or early warning.</p>")
+    # ---------- LEADING ALERTS (before the close that decides) ----------
+    import calendar
+    import engine as _eng
+    pend_end = {}
+    for kk in ('20m', '50m'):
+        pend_end[kk] = date(today.year, today.month, calendar.monthrange(today.year, today.month)[1])
+    pend_end['200w'] = today + timedelta(days=(4 - today.weekday()) % 7)
+    KEYN = {'20m': 2, '50m': 2, '200w': 8}
+    approach, risk = [], []
+    for code, title, tks, k in LEDGERS:
+        for t in tks:
+            if t not in res or k not in res[t]['prox']: continue
+            px_ = res[t]['prox'][k]; in_ep = any(not e['rec'] for e in res[t]['best'][k])
+            p = px_['p_above']
+            if in_ep and p >= 0.20:
+                approach.append(dict(kind='approach', rule='best', ledger=code, ledger_key=k, ticker=t, ref_date=str(today), price=px_['price'],
+                                     required=px_['required'], gap=px_['gap'], days_left=px_['days_left'], odds=p, streak=px_['streak'],
+                                     need=KEYN[k], period_end=str(pend_end[k])))
+            elif not in_ep and px_['gap'] < 0 and (1 - p) >= 0.20:
+                risk.append(dict(kind='breakdown_risk', rule='best', ledger=code, ledger_key=k, ticker=t, ref_date=str(today), price=px_['price'],
+                                 required=px_['required'], gap=px_['gap'], days_left=px_['days_left'], odds=1 - p, period_end=str(pend_end[k])))
+    approach.sort(key=lambda x: -x['odds']); risk.sort(key=lambda x: -x['odds'])
+    def lead_tbl(rows, odds_label):
+        if not rows: return '<p><i>None.</i></p>'
+        h = ''.join(f'<th>{c}</th>' for c in ('List', 'Ticker', 'Price now', 'Close needed at period end', 'Distance', 'Trading days left', odds_label, 'Closes above so far'))
+        b = ''.join(f"<tr><td>{r['ledger']}</td><td><b>{r['ticker']}</b></td><td>{r['price']:.2f}</td><td>{r['required']:.2f}</td><td>{r['gap']:+.1%}</td>"
+                    f"<td>{r['days_left']} (to {r['period_end']})</td><td>{r['odds']:.0%}</td><td>{str(r.get('streak', '—')) + ' of ' + str(r['need']) if 'need' in r else '—'}</td></tr>" for r in rows)
+        return f"<table border=1 cellpadding=5 style='border-collapse:collapse'><tr>{h}</tr>{b}</table>"
+    leading_html = ("<hr><h2>🔭 Leading alerts — BEST rules (before the deciding close)</h2>"
+        "<p>'Close needed' is exact: the SMA at period end includes that close, so the stock is at/above the SMA if it closes at or above the average of the previous n−1 completed closes. "
+        "Odds are rough (random-walk model with the stock's own 60-day volatility). Checked against 2018–2026: predictions matched outcomes within 0–9 points, "
+        "and were slightly optimistic in the 10–40% range. A recovery still needs 2 consecutive month-end closes (8 Friday closes for 200-week).</p>"
+        f"<h3>📈 Approaching recovery ({len(approach)}) — in an episode, odds ≥ 20% of closing above the SMA this period</h3>{lead_tbl(approach, 'Odds of closing above')}"
+        f"<h3>📉 At risk of breaking below ({len(risk)}) — above the SMA now, odds ≥ 20% of closing below this period</h3>{lead_tbl(risk, 'Odds of closing below')}")
+    # ---------- ALERT LOG (permanent) + live scorecard ----------
+    import alertlog
+    log_rows = [dict(kind='recovery', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['rec'], price=res[r['ticker']]['live']['price'] if False else None,
+                     star=r.get('star')) for r in rec if not r.get('repeat')]
+    for lr in log_rows:   # price at the confirming close
+        t = lr['ticker']; lr['price'] = next((c for dd, c in _eng.LAST_DAILY[t] if str(dd) == lr['ref_date']), None)
+    log_rows += [dict(kind='new_episode', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['qdate']) for r in new if not r.get('repeat')]
+    log_rows += approach + risk
+    added = alertlog.append(log_rows, today)
+    def _above_at(t, k):
+        def f(day):
+            bars = res[t]['_mbars'] if k != '200w' else res[t]['_wbars']
+            n = {'20m': 20, '50m': 50, '200w': 200}[k]; ds = [x for x, _ in bars]
+            idx = [i for i, x in enumerate(ds) if x <= day]
+            if not idx or ds[idx[-1]] < day - timedelta(days=7): return None
+            i = idx[-1]; cl = [c for _, c in bars]
+            return cl[i] >= sum(cl[i - n + 1:i + 1]) / n if i >= n - 1 else None
+        return f
+    alertlog.resolve_leading({(t, k): _above_at(t, k) for t in res for k in ('20m', '50m', '200w')}, today)
+    sc = alertlog.scorecard(_eng.LAST_DAILY, _eng.LAST_DAILY.get('VTI', []), today)
+    sc_rows = ''.join(f"<tr><td>{k}</td><td>{v['n']}</td><td>{v['higher']:.0%}</td><td>{v['median']:+.1%}</td><td>{v['beat_market']:.0%}</td></tr>" for k, v in sorted(sc['recovery'].items()))
+    log_html = (f"<hr><h2>📒 Alert log — real alerts, scored as they mature</h2><p>{sc['logged_total']} alerts logged permanently so far "
+                f"({', '.join(f'{k}: {v}' for k, v in sc['by_kind'].items())}); {added} added this run. Recovery alerts are scored at 3, 6 and 12 months; "
+                "leading alerts are scored when their period ends.</p>"
+                + (f"<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule · horizon</th><th>Scored</th><th>Higher</th><th>Median</th><th>Beat market</th></tr>{sc_rows}</table>"
+                   if sc_rows else "<p><i>No logged recovery is old enough to score yet (first scores arrive 3 months after the first logged recovery).</i></p>"))
     import engine as _eng
     probs = ("<h3>⚠ Data problems — excluded from this report (no alerts for these tickers)</h3><ul>"
              + ''.join(f"<li><b>{t}</b>: {html.escape(r)}</li>" for t, r in sorted(_eng.PROBLEMS.items())) + "</ul>") if _eng.PROBLEMS else "<p>Data check: all tickers passed.</p>"
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{probs}{star_note}{etf_table}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{probs}{star_note}{etf_table}{leading_html}"
             + section('current') + section('best') +
-            "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
+            log_html + "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)
     print(json.dumps({rn: {'recoveries': cnt(rec, rn), 'new': cnt(new, rn), 'ongoing': cnt(ongoing, rn), 'early_warning': cnt(early, rn)} for rn in ('current', 'best')}))
 

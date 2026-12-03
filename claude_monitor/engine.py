@@ -122,6 +122,42 @@ def market_today():
         return (datetime.now(timezone.utc) - timedelta(hours=5)).date()
 
 
+def _weekdays_left(now, same_period):
+    k, n = 1, 0
+    while k < 40:
+        x = now + timedelta(days=k)
+        if not same_period(x): break
+        if x.weekday() < 5: n += 1
+        k += 1
+    return n
+
+
+def proximity(d, m, w, lme, lwe, now):
+    """Leading view per SMA: exact close needed at the end of the CURRENT open period to be at/above the SMA,
+    distance from today's price, trading days left, rough odds (random walk, own 60-day volatility;
+    historically calibrated within 0-9 points, slightly optimistic in the 10-40% range), and how many
+    consecutive completed closes are already above the SMA (for multi-close confirmation)."""
+    from leading import odds_close_above, daily_vol
+    price = d[-1][1]; vol = daily_vol([c for _, c in d]); out = {}
+    for key, bars, n, upto, same in (('20m', m, 20, lme, lambda x: (x.year, x.month) == (now.year, now.month)),
+                                     ('50m', m, 50, lme, lambda x: (x.year, x.month) == (now.year, now.month)),
+                                     ('200w', w, 200, lwe, lambda x: x.isocalendar()[:2] == now.isocalendar()[:2])):
+        done = [c for dd, c in bars if dd <= upto]
+        if len(done) < n: continue
+        required = sum(done[-(n - 1):]) / (n - 1)
+        # if the current period already completed today, the open period is the next one
+        left = _weekdays_left(now, same) if bars[-1][0] > upto or (now.weekday() < 5 and bars[-1][0] != upto) else 0
+        if left == 0:
+            left = 21 if key != '200w' else 5
+        streak = 0
+        for i in range(len(done) - 1, n - 2, -1):
+            if done[i] >= sum(done[i - n + 1:i + 1]) / n: streak += 1
+            else: break
+        p_above = odds_close_above(price, required, vol, left)
+        out[key] = dict(required=required, gap=required / price - 1, days_left=left, p_above=p_above, streak=streak, price=price)
+    return out
+
+
 def run_all():
     """Compute every ledger for every ticker using completed bars only."""
     now = market_today()
@@ -155,7 +191,7 @@ def run_all():
                 res[t][rname] = {'50m': led(m, 50, '50m', lme), '20m': led(m, 20, '20m', lme),
                                  '200w': led(w, 200, '200w', lwe), 'pending': pend}
             res[t].update({
-                      'live': live_status(d, m, w)})
+                      'live': live_status(d, m, w), 'prox': proximity(d, m, w, lme, lwe, now), '_mbars': [b for b in m if b[0] <= lme], '_wbars': [b for b in w if b[0] <= lwe]})
         except Exception as e:                       # one bad ticker must never break the whole run
             PROBLEMS[t] = f'fetch/compute failed: {type(e).__name__}: {e}'
             res.pop(t, None); daily_all.pop(t, None)

@@ -30,6 +30,9 @@ if today.weekday() < 5 and len(stale) > len(res) * 0.2:
 if _eng.PROBLEMS: print('data problems:', _eng.PROBLEMS)
 print(json.dumps({'date': str(today), 'confirmed_today': len(hits), 'tickers': sorted({(h['ticker'], h['ledger'], h['rule'].upper()) for h in hits})}))
 if hits:
+    import alertlog
+    alertlog.append([dict(kind='recovery', rule=h['rule'], ledger=h['ledger'], ticker=h['ticker'], ref_date=h['rec'], star=h['star'],
+                          price=next((c for dd, c in _eng.LAST_DAILY[h['ticker']] if str(dd) == h['rec']), None), via='instant') for h in hits], today)
     json.dump(hits, open('instant.json', 'w'), indent=1)
     pc = lambda x: f"{x*100:+.1f}%"
     rows = ''.join(f"<tr><td>{h['rule'].upper()}</td><td>{h['ledger']} {h['title']}</td><td>{'⭐ ' if h['star'] else ''}{h['ticker']}{' ⚠ UNVERIFIED' if h['ticker'] in UNVERIFIED else ''}</td>"
