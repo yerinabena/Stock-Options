@@ -8,6 +8,8 @@ import os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 import re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+from sma_common import STOCKS
 from collections import defaultdict
 
 DATE = r"(\w{3} \d{4}-\d{2}-\d{2})"
@@ -64,7 +66,7 @@ sims = {
     "Stock 50m": parse_sim("simulation_gates_2018_to_date.md", "50-month"),
     "200w": parse_sim("simulation_gates_2018_to_date.md", "200-week"),
 }
-stock_split = lambda d, key: {k: v for k, v in d.items() if k[0] in set("AAPL AMAT AMD ANET AVGO CRWD CSCO DELL IBM LRCX MSFT MU NVDA ORCL PLTR SKHY TSM TXN".split())}
+stock_split = lambda d, key: {k: v for k, v in d.items() if k[0] in set(STOCKS)}
 etf_split = lambda d: {k: v for k, v in d.items() if k[0] in set("XLP RSP SOXX QQQ ACWI VTI XLK SPYM XLV XLI".split())}
 sims["Stock 20m"] = stock_split(sims["Stock 20m"], None)
 sims["Stock 50m"] = stock_split(sims["Stock 50m"], None)

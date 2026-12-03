@@ -59,6 +59,7 @@ def drift_alarms(
     flag_missing: bool = True,
     window_start: date | None = None,
     by_month: bool = False,
+    notes: list[str] | None = None,
 ) -> list[str]:
     """Compare the live series against the sealed bars; return alarm strings.
 
@@ -84,6 +85,21 @@ def drift_alarms(
             k: v for k, v in sealed_map.items() if k.endswith("-01") and k <= last_closed
         }
     live = {d.isoformat(): c for d, c in series}
+
+    def _close_match(a: float, b: float) -> bool:
+        return abs(a - b) <= DRIFT_ABS_TOLERANCE
+
+    live_values: dict[float, list[str]] = {}
+    for iso, close in live.items():
+        live_values.setdefault(round(close, 4), []).append(iso)
+    sealed_values: dict[float, list[str]] = {}
+    for iso, close in sealed_map.items():
+        sealed_values.setdefault(round(close, 4), []).append(iso)
+
+    def _emit(note: str) -> None:
+        if notes is not None:
+            notes.append(note)
+
     alarms: list[str] = []
     for iso, sealed in sorted(sealed_map.items()):
         if window_start is not None and date.fromisoformat(iso) < window_start:
@@ -91,12 +107,40 @@ def drift_alarms(
         if iso not in live:
             if not flag_missing:
                 continue
+            relocated = [
+                other
+                for val_isos in live_values.values()
+                for other in val_isos
+                if other != iso and _close_match(live[other], sealed)
+            ]
+            if relocated:
+                _emit(
+                    f"{ticker} {iso}: sealed close {sealed} reappeared at live "
+                    f"stamp(s) {','.join(sorted(relocated))} — Yahoo stamp "
+                    f"reshuffle, value preserved; not drift"
+                )
+                continue
             alarms.append(
                 f"{ticker} {iso}: sealed close {sealed} missing from live fetch (coverage loss)"
             )
             continue
         deviation = abs(live[iso] - sealed) / sealed
         if deviation > DRIFT_TOLERANCE and abs(live[iso] - sealed) > DRIFT_ABS_TOLERANCE:
+            relocated_from = [
+                other_iso
+                for val_isos in sealed_values.values()
+                for other_iso in val_isos
+                if other_iso != iso
+                and other_iso not in live
+                and _close_match(live[iso], sealed_map[other_iso])
+            ]
+            if relocated_from:
+                _emit(
+                    f"{ticker} {iso}: live {live[iso]:.4f} matches sealed "
+                    f"{','.join(sorted(relocated_from))} — Yahoo stamp reshuffle "
+                    f"(sealed {sealed} superseded by a relocated bar); not drift"
+                )
+                continue
             alarms.append(
                 f"{ticker} {iso}: DRIFT — sealed {sealed} vs live {live[iso]:.4f} "
                 f"({deviation:.2%} > {DRIFT_TOLERANCE:.2%})"
