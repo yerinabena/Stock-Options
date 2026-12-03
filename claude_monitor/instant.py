@@ -5,17 +5,29 @@ from datetime import datetime, timezone
 from engine import run_all, ETF, STK, UNVERIFIED
 LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'), ('A3', 'ETFs · 200-week SMA', ETF, '200w'),
            ('B1', 'Stocks · 20-month SMA', STK, '20m'), ('B2', 'Stocks · 50-month SMA', STK, '50m'), ('B3', 'Stocks · 200-week SMA', STK, '200w')]
-today = datetime.now(timezone.utc).date()
-for f in ('instant.json', 'instant.html'):
+from engine import market_today
+today = market_today()
+for f in ('instant.json', 'instant.html', 'instant_warning.html'):
     if os.path.exists(f): os.remove(f)
 res = run_all(); hits = []
+import engine, selftest
+print(selftest.run(res, engine.LAST_DAILY))
 for rn in ('current', 'best'):
     for code, title, tks, k in LEDGERS:
         for t in tks:
+            if t not in res: continue
             for e in res[t][rn][k]:
                 if e['rec'] == today:
                     hits.append(dict(rule=rn, ledger=code, title=title, ticker=t, star=e.get('star'), date=str(e['date']),
                                      first_above=str(e['first_above']), rec=str(e['rec']), recgap=e['recgap'], deep=e['deep'], deepd=str(e['deepd']), rs=e.get('rs')))
+import engine as _eng
+stale = [t for t in res if res[t]['last'] != str(today)]
+if os.path.exists('instant_warning.html'): os.remove('instant_warning.html')
+if today.weekday() < 5 and len(stale) > len(res) * 0.2:
+    open('instant_warning.html', 'w', encoding='utf-8').write(
+        f"<h2>⚠️ Instant recovery check could not run on today's close — {today}</h2><p>{len(stale)} of {len(res)} tickers have no close for today yet "
+        "(data not posted, or a market holiday). Any recovery confirmed today will appear in Saturday's weekly report.</p>")
+if _eng.PROBLEMS: print('data problems:', _eng.PROBLEMS)
 print(json.dumps({'date': str(today), 'confirmed_today': len(hits), 'tickers': sorted({(h['ticker'], h['ledger'], h['rule'].upper()) for h in hits})}))
 if hits:
     json.dump(hits, open('instant.json', 'w'), indent=1)

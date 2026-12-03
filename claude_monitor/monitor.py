@@ -23,10 +23,13 @@ def main():
     since = today - timedelta(days=LOOKBACK)
     since_catch = today - timedelta(days=CATCHUP)
     res = run_all()
+    import engine, selftest
+    print(selftest.run(res, engine.LAST_DAILY))
     rec, new, ongoing, early = [], [], [], []
     for rname in ('current', 'best'):
         for code, title, tks, k in LEDGERS:
             for t in tks:
+                if t not in res: continue
                 lv = res[t]['live'].get(k)
                 live = (f"{'ABOVE' if lv['above'] else 'below'} ({lv['gap']:+.1%}) @ {res[t]['live']['date']}" if lv else 'n/a')
                 for e in res[t][rname][k]:
@@ -74,17 +77,21 @@ def main():
                  "(a close 5% above the SMA must fall further to cross back). No evidence that ⭐ stocks beat unstarred ones over 12 months.</p>")
     # ETF status: always shown (ETFs have no rows above when they are all above their SMAs)
     def etf_cell(t, k):
+        if t not in res: return '⚠ excluded'
         lv = res[t]['live'].get(k)
         if not lv: return 'n/a'
         below_best = any(not e['rec'] for e in res[t]['best'][k])
         return f"{'✅ above' if lv['above'] else '🔴 below'} ({lv['gap']:+.1%}){' · in episode' if below_best else ''}"
-    etf_rows = ''.join(f"<tr><td><b>{t}</b></td><td>{res[t]['live']['price']:.2f}</td><td>{etf_cell(t, '20m')}</td><td>{etf_cell(t, '50m')}</td><td>{etf_cell(t, '200w')}</td></tr>" for t in ETF)
+    etf_rows = ''.join(f"<tr><td><b>{t}</b></td><td>{(res[t]['live']['price'] if t in res else float('nan')):.2f}</td><td>{etf_cell(t, '20m')}</td><td>{etf_cell(t, '50m')}</td><td>{etf_cell(t, '200w')}</td></tr>" for t in ETF)
     etf_table = ("<h3>A. ETF status — all 10 ETFs (live price vs SMA)</h3>"
                  "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Price</th><th>A2 · 20-month</th><th>A1 · 50-month</th><th>A3 · 200-week</th></tr>"
                  + etf_rows + "</table><p>ETFs appear in the tables below only when they have a recovery, new episode, ongoing episode or early warning.</p>")
+    import engine as _eng
+    probs = ("<h3>⚠ Data problems — excluded from this report (no alerts for these tickers)</h3><ul>"
+             + ''.join(f"<li><b>{t}</b>: {html.escape(r)}</li>" for t, r in sorted(_eng.PROBLEMS.items())) + "</ul>") if _eng.PROBLEMS else "<p>Data check: all tickers passed.</p>"
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{star_note}{etf_table}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{probs}{star_note}{etf_table}"
             + section('current') + section('best') +
             "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)

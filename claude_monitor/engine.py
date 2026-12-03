@@ -93,35 +93,78 @@ def live_status(d, m, w):
     return out
 
 
+LAST_DAILY = {}
+PROBLEMS = {}   # ticker -> reason it was skipped/quarantined this run (shown in every email)
+
+
+def sanity_issue(t, d, now):
+    """Data guard. Returns a reason string if this ticker's data must not be trusted this run.
+    - stale: last close older than 6 calendar days (delisted, renamed or feed stopped)
+    - spike: a one-day move of >=45% that reverses >=30% the next day within the last 2 years (bad tick)
+    - non-positive or missing closes."""
+    if not d: return 'no data'
+    if any(c is None or c <= 0 for _, c in d[-600:]): return 'non-positive close in recent data'
+    if (now - d[-1][0]).days > 6: return f'stale data: last close {d[-1][0]}'
+    recent = [x for x in d if x[0] >= now - timedelta(days=730)]
+    for i in range(1, len(recent) - 1):
+        r1 = recent[i][1] / recent[i-1][1] - 1; r2 = recent[i+1][1] / recent[i][1] - 1
+        if abs(r1) >= 0.45 and abs(r2) >= 0.30 and (r1 > 0) != (r2 > 0):
+            return f'price spike {recent[i][0]} ({r1:+.0%} then {r2:+.0%}): likely bad tick'
+    return None
+
+
+def market_today():
+    """Today's date in New York (the market's calendar), not UTC."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo('America/New_York')).date()
+    except Exception:
+        return (datetime.now(timezone.utc) - timedelta(hours=5)).date()
+
+
 def run_all():
     """Compute every ledger for every ticker using completed bars only."""
-    now = datetime.now(timezone.utc).date()
+    now = market_today()
     res = {}; daily_all = {}
+    PROBLEMS.clear()
     for t in ETF + STK:
-        d = fetch(t); daily_all[t] = d
-        m = period_ends(d, lambda x: (x.year, x.month))
-        w = period_ends(d, lambda x: x.isocalendar()[:2])
-        # completed bars: drop the current (unfinished) month / ISO week
-        # A period is complete once its last trading day has closed. Runs happen after the US close
-        # (22:30 UTC), so a bar dated today is the final close. Month: no weekday left in the month.
-        closed_today = d[-1][0] == now
-        month_done = closed_today and all((now + timedelta(days=k)).month != now.month or (now + timedelta(days=k)).weekday() >= 5 for k in range(1, 4))
-        lme = m[-2][0] if ((m[-1][0].year, m[-1][0].month) == (now.year, now.month) and not month_done) else m[-1][0]
-        # the current ISO week is complete once Friday has closed (run on Sat/Sun)
-        week_done = now.weekday() >= 5 or (closed_today and now.weekday() == 4)
-        lwe = w[-2][0] if (w[-1][0].isocalendar()[:2] == now.isocalendar()[:2] and not week_done) else w[-1][0]
-        res[t] = {'50d': episodes(d, 50, 4, 4, d[-1][0]), 'last': str(d[-1][0]),
-                  'last_month_end': str(lme), 'last_week_end': str(lwe)}
-        for rname, rules in RULESETS.items():
-            pend = {'50m': [], '20m': [], '200w': []}
-            def led(bars, n, key, upto):
-                dp, mb, sp, cf = rules[key]
-                return episodes(bars, n, mb, sp, upto, pend[key], depth=dp, confirm=cf)
-            res[t][rname] = {'50m': led(m, 50, '50m', lme), '20m': led(m, 20, '20m', lme),
-                             '200w': led(w, 200, '200w', lwe), 'pending': pend}
-        res[t].update({
-                  'live': live_status(d, m, w)})
+        try:
+            d = fetch(t)
+            issue = sanity_issue(t, d, now)
+            if issue:
+                PROBLEMS[t] = issue; continue       # quarantined: no alerts for this ticker this run
+            daily_all[t] = d
+            m = period_ends(d, lambda x: (x.year, x.month))
+            w = period_ends(d, lambda x: x.isocalendar()[:2])
+            # completed bars: drop the current (unfinished) month / ISO week
+            # A period is complete once its last trading day has closed. Runs happen after the US close
+            # (22:30 UTC), so a bar dated today is the final close. Month: no weekday left in the month.
+            closed_today = d[-1][0] == now
+            month_done = closed_today and all((now + timedelta(days=k)).month != now.month or (now + timedelta(days=k)).weekday() >= 5 for k in range(1, 4))
+            lme = m[-2][0] if ((m[-1][0].year, m[-1][0].month) == (now.year, now.month) and not month_done) else m[-1][0]
+            # the current ISO week is complete once Friday has closed (run on Sat/Sun)
+            week_done = now.weekday() >= 5 or (closed_today and now.weekday() == 4)
+            lwe = w[-2][0] if (w[-1][0].isocalendar()[:2] == now.isocalendar()[:2] and not week_done) else w[-1][0]
+            res[t] = {'50d': episodes(d, 50, 4, 4, d[-1][0]), 'last': str(d[-1][0]),
+                      'last_month_end': str(lme), 'last_week_end': str(lwe)}
+            for rname, rules in RULESETS.items():
+                pend = {'50m': [], '20m': [], '200w': []}
+                def led(bars, n, key, upto):
+                    dp, mb, sp, cf = rules[key]
+                    return episodes(bars, n, mb, sp, upto, pend[key], depth=dp, confirm=cf)
+                res[t][rname] = {'50m': led(m, 50, '50m', lme), '20m': led(m, 20, '20m', lme),
+                                 '200w': led(w, 200, '200w', lwe), 'pending': pend}
+            res[t].update({
+                      'live': live_status(d, m, w)})
+        except Exception as e:                       # one bad ticker must never break the whole run
+            PROBLEMS[t] = f'fetch/compute failed: {type(e).__name__}: {e}'
+            res.pop(t, None); daily_all.pop(t, None)
+    if len(PROBLEMS) > len(ETF + STK) // 2:
+        raise RuntimeError(f'too many tickers failed ({len(PROBLEMS)}): data source problem, aborting so no misleading report is sent')
+
     annotate_quality(res, daily_all)
+    global LAST_DAILY
+    LAST_DAILY = daily_all
     return res
 
 
