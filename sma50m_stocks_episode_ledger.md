@@ -1,6 +1,6 @@
 # 50-month SMA episode ledger — all stocks (saved artifact)
 
-Generated 2026-12-02; window 2018-01-01 to date. Crossing = month-end close falls below its 50-month SMA after being at or above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below for 2+ month-ends. Month-end closes derived from the validated Yahoo daily series; drift-guard sealed baseline verification throughout.
+Generated 2026-12-03; window 2018-01-01 to date. Crossing = month-end close falls below its 50-month SMA after being at or above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below for 2+ month-ends. Month-end closes derived from the validated Yahoo daily series; drift-guard sealed baseline verification throughout.
 
 ## Removed from analysis — FAILED the pass rule (price above 20m > 50m > 200m + last 2 monthly bars green)
 

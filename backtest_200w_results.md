@@ -416,7 +416,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 
 - audit: daily, week-end and month-end series clean (monotonic, no gaps)
 - autopsy: yahoo monthly series has 200 extra bar(s) in already-seen months (e.g. 2021-12, 2022-01, 2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 33/61 bars deviate > 0.5% (e.g. 2022-01-31 yahoo 20.56 vs daily month-end 18.10 (13.59%); 2022-02-28 yahoo 15.52 vs daily month-end 17.48 (11.21%); 2022-03-28 yahoo 16.30 vs daily month-end 16.02 (1.75%); 2022-05-30 yahoo 11.55 vs daily month-end 11.25 (2.67%); 2022-06-27 yahoo 12.39 vs daily month-end 11.17 (10.92%); 2022-08-29 yahoo 12.79 vs daily month-end 14.87 (13.99%))
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 34/61 bars deviate > 0.5% (e.g. 2022-01-31 yahoo 20.56 vs daily month-end 18.10 (13.59%); 2022-02-28 yahoo 15.52 vs daily month-end 17.48 (11.21%); 2022-03-28 yahoo 16.30 vs daily month-end 16.02 (1.75%); 2022-05-30 yahoo 11.55 vs daily month-end 11.25 (2.67%); 2022-06-27 yahoo 12.39 vs daily month-end 11.17 (10.92%); 2022-08-29 yahoo 12.79 vs daily month-end 14.87 (13.99%))
 - autopsy: yahoo weekly series has 1 extra bar(s) in already-seen weeks (e.g. 2026-W49) — not one bar per week; excluded in favour of daily-derived week-ends
 - autopsy: yahoo weekly vs daily-derived week-end overlap: 0/260 bars deviate > 0.5%
 - drift-guard: 60 sealed baseline bar(s) visible, 0 alarm(s)

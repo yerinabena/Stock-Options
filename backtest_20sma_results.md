@@ -1,6 +1,6 @@
 # 20-month SMA episode ledger — attached stocks
 
-Window: 2018-01-01 to 2026-12-02. Format identical to the 50-month ETF ledger. Crossing = month-end close falls below its 20-month SMA after being at or above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days. Current status uses completed months only (verified TradingView convention).
+Window: 2018-01-01 to 2026-12-03. Format identical to the 50-month ETF ledger. Crossing = month-end close falls below its 20-month SMA after being at or above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days. Current status uses completed months only (verified TradingView convention).
 Month-end closes are derived from the Yahoo daily series (validated source); Yahoo monthly bars are used only for pre-daily history and are autopsied against the daily-derived month-ends in the overlap.
 
 ## AAPL — Apple Inc.
@@ -371,7 +371,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 
 - audit: daily and month-end series clean (monotonic, no gaps)
 - autopsy: yahoo monthly series has 200 extra bar(s) in already-seen months (e.g. 2021-12, 2022-01, 2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 33/61 bars deviate > 0.5% (e.g. 2022-01-31 yahoo 20.56 vs daily month-end 18.10 (13.59%); 2022-02-28 yahoo 15.52 vs daily month-end 17.48 (11.21%); 2022-03-28 yahoo 16.30 vs daily month-end 16.02 (1.75%); 2022-05-30 yahoo 11.55 vs daily month-end 11.25 (2.67%); 2022-06-27 yahoo 12.39 vs daily month-end 11.17 (10.92%); 2022-08-29 yahoo 12.79 vs daily month-end 14.87 (13.99%))
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 34/61 bars deviate > 0.5% (e.g. 2022-01-31 yahoo 20.56 vs daily month-end 18.10 (13.59%); 2022-02-28 yahoo 15.52 vs daily month-end 17.48 (11.21%); 2022-03-28 yahoo 16.30 vs daily month-end 16.02 (1.75%); 2022-05-30 yahoo 11.55 vs daily month-end 11.25 (2.67%); 2022-06-27 yahoo 12.39 vs daily month-end 11.17 (10.92%); 2022-08-29 yahoo 12.79 vs daily month-end 14.87 (13.99%))
 - drift-guard: 60 sealed baseline bars, 0 alarm(s)
 - cross-source coverage: 2021-12-15 to 2026-12-02
 
@@ -746,7 +746,7 @@ AAPL | 1 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08
 
 ## All stocks — consolidated 20-month SMA episode ledger (after the 50m recovery of all 10 ETFs → 2018-01-01 to date)
 
-Ledger window: 2018-01-01 → 2026-12-02 (full window, as required). The joint 50m recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-29. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
+Ledger window: 2018-01-01 → 2026-12-03 (full window, as required). The joint 50m recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-29. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -754,7 +754,7 @@ AAPL | 1 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-
 AAPL | 2 | Wed 2022-11-30 | 148.03 | 152.10 | -2.67% | 4 | 121 days | Fri 2023-03-31 (recovered +6.75% above SMA) | -14.53% on Fri 2022-12-30 | ref 148.03 OK
 AAPL | 3 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08-29 (recovered +8.84% above SMA) | -3.76% on Fri 2025-05-30 | ref 200.85 OK
 
-Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-02), of which 0 began after the joint 50m recovery anchor Fri 2025-08-29 (broken out below); 31 tickers removed by the pass rule gate.
+Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-03), of which 0 began after the joint 50m recovery anchor Fri 2025-08-29 (broken out below); 31 tickers removed by the pass rule gate.
 
 ### Of which began after the joint 50m recovery anchor (Fri 2025-08-29)
 
@@ -780,7 +780,7 @@ Anchor derivation (50m episodes per ETF, clean daily-derived series):
 
 ## All stocks — consolidated 20-month SMA episode ledger (after the 200W recovery of all 10 ETFs → 2018-01-01 to date)
 
-Ledger window: 2018-01-01 → 2026-12-02 (full window, as required). The joint 200-WEEK recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-22. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
+Ledger window: 2018-01-01 → 2026-12-03 (full window, as required). The joint 200-WEEK recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-22. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -788,7 +788,7 @@ AAPL | 1 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-
 AAPL | 2 | Wed 2022-11-30 | 148.03 | 152.10 | -2.67% | 4 | 121 days | Fri 2023-03-31 (recovered +6.75% above SMA) | -14.53% on Fri 2022-12-30 | ref 148.03 OK
 AAPL | 3 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08-29 (recovered +8.84% above SMA) | -3.76% on Fri 2025-05-30 | ref 200.85 OK
 
-Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-02), of which 0 began after the joint 200W recovery anchor Fri 2025-08-22 (broken out below); 31 tickers removed by the pass rule gate.
+Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-03), of which 0 began after the joint 200W recovery anchor Fri 2025-08-22 (broken out below); 31 tickers removed by the pass rule gate.
 
 ### Of which began after the joint 200W recovery anchor (Fri 2025-08-22)
 
