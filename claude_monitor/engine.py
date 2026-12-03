@@ -31,7 +31,8 @@ def period_ends(daily,key):
     for d,c in daily: last[key(d)]=(d,c)
     return [last[k] for k in sorted(last)]
 # Alert rules (simulation 2026-12-02, approved by owner): (depth, min_bars, min_span_days, confirm_closes)
-RULES = {'20m': (-0.02, 2, 30, 2), '50m': (-0.01, 2, 30, 2), '200w': (-0.02, 3, 0, 8)}
+RULES = {'20m': (-0.02, 2, 30, 2), '50m': (-0.01, 2, 30, 2), '200w': (-0.02, 3, 0, 4)}   # 200w BEST = 14-day bars, 100-bar SMA (owner 2026-12-03)
+BIWEEK_EPOCH = date(1970, 1, 5)   # Monday; 14-day buckets = (date - epoch).days // 14
 CURRENT_RULES = {'20m': (-0.01, 2, 60, 1), '50m': (-0.01, 2, 60, 1), '200w': (-0.01, 2, 60, 1)}
 # Owner asked (2026-12-02) to run both side by side before switching.
 RULESETS = {'current': CURRENT_RULES, 'best': RULES}
@@ -144,14 +145,14 @@ def proximity(d, m, w, lme, lwe, now):
     price = d[-1][1]; vol = daily_vol([c for _, c in d]); out = {}
     for key, bars, n, upto, same in (('20m', m, 20, lme, lambda x: (x.year, x.month) == (now.year, now.month)),
                                      ('50m', m, 50, lme, lambda x: (x.year, x.month) == (now.year, now.month)),
-                                     ('200w', w, 200, lwe, lambda x: x.isocalendar()[:2] == now.isocalendar()[:2])):
+                                     ('200w', w, 100, lwe, lambda x: (x - BIWEEK_EPOCH).days // 14 == (now - BIWEEK_EPOCH).days // 14)):
         done = [c for dd, c in bars if dd <= upto]
         if len(done) < n: continue
         required = sum(done[-(n - 1):]) / (n - 1)
         # if the current period already completed today, the open period is the next one
         left = _weekdays_left(now, same) if bars[-1][0] > upto or (now.weekday() < 5 and bars[-1][0] != upto) else 0
         if left == 0:
-            left = 21 if key != '200w' else 5
+            left = 21 if key != '200w' else 10
         streak = 0
         for i in range(len(done) - 1, n - 2, -1):
             if done[i] >= sum(done[i - n + 1:i + 1]) / n: streak += 1
@@ -200,6 +201,11 @@ def run_all():
             lme = m[-2][0] if ((m[-1][0].year, m[-1][0].month) == (now.year, now.month) and not month_done) else m[-1][0]
             # the current ISO week is complete once Friday has closed (run on Sat/Sun)
             week_done = now.weekday() >= 5 or (closed_today and now.weekday() == 4)
+            bkey = lambda x: (x - BIWEEK_EPOCH).days // 14
+            bw = period_ends(d, bkey)
+            bucket_last_friday = BIWEEK_EPOCH + timedelta(days=14 * (bkey(now) + 1) - 3)
+            bw_done = now > bucket_last_friday or (now == bucket_last_friday and closed_today)
+            lbe = bw[-2][0] if (bkey(bw[-1][0]) == bkey(now) and not bw_done) else bw[-1][0]
             lwe = w[-2][0] if (w[-1][0].isocalendar()[:2] == now.isocalendar()[:2] and not week_done) else w[-1][0]
             res[t] = {'50d': episodes(d, 50, 4, 4, d[-1][0]), 'last': str(d[-1][0]),
                       'last_month_end': str(lme), 'last_week_end': str(lwe)}
@@ -208,10 +214,11 @@ def run_all():
                 def led(bars, n, key, upto):
                     dp, mb, sp, cf = rules[key]
                     return episodes(bars, n, mb, sp, upto, pend[key], depth=dp, confirm=cf)
+                long_term = led(bw, 100, '200w', lbe) if rname == 'best' else led(w, 200, '200w', lwe)
                 res[t][rname] = {'50m': led(m, 50, '50m', lme), '20m': led(m, 20, '20m', lme),
-                                 '200w': led(w, 200, '200w', lwe), 'pending': pend}
+                                 '200w': long_term, 'pending': pend}
             res[t].update({
-                      'live': live_status(d, m, w), 'prox': proximity(d, m, w, lme, lwe, now), 'touch': touch_status(t, m, now), '_mbars': [b for b in m if b[0] <= lme], '_wbars': [b for b in w if b[0] <= lwe]})
+                      'live': live_status(d, m, w), 'prox': proximity(d, m, bw, lme, lbe, now), 'touch': touch_status(t, m, now), '_mbars': [b for b in m if b[0] <= lme], '_wbars': [b for b in bw if b[0] <= lbe]})
         except Exception as e:                       # one bad ticker must never break the whole run
             PROBLEMS[t] = f'fetch/compute failed: {type(e).__name__}: {e}'
             res.pop(t, None); daily_all.pop(t, None)

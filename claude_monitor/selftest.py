@@ -7,6 +7,7 @@ KNOWN = {  # verified answers (2026-12-02): (ticker, ruleset, ledger) -> {slid-b
     ('GEN', 'best', '20m'): {'2026-09-30': '2026-11-30'},
     ('XLP', 'current', '50m'): {'2018-04-30': '2018-06-29'},
     ('XLI', 'current', '50m'): {'2020-03-31': '2020-07-31'},
+    ('XLP', 'best', '200w'): {'2018-03-23': '2018-08-24', '2020-03-20': '2020-05-29'},   # 14-day bars, 100-bar SMA, 4 closes
 }
 def run(res, daily_all=None):
     errs = []

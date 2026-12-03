@@ -59,7 +59,7 @@ def main():
             ('Live now (not yet confirmed)', lambda r: r.get('live', 'n/a'))]
     DESC = {'current': "CURRENT rules — drop ≤ −1% or ≥2 bars below, span ≥ 60 days; recovery = 1 completed close above the SMA.",
             'best': ("BEST rules (simulation) — 20-month: ≤ −2% or ≥2 bars, ≥30 days, 2 month-end closes above; "
-                     "50-month: ≤ −1% or ≥2 bars, ≥30 days, 2 month-end closes; 200-week: ≤ −2% or ≥3 bars, no minimum span, 8 Friday closes above.")}
+                     "50-month: ≤ −1% or ≥2 bars, ≥30 days, 2 month-end closes; 200-week: 14-day bars, 100-bar SMA (≈200 weeks), ≤ −2% or ≥3 bars, no minimum span, 4 consecutive 14-day closes above (≈8 weeks).")}
     def section(rn):
         f = lambda rows: [r for r in rows if r['rule'] == rn]
         R, N, O, E = f(rec), f(new), f(ongoing), f(early)
@@ -102,7 +102,7 @@ def main():
     for kk in ('20m', '50m'):
         pend_end[kk] = date(today.year, today.month, calendar.monthrange(today.year, today.month)[1])
     pend_end['200w'] = today + timedelta(days=(4 - today.weekday()) % 7)
-    KEYN = {'20m': 2, '50m': 2, '200w': 8}
+    KEYN = {'20m': 2, '50m': 2, '200w': 4}
     approach, risk = [], []
     for code, title, tks, k in LEDGERS:
         for t in tks:
@@ -126,7 +126,7 @@ def main():
     leading_html = ("<hr><h2>🔭 Leading alerts — BEST rules (before the deciding close)</h2>"
         "<p>'Close needed' is exact: the SMA at period end includes that close, so the stock is at/above the SMA if it closes at or above the average of the previous n−1 completed closes. "
         "Odds are rough (random-walk model with the stock's own 60-day volatility). Checked against 2018–2026: predictions matched outcomes within 0–9 points, "
-        "and were slightly optimistic in the 10–40% range. A recovery still needs 2 consecutive month-end closes (8 Friday closes for 200-week).</p>"
+        "and were slightly optimistic in the 10–40% range. A recovery still needs 2 consecutive month-end closes (4 consecutive 14-day closes for 200-week).</p>"
         f"<h3>📈 Approaching recovery ({len(approach)}) — in an episode, odds ≥ 20% of closing above the SMA this period</h3>{lead_tbl(approach, 'Odds of closing above')}"
         f"<h3>📉 At risk of breaking below ({len(risk)}) — above the SMA now, odds ≥ 20% of closing below this period</h3>{lead_tbl(risk, 'Odds of closing below')}")
     # ---------- ALERT LOG (permanent) + live scorecard ----------
@@ -141,7 +141,7 @@ def main():
     def _above_at(t, k):
         def f(day):
             bars = res[t]['_mbars'] if k != '200w' else res[t]['_wbars']
-            n = {'20m': 20, '50m': 50, '200w': 200}[k]; ds = [x for x, _ in bars]
+            n = {'20m': 20, '50m': 50, '200w': 100}[k]; ds = [x for x, _ in bars]
             idx = [i for i, x in enumerate(ds) if x <= day]
             if not idx or ds[idx[-1]] < day - timedelta(days=7): return None
             i = idx[-1]; cl = [c for _, c in bars]
