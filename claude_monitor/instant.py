@@ -40,7 +40,7 @@ if hits:
                    f"<td>{h['date']}</td><td>{pc(h['deep'])} ({h['deepd']})</td><td>{h['first_above']}</td><td><b>{h['rec']}</b> ({pc(h['recgap'])})</td>"
                    f"<td>{pc(h['rs']) if h['rs'] is not None else 'n/a'}</td>"
                    f"<td>{'yes' if h['ma200'] else 'no' if h['ma200'] is False else 'n/a'}</td><td>{pc(h['ch6']) if h['ch6'] is not None else 'n/a'}</td>"
-                   f"<td>{'✅ PASS' if h['ma200'] and (h['ch6'] or 0) > 0 else '—'}</td></tr>" for h in hits)
+                   f"<td>{'—' if h['ma200'] is None or h['ch6'] is None else '✅ PASS' if h['ma200'] and h['ch6'] > 0 else '⚠️ BOTH NEGATIVE' if not h['ma200'] and h['ch6'] <= 0 else 'mixed'}</td></tr>" for h in hits)
     open('instant.html', 'w', encoding='utf-8').write(
         f"<h2>✅ Recovery confirmed on today's close — {today}</h2>"
         "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule</th><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"

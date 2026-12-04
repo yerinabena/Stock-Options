@@ -58,7 +58,9 @@ def main():
             ('Volume vs before (info)', lambda r: (f"{float(r['vol_ratio']):.2f}x" if r.get('vol_ratio') not in (None, 'None') else 'n/a')),
             ('Above 200-day MA (tag)', lambda r: {'True': 'yes', 'False': 'no'}.get(r.get('ma200'), 'n/a')),
             ('6-month change (tag)', lambda r: (f"{float(r['ch6']):+.1%}" if r.get('ch6') not in (None, 'None') else 'n/a')),
-            ('Both tags pass', lambda r: '✅ PASS' if r.get('ma200') == 'True' and r.get('ch6') not in (None, 'None') and float(r['ch6']) > 0 else '—'),
+            ('Tags', lambda r: '—' if r.get('ch6') in (None, 'None') or r.get('ma200') in (None, 'None') else
+                     '✅ PASS' if r['ma200'] == 'True' and float(r['ch6']) > 0 else
+                     '⚠️ BOTH NEGATIVE' if r['ma200'] == 'False' and float(r['ch6']) <= 0 else 'mixed'),
             ('Live now (not yet confirmed)', lambda r: r.get('live', 'n/a'))]
     DESC = {'current': "CURRENT rules — drop ≤ −1% or ≥2 bars below, span ≥ 60 days; recovery = 1 completed close above the SMA.",
             'best': ("BEST rules (simulation) — 20-month: ≤ −2% or ≥2 bars, ≥30 days, 2 month-end closes above; "
@@ -80,7 +82,7 @@ def main():
                  "below the SMA within 3 months (13 weeks for 200w) 20% of the time vs 41% for unstarred. Part of this is mechanical "
                  "(a close 5% above the SMA must fall further to cross back). No evidence that ⭐ stocks beat unstarred ones over 12 months.</p>"
                  "<p><b>Tags (information only — every alert is still sent):</b> 'Above 200-day MA' = close above the average of the last 200 daily closes; "
-                 "'6-month change' = close vs 126 trading days earlier. ✅ PASS = both positive. Backtest (175 BEST 200-week stock recoveries, 2018–2025, in-sample, today's stocks): "
+                 "'6-month change' = close vs 126 trading days earlier. ✅ PASS = both positive; ⚠️ BOTH NEGATIVE = below 200-day MA and 6-month change ≤ 0 (backtest: 70% higher at 12 months vs 83% for all, 33 cases — a caution, not proven). Backtest (175 BEST 200-week stock recoveries, 2018–2025, in-sample, today's stocks): "
                  "above 200-day MA 86% higher 12 months later, 6-month change + 87%, all recoveries 83%, random days 67%. The edge is within noise — being tracked live, not proven.</p>")
     # ETF status: always shown (ETFs have no rows above when they are all above their SMAs)
     def etf_cell(t, k):
