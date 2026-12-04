@@ -56,11 +56,7 @@ def main():
             ('Recovered', lambda r: f"{r['rec']} ({pc(r['recgap'])})" if r['rec'] != 'None' else 'ONGOING'),
             ('Beat market 6m', lambda r: (f"{float(r['rs']):+.1%}" if r.get('rs') not in (None, 'None') else 'n/a')),
             ('Volume vs before (info)', lambda r: (f"{float(r['vol_ratio']):.2f}x" if r.get('vol_ratio') not in (None, 'None') else 'n/a')),
-            ('Above 200-day MA (tag)', lambda r: {'True': 'yes', 'False': 'no'}.get(r.get('ma200'), 'n/a')),
             ('6-month change (tag)', lambda r: (f"{float(r['ch6']):+.1%}" if r.get('ch6') not in (None, 'None') else 'n/a')),
-            ('Tags', lambda r: '—' if r.get('ch6') in (None, 'None') or r.get('ma200') in (None, 'None') else
-                     '✅ PASS' if r['ma200'] == 'True' and float(r['ch6']) > 0 else
-                     '⚠️ BOTH NEGATIVE' if r['ma200'] == 'False' and float(r['ch6']) <= 0 else 'mixed'),
             ('Live now (not yet confirmed)', lambda r: r.get('live', 'n/a'))]
     DESC = {'current': "CURRENT rules — drop ≤ −1% or ≥2 bars below, span ≥ 60 days; recovery = 1 completed close above the SMA.",
             'best': ("BEST rules (simulation) — 20-month: ≤ −2% or ≥2 bars, ≥30 days, 2 month-end closes above; "
@@ -81,9 +77,8 @@ def main():
                  "In 2018–2026 data on today's stocks (in-sample; ⭐ was chosen after testing about 20 filters on the same data), ⭐ recoveries fell back "
                  "below the SMA within 3 months (13 weeks for 200w) 20% of the time vs 41% for unstarred. Part of this is mechanical "
                  "(a close 5% above the SMA must fall further to cross back). No evidence that ⭐ stocks beat unstarred ones over 12 months.</p>"
-                 "<p><b>Tags (information only — every alert is still sent):</b> 'Above 200-day MA' = close above the average of the last 200 daily closes; "
-                 "'6-month change' = close vs 126 trading days earlier. ✅ PASS = both positive; ⚠️ BOTH NEGATIVE = below 200-day MA and 6-month change ≤ 0 (backtest: 70% higher at 12 months vs 83% for all, 33 cases — a caution, not proven). Backtest (175 BEST 200-week stock recoveries, 2018–2025, in-sample, today's stocks): "
-                 "above 200-day MA 86% higher 12 months later, 6-month change + 87%, all recoveries 83%, random days 67%. The edge is within noise — being tracked live, not proven.</p>")
+                 "<p><b>6-month change (information only — every alert is still sent):</b> close vs 126 trading days earlier. "
+                 "Backtest (175 BEST 200-week stock recoveries, 2018–2025, in-sample): positive 87% higher 12 months later vs 83% for all; within noise, tracked live.</p>")
     # ETF status: always shown (ETFs have no rows above when they are all above their SMAs)
     def etf_cell(t, k):
         if t not in res: return '⚠ excluded'
@@ -140,7 +135,7 @@ def main():
     # ---------- ALERT LOG (permanent) + live scorecard ----------
     import alertlog
     log_rows = [dict(kind='recovery', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['rec'], price=res[r['ticker']]['live']['price'] if False else None,
-                     star=r.get('star'), ma200=r.get('ma200'), ch6=r.get('ch6')) for r in rec if not r.get('repeat')]
+                     star=r.get('star'), ch6=r.get('ch6')) for r in rec if not r.get('repeat')]
     for lr in log_rows:   # price at the confirming close
         t = lr['ticker']; lr['price'] = next((c for dd, c in _eng.LAST_DAILY[t] if str(dd) == lr['ref_date']), None)
     log_rows += [dict(kind='new_episode', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['qdate']) for r in new if not r.get('repeat')]
