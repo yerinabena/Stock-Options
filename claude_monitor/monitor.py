@@ -104,7 +104,7 @@ def main():
     pend_end = {}
     for kk in ('20m', '50m'):
         pend_end[kk] = date(today.year, today.month, calendar.monthrange(today.year, today.month)[1])
-    pend_end['200w'] = today + timedelta(days=(4 - today.weekday()) % 7)
+    pend_end['200w'] = _eng.BIWEEK_EPOCH + timedelta(days=14 * ((today - _eng.BIWEEK_EPOCH).days // 14 + 1) - 3)  # last Friday of the 14-day block (fix 2026-12-04)
     KEYN = {'20m': 2, '50m': 2, '200w': 4}
     approach, risk = [], []
     for code, title, tks, k in LEDGERS:

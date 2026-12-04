@@ -151,6 +151,8 @@ def proximity(d, m, w, lme, lwe, now):
         required = sum(done[-(n - 1):]) / (n - 1)
         # if the current period already completed today, the open period is the next one
         left = _weekdays_left(now, same) if bars[-1][0] > upto or (now.weekday() < 5 and bars[-1][0] != upto) else 0
+        if now.weekday() < 5 and same(now) and d[-1][0] < now:
+            left += 1          # run before today's close: today's close is still to come (fix 2026-12-04)
         if left == 0:
             left = 21 if key != '200w' else 10
         streak = 0

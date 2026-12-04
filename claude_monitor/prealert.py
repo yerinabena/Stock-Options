@@ -1,0 +1,57 @@
+"""PRE-RECOVERY alert (proactive): run after the US close on weekdays.
+Flags BEST-rule episodes where the NEXT completed close can confirm the recovery
+(closes already above = needed - 1), the period ends within 5 trading days, and the
+odds of closing at/above the SMA are >= 50%. Each (list, ticker, period end) is emailed
+once (deduped through alert_log.jsonl). Writes prealert.json / prealert.html only when
+there is something new. Odds: random walk on the stock's 60-day volatility; historically
+calibrated within 0-9 points, slightly optimistic in the 10-40% range."""
+import json, os, calendar
+from datetime import timedelta, date
+import engine, selftest, alertlog
+from engine import run_all, ETF, STK, UNVERIFIED, market_today, BIWEEK_EPOCH
+LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'), ('A3', 'ETFs · 200-week SMA', ETF, '200w'),
+           ('B1', 'Stocks · 20-month SMA', STK, '20m'), ('B2', 'Stocks · 50-month SMA', STK, '50m'), ('B3', 'Stocks · 200-week SMA', STK, '200w')]
+NEED = {'20m': 2, '50m': 2, '200w': 4}
+MIN_ODDS, MAX_DAYS = 0.50, 5
+today = market_today()
+for f in ('prealert.json', 'prealert.html'):
+    if os.path.exists(f): os.remove(f)
+res = run_all(); print(selftest.run(res, engine.LAST_DAILY))
+def period_end(k):
+    if k == '200w':
+        b = (today - BIWEEK_EPOCH).days // 14
+        return BIWEEK_EPOCH + timedelta(days=14 * (b + 1) - 3)       # last Friday of the 14-day block
+    return date(today.year, today.month, calendar.monthrange(today.year, today.month)[1])
+hits = []
+for code, title, tks, k in LEDGERS:
+    for t in tks:
+        if t not in res or k not in res[t]['prox']: continue
+        ep = [e for e in res[t]['best'][k] if not e['rec']]
+        if not ep: continue
+        p = res[t]['prox'][k]
+        if p['streak'] == NEED[k] - 1 and p['p_above'] >= MIN_ODDS and p['days_left'] <= MAX_DAYS:
+            hits.append(dict(kind='pre_recovery', rule='best', ledger=code, title=title, ticker=t, ref_date=str(period_end(k)),
+                             period_end=str(period_end(k)), price=p['price'], required=p['required'], gap=p['gap'], odds=p['p_above'],
+                             days_left=p['days_left'], streak=p['streak'], need=NEED[k], slid=str(ep[-1]['date']), deep=ep[-1]['deep'],
+                             ch6=ep[-1].get('ch6')))
+seen = {alertlog._key(e) for e in alertlog.load()}
+new = [h for h in hits if alertlog._key(h) not in seen]
+alertlog.append(new, today)
+print(json.dumps({'date': str(today), 'candidates': len(hits), 'new': [(h['ticker'], h['ledger'], round(h['odds'], 2)) for h in new]}))
+if new:
+    json.dump(new, open('prealert.json', 'w'), indent=1, default=str)
+    pc = lambda x: f"{x*100:+.1f}%"
+    rows = ''.join(f"<tr><td>{h['ledger']} {h['title']}</td><td><b>{h['ticker']}</b>{' ⚠ UNVERIFIED' if h['ticker'] in UNVERIFIED else ''}</td>"
+                   f"<td>{h['slid']}</td><td>{pc(h['deep'])}</td><td>{h['price']:.2f}</td><td><b>{h['required']:.2f}</b></td><td>{pc(h['gap'])}</td>"
+                   f"<td>{h['period_end']} ({h['days_left']} trading days)</td><td>{h['streak']} of {h['need']}</td><td><b>{h['odds']:.0%}</b></td>"
+                   f"<td>{pc(h['ch6']) if h['ch6'] is not None else 'n/a'}</td></tr>" for h in sorted(new, key=lambda h: -h['odds']))
+    open('prealert.html', 'w', encoding='utf-8').write(
+        f"<h2>🔔 Pre-recovery: the next close can confirm — {today}</h2>"
+        "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
+        "<th>Price now</th><th>Close needed at period end</th><th>Distance</th><th>Deciding close</th><th>Closes above so far</th>"
+        "<th>Odds of confirming</th><th>6-month change</th></tr>" + rows + "</table>"
+        "<p>NOT a confirmed recovery yet. The recovery confirms only if the stock closes at or above 'Close needed' on the deciding close "
+        "(month-end for 20/50-month lists, the 14-day bar's last Friday for 200-week). 'Close needed' is exact; the odds are rough "
+        "(random walk on the stock's own 60-day volatility; historically within 0–9 points, slightly optimistic in the 10–40% range). "
+        "Each stock is announced once per period; the confirmation, if it happens, comes in the instant email that evening. "
+        "Signal history only, not investment advice.</p>")
