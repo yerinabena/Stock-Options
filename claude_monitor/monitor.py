@@ -153,6 +153,34 @@ def main():
     alertlog.resolve_leading({(t, k): _above_at(t, k) for t in res for k in ('20m', '50m', '200w')}, today)
     sc = alertlog.scorecard(_eng.LAST_DAILY, _eng.LAST_DAILY.get('VTI', []), today)
     sc_rows = ''.join(f"<tr><td>{k}</td><td>{v['n']}</td><td>{v['higher']:.0%}</td><td>{v['median']:+.1%}</td><td>{v['beat_market']:.0%}</td></tr>" for k, v in sorted(sc['recovery'].items()))
+    # ---------- RECOVERY FOLLOW-THROUGH (info only, added 2026-12-04) ----------
+    # Every BEST recovery from the last 182 days: support = the SMA on the recovery bar; flag if any daily
+    # close since has been <= support x 1.03. Backtest (175 stock recoveries 2018-25, in-sample): no fall-back
+    # 88% higher at 12 months (median +51%) vs fell back 76% (median +15%). Caution flag, not a sell signal.
+    NBARS = {'20m': 20, '50m': 50, '200w': 100}
+    ft = []
+    for code, title, tks, k in LEDGERS:
+        for t in tks:
+            if t not in res: continue
+            bars = res[t]['_wbars'] if k == '200w' else res[t]['_mbars']; bd = [b[0] for b in bars]
+            for e in res[t]['best'][k]:
+                if not e['rec'] or (today - e['rec']).days > 182 or e['rec'] not in bd: continue
+                i = bd.index(e['rec']); n = NBARS[k]
+                if i < n - 1: continue
+                sup = sum(c for _, c in bars[i-n+1:i+1]) / n
+                after = [(dd, c) for dd, c in engine.LAST_DAILY.get(t, []) if dd > e['rec']]
+                low = min(after, key=lambda x: x[1]) if after else None
+                hit = next(((dd, c) for dd, c in after if c <= sup * 1.03), None)
+                ft.append((code, t, e['rec'], sup, low, hit, (today - e['rec']).days))
+    ft.sort(key=lambda r: (r[5] is None, r[0], r[1]))
+    ft_rows = ''.join(f"<tr><td>{c}</td><td><b>{t}</b></td><td>{r}</td><td>{s:.2f}</td><td>{(f'{lo[1]:.2f} ({lo[0]})') if lo else 'no closes yet'}</td>"
+                      f"<td>{'⚠️ Fell back to SMA zone on ' + str(h[0]) if h else '✅ Holding'}</td><td>{d}</td></tr>" for c, t, r, s, lo, h, d in ft)
+    follow_html = ("<hr><h2>🧭 Recovery follow-through — BEST recoveries from the last 6 months</h2>"
+        "<p>Support = the SMA on the day the recovery was confirmed. ⚠️ = a daily close has come back to within 3% of that support. "
+        "Backtest (175 stock recoveries, 2018–2025, in-sample on today's stocks): recoveries that held were higher 12 months later 88% of the time "
+        "(median +51%) vs 76% (median +15%) for those that fell back. A caution flag only — selling on dips made results worse in testing.</p>"
+        + (f"<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>List</th><th>Ticker</th><th>Recovered</th><th>Support (SMA)</th>"
+           f"<th>Lowest close since</th><th>Status</th><th>Days since</th></tr>{ft_rows}</table>" if ft else "<p><i>No BEST recoveries in the last 6 months.</i></p>"))
     log_html = (f"<hr><h2>📒 Alert log — real alerts, scored as they mature</h2><p>{sc['logged_total']} alerts logged permanently so far "
                 f"({', '.join(f'{k}: {v}' for k, v in sc['by_kind'].items())}); {added} added this run. Recovery alerts are scored at 3, 6 and 12 months; "
                 "leading alerts are scored when their period ends.</p>"
@@ -163,7 +191,7 @@ def main():
              + ''.join(f"<li><b>{t}</b>: {html.escape(r)}</li>" for t, r in sorted(_eng.PROBLEMS.items())) + "</ul>") if _eng.PROBLEMS else "<p>Data check: all tickers passed.</p>"
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{probs}{star_note}{etf_table}{leading_html}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
             + section('current') + section('best') +
             log_html + "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)
