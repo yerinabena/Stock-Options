@@ -259,6 +259,10 @@ def annotate_quality(res, daily_all):
                     # volume: avg daily volume over the 30 days to ref vs the 120 days before the episode began
                     recent = [v for dd, v in vol.items() if ref - timedelta(days=30) < dd <= ref]
                     before = [v for dd, v in vol.items() if e['date'] - timedelta(days=120) <= dd < e['date']]
+                    # TAGS (info only, added 2026-12-03; backtest 175 BEST-200w stock recoveries 2018-25: 86-87% higher at 12m vs 83% all; unproven)
+                    cl = [c for dd, c in d if dd <= ref]
+                    e['ma200'] = (cl[-1] > sum(cl[-200:]) / 200) if len(cl) >= 200 else None
+                    e['ch6'] = (cl[-1] / cl[-127] - 1) if len(cl) >= 127 else None
                     e['vol_ratio'] = (sum(recent) / len(recent)) / (sum(before) / len(before)) if recent and before and sum(before) else None
 
 
