@@ -40,6 +40,14 @@ Failure-cost forensics: for every BROKE-below-T1 near-miss the report
   eventual low within the pattern horizon — per scan and per stock.
   Pure helpers: failure_cost_row / failure_cost_summary.
 
+F6 T2-quality gate (added 2026-12-06, user-approved): the retest low T2
+  must hold >= 95% of T1. Evidence from the 2018-to-date audit: ALL 94
+  BROKE failures printed their T2 BELOW T1 (81 of 94 more than 5% below),
+  while only 4 of 149 confirmed signals did — a deeper "retest" is a
+  failed base, not a double bottom. The gate removes 86% of BROKE cases
+  up front for a 2.7% pass cost; rejected candidates keep full audit rows
+  (F6 why-label, would-have-confirmed counterfactual, F5-later flag).
+
 Universe is sma_common.STOCKS, so the report auto-expands with the universe.
 Output: double_bottom_report.md at the repo root (attached to the Friday
 ledger email by scripts/email_report.py). DRY_RUN=1 prints to stdout.
@@ -77,6 +85,7 @@ DRAWDOWN_MAX = 0.15         # T1 <= (1 - 15%) * prior 60-day high
 SMA_WINDOW = 50             # 50 completed month-end closes
 RETEST_ZONE = 1.03          # retest zone: close <= 1.03 * T1
 BREAK_LEVEL = 0.97          # invalidation: close < 0.97 * T1 (lower low)
+T2_QUALITY_FLOOR = 0.95     # F6: the retest low must hold >= 95% of T1
 MIN_BOUNCE = 0.10           # rally off T1 before the retest counts
 MIN_RALLY = 0.10            # confirmation rally off T2
 RALLY_WINDOW = 120          # trading days allowed for the T2 rally
@@ -90,7 +99,8 @@ RULES_SUMMARY = (
     f"{SMA_WINDOW}-month SMA (uptrend pullback); bounce >={MIN_BOUNCE:.0%}; "
     f"retest <={RETEST_ZONE:.0%} of T1 at least {SEPARATION_DAYS} trading days "
     f"later; lower low <{BREAK_LEVEL:.0%} of T1 invalidates; confirmation "
-    f">={MIN_RALLY:.0%} off T2 within {RALLY_WINDOW} trading days."
+    f">={MIN_RALLY:.0%} off T2 within {RALLY_WINDOW} trading days; "
+    f"T2 must hold >={T2_QUALITY_FLOOR:.0%} of T1 (F6 quality gate)."
 )
 
 
@@ -332,6 +342,27 @@ def detect(
         lm, c2 = retest
         d2 = pts[lm][0]
         rel = c2 / c1 - 1
+        if rel < -(1 - T2_QUALITY_FLOOR):  # F6: T2 must hold >= 95% of T1
+            # Full audit row: counterfactual rally (would this T2 have
+            # confirmed?) and whether F5 fired later, so the report can
+            # price the gate's pass cost and failure kill.
+            would_rally = 0.0
+            for r in range(lm + 1, min(n, lm + 1 + RALLY_WINDOW)):
+                would_rally = max(would_rally, pts[r][1] / c2 - 1)
+            result["nears"].append(
+                {
+                    "t1": d1, "t1_close": c1, "peak_date": pts[jp][0],
+                    "peak": peak, "t2": d2, "t2_close": c2,
+                    "t1_t2_days": (d2 - d1).days, "sma_at_t2": pts[lm][3],
+                    "f6": True, "f5_later": bool(broken),
+                    "would_rally": would_rally,
+                    "why": (
+                        f"F6 quality gate: T2 {rel:+.1%} vs T1 (must hold "
+                        f">={T2_QUALITY_FLOOR:.0%} of T1)"
+                    ),
+                }
+            )
+            continue
         if broken:
             result["nears"].append(
                 {
@@ -511,7 +542,9 @@ def _failure_cost_section(
     """Append the failure-cost forensics section for one scan (E3-guarded)."""
     rows: list[tuple[str, dict, dict]] = []
     for t, m in nears:
-        if "BROKE" not in m["why"]:
+        # F6-reclassified rows keep their F5 economics: the gate relabels
+        # them, it does not erase what riding the break would have cost.
+        if not (m.get("f5_later") or "BROKE" in m["why"]):
             continue
         rows.append((t, m, failure_cost_row(m, results[t]["pts"])))
     if not rows:
@@ -699,6 +732,53 @@ def render(results: dict[str, dict]) -> str:
         lines.append("--- | --- | --- | --- | --- | --- | ---")
         for t, m in formed:
             lines.append(_near_row(t, m))
+        lines.append("")
+    f6 = [(t, m) for t, m in nears if m.get("f6")]
+    if f6:  # E3: never render empty section shells
+        f5_all = sum(1 for _t, m in nears if m.get("f5_later") or "BROKE" in m["why"])
+        f5_fired = sum(1 for _t, m in f6 if m["f5_later"])
+        # True pass cost: under the original pipeline (no F6) a rejected
+        # candidate only becomes a PASS if F5 never fires AND the rally
+        # reaches +10% off T2. A rally after an F5 break is not a pass \u2014
+        # the F5 exit ends the trade long before it.
+        would_confirm = sum(
+            1 for _t, m in f6
+            if m["would_rally"] >= MIN_RALLY and not m["f5_later"]
+        )
+        tradable_fail = len(formed) - len(f6)
+        rate_with = len(passes) / (len(passes) + tradable_fail)
+        rate_without = (len(passes) + would_confirm) / (len(passes) + len(formed))
+        lines.append(f"### F6 T2-quality gate \u2014 rejected at T2 ({len(f6)})")
+        lines.append("")
+        lines.append(
+            f"Rule F6: the retest low must hold \u2265 {T2_QUALITY_FLOOR:.0%} of T1 "
+            "\u2014 a T2 more than 5% below T1 is a failed base, not a double "
+            "bottom. Rejected rows stay listed above with their F6 label; "
+            "their F5-exit economics are still counted in the forensics."
+        )
+        lines.append("")
+        lines.append("Metric | With F6 (published) | Without F6 (raw walk)")
+        lines.append("--- | --- | ---")
+        lines.append(
+            f"Confirmed signals | {len(passes)} | {len(passes) + would_confirm}"
+        )
+        lines.append(f"BROKE failures | {f5_all - f5_fired} | {f5_all}")
+        lines.append(
+            f"Confirmation rate (T2 formed) | {rate_with:.1%} | {rate_without:.1%}"
+        )
+        lines.append("")
+        lines.append(
+            f"Of the {len(f6)} rejected: {would_confirm} would have confirmed "
+            f"(\u2265{MIN_RALLY:.0%} off T2) \u2014 the gate's pass cost \u2014 and "
+            f"{f5_fired} later broke below T1 (F5), the failures the gate "
+            "removes before any entry signal."
+        )
+        lines.append("")
+        lines.append("Stock | F6 rejects")
+        lines.append("--- | ---")
+        per6 = Counter(t for t, _m in f6)
+        for t, cnt in per6.most_common():
+            lines.append(f"{t} | {cnt}")
         lines.append("")
     if noretest:
         _no_retest_summary(
