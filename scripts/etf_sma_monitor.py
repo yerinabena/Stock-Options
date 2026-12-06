@@ -809,6 +809,8 @@ def compose_digest(
 def send_email(subject: str, body: str) -> None:
     address = os.environ["GMAIL_ADDRESS"]
     password = os.environ["GMAIL_APP_PASSWORD"]
+    # RECIPIENT may be a single address or a comma-separated list
+    # (e.g. "a@gmail.com, b@yahoo.com") — EmailMessage handles both.
     recipient = os.environ.get("RECIPIENT", address)
     message = EmailMessage()
     message["From"] = address

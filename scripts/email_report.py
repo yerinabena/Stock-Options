@@ -114,6 +114,8 @@ def executive_summary(reports: list[tuple[str, str, str]]) -> str:
 
 def build_message(subject: str, body: str, reports: list[tuple[str, str, str]]) -> EmailMessage:
     address = os.environ["GMAIL_ADDRESS"]
+    # RECIPIENT may be a single address or a comma-separated list
+    # (e.g. "a@gmail.com, b@yahoo.com") — EmailMessage handles both.
     recipient = os.environ.get("RECIPIENT", address)
     message = EmailMessage()
     message["From"] = address
