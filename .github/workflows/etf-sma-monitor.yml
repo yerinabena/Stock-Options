@@ -49,6 +49,12 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           FRIDAY: ${{ github.event.schedule == '35 21 * * 5' && '1' || '' }}
         run: python scripts/etf_sma_monitor.py
+      - name: Generate double-bottom report (50m SMA above price)
+        # Standing Friday artifact: full pass/near-miss/live-watch tables for
+        # every stock, engine-safe build_monthly_series month-ends. Attached
+        # to the ledger email by scripts/email_report.py.
+        if: (github.event_name == 'schedule' && github.event.schedule == '35 21 * * 5') || inputs.send_ledgers == true
+        run: python scripts/double_bottom_report.py
       - name: Email committed ledger reports (all runs 2018-to-date)
         # Automatic weekly: Friday's scheduled run emails the full ledger
         # history. Manual dispatch opts in via the send_ledgers checkbox.

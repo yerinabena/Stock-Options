@@ -68,6 +68,7 @@ from sma_common import (
     monthly_sma_completed,
     monthly_sma_completed_window,
     rising_check,
+    smtp_send_with_retry,
     rule_gate,
     sma,
     sma_series,
@@ -815,9 +816,13 @@ def send_email(subject: str, body: str) -> None:
     message["Subject"] = subject
     message.set_content(body)
     context = ssl.create_default_context()
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context) as server:
-        server.login(address, password)
-        server.send_message(message)
+
+    def send_once() -> None:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context) as server:
+            server.login(address, password)
+            server.send_message(message)
+
+    smtp_send_with_retry(send_once)
 
 
 TRACKING_TITLE = "ETF 50-SMA weekly monitor log"

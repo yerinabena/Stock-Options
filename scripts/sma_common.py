@@ -14,7 +14,9 @@ completed_months); drift_guard -> sma_common only lazily inside verify_ref.
 from __future__ import annotations
 
 import json
+import smtplib
 import statistics
+import time
 import urllib.request
 from datetime import date, datetime, timezone
 
@@ -39,6 +41,9 @@ DENOISE_MIN_BARS_BELOW = 2
 DENOISE_MIN_BARS_BELOW_DAILY = 4
 DENOISE_MIN_SPAN_DAYS = 4
 DENOISE_MIN_SPAN_DAYS_MONTHLY = 60
+
+SMTP_ATTEMPTS = 3
+SMTP_BACKOFF_SECONDS = 5
 
 ETF_TICKERS = ("XLP", "RSP", "SOXX", "QQQ", "ACWI", "VTI", "XLK", "SPYM", "XLV", "XLI")
 TICKER_NAMES = {
@@ -433,3 +438,50 @@ def rule_gate(
     if not (sma20 > sma200):
         failed.append("20m SMA below 200m SMA")
     return failed, [], False
+
+
+# --- Gmail SMTP delivery (shared by the monitor digest and the ledger email) ---
+
+
+def smtp_send_with_retry(
+    send_once,
+    attempts: int = SMTP_ATTEMPTS,
+    sleep=time.sleep,
+) -> None:
+    """Run send_once() (connect + login + send) with transient-failure retry.
+
+    Autopsy, Friday 2026-12-04: the weekly ledger email died with
+    ``smtplib.SMTPServerDisconnected: Connection unexpectedly closed`` raised
+    ~0.25s into ``server.login()``. Connection-level drops are retried with
+    linear backoff; credential rejections fail immediately with a message
+    that names the exact secret to fix (a 16-character App Password, no
+    spaces/quotes). A persistent disconnect is reported as "most likely an
+    invalid/revoked App Password or a Google sign-in block" because Gmail
+    sometimes drops the connection at AUTH instead of sending 535 — the two
+    causes are indistinguishable from outside.
+    """
+    last: Exception | None = None
+    for i in range(attempts):
+        try:
+            send_once()
+            return
+        except smtplib.SMTPAuthenticationError as exc:
+            raise RuntimeError(
+                "Gmail REJECTED the credentials (SMTPAuthenticationError "
+                f"{exc.smtp_code}: {exc.smtp_error}). GMAIL_APP_PASSWORD must "
+                "be a 16-character App Password for this account — generate "
+                "one at https://myaccount.google.com/apppasswords and paste "
+                "it into the repo secret WITHOUT spaces or quotes."
+            ) from exc
+        except (smtplib.SMTPServerDisconnected, TimeoutError, OSError) as exc:
+            last = exc
+            if i + 1 < attempts:
+                sleep(SMTP_BACKOFF_SECONDS * (i + 1))
+    raise RuntimeError(
+        f"Gmail SMTP connection dropped {attempts}x in a row "
+        f"({type(last).__name__}: {last}). Most likely an invalid/revoked "
+        "GMAIL_APP_PASSWORD or a Google sign-in block (check "
+        "https://accounts.google.com/Notifications for a blocked sign-in) — "
+        "if both check out, it was a transient Gmail/network outage; re-run "
+        "the workflow."
+    ) from last
