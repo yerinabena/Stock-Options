@@ -48,8 +48,13 @@ jobs:
         # FAIL HARD on rebase conflict (no more swallowed '::warning::' — that
         # fallback once built with conflict markers in the tree, run 46985883456).
         # Fail-closed: an aborted sync means no results are published and the
-        # Alert-on-failure step opens an issue.
+        # Alert-on-failure step opens an issue. The git identity is required
+        # whenever the rebase actually replays a commit (branch base behind
+        # main after an auto-commit); without it the rebase dies with
+        # 'empty ident name' (run 47634506475).
         run: |
+          git config user.name "sma-backtest"
+          git config user.email "actions@github.com"
           git fetch --unshallow origin main 2>/dev/null || true
           git pull --rebase --autostash origin main
       - name: Gate selftests (pass rule, de-noise, drift guard)
