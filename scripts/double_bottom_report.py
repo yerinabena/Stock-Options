@@ -293,6 +293,10 @@ def detect(
             )
             continue
         if retest is None:
+            # E2: if the 600-day horizon runs past the last data point, the
+            # pattern may still resolve - label it open, not failed.
+            open_end = d1 + timedelta(days=PATTERN_HORIZON_DAYS) > pts[-1][0]
+            suffix = " \u2014 horizon still open at data end" if open_end else ""
             best = None
             for mm in range(jp + 1, min(n, jp + 300)):
                 rel = pts[mm][1] / c1 - 1
@@ -309,6 +313,21 @@ def detect(
                         "why": (
                             "retest never entered "
                             f"{RETEST_ZONE:.0%} zone (closest {best[1]:+.1%})"
+                            f"{suffix}"
+                        ),
+                    }
+                )
+            else:
+                # E1: never lose a candidate silently - with no data after
+                # the peak there is nothing to evaluate; report it unresolved.
+                result["nears"].append(
+                    {
+                        "t1": d1, "t1_close": c1, "peak_date": pts[jp][0],
+                        "peak": peak, "t2": None, "t2_close": None,
+                        "t1_t2_days": None, "sma_at_t2": None,
+                        "why": (
+                            "no data after the peak to evaluate a retest "
+                            f"\u2014 unresolved{suffix}"
                         ),
                     }
                 )
@@ -524,19 +543,21 @@ def render(results: dict[str, dict]) -> str:
         for t, m in nears
         if m["t2"] is None or "never entered" in m["why"]
     ]
-    lines.append(f"## \u274c Near-misses \u2014 retest came but broke a rule ({len(formed)})")
-    lines.append("")
-    lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Failed at")
-    lines.append("--- | --- | --- | --- | --- | --- | ---")
-    for t, m in formed:
-        lines.append(_near_row(t, m))
-    lines.append("")
-    _no_retest_summary(
-        lines,
-        "No-retest candidates \u2014 summary (below-SMA walk: the rally ran away "
-        "or the bounce never reached +10%; nothing to retest)",
-        noretest,
-    )
+    if formed:  # E3: never render empty section shells
+        lines.append(f"## \u274c Near-misses \u2014 retest came but broke a rule ({len(formed)})")
+        lines.append("")
+        lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Failed at")
+        lines.append("--- | --- | --- | --- | --- | --- | ---")
+        for t, m in formed:
+            lines.append(_near_row(t, m))
+        lines.append("")
+    if noretest:
+        _no_retest_summary(
+            lines,
+            "No-retest candidates \u2014 summary (below-SMA walk: the rally ran away "
+            "or the bounce never reached +10%; nothing to retest)",
+            noretest,
+        )
 
     # ============ inverted scan: T1 ABOVE the 50m SMA (uptrend pullback) ====
     araw_n = sum(len(r["above"]["passes"]) for r in results.values())
@@ -578,12 +599,13 @@ def render(results: dict[str, dict]) -> str:
         lines.append("")
 
     anears, _adn, _ = _collapse_per_ticker(results, "above_nears", cascades=False)
-    _no_retest_summary(
-        lines,
-        "Above-SMA near-misses \u2014 summary (full walk identical to the "
-        "below-SMA rules)",
-        anears,
-    )
+    if anears:  # E3
+        _no_retest_summary(
+            lines,
+            "Above-SMA near-misses \u2014 summary (full walk identical to the "
+            "below-SMA rules)",
+            anears,
+        )
 
     lines.append("## \U0001F440 Live watch \u2014 price vs the 50-month SMA now")
     lines.append("")

@@ -509,6 +509,143 @@ def test_double_bottom_detector():
     for key in ("kind", "valid", "passes", "nears", "pts"):
         assert key in r_above, key
 
+    # --- scenario 6 (E1/E2 hardening): a T1 with a valid bounce that runs
+    # into the FINAL data day.  The candidate must surface as an explicit
+    # unresolved near row (never silently dropped), and its 600-day horizon
+    # must be flagged as still open at data end.
+    daily = daily_from(
+        [
+            (0, 100.0),
+            (idx[date(2026, 5, 20)], 100.0),  # keep the 60d lookback high at 100
+            (idx[date(2026, 6, 8)], 78.0),    # sharp -23% drop into the T1 zone
+            (idx[date(2026, 6, 12)], 78.0),   # 5-day zone: one deduped candidate
+            (len(days) - 1, 86.0),  # +10.2% bounce, exits the zone in <15 days
+                                    # and peaks on the FINAL data day
+        ]
+    )
+    r = double_bottom_report.detect(daily, [])
+    assert not r["passes"]
+    assert len(r["nears"]) == 1, r["nears"]
+    assert "unresolved" in r["nears"][0]["why"], r["nears"]
+    assert "horizon still open" in r["nears"][0]["why"], r["nears"]
+
+
+def test_http_get_json_retry():
+    """Transient network failures retry with backoff; permanent 4xx fail fast."""
+    import urllib.error
+
+    from sma_common import http_get_json
+
+    class _Resp:
+        def __init__(self, data: bytes):
+            self._d = data
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return self._d
+
+    sleeps: list[int] = []
+
+    # transient URLError twice, then success
+    calls = {"n": 0}
+
+    def flaky(request, timeout=0):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise urllib.error.URLError("connection reset")
+        return _Resp(b'{"ok": true}')
+
+    out = http_get_json("https://x", attempts=3, sleep=sleeps.append, opener=flaky)
+    assert out == {"ok": True}, out
+    assert calls["n"] == 3 and sleeps == [2, 4], (calls, sleeps)
+
+    # transient HTTP 503 once, then success
+    calls["n"] = 0
+    sleeps.clear()
+
+    def flaky_503(request, timeout=0):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise urllib.error.HTTPError("u", 503, "service unavailable", {}, None)
+        return _Resp(b"[1, 2]")
+
+    assert http_get_json("https://x", attempts=3, sleep=sleeps.append, opener=flaky_503) == [1, 2]
+    assert sleeps == [2], sleeps
+
+    # permanent 404 raises immediately - no retry, no sleep
+    def perm(request, timeout=0):
+        raise urllib.error.HTTPError("u", 404, "not found", {}, None)
+
+    try:
+        http_get_json("https://x", attempts=3, sleep=sleeps.append, opener=perm)
+        raise AssertionError("404 must raise immediately")
+    except urllib.error.HTTPError:
+        pass
+    assert sleeps == [2], sleeps  # unchanged: no sleep was added
+
+    # exhausted transient failures -> RuntimeError naming the attempts
+    def always_down(request, timeout=0):
+        raise TimeoutError("timed out")
+
+    try:
+        http_get_json("https://x", attempts=3, sleep=lambda _s: None, opener=always_down)
+        raise AssertionError("exhaustion must raise")
+    except RuntimeError as exc:
+        assert "3x in a row" in str(exc), exc
+
+
+def test_render_edges():
+    """Render must survive empty results and never print empty shells (E3)."""
+
+    def blank():
+        return {
+            "kind": "DAILY", "autopsy": [], "valid": True,
+            "passes": [], "nears": [], "pts": [],
+            "above": {"kind": "DAILY", "autopsy": [], "valid": True,
+                      "passes": [], "nears": []},
+        }
+
+    def p(t1: str, t2: str, rally: float = 0.2) -> dict:
+        return {
+            "t1": date.fromisoformat(t1), "t1_close": 100.0,
+            "peak_date": date.fromisoformat(t1), "peak": 110.0,
+            "t2": date.fromisoformat(t2), "t2_close": 101.0,
+            "t1_t2_days": 30, "sma_at_t2": 90.0, "rally": rally,
+        }
+
+    results = {t: blank() for t in double_bottom_report.STOCKS}
+
+    # all-empty: sections with nothing to show must not render shells
+    out = double_bottom_report.render(results)
+    assert "retest came but broke a rule" not in out, "empty shell rendered"
+    assert "No-retest candidates" not in out
+    assert "Continuations" not in out
+    assert "(0 episode signals)" in out
+
+    # one pass + one cascade link + one no-retest near for the first stock
+    first = double_bottom_report.STOCKS[0]
+    ev = p("2025-01-02", "2025-03-03")
+    link = dict(p("2025-03-03", "2025-04-07"), cascade_of_t2=date(2025, 3, 3))
+    near = {
+        "t1": date(2024, 5, 1), "t1_close": 50.0,
+        "peak_date": date(2024, 5, 10), "peak": 53.0,
+        "t2": None, "t2_close": None, "t1_t2_days": None,
+        "sma_at_t2": None, "why": "bounce 7% < 10% before any retest",
+    }
+    results[first]["passes"] = [ev, link]
+    results[first]["nears"] = [near]
+    out = double_bottom_report.render(results)
+    assert "Continuations \u2014 episode chains suppressed (1)" in out, "link missing"
+    assert f"{first} | 2025-03-03 | 2025-03-03 @ 100.00" in out, "link row malformed"
+    assert "retest came but broke a rule" not in out, "near with t2=None misfiled"
+    assert "No-retest candidates" in out, "no-retest summary missing"
+    assert "(1 episode signals)" in out  # the cascade was suppressed
+
 
 def test_collapse_events():
     """Forensic-audit noise removal: N1 same-bottom dedup + N2 cascade chains."""
@@ -645,6 +782,8 @@ def main() -> int:
     test_seal_series_append_only()
     test_double_bottom_detector()
     test_collapse_events()
+    test_http_get_json_retry()
+    test_render_edges()
     test_smtp_send_with_retry()
     test_email_skip_empty_secrets()
     print("selftest_gates: all checks passed")
