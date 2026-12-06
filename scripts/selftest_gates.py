@@ -388,7 +388,7 @@ def _weekdays(start: date, end: date) -> list[date]:
 
 
 def test_double_bottom_detector():
-    """Synthetic fixtures for the confirmed v5 rule set (F1-F5)."""
+    """Synthetic fixtures for the v5 rule set (F1-F5), above-SMA orientation."""
     days = _weekdays(date(2015, 1, 1), date(2026, 6, 30))
     idx = {d: i for i, d in enumerate(days)}
 
@@ -397,7 +397,6 @@ def test_double_bottom_detector():
         anchors = sorted(path)
         out = []
         for i, d in enumerate(days):
-            # piecewise-linear close at day i
             lo = max(a for a, _ in anchors if a <= i)
             hi = min(a for a, _ in anchors if a >= i)
             clo = dict(anchors)[lo]
@@ -406,127 +405,74 @@ def test_double_bottom_detector():
             out.append((d, c))
         return out
 
-    # --- scenario 1: full pass. Flat 100, drop to 78 (T1), bounce to 92
-    # (+17.9%), retest to 79.5 in the <=80.34 zone, rally to 90 (+13%).
-    daily = daily_from(
-        [
+    def base_path(t1: float, peak: float, retest: float, tail: float) -> list:
+        """Flat 100 (SMA ~100) -> run-up 140 -> trough at t1 (still ABOVE the
+        SMA) -> bounce to peak -> retest -> tail.  Every scenario reuses it."""
+        return [
             (0, 100.0),
-            (idx[date(2025, 1, 2)], 100.0),
-            (idx[date(2025, 2, 3)], 78.0),   # T1 zone
-            (idx[date(2025, 2, 10)], 78.0),
-            (idx[date(2025, 3, 14)], 92.0),  # peak, ~15 trading days after T1
-            (idx[date(2025, 4, 15)], 79.5),  # retest zone entry well after 15d
-            (idx[date(2025, 4, 22)], 79.5),
-            (idx[date(2025, 6, 30)], 90.0),  # +13% off T2
-            (len(days) - 1, 90.0),
+            (idx[date(2024, 6, 3)], 100.0),
+            (idx[date(2025, 1, 2)], 140.0),
+            (idx[date(2025, 2, 3)], t1),
+            (idx[date(2025, 2, 10)], t1),
+            (idx[date(2025, 3, 14)], peak),
+            (idx[date(2025, 4, 15)], retest),
+            (idx[date(2025, 4, 22)], retest),
+            (idx[date(2025, 6, 30)], tail),
+            (len(days) - 1, tail),
         ]
-    )
+
+    # --- scenario 1: full pass.  T1 117 (above the ~100 SMA, -16.4% off the
+    # 140 lookback high), bounce 137 (+17%), retest 119 (<= 1.03*117),
+    # rally 132 (+11% off T2).
+    daily = daily_from(base_path(117.0, 137.0, 119.0, 132.0))
     r = double_bottom_report.detect(daily, [])
     assert r["valid"], "synthetic daily coverage must make the window valid"
     assert len(r["passes"]) == 1, r["nears"]
     p = r["passes"][0]
-    assert p["t1_close"] == 78.0 and p["t2_close"] == 79.5, p
+    assert p["t1_close"] == 117.0 and p["t2_close"] == 119.0, p
     assert p["rally"] >= 0.10
+    for key in ("kind", "valid", "passes", "nears", "pts"):
+        assert key in r, key
 
-    # --- scenario 2: lower-low break (F5). Same shape but retest sinks to 74.
-    daily = daily_from(
-        [
-            (0, 100.0),
-            (idx[date(2025, 1, 2)], 100.0),
-            (idx[date(2025, 2, 3)], 78.0),
-            (idx[date(2025, 2, 10)], 78.0),
-            (idx[date(2025, 3, 14)], 92.0),
-            (idx[date(2025, 4, 15)], 79.5),
-            (idx[date(2025, 4, 29)], 74.0),  # < 0.97 * 78 = 75.66
-            (idx[date(2025, 6, 30)], 90.0),
-            (len(days) - 1, 90.0),
-        ]
-    )
+    # --- scenario 2: lower-low break (F5).  Same shape but the retest sinks
+    # to 112 (< 0.97 * 117 = 113.49).
+    daily = daily_from(base_path(117.0, 137.0, 119.0, 132.0)[:6]
+                       + [(idx[date(2025, 4, 29)], 112.0)]
+                       + base_path(117.0, 137.0, 119.0, 132.0)[7:])
     r = double_bottom_report.detect(daily, [])
     assert not r["passes"]
-    # The 74.0 lower low itself also spawns a fresh T1 candidate later (fine);
-    # what matters is that the original pattern is reported as BROKEN.
     assert any("BROKE below T1" in m["why"] for m in r["nears"]), r["nears"]
 
-    # --- scenario 3: bounce never reaches +10%.
-    daily = daily_from(
-        [
-            (0, 100.0),
-            (idx[date(2025, 1, 2)], 100.0),
-            (idx[date(2025, 2, 3)], 78.0),
-            (idx[date(2025, 2, 10)], 78.0),
-            (idx[date(2025, 3, 14)], 84.0),  # only +7.7%
-            (idx[date(2025, 4, 15)], 79.5),
-            (idx[date(2025, 4, 22)], 79.5),
-            (idx[date(2025, 6, 30)], 86.0),
-            (len(days) - 1, 86.0),
-        ]
-    )
+    # --- scenario 3: bounce never reaches +10% (peak 126 = +7.7% off 117).
+    daily = daily_from(base_path(117.0, 126.0, 119.5, 128.0))
     r = double_bottom_report.detect(daily, [])
     assert not r["passes"]
     assert len(r["nears"]) == 1 and "bounce" in r["nears"][0]["why"], r["nears"]
 
     # --- scenario 4 (F4 churn): only zone entries < 15 trading days after T1,
-    # then the price runs away — no retest, near-miss with 'never entered'.
-    daily = daily_from(
-        [
-            (0, 100.0),
-            (idx[date(2025, 1, 2)], 100.0),
-            (idx[date(2025, 2, 3)], 78.0),
-            (idx[date(2025, 2, 6)], 79.9),   # zone entry at T1+3: churn, skipped
-            (idx[date(2025, 3, 14)], 95.0),  # +21% bounce, then never re-enters
-            (idx[date(2025, 6, 30)], 95.0),
-            (len(days) - 1, 95.0),
-        ]
-    )
+    # then the price runs away - no retest, near-miss with 'never entered'.
+    path = base_path(117.0, 138.0, 119.0, 138.0)
+    path[5] = (idx[date(2025, 2, 6)], 118.9)   # zone entry at T1+3: churn
+    path[6] = (idx[date(2025, 3, 14)], 138.0)  # +18% bounce, never re-enters
+    path[7] = (idx[date(2025, 6, 30)], 138.0)
+    daily = daily_from(path)
     r = double_bottom_report.detect(daily, [])
     assert not r["passes"]
     assert len(r["nears"]) == 1 and "never entered" in r["nears"][0]["why"], r["nears"]
 
-    # --- scenario 5 (inverted scan, above=True): T1 prints while price is
-    # ABOVE the 50-month SMA.  Flat 100 for years (SMA ~100), run-up to 140,
-    # then a 16% drawdown trough at 117 (still far above the SMA).  Bounce to
-    # 137 (+17%), retest to 119 (<= 1.03*117 = 120.5), rally to 132 (+11%).
-    # The same fixture must produce ZERO passes in the default below-mode.
-    daily = daily_from(
-        [
-            (0, 100.0),
-            (idx[date(2024, 6, 3)], 100.0),
-            (idx[date(2025, 1, 2)], 140.0),
-            (idx[date(2025, 2, 3)], 117.0),  # T1 zone, above the 50m SMA
-            (idx[date(2025, 2, 10)], 117.0),
-            (idx[date(2025, 3, 14)], 137.0),  # peak, +17% off T1
-            (idx[date(2025, 4, 15)], 119.0),  # retest zone entry well after 15d
-            (idx[date(2025, 4, 22)], 119.0),
-            (idx[date(2025, 6, 30)], 132.0),  # +11% off T2
-            (len(days) - 1, 132.0),
-        ]
-    )
-    r_below = double_bottom_report.detect(daily, [])
-    r_above = double_bottom_report.detect(daily, [], above=True)
-    assert not r_below["passes"], "above-SMA trough must NOT pass the below rule"
-    assert len(r_above["passes"]) == 1, r_above["nears"]
-    p = r_above["passes"][0]
-    assert p["t1_close"] == 117.0 and p["t2_close"] == 119.0, p
-    assert p["rally"] >= 0.10, p
-    # the inverted result must carry the same structure as the default one
-    for key in ("kind", "valid", "passes", "nears", "pts"):
-        assert key in r_above, key
-
-    # --- scenario 6 (E1/E2 hardening): a T1 with a valid bounce that runs
+    # --- scenario 5 (E1/E2 hardening): a T1 with a valid bounce that runs
     # into the FINAL data day.  The candidate must surface as an explicit
     # unresolved near row (never silently dropped), and its 600-day horizon
     # must be flagged as still open at data end.
-    daily = daily_from(
-        [
-            (0, 100.0),
-            (idx[date(2026, 5, 20)], 100.0),  # keep the 60d lookback high at 100
-            (idx[date(2026, 6, 8)], 78.0),    # sharp -23% drop into the T1 zone
-            (idx[date(2026, 6, 12)], 78.0),   # 5-day zone: one deduped candidate
-            (len(days) - 1, 86.0),  # +10.2% bounce, exits the zone in <15 days
-                                    # and peaks on the FINAL data day
-        ]
-    )
+    path = [
+        (0, 100.0),
+        (idx[date(2025, 5, 20)], 100.0),
+        (idx[date(2026, 5, 20)], 140.0),  # lookback high, price above the SMA
+        (idx[date(2026, 6, 8)], 117.0),   # sharp -16.4% drop into the T1 zone
+        (idx[date(2026, 6, 12)], 117.0),  # 5-day zone: one deduped candidate
+        (len(days) - 1, 132.0),           # +12.8% bounce, peaks on the FINAL day
+    ]
+    daily = daily_from(path)
     r = double_bottom_report.detect(daily, [])
     assert not r["passes"]
     assert len(r["nears"]) == 1, r["nears"]
@@ -610,8 +556,6 @@ def test_render_edges():
         return {
             "kind": "DAILY", "autopsy": [], "valid": True,
             "passes": [], "nears": [], "pts": [],
-            "above": {"kind": "DAILY", "autopsy": [], "valid": True,
-                      "passes": [], "nears": []},
         }
 
     def p(t1: str, t2: str, rally: float = 0.2) -> dict:

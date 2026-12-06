@@ -37,7 +37,7 @@ REPORTS = [
     ("sma20m_etf_episode_ledger.md", "ETF 20m SMA episode ledger"),
     ("backtest_200w_results.md", "200w SMA backtest (weekly)"),
     ("sma200w_episode_ledger.md", "200w SMA episode ledger"),
-    ("double_bottom_report.md", "Stock double bottoms vs the 50-month SMA \u2014 below + above (2018-01-01 to date)"),
+    ("double_bottom_report.md", "Stock double bottoms above the 50-month SMA (2018-01-01 to date)"),
 ]
 
 

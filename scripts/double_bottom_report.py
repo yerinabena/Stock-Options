@@ -1,8 +1,10 @@
-"""Standing double-bottom report — 50-month SMA, both orientations.
+"""Standing double-bottom report — 50-month SMA, uptrend pullback (T1 above).
 
-Primary rule (confirmed by the user, detector hardened across v1-v5):
+Rule (user-mandated; detector hardened across v1-v5; the below-SMA
+orientation was removed 2026-12 after the zero-bias head-to-head showed
+the above-SMA walk converts significantly better, 30.1% vs 18.9%, p=0.0035):
   T1  a >= 15% drawdown trough (close <= 85% of the prior 60-trading-day high,
-      local minimum within +/-10 days) printing while price is BELOW the
+      local minimum within +/-10 days) printing while price is ABOVE the
       50-month SMA (50 completed true month-end closes strictly before the
       day's month).
   Bounce  a rally of >= +10% off T1 (peak = running maximum).
@@ -24,11 +26,6 @@ Feed safety (the v5 structural-gap fixes, kept verbatim):
       tickers become valid around Mar 2021.
   F4  zone entries within 15 trading days of T1 are ignored (churn).
   F5  sequential anatomy with lower-low invalidation.
-
-The INVERTED scan (price ABOVE the 50-month SMA at T1 — uptrend pullback
-double bottoms) reuses the identical walk with the single T1-side flip
-(`above=True`); its confirmed table and a near-miss summary are appended
-to the same report file.
 
 Event-level accounting (forensic audit N1/N2/N4): the detection walk is
   untouched; the published tables count EPISODES — same-bottom duplicate
@@ -89,17 +86,11 @@ DEDUP_DAYS = 10             # candidate T1s within 10 days are the same trough
 CASCADE_LINK_DAYS = 3       # T1 within 3d of the prior event's T2 = continuation, not a fresh bottom
 
 RULES_SUMMARY = (
-    f"T1 = >={DRAWDOWN_MAX:.0%} drawdown trough below the {SMA_WINDOW}-month SMA; "
-    f"bounce >={MIN_BOUNCE:.0%}; retest <={RETEST_ZONE:.0%} of T1 at least "
-    f"{SEPARATION_DAYS} trading days later; lower low <{BREAK_LEVEL:.0%} of T1 "
-    f"invalidates; confirmation >={MIN_RALLY:.0%} off T2 within {RALLY_WINDOW} "
-    "trading days."
-)
-
-ABOVE_RULES_SUMMARY = (
-    f"Identical walk with the T1 side flipped: T1 = >={DRAWDOWN_MAX:.0%} drawdown "
-    f"trough while price is ABOVE the {SMA_WINDOW}-month SMA (uptrend pullback); "
-    "every other rule unchanged."
+    f"T1 = >={DRAWDOWN_MAX:.0%} drawdown trough while price is ABOVE the "
+    f"{SMA_WINDOW}-month SMA (uptrend pullback); bounce >={MIN_BOUNCE:.0%}; "
+    f"retest <={RETEST_ZONE:.0%} of T1 at least {SEPARATION_DAYS} trading days "
+    f"later; lower low <{BREAK_LEVEL:.0%} of T1 invalidates; confirmation "
+    f">={MIN_RALLY:.0%} off T2 within {RALLY_WINDOW} trading days."
 )
 
 
@@ -217,13 +208,14 @@ def detect(
     daily: list[tuple[date, float]],
     monthly: list[tuple[date, float]],
     start: date = START,
-    above: bool = False,
 ) -> dict:
     """Run the full detector on one ticker's data. Pure — no network.
 
-    above=False (default): T1 must print BELOW the 50-month SMA (the
-    confirmed distress rule).  above=True: T1 must print ABOVE it (the
-    inverted uptrend-pullback scan).  Every later rule is identical.
+    T1 must print while price is ABOVE the 50-month SMA (uptrend pullback
+    double bottoms).  The below-SMA orientation was removed 2026-12: the
+    zero-bias head-to-head (PR #19/#20 analysis) showed the above-SMA walk
+    converts significantly better (30.1% vs 18.9%, p=0.0035) with far
+    shallower failure tails, so only it is published.
     """
     pts, kind, autopsy = month_points(daily, monthly, start)
     result: dict = {
@@ -240,7 +232,7 @@ def detect(
     n = len(pts)
     cands: list[tuple[int, date, float]] = []
     for k in range(LOOKBACK_HIGH_DAYS, n):
-        d1, c1, b1, _s1, ok = pts[k]
+        d1, c1, _b1, _s1, ok = pts[k]
         if not ok:
             continue
         prior = [c for _d, c, _b, _s, _o in pts[k - LOOKBACK_HIGH_DAYS : k + 1]]
@@ -251,10 +243,7 @@ def detect(
         )
         if c1 > lo:
             continue
-        if above:
-            if c1 <= _s1:  # inverted: T1 strictly above the 50m SMA
-                continue
-        elif not b1:
+        if c1 <= _s1:  # T1 strictly above the 50m SMA (uptrend pullback)
             continue
         cands.append((k, d1, c1))
 
@@ -389,9 +378,7 @@ def fetch_all() -> dict[str, dict]:
     for ticker in STOCKS:
         monthly = fetch_yahoo_closes(ticker, "1mo", "max")
         daily = fetch_yahoo_closes(ticker, "1d", "10y")  # F3: Yahoo caps at 10y
-        res = detect(daily, monthly)
-        res["above"] = detect(daily, monthly, above=True)
-        out[ticker] = res
+        out[ticker] = detect(daily, monthly)
     return out
 
 
@@ -403,10 +390,7 @@ def _collapse_per_ticker(
     dups = 0
     links: list[tuple[str, dict]] = []
     for t, r in sorted(results.items()):
-        if key.startswith("above_"):
-            events = r["above"][key[len("above_"):]]
-        else:
-            events = r[key]
+        events = r[key]
         k, nd, lk = collapse_events(events, cascades=cascades)
         kept.extend((t, e) for e in k)
         dups += nd
@@ -641,7 +625,9 @@ def render(results: dict[str, dict]) -> str:
     retest never formed move to a compact summary.
     """
     lines: list[str] = []
-    lines.append("# Stock double bottoms \u2014 50-month SMA (below + above price)")
+    lines.append(
+        "# Stock double bottoms \u2014 50-month SMA (T1 above price, uptrend pullback)"
+    )
     lines.append("")
     lines.append(f"Generated: {date.today().isoformat()} | Universe: {len(STOCKS)} stocks")
     lines.append(f"Rules: {RULES_SUMMARY}")
@@ -656,11 +642,11 @@ def render(results: dict[str, dict]) -> str:
     )
     lines.append("")
 
-    # ================= below-SMA scan (the confirmed rule) =================
+    # ================== the scan: T1 above the 50m SMA ======================
     raw_n = sum(len(r["passes"]) for r in results.values())
     passes, dups, links = _collapse_per_ticker(results, "passes")
     lines.append(
-        f"## \u2705 Double bottoms confirmed \u2014 price BELOW the 50m SMA at T1 "
+        f"## \u2705 Double bottoms confirmed \u2014 T1 above the 50m SMA "
         f"({len(passes)} episode signals)"
     )
     lines.append("")
@@ -717,60 +703,11 @@ def render(results: dict[str, dict]) -> str:
     if noretest:
         _no_retest_summary(
             lines,
-            "No-retest candidates \u2014 summary (below-SMA walk: the rally ran away "
-            "or the bounce never reached +10%; nothing to retest)",
+            "No-retest candidates \u2014 summary (the rally ran away or the bounce "
+            "never reached +10%; nothing to retest)",
             noretest,
         )
-    _failure_cost_section(lines, results, nears, "below-SMA")
-
-    # ============ inverted scan: T1 ABOVE the 50m SMA (uptrend pullback) ====
-    araw_n = sum(len(r["above"]["passes"]) for r in results.values())
-    apasses, adups, alinks = _collapse_per_ticker(results, "above_passes")
-    lines.append(
-        f"## \u2705 Double bottoms confirmed \u2014 price ABOVE the 50m SMA at T1 "
-        f"({len(apasses)} episode signals)"
-    )
-    lines.append("")
-    lines.append(f"Rules: {ABOVE_RULES_SUMMARY}")
-    lines.append("")
-    lines.append(
-        f"_Raw walk: {araw_n} candidate rows \u2192 {adups} same-bottom duplicate(s) "
-        f"removed \u2192 {len(alinks)} continuation(s) suppressed \u2192 "
-        f"{len(apasses)} signals._"
-    )
-    lines.append("")
-    lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Rally off T2")
-    lines.append("--- | --- | --- | --- | --- | --- | ---")
-    for t, p in apasses:
-        lines.append(_pass_row(t, p))
-    lines.append("")
-
-    if alinks:
-        lines.append(f"### Continuations \u2014 episode chains suppressed ({len(alinks)})")
-        lines.append("")
-        lines.append(
-            "The prior confirmed T2 became this pattern's T1: one ongoing episode, "
-            "not a fresh double bottom. Kept here for the audit trail."
-        )
-        lines.append("")
-        lines.append("Stock | Prior confirmed T2 | This T1 | T2 | Rally off T2")
-        lines.append("--- | --- | --- | --- | ---")
-        for t, p in alinks:
-            lines.append(
-                f"{t} | {p['cascade_of_t2']} | {p['t1']} @ {p['t1_close']:.2f} "
-                f"| {p['t2']} @ {p['t2_close']:.2f} | +{p['rally'] * 100:.0f}%"
-            )
-        lines.append("")
-
-    anears, _adn, _ = _collapse_per_ticker(results, "above_nears", cascades=False)
-    if anears:  # E3
-        _no_retest_summary(
-            lines,
-            "Above-SMA near-misses \u2014 summary (full walk identical to the "
-            "below-SMA rules)",
-            anears,
-        )
-    _failure_cost_section(lines, results, anears, "above-SMA")
+    _failure_cost_section(lines, results, nears, "above-SMA")
 
     lines.append("## \U0001F440 Live watch \u2014 price vs the 50-month SMA now")
     lines.append("")
@@ -814,12 +751,9 @@ def main() -> int:
     n_passes = sum(
         len(collapse_events(r["passes"])[0]) for r in results.values()
     )
-    n_above = sum(
-        len(collapse_events(r["above"]["passes"])[0]) for r in results.values()
-    )
     print(
         f"double_bottom_report: wrote {out_path} "
-        f"({n_passes} below-SMA + {n_above} above-SMA episode signals, "
+        f"({n_passes} above-SMA episode signals, "
         f"across {len(results)} stocks; event-level accounting)"
     )
     return 0
