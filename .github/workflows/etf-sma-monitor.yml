@@ -49,6 +49,20 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           FRIDAY: ${{ github.event.schedule == '35 21 * * 5' && '1' || '' }}
         run: python scripts/etf_sma_monitor.py
+      - name: Double-bottom watch (W4/W5 live risk alerts)
+        # Loss-prevention slice of the W1-W6 ladder: fires ONLY when a
+        # violating close lands on the latest completed bar — W4 = F6 floor
+        # violation (stand down), W5 = break below T1 (exit). Exactly-once
+        # via WATCH-KEYs on the dedicated watch issue; first run after
+        # deployment seeds silently (all historical violations grandfathered).
+        # Fail-closed: degraded tickers are listed, never guessed; an
+        # all-degraded run exits non-zero so Alert-on-failure opens an issue.
+        # Runs daily (Mon-Fri) and is silent unless a fresh transition exists.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: python scripts/double_bottom_watch.py
       - name: Generate double-bottom report (50m SMA above price)
         # Standing Friday artifact: full pass/near-miss/live-watch tables for
         # every stock, engine-safe build_monthly_series month-ends. Attached
