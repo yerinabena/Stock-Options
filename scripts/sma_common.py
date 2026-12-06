@@ -17,6 +17,7 @@ import json
 import smtplib
 import statistics
 import time
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 
@@ -101,10 +102,46 @@ STOCK_NAMES = {
 }
 
 
-def http_get_json(url: str, timeout: int = 60) -> dict | list:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.load(response)
+HTTP_ATTEMPTS = 3
+HTTP_BACKOFF_SECONDS = 2
+_TRANSIENT_HTTP_CODES = frozenset({429, 500, 502, 503, 504})
+
+
+def http_get_json(
+    url: str,
+    timeout: int = 60,
+    attempts: int = HTTP_ATTEMPTS,
+    sleep=time.sleep,
+    opener=None,
+) -> dict | list:
+    """GET a JSON URL with transient-failure retry (end-to-end smoothing).
+
+    Retries URLError / TimeoutError / OSError and HTTP 429 + 5xx with linear
+    backoff (2s, 4s, ...).  Permanent HTTP errors (other 4xx) raise
+    immediately \u2014 fail-closed, no pointless retries.  Every consumer of
+    this module (nightly monitor, Friday digest, all four backtests, the
+    double-bottom report) inherits the retry for free.  `opener` is the
+    injectable urlopen used by the selftests.
+    """
+    open_url = opener if opener is not None else urllib.request.urlopen
+    last_exc: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with open_url(request, timeout=timeout) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in _TRANSIENT_HTTP_CODES:
+                raise  # permanent client error: fail closed immediately
+            last_exc = exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+        if attempt + 1 < attempts:
+            sleep(HTTP_BACKOFF_SECONDS * (attempt + 1))
+    raise RuntimeError(
+        f"GET failed {attempts}x in a row (transient network): "
+        f"{last_exc!r} for {url}"
+    )
 
 
 def fetch_yahoo_closes(ticker: str, interval: str, rng: str) -> list[tuple[date, float]]:
