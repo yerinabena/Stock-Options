@@ -506,6 +506,116 @@ def test_double_bottom_detector():
     assert "horizon still open" in r["nears"][0]["why"], r["nears"]
 
 
+def test_double_bottom_watch():
+    """Live W4/W5 watch: fresh transitions fire on the latest bar, stale
+    violations are grandfathered, dead candidates never alert, and the
+    watch's verdicts reconcile exactly with the engine's classification
+    (W4 <-> F6 row, W5 <-> BROKE row)."""
+    import double_bottom_watch
+
+    days = _weekdays(date(2015, 1, 1), date(2026, 6, 30))
+    idx = {d: i for i, d in enumerate(days)}
+
+    def daily_from(path: list[tuple[int, float]]) -> list[tuple[date, float]]:
+        """piecewise (day_index, close) anchor path, linearly interpolated."""
+        anchors = sorted(path)
+        amap = dict(anchors)
+        out = []
+        for i, d in enumerate(days):
+            lo = max(a for a, _ in anchors if a <= i)
+            hi = min(a for a, _ in anchors if a >= i)
+            clo, chi = amap[lo], amap[hi]
+            c = clo if hi == lo else clo + (chi - clo) * (i - lo) / (hi - lo)
+            out.append((d, c))
+        return out
+
+    def base_path(tail_anchors: list[tuple[int, float]], tail: float) -> list:
+        """Flat 100 (SMA ~100) -> run-up 140 -> T1 117 -> bounce 137 ->
+        retest drift 119 (inside the zone, above both floors) -> flat, then
+        the scenario's TRIGGER close lands on the FINAL bar (freshness
+        requires the violating close to be the latest completed bar)."""
+        return (
+            [(0, 100.0), (idx[date(2024, 6, 3)], 100.0),
+             (idx[date(2025, 1, 2)], 140.0),
+             (idx[date(2025, 2, 3)], 117.0),
+             (idx[date(2025, 2, 10)], 117.0),
+             (idx[date(2025, 3, 14)], 137.0),
+             (idx[date(2025, 4, 15)], 119.0),
+             (len(days) - 2, 119.0)]
+            + tail_anchors
+            + [(len(days) - 1, tail)]
+        )
+
+    # --- scenario W4 (fresh): the attempt sinks below the 95% floor
+    # (105 = -10.3% vs 117) and the LAST completed bar is the violating bar.
+    # The engine must classify the same candidate as an F6 row.
+    daily = daily_from(base_path([], 105.0))
+    r = double_bottom_report.detect(daily, [])
+    f6m = [m for m in r["nears"] if m.get("f6")]
+    assert len(f6m) == 1, r["nears"]
+    events = double_bottom_watch.scan({"TEST": double_bottom_report.month_points(daily, [])[0]})
+    assert len(events) == 1, events
+    e = events[0]
+    assert e["stage"] == "W4", e
+    assert e["trigger_date"] == days[-1], e
+    assert e["t1"] == f6m[0]["t1"] and e["t1_close"] == 117.0, e
+    assert abs(e["vs_t1"] - (105.0 / 117.0 - 1)) < 1e-9, e
+    assert e["key"] == f"W4|TEST|{e['t1'].isoformat()}|{days[-1].isoformat()}", e
+
+    # --- scenario W5 (fresh): the low holds the 95% floor (112 = -4.27%)
+    # but the close breaks 97% on the LAST bar. The engine must classify
+    # the same candidate as a plain BROKE row (no F6 flag).
+    daily = daily_from(base_path([], 112.0))
+    r = double_bottom_report.detect(daily, [])
+    assert not any(m.get("f6") for m in r["nears"]), r["nears"]
+    assert any("BROKE below T1" in m["why"] for m in r["nears"]), r["nears"]
+    events = double_bottom_watch.scan({"TEST": double_bottom_report.month_points(daily, [])[0]})
+    assert len(events) == 1 and events[0]["stage"] == "W5", events
+    assert events[0]["trigger_date"] == days[-1], events
+
+    # --- W4 precedence: a single bar below BOTH floors must emit exactly
+    # one event and it must be W4 (F6 before BROKE, engine order).
+    daily = daily_from(base_path([], 100.0))
+    events = double_bottom_watch.scan({"TEST": double_bottom_report.month_points(daily, [])[0]})
+    assert len(events) == 1 and events[0]["stage"] == "W4", events
+
+    # --- stale violation: the floor was lost mid-attempt but the LAST bar
+    # recovered above the 1.03 zone -> grandfathered, no alert.
+    daily = daily_from(base_path([(idx[date(2025, 5, 15)], 105.0)], 132.0))
+    events = double_bottom_watch.scan({"TEST": double_bottom_report.month_points(daily, [])[0]})
+    assert events == [], events
+
+    # --- dead candidate: bounce never reached +10% (peak 126 = +7.7%)
+    # even though the retest broke every floor -> no risk alert.
+    path = base_path([], 105.0)
+    path[5] = (idx[date(2025, 3, 14)], 126.0)
+    daily = daily_from(path)
+    r = double_bottom_report.detect(daily, [])
+    assert any("bounce" in m["why"] for m in r["nears"]), r["nears"]
+    events = double_bottom_watch.scan({"TEST": double_bottom_report.month_points(daily, [])[0]})
+    assert events == [], events
+
+    # --- boundaries: exactly AT the floors does not fire W4 (>= 95% holds)
+    # and exactly AT the break level does not fire W5 (strict lower low).
+    daily = daily_from(base_path([], 111.15))
+    events = double_bottom_watch.scan({"TEST": double_bottom_report.month_points(daily, [])[0]})
+    assert len(events) == 1 and events[0]["stage"] == "W5", events  # 111.15 < 113.49 but not < 111.15
+    daily = daily_from(base_path([], 113.49))
+    events = double_bottom_watch.scan({"TEST": double_bottom_report.month_points(daily, [])[0]})
+    assert events == [], events
+
+    # --- rendering: the detail head carries all 12 dimensions + the key
+    daily = daily_from(base_path([], 105.0))
+    events = double_bottom_watch.scan({"TEST": double_bottom_report.month_points(daily, [])[0]})
+    body = double_bottom_watch.alert_body(events, ["BAD"])
+    for field in ("Ticker", "T1 (trough date)", "T1 close", "Peak (bounce)",
+                  "Trigger date", "Trigger close", "Trigger vs T1",
+                  "50m SMA at T1", "T1 \u2192 trigger days", "Attempt low",
+                  "Action", "One-shot key", "WATCH-KEY:"):
+        assert field in body, field
+    assert "BAD" in body  # degraded tickers are listed, never silent
+
+
 def test_http_get_json_retry():
     """Transient network failures retry with backoff; permanent 4xx fail fast."""
     import urllib.error
@@ -801,6 +911,7 @@ def main() -> int:
     test_verify_ref()
     test_seal_series_append_only()
     test_double_bottom_detector()
+    test_double_bottom_watch()
     test_collapse_events()
     test_failure_cost_forensics()
     test_http_get_json_retry()
