@@ -145,11 +145,16 @@ def main() -> int:
         print(subject)
         print(body)
         return 0
-    if "GMAIL_ADDRESS" not in os.environ or "GMAIL_APP_PASSWORD" not in os.environ:
+    if not os.environ.get("GMAIL_ADDRESS") or not os.environ.get("GMAIL_APP_PASSWORD"):
         # Secrets not configured is an EXPECTED state, not a failure: the same
         # package is posted to the tracking issue by
         # scripts/post_reports_to_issue.py and every file is committed to the
         # repo. Email activates automatically once the secrets are set.
+        # NOTE: truthiness, not key presence — the workflow injects these env
+        # vars unconditionally, so with no secrets configured they EXIST as
+        # empty strings ("GMAIL_ADDRESS" in os.environ is True). Run
+        # 47616046554 proved the key-presence check falls through and dies at
+        # SMTP with empty credentials.
         print(
             "EMAIL SKIPPED — GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets are "
             "not configured. The report package is delivered to the tracking "
