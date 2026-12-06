@@ -510,6 +510,67 @@ def test_double_bottom_detector():
         assert key in r_above, key
 
 
+def test_collapse_events():
+    """Forensic-audit noise removal: N1 same-bottom dedup + N2 cascade chains."""
+    from datetime import date as _d
+
+    double_bottom_report = __import__("double_bottom_report")
+
+    def ev(t1: str, t2: str, rally: float = 0.2) -> dict:
+        return {
+            "t1": _d.fromisoformat(t1), "t2": _d.fromisoformat(t2),
+            "t1_close": 100.0, "t2_close": 101.0, "rally": rally,
+            "peak_date": _d.fromisoformat(t1), "peak": 110.0,
+            "t1_t2_days": 30, "sma_at_t2": 90.0,
+        }
+
+    # N1: two T1s resolving into the SAME T2 -> one event, earliest T1 wins
+    kept, dups, links = double_bottom_report.collapse_events(
+        [ev("2026-02-23", "2026-04-10"), ev("2026-02-05", "2026-04-10")]
+    )
+    assert len(kept) == 1 and dups == 1 and not links, (kept, dups, links)
+    assert kept[0]["t1"] == _d(2026, 2, 5), kept
+
+    # N2: a chain — the T2 of event 1 becomes the T1 of event 2 (within 3d)
+    kept, dups, links = double_bottom_report.collapse_events(
+        [ev("2021-03-08", "2021-03-30"), ev("2021-03-30", "2021-05-05")]
+    )
+    assert len(kept) == 1 and dups == 0, (kept, dups)
+    assert len(links) == 1 and links[0]["cascade_of_t2"] == _d(2021, 3, 30), links
+
+    # a chain of THREE collapses to one head, two links
+    kept, dups, links = double_bottom_report.collapse_events(
+        [
+            ev("2020-11-02", "2021-03-08"),
+            ev("2021-03-08", "2021-03-30"),
+            ev("2021-03-30", "2021-05-05"),
+        ]
+    )
+    assert len(kept) == 1 and len(links) == 2, (kept, links)
+    assert kept[0]["t1"] == _d(2020, 11, 2)
+
+    # a genuinely fresh bottom (T1 far after the prior T2) is KEPT
+    kept, dups, links = double_bottom_report.collapse_events(
+        [ev("2021-03-08", "2021-03-30"), ev("2022-01-10", "2022-02-01")]
+    )
+    assert len(kept) == 2 and not links, (kept, links)
+
+    # nears with t2=None are never cascade-suppressed and pass through N1 intact
+    n1 = ev("2025-04-08", "2025-04-08")
+    n1["t2"] = None
+    n1["why"] = "bounce 7% < 10% before any retest"
+    n2 = dict(n1, t1=_d.fromisoformat("2025-05-07"))
+    kept, dups, links = double_bottom_report.collapse_events([n1, n2])
+    assert len(kept) == 2 and dups == 0 and not links, (kept, dups, links)
+
+    # out-of-order input is handled deterministically (sorted by t1 first)
+    kept, dups, links = double_bottom_report.collapse_events(
+        [ev("2021-03-30", "2021-05-05"), ev("2021-03-08", "2021-03-30")]
+    )
+    assert len(kept) == 1 and len(links) == 1, (kept, links)
+    assert kept[0]["t1"] == _d(2021, 3, 8)
+
+
 def test_smtp_send_with_retry():
     """Transient drops retry; credential rejection fails fast with guidance."""
     calls = {"n": 0}
@@ -583,6 +644,7 @@ def main() -> int:
     test_verify_ref()
     test_seal_series_append_only()
     test_double_bottom_detector()
+    test_collapse_events()
     test_smtp_send_with_retry()
     test_email_skip_empty_secrets()
     print("selftest_gates: all checks passed")

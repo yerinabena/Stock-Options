@@ -30,6 +30,13 @@ double bottoms) reuses the identical walk with the single T1-side flip
 (`above=True`); its confirmed table and a near-miss summary are appended
 to the same report file.
 
+Event-level accounting (forensic audit N1/N2/N4): the detection walk is
+  untouched; the published tables count EPISODES — same-bottom duplicate
+  T1s collapse to one event (N1), continuations where the prior confirmed
+  T2 becomes the next T1 are suppressed from the confirmed table and kept
+  in a separate audit-trail section (N2), and candidates whose retest
+  never formed are summarized instead of listed row by row (N4).
+
 Universe is sma_common.STOCKS, so the report auto-expands with the universe.
 Output: double_bottom_report.md at the repo root (attached to the Friday
 ledger email by scripts/email_report.py). DRY_RUN=1 prints to stdout.
@@ -72,6 +79,7 @@ RALLY_WINDOW = 120          # trading days allowed for the T2 rally
 SEPARATION_DAYS = 15        # trading days T1 -> zone entry (F4 churn filter)
 PATTERN_HORIZON_DAYS = 600  # calendar days from T1 within which it must resolve
 DEDUP_DAYS = 10             # candidate T1s within 10 days are the same trough
+CASCADE_LINK_DAYS = 3       # T1 within 3d of the prior event's T2 = continuation, not a fresh bottom
 
 RULES_SUMMARY = (
     f"T1 = >={DRAWDOWN_MAX:.0%} drawdown trough below the {SMA_WINDOW}-month SMA; "
@@ -86,6 +94,64 @@ ABOVE_RULES_SUMMARY = (
     f"trough while price is ABOVE the {SMA_WINDOW}-month SMA (uptrend pullback); "
     "every other rule unchanged."
 )
+
+
+def collapse_events(
+    events: list[dict], cascades: bool = True
+) -> tuple[list[dict], int, list[dict]]:
+    """Event-level noise removal (forensic audit findings N1 + N2).
+
+    Pure post-processing on detector output — the detection walk itself is
+    untouched, so every raw row is still auditable.
+
+    N1  same-bottom dedup: several T1s can resolve into the SAME T2 (one
+        physical bottom fed by two trough candidates).  Keep one event per
+        (implied stock,) T2 — the one with the EARLIEST T1 (the trough that
+        started the episode).  Returns the number of duplicate rows removed.
+    N2  cascade suppression: a T1 that starts within CASCADE_LINK_DAYS of
+        the previous event's T2 is the same ongoing episode continuing (the
+        prior T2 literally became the next T1 — e.g. AMD 2021's triple
+        chain), not a fresh double bottom.  The chain head is kept; links
+        are returned separately so nothing is silently discarded.
+
+    Events need 't1' and 't2' (t2 may be None for no-retest near-misses —
+    those are only N1-deduped and never cascade-suppressed).
+    Returns (kept_events, n_dups_removed, cascade_links).
+    """
+    # N1 — one event per T2, earliest T1 wins; t2=None events (no-retest
+    # near-misses) have no shared bottom, so they pass through individually
+    by_t2: dict[date, dict] = {}
+    no_t2: list[dict] = []
+    for e in events:
+        t2 = e.get("t2")
+        if t2 is None:
+            no_t2.append(e)
+            continue
+        cur = by_t2.get(t2)
+        if cur is None or e["t1"] < cur["t1"]:
+            by_t2[t2] = e
+    unique = sorted(list(by_t2.values()) + no_t2, key=lambda e: e["t1"])
+    n_dups = len(events) - len(unique)
+    if not cascades:
+        return unique, n_dups, []
+
+    # N2 — episode-chain collapse (passes always have a T2; nears may not)
+    kept: list[dict] = []
+    links: list[dict] = []
+    last_t2: date | None = None
+    for e in unique:
+        if (
+            last_t2 is not None
+            and e.get("t2") is not None
+            and abs((e["t1"] - last_t2).days) <= CASCADE_LINK_DAYS
+        ):
+            e = dict(e)
+            e["cascade_of_t2"] = last_t2
+            links.append(e)
+        else:
+            kept.append(e)
+        last_t2 = e.get("t2") or last_t2
+    return kept, n_dups, links
 
 
 def feed_kind(monthly: list[tuple[date, float]]) -> str:
@@ -303,101 +369,72 @@ def fetch_all() -> dict[str, dict]:
     return out
 
 
-def render(results: dict[str, dict]) -> str:
-    """Markdown report in the user's confirmed column format."""
-    lines: list[str] = []
-    lines.append("# Stock double bottoms — 50-month SMA above price")
-    lines.append("")
-    lines.append(f"Generated: {date.today().isoformat()} | Universe: {len(STOCKS)} stocks")
-    lines.append(f"Rules: {RULES_SUMMARY}")
-    lines.append(
-        "Month-end closes use the engine-safe build_monthly_series path "
-        "(daily-derived month-ends win; per-ticker window validity enforced)."
-    )
-    lines.append("")
-
-    passes = [
-        (t, p) for t, r in sorted(results.items()) for p in r["passes"]
-    ]
-    lines.append(f"## ✅ Double bottoms confirmed ({len(passes)})")
-    lines.append("")
-    lines.append("Stock | T1 | Peak | T2 | T1→T2 | 50m SMA at T2 | Rally off T2")
-    lines.append("--- | --- | --- | --- | --- | --- | ---")
-    for t, p in sorted(passes, key=lambda x: (x[0], x[1]["t1"])):
-        lines.append(
-            f"{t} | {p['t1']} @ {p['t1_close']:.2f} "
-            f"| {p['peak_date']} @ {p['peak']:.2f} (+{(p['peak'] / p['t1_close'] - 1) * 100:.0f}%) "
-            f"| {p['t2']} @ {p['t2_close']:.2f} ({(p['t2_close'] / p['t1_close'] - 1) * 100:+.1f}%) "
-            f"| {p['t1_t2_days']} days "
-            f"| {p['sma_at_t2']:.2f} (price {(p['t2_close'] / p['sma_at_t2'] - 1) * 100:+.1f}%) "
-            f"| +{p['rally'] * 100:.0f}%"
-        )
-    lines.append("")
-
-    nears = [(t, m) for t, r in sorted(results.items()) for m in r["nears"]]
-    lines.append(f"## ❌ Near-misses — retest came but broke a rule ({len(nears)})")
-    lines.append("")
-    lines.append("Stock | T1 | Peak | T2 | T1→T2 | 50m SMA at T2 | Failed at")
-    lines.append("--- | --- | --- | --- | --- | --- | ---")
-    for t, m in sorted(nears, key=lambda x: (x[0], x[1]["t1"])):
-        if m["t2"] is None:
-            lines.append(
-                f"{t} | {m['t1']} @ {m['t1_close']:.2f} "
-                f"| {m['peak_date']} @ {m['peak']:.2f} (+{(m['peak'] / m['t1_close'] - 1) * 100:.0f}%) "
-                f"| - | - | - | {m['why']}"
-            )
+def _collapse_per_ticker(
+    results: dict[str, dict], key: str, cascades: bool = True
+) -> tuple[list[tuple[str, dict]], int, list[tuple[str, dict]]]:
+    """Apply collapse_events per ticker (cascade linkage is same-stock only)."""
+    kept: list[tuple[str, dict]] = []
+    dups = 0
+    links: list[tuple[str, dict]] = []
+    for t, r in sorted(results.items()):
+        if key.startswith("above_"):
+            events = r["above"][key[len("above_"):]]
         else:
-            lines.append(
-                f"{t} | {m['t1']} @ {m['t1_close']:.2f} "
-                f"| {m['peak_date']} @ {m['peak']:.2f} (+{(m['peak'] / m['t1_close'] - 1) * 100:.0f}%) "
-                f"| {m['t2']} @ {m['t2_close']:.2f} ({(m['t2_close'] / m['t1_close'] - 1) * 100:+.1f}%) "
-                f"| {m['t1_t2_days']}d | {m['sma_at_t2']:.2f} | {m['why']}"
-            )
-    lines.append("")
+            events = r[key]
+        k, nd, lk = collapse_events(events, cascades=cascades)
+        kept.extend((t, e) for e in k)
+        dups += nd
+        links.extend((t, e) for e in lk)
+    kept.sort(key=lambda x: (x[0], x[1]["t1"]))
+    links.sort(key=lambda x: (x[0], x[1]["t1"]))
+    return kept, dups, links
 
-    # --- inverted scan: T1 printed ABOVE the 50-month SMA (uptrend pullback) ---
-    apasses = [
-        (t, p) for t, r in sorted(results.items()) for p in r["above"]["passes"]
-    ]
-    lines.append(
-        f"## \u2705 Double bottoms confirmed \u2014 price ABOVE the 50m SMA at T1 "
-        f"({len(apasses)})"
+
+def _pass_row(t: str, p: dict) -> str:
+    return (
+        f"{t} | {p['t1']} @ {p['t1_close']:.2f} "
+        f"| {p['peak_date']} @ {p['peak']:.2f} (+{(p['peak'] / p['t1_close'] - 1) * 100:.0f}%) "
+        f"| {p['t2']} @ {p['t2_close']:.2f} ({(p['t2_close'] / p['t1_close'] - 1) * 100:+.1f}%) "
+        f"| {p['t1_t2_days']} days "
+        f"| {p['sma_at_t2']:.2f} (price {(p['t2_close'] / p['sma_at_t2'] - 1) * 100:+.1f}%) "
+        f"| +{p['rally'] * 100:.0f}%"
     )
-    lines.append("")
-    lines.append(f"Rules: {ABOVE_RULES_SUMMARY}")
-    lines.append("")
-    lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Rally off T2")
-    lines.append("--- | --- | --- | --- | --- | --- | ---")
-    for t, p in sorted(apasses, key=lambda x: (x[0], x[1]["t1"])):
-        lines.append(
-            f"{t} | {p['t1']} @ {p['t1_close']:.2f} "
-            f"| {p['peak_date']} @ {p['peak']:.2f} (+{(p['peak'] / p['t1_close'] - 1) * 100:.0f}%) "
-            f"| {p['t2']} @ {p['t2_close']:.2f} ({(p['t2_close'] / p['t1_close'] - 1) * 100:+.1f}%) "
-            f"| {p['t1_t2_days']} days "
-            f"| {p['sma_at_t2']:.2f} (price {(p['t2_close'] / p['sma_at_t2'] - 1) * 100:+.1f}%) "
-            f"| +{p['rally'] * 100:.0f}%"
+
+
+def _near_row(t: str, m: dict) -> str:
+    if m["t2"] is None:
+        return (
+            f"{t} | {m['t1']} @ {m['t1_close']:.2f} "
+            f"| {m['peak_date']} @ {m['peak']:.2f} (+{(m['peak'] / m['t1_close'] - 1) * 100:.0f}%) "
+            f"| - | - | - | {m['why']}"
         )
-    lines.append("")
-
-    anears = [(t, m) for t, r in sorted(results.items()) for m in r["above"]["nears"]]
-
-    def _mode(why: str) -> str:
-        if "BROKE" in why:
-            return "BROKE below T1"
-        if "never entered" in why:
-            return "never retested (churn)"
-        if why.startswith("bounce"):
-            return "bounce <10%"
-        if why.startswith("rally"):
-            return "rally off T2 <10%"
-        return "other"
-
-    modes = Counter(_mode(m["why"]) for _t, m in anears)
-    per_stock = Counter(t for t, _m in anears)
-    lines.append(
-        f"### Above-SMA near-misses \u2014 summary ({len(anears)} candidates, "
-        "full walk identical to the below-SMA rules)"
+    return (
+        f"{t} | {m['t1']} @ {m['t1_close']:.2f} "
+        f"| {m['peak_date']} @ {m['peak']:.2f} (+{(m['peak'] / m['t1_close'] - 1) * 100:.0f}%) "
+        f"| {m['t2']} @ {m['t2_close']:.2f} ({(m['t2_close'] / m['t1_close'] - 1) * 100:+.1f}%) "
+        f"| {m['t1_t2_days']}d | {m['sma_at_t2']:.2f} | {m['why']}"
     )
+
+
+def _mode(why: str) -> str:
+    if "BROKE" in why:
+        return "BROKE below T1"
+    if "never entered" in why:
+        return "never retested (churn)"
+    if why.startswith("bounce"):
+        return "bounce <10%"
+    if why.startswith("rally"):
+        return "rally off T2 <10%"
+    return "other"
+
+
+def _no_retest_summary(
+    lines: list[str], title: str, nears: list[tuple[str, dict]]
+) -> None:
+    """Compact summary for candidates whose retest NEVER formed (N4 noise)."""
+    modes = Counter(_mode(m["why"]) for _t, m in nears)
+    per_stock = Counter(t for t, _m in nears)
+    lines.append(f"### {title} ({len(nears)})")
     lines.append("")
     lines.append("Failure mode | Count")
     lines.append("--- | ---")
@@ -410,7 +447,145 @@ def render(results: dict[str, dict]) -> str:
         lines.append(f"{t} | {cnt}")
     lines.append("")
 
-    lines.append("## 👀 Live watch — price vs the 50-month SMA now")
+
+def render(results: dict[str, dict]) -> str:
+    """Markdown report in the user's confirmed column format.
+
+    Event-level accounting (forensic audit N1/N2/N4): the detection walk is
+    untouched and every raw row stays auditable, but the published tables
+    count EPISODES \u2014 same-bottom duplicates collapse to one event, episode
+    continuations (a T1 that starts at the prior confirmed T2) are listed
+    separately instead of double-counting one trend, and candidates whose
+    retest never formed move to a compact summary.
+    """
+    lines: list[str] = []
+    lines.append("# Stock double bottoms \u2014 50-month SMA (below + above price)")
+    lines.append("")
+    lines.append(f"Generated: {date.today().isoformat()} | Universe: {len(STOCKS)} stocks")
+    lines.append(f"Rules: {RULES_SUMMARY}")
+    lines.append(
+        "Month-end closes use the engine-safe build_monthly_series path "
+        "(daily-derived month-ends win; per-ticker window validity enforced)."
+    )
+    lines.append(
+        "Event accounting: one signal per bottom \u2014 same-bottom duplicate T1s "
+        "collapse, episode continuations (T1 = prior confirmed T2) are listed "
+        "separately, no-retest candidates are summarized."
+    )
+    lines.append("")
+
+    # ================= below-SMA scan (the confirmed rule) =================
+    raw_n = sum(len(r["passes"]) for r in results.values())
+    passes, dups, links = _collapse_per_ticker(results, "passes")
+    lines.append(
+        f"## \u2705 Double bottoms confirmed \u2014 price BELOW the 50m SMA at T1 "
+        f"({len(passes)} episode signals)"
+    )
+    lines.append("")
+    lines.append(
+        f"_Raw walk: {raw_n} candidate rows \u2192 {dups} same-bottom duplicate(s) "
+        f"removed \u2192 {len(links)} continuation(s) suppressed \u2192 "
+        f"{len(passes)} signals._"
+    )
+    lines.append("")
+    lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Rally off T2")
+    lines.append("--- | --- | --- | --- | --- | --- | ---")
+    for t, p in passes:
+        lines.append(_pass_row(t, p))
+    lines.append("")
+
+    if links:
+        lines.append(f"### Continuations \u2014 episode chains suppressed ({len(links)})")
+        lines.append("")
+        lines.append(
+            "The prior confirmed T2 became this pattern's T1: one ongoing episode, "
+            "not a fresh double bottom. Kept here for the audit trail."
+        )
+        lines.append("")
+        lines.append("Stock | Prior confirmed T2 | This T1 | T2 | Rally off T2")
+        lines.append("--- | --- | --- | --- | ---")
+        for t, p in links:
+            lines.append(
+                f"{t} | {p['cascade_of_t2']} | {p['t1']} @ {p['t1_close']:.2f} "
+                f"| {p['t2']} @ {p['t2_close']:.2f} | +{p['rally'] * 100:.0f}%"
+            )
+        lines.append("")
+
+    nears, _ndups_n, _ = _collapse_per_ticker(results, "nears", cascades=False)
+    # "retest came" = the walk actually entered the zone (BROKE / rally-fail).
+    # "never entered" rows carry a closest-approach date but never retested.
+    formed = [
+        (t, m)
+        for t, m in nears
+        if m["t2"] is not None and "never entered" not in m["why"]
+    ]
+    noretest = [
+        (t, m)
+        for t, m in nears
+        if m["t2"] is None or "never entered" in m["why"]
+    ]
+    lines.append(f"## \u274c Near-misses \u2014 retest came but broke a rule ({len(formed)})")
+    lines.append("")
+    lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Failed at")
+    lines.append("--- | --- | --- | --- | --- | --- | ---")
+    for t, m in formed:
+        lines.append(_near_row(t, m))
+    lines.append("")
+    _no_retest_summary(
+        lines,
+        "No-retest candidates \u2014 summary (below-SMA walk: the rally ran away "
+        "or the bounce never reached +10%; nothing to retest)",
+        noretest,
+    )
+
+    # ============ inverted scan: T1 ABOVE the 50m SMA (uptrend pullback) ====
+    araw_n = sum(len(r["above"]["passes"]) for r in results.values())
+    apasses, adups, alinks = _collapse_per_ticker(results, "above_passes")
+    lines.append(
+        f"## \u2705 Double bottoms confirmed \u2014 price ABOVE the 50m SMA at T1 "
+        f"({len(apasses)} episode signals)"
+    )
+    lines.append("")
+    lines.append(f"Rules: {ABOVE_RULES_SUMMARY}")
+    lines.append("")
+    lines.append(
+        f"_Raw walk: {araw_n} candidate rows \u2192 {adups} same-bottom duplicate(s) "
+        f"removed \u2192 {len(alinks)} continuation(s) suppressed \u2192 "
+        f"{len(apasses)} signals._"
+    )
+    lines.append("")
+    lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Rally off T2")
+    lines.append("--- | --- | --- | --- | --- | --- | ---")
+    for t, p in apasses:
+        lines.append(_pass_row(t, p))
+    lines.append("")
+
+    if alinks:
+        lines.append(f"### Continuations \u2014 episode chains suppressed ({len(alinks)})")
+        lines.append("")
+        lines.append(
+            "The prior confirmed T2 became this pattern's T1: one ongoing episode, "
+            "not a fresh double bottom. Kept here for the audit trail."
+        )
+        lines.append("")
+        lines.append("Stock | Prior confirmed T2 | This T1 | T2 | Rally off T2")
+        lines.append("--- | --- | --- | --- | ---")
+        for t, p in alinks:
+            lines.append(
+                f"{t} | {p['cascade_of_t2']} | {p['t1']} @ {p['t1_close']:.2f} "
+                f"| {p['t2']} @ {p['t2_close']:.2f} | +{p['rally'] * 100:.0f}%"
+            )
+        lines.append("")
+
+    anears, _adn, _ = _collapse_per_ticker(results, "above_nears", cascades=False)
+    _no_retest_summary(
+        lines,
+        "Above-SMA near-misses \u2014 summary (full walk identical to the "
+        "below-SMA rules)",
+        anears,
+    )
+
+    lines.append("## \U0001F440 Live watch \u2014 price vs the 50-month SMA now")
     lines.append("")
     lines.append("Stock | Close | 50m SMA | Depth | Note")
     lines.append("--- | --- | --- | --- | ---")
@@ -419,7 +594,10 @@ def render(results: dict[str, dict]) -> str:
         r = results[t]
         pts = r["pts"]
         if not pts:
-            lines.append(f"{t} | - | - | - | 50m SMA not definable yet ({r['kind']} feed, window incomplete)")
+            lines.append(
+                f"{t} | - | - | - | 50m SMA not definable yet "
+                f"({r['kind']} feed, window incomplete)"
+            )
             continue
         d, c, is_below, sma, ok = pts[-1]
         depth = (c / sma - 1) * 100
@@ -446,12 +624,16 @@ def main() -> int:
         return 0
     out_path = REPO_ROOT / "double_bottom_report.md"
     out_path.write_text(report)
-    n_passes = sum(len(r["passes"]) for r in results.values())
-    n_above = sum(len(r["above"]["passes"]) for r in results.values())
+    n_passes = sum(
+        len(collapse_events(r["passes"])[0]) for r in results.values()
+    )
+    n_above = sum(
+        len(collapse_events(r["above"]["passes"])[0]) for r in results.values()
+    )
     print(
         f"double_bottom_report: wrote {out_path} "
-        f"({n_passes} confirmed below-SMA double bottoms, "
-        f"{n_above} above-SMA, across {len(results)} stocks)"
+        f"({n_passes} below-SMA + {n_above} above-SMA episode signals, "
+        f"across {len(results)} stocks; event-level accounting)"
     )
     return 0
 
