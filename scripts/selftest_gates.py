@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import drift_guard
 import double_bottom_report
+import email_report
 from backtest_50sma import WINDOW, crossings, qualifies, sma_series
 from drift_guard import (
     completed_months,
@@ -517,6 +518,25 @@ def test_smtp_send_with_retry():
         assert "apppasswords" in str(exc)
 
 
+def test_email_skip_empty_secrets():
+    """Run 47616046554 regression: the workflow injects GMAIL_* env vars
+    unconditionally, so with no secrets configured they exist as EMPTY
+    strings. The skip check must use truthiness, not key presence, or the
+    script attempts SMTP with empty credentials and fails the run."""
+    saved = {k: os.environ.get(k) for k in ("GMAIL_ADDRESS", "GMAIL_APP_PASSWORD")}
+    try:
+        os.environ["GMAIL_ADDRESS"] = ""
+        os.environ["GMAIL_APP_PASSWORD"] = ""
+        # Must return 0 via the EMAIL SKIPPED branch — never reach SMTP.
+        assert email_report.main() == 0
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def main() -> int:
     test_rule_gate()
     test_rising_check()
@@ -534,6 +554,7 @@ def main() -> int:
     test_seal_series_append_only()
     test_double_bottom_detector()
     test_smtp_send_with_retry()
+    test_email_skip_empty_secrets()
     print("selftest_gates: all checks passed")
     return 0
 
