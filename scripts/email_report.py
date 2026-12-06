@@ -114,6 +114,8 @@ def executive_summary(reports: list[tuple[str, str, str]]) -> str:
 
 def build_message(subject: str, body: str, reports: list[tuple[str, str, str]]) -> EmailMessage:
     address = os.environ["GMAIL_ADDRESS"]
+    # RECIPIENT may be a single address or a comma-separated list
+    # (e.g. "a@gmail.com, b@yahoo.com") — EmailMessage handles both.
     recipient = os.environ.get("RECIPIENT", address)
     message = EmailMessage()
     message["From"] = address
@@ -144,12 +146,18 @@ def main() -> int:
         print(body)
         return 0
     if "GMAIL_ADDRESS" not in os.environ or "GMAIL_APP_PASSWORD" not in os.environ:
+        # Secrets not configured is an EXPECTED state, not a failure: the same
+        # package is posted to the tracking issue by
+        # scripts/post_reports_to_issue.py and every file is committed to the
+        # repo. Email activates automatically once the secrets are set.
         print(
-            "GMAIL_ADDRESS / GMAIL_APP_PASSWORD not set — configure the repo "
-            "secrets (Settings > Secrets and variables > Actions) or run with "
-            "DRY_RUN=1 to preview."
+            "EMAIL SKIPPED — GMAIL_ADDRESS / GMAIL_APP_PASSWORD secrets are "
+            "not configured. The report package is delivered to the tracking "
+            "issue and is committed to the repo; to enable email, add the "
+            "secrets (Settings > Secrets and variables > Actions) or run "
+            "with DRY_RUN=1 to preview."
         )
-        return 1
+        return 0
     message = build_message(subject, body, reports)
     address = os.environ["GMAIL_ADDRESS"]
     password = os.environ["GMAIL_APP_PASSWORD"]

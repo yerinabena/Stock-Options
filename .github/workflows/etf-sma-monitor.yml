@@ -65,6 +65,14 @@ jobs:
           RECIPIENT: ${{ secrets.GMAIL_ADDRESS }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: python scripts/email_report.py
+      - name: Post Friday report package to the tracking issue (no-secrets delivery)
+        # Email is optional; this channel needs nothing. Runs even when the
+        # email step failed so delivery never depends on Gmail being up.
+        if: always() && ((github.event_name == 'schedule' && github.event.schedule == '35 21 * * 5') || inputs.send_ledgers == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/post_reports_to_issue.py
       - name: Alert on failure (open a tracking issue so silence is impossible)
         if: failure()
         env:

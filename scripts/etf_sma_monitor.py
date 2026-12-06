@@ -809,6 +809,8 @@ def compose_digest(
 def send_email(subject: str, body: str) -> None:
     address = os.environ["GMAIL_ADDRESS"]
     password = os.environ["GMAIL_APP_PASSWORD"]
+    # RECIPIENT may be a single address or a comma-separated list
+    # (e.g. "a@gmail.com, b@yahoo.com") — EmailMessage handles both.
     recipient = os.environ.get("RECIPIENT", address)
     message = EmailMessage()
     message["From"] = address
@@ -1347,9 +1349,17 @@ def main() -> int:
         return 0
     delivered = False
     if has_gmail:
-        send_email(subject, body)
-        print("emailed digest to " + os.environ.get("RECIPIENT", os.environ["GMAIL_ADDRESS"]))
-        delivered = True
+        try:
+            send_email(subject, body)
+            print("emailed digest to " + os.environ.get("RECIPIENT", os.environ["GMAIL_ADDRESS"]))
+            delivered = True
+        except Exception as exc:
+            # A Gmail failure must never swallow the GitHub delivery below —
+            # the digest/alerts still go to the tracking issue.
+            print(
+                f"GMAIL SEND FAILED ({type(exc).__name__}: {exc}) — "
+                "continuing with GitHub issue delivery"
+            )
     if has_github:
         deliver_github(subject, body)
         delivered = True
