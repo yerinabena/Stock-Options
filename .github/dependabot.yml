@@ -1,0 +1,12 @@
+# Supply-chain and dependency freshness: keep every GitHub Action pinned to
+# the exact SHAs used in .github/workflows/*.yml. Weekly; PRs open only when
+# a newer release exists. No runtime dependencies exist (stdlib-only Python),
+# so this is the only dependency surface to watch.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "deps"
