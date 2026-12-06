@@ -443,6 +443,32 @@ def test_double_bottom_detector():
     assert not r["passes"]
     assert any("BROKE below T1" in m["why"] for m in r["nears"]), r["nears"]
 
+    # --- scenario 2b (F6 quality gate): the retest sinks MORE than 5% below
+    # T1 (105 = -10.3% vs 117, below the 0.95 floor) and never confirms.
+    # The row must be labeled F6 (not plain BROKE), carry the F5-later flag
+    # and the would-have-confirmed counterfactual.
+    daily = daily_from(base_path(117.0, 137.0, 119.0, 132.0)[:6]
+                       + [(idx[date(2025, 4, 29)], 105.0)]
+                       + base_path(117.0, 137.0, 119.0, 132.0)[7:])
+    r = double_bottom_report.detect(daily, [])
+    assert not r["passes"]
+    f6m = [m for m in r["nears"] if m.get("f6")]
+    assert len(f6m) == 1 and "F6 quality gate" in f6m[0]["why"], r["nears"]
+    assert f6m[0]["f5_later"] is True, f6m[0]     # 105 < 0.97*117 = 113.49
+    assert isinstance(f6m[0]["would_rally"], float), f6m[0]
+
+    # --- scenario 2c (F6 boundary): a T2 sitting exactly AT the 5% floor
+    # (111.15 -> use 112.0 = -4.27%, inside the floor) must NOT be gated:
+    # it stays a plain F5 BROKE when it breaks, proving F6 only fires past
+    # the floor (scenario 2 already exercises the -4.3% path; this asserts
+    # the flag is absent there).
+    daily = daily_from(base_path(117.0, 137.0, 119.0, 132.0)[:6]
+                       + [(idx[date(2025, 4, 29)], 112.0)]
+                       + base_path(117.0, 137.0, 119.0, 132.0)[7:])
+    r = double_bottom_report.detect(daily, [])
+    assert not any(m.get("f6") for m in r["nears"]), r["nears"]
+    assert any("BROKE below T1" in m["why"] for m in r["nears"]), r["nears"]
+
     # --- scenario 3: bounce never reaches +10% (peak 126 = +7.7% off 117).
     daily = daily_from(base_path(117.0, 126.0, 119.5, 128.0))
     r = double_bottom_report.detect(daily, [])
