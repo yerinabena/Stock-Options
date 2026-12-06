@@ -22,6 +22,9 @@ from email.message import EmailMessage
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+from sma_common import smtp_send_with_retry  # noqa: E402
 
 REPORTS = [
     ("simulation_gates_2018_to_date.md", "Gate simulation \u2014 full episode detail 2018-01-01 \u2192 date (all 28 tickers, all 4 tiers)"),
@@ -34,6 +37,7 @@ REPORTS = [
     ("sma20m_etf_episode_ledger.md", "ETF 20m SMA episode ledger"),
     ("backtest_200w_results.md", "200w SMA backtest (weekly)"),
     ("sma200w_episode_ledger.md", "200w SMA episode ledger"),
+    ("double_bottom_report.md", "Stock double bottoms below the 50-month SMA (2018-01-01 to date)"),
 ]
 
 
@@ -147,11 +151,17 @@ def main() -> int:
         )
         return 1
     message = build_message(subject, body, reports)
+    address = os.environ["GMAIL_ADDRESS"]
+    password = os.environ["GMAIL_APP_PASSWORD"]
     context = ssl.create_default_context()
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context) as server:
-        server.login(os.environ["GMAIL_ADDRESS"], os.environ["GMAIL_APP_PASSWORD"])
-        server.send_message(message)
-    print(f"emailed {len(reports)} report(s) to " + os.environ.get("RECIPIENT", os.environ["GMAIL_ADDRESS"]))
+
+    def send_once() -> None:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context) as server:
+            server.login(address, password)
+            server.send_message(message)
+
+    smtp_send_with_retry(send_once)
+    print(f"emailed {len(reports)} report(s) to " + os.environ.get("RECIPIENT", address))
     return 0
 
 

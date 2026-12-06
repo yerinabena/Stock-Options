@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))
 
 import drift_guard
+import double_bottom_report
 from backtest_50sma import WINDOW, crossings, qualifies, sma_series
 from drift_guard import (
     completed_months,
@@ -38,6 +39,7 @@ from sma_common import (
     monthly_sma_completed_window,
     rising_check,
     rule_gate,
+    smtp_send_with_retry,
     sma_series as shared_sma_series,
 )
 
@@ -370,6 +372,151 @@ def test_weekly_crossings_denoise() -> None:
     ), "deep episode with span < 60 days must be noise"
 
 
+def _weekdays(start: date, end: date) -> list[date]:
+    days = []
+    d = start
+    while d <= end:
+        if d.weekday() < 5:
+            days.append(d)
+        d += timedelta(days=1)
+    return days
+
+
+def test_double_bottom_detector():
+    """Synthetic fixtures for the confirmed v5 rule set (F1-F5)."""
+    days = _weekdays(date(2015, 1, 1), date(2026, 6, 30))
+    idx = {d: i for i, d in enumerate(days)}
+
+    def daily_from(path: list[tuple[int, float]]) -> list[tuple[date, float]]:
+        """piecewise (day_index, close) anchor path, linearly interpolated."""
+        anchors = sorted(path)
+        out = []
+        for i, d in enumerate(days):
+            # piecewise-linear close at day i
+            lo = max(a for a, _ in anchors if a <= i)
+            hi = min(a for a, _ in anchors if a >= i)
+            clo = dict(anchors)[lo]
+            chi = dict(anchors)[hi]
+            c = clo if hi == lo else clo + (chi - clo) * (i - lo) / (hi - lo)
+            out.append((d, c))
+        return out
+
+    # --- scenario 1: full pass. Flat 100, drop to 78 (T1), bounce to 92
+    # (+17.9%), retest to 79.5 in the <=80.34 zone, rally to 90 (+13%).
+    daily = daily_from(
+        [
+            (0, 100.0),
+            (idx[date(2025, 1, 2)], 100.0),
+            (idx[date(2025, 2, 3)], 78.0),   # T1 zone
+            (idx[date(2025, 2, 10)], 78.0),
+            (idx[date(2025, 3, 14)], 92.0),  # peak, ~15 trading days after T1
+            (idx[date(2025, 4, 15)], 79.5),  # retest zone entry well after 15d
+            (idx[date(2025, 4, 22)], 79.5),
+            (idx[date(2025, 6, 30)], 90.0),  # +13% off T2
+            (len(days) - 1, 90.0),
+        ]
+    )
+    r = double_bottom_report.detect(daily, [])
+    assert r["valid"], "synthetic daily coverage must make the window valid"
+    assert len(r["passes"]) == 1, r["nears"]
+    p = r["passes"][0]
+    assert p["t1_close"] == 78.0 and p["t2_close"] == 79.5, p
+    assert p["rally"] >= 0.10
+
+    # --- scenario 2: lower-low break (F5). Same shape but retest sinks to 74.
+    daily = daily_from(
+        [
+            (0, 100.0),
+            (idx[date(2025, 1, 2)], 100.0),
+            (idx[date(2025, 2, 3)], 78.0),
+            (idx[date(2025, 2, 10)], 78.0),
+            (idx[date(2025, 3, 14)], 92.0),
+            (idx[date(2025, 4, 15)], 79.5),
+            (idx[date(2025, 4, 29)], 74.0),  # < 0.97 * 78 = 75.66
+            (idx[date(2025, 6, 30)], 90.0),
+            (len(days) - 1, 90.0),
+        ]
+    )
+    r = double_bottom_report.detect(daily, [])
+    assert not r["passes"]
+    # The 74.0 lower low itself also spawns a fresh T1 candidate later (fine);
+    # what matters is that the original pattern is reported as BROKEN.
+    assert any("BROKE below T1" in m["why"] for m in r["nears"]), r["nears"]
+
+    # --- scenario 3: bounce never reaches +10%.
+    daily = daily_from(
+        [
+            (0, 100.0),
+            (idx[date(2025, 1, 2)], 100.0),
+            (idx[date(2025, 2, 3)], 78.0),
+            (idx[date(2025, 2, 10)], 78.0),
+            (idx[date(2025, 3, 14)], 84.0),  # only +7.7%
+            (idx[date(2025, 4, 15)], 79.5),
+            (idx[date(2025, 4, 22)], 79.5),
+            (idx[date(2025, 6, 30)], 86.0),
+            (len(days) - 1, 86.0),
+        ]
+    )
+    r = double_bottom_report.detect(daily, [])
+    assert not r["passes"]
+    assert len(r["nears"]) == 1 and "bounce" in r["nears"][0]["why"], r["nears"]
+
+    # --- scenario 4 (F4 churn): only zone entries < 15 trading days after T1,
+    # then the price runs away — no retest, near-miss with 'never entered'.
+    daily = daily_from(
+        [
+            (0, 100.0),
+            (idx[date(2025, 1, 2)], 100.0),
+            (idx[date(2025, 2, 3)], 78.0),
+            (idx[date(2025, 2, 6)], 79.9),   # zone entry at T1+3: churn, skipped
+            (idx[date(2025, 3, 14)], 95.0),  # +21% bounce, then never re-enters
+            (idx[date(2025, 6, 30)], 95.0),
+            (len(days) - 1, 95.0),
+        ]
+    )
+    r = double_bottom_report.detect(daily, [])
+    assert not r["passes"]
+    assert len(r["nears"]) == 1 and "never entered" in r["nears"][0]["why"], r["nears"]
+
+
+def test_smtp_send_with_retry():
+    """Transient drops retry; credential rejection fails fast with guidance."""
+    calls = {"n": 0}
+
+    def flaky():
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise ConnectionError("Connection unexpectedly closed")
+
+    smtp_send_with_retry(flaky, attempts=3, sleep=lambda _s: None)
+    assert calls["n"] == 3, "must retry until success"
+
+    calls["n"] = 0
+
+    def always_down():
+        calls["n"] += 1
+        raise ConnectionError("down")
+
+    try:
+        smtp_send_with_retry(always_down, attempts=3, sleep=lambda _s: None)
+        raise AssertionError("persistent drop must raise")
+    except RuntimeError as exc:
+        assert calls["n"] == 3, "all attempts must be used"
+        assert "App Password" in str(exc) or "GMAIL_APP_PASSWORD" in str(exc)
+
+    import smtplib as _smtplib
+
+    def bad_password():
+        raise _smtplib.SMTPAuthenticationError(535, b"bad credentials")
+
+    try:
+        smtp_send_with_retry(bad_password, attempts=3, sleep=lambda _s: None)
+        raise AssertionError("credential rejection must raise")
+    except RuntimeError as exc:
+        assert "REJECTED the credentials" in str(exc)
+        assert "apppasswords" in str(exc)
+
+
 def main() -> int:
     test_rule_gate()
     test_rising_check()
@@ -385,6 +532,8 @@ def main() -> int:
     test_drift_alarms()
     test_verify_ref()
     test_seal_series_append_only()
+    test_double_bottom_detector()
+    test_smtp_send_with_retry()
     print("selftest_gates: all checks passed")
     return 0
 
