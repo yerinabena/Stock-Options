@@ -1347,9 +1347,17 @@ def main() -> int:
         return 0
     delivered = False
     if has_gmail:
-        send_email(subject, body)
-        print("emailed digest to " + os.environ.get("RECIPIENT", os.environ["GMAIL_ADDRESS"]))
-        delivered = True
+        try:
+            send_email(subject, body)
+            print("emailed digest to " + os.environ.get("RECIPIENT", os.environ["GMAIL_ADDRESS"]))
+            delivered = True
+        except Exception as exc:
+            # A Gmail failure must never swallow the GitHub delivery below —
+            # the digest/alerts still go to the tracking issue.
+            print(
+                f"GMAIL SEND FAILED ({type(exc).__name__}: {exc}) — "
+                "continuing with GitHub issue delivery"
+            )
     if has_github:
         deliver_github(subject, body)
         delivered = True
