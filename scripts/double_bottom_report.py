@@ -1,8 +1,10 @@
-"""Standing double-bottom report — 50-month SMA, both orientations.
+"""Standing double-bottom report — 50-month SMA, uptrend pullback (T1 above).
 
-Primary rule (confirmed by the user, detector hardened across v1-v5):
+Rule (user-mandated; detector hardened across v1-v5; the below-SMA
+orientation was removed 2026-12 after the zero-bias head-to-head showed
+the above-SMA walk converts significantly better, 30.1% vs 18.9%, p=0.0035):
   T1  a >= 15% drawdown trough (close <= 85% of the prior 60-trading-day high,
-      local minimum within +/-10 days) printing while price is BELOW the
+      local minimum within +/-10 days) printing while price is ABOVE the
       50-month SMA (50 completed true month-end closes strictly before the
       day's month).
   Bounce  a rally of >= +10% off T1 (peak = running maximum).
@@ -25,17 +27,18 @@ Feed safety (the v5 structural-gap fixes, kept verbatim):
   F4  zone entries within 15 trading days of T1 are ignored (churn).
   F5  sequential anatomy with lower-low invalidation.
 
-The INVERTED scan (price ABOVE the 50-month SMA at T1 — uptrend pullback
-double bottoms) reuses the identical walk with the single T1-side flip
-(`above=True`); its confirmed table and a near-miss summary are appended
-to the same report file.
-
 Event-level accounting (forensic audit N1/N2/N4): the detection walk is
   untouched; the published tables count EPISODES — same-bottom duplicate
   T1s collapse to one event (N1), continuations where the prior confirmed
   T2 becomes the next T1 are suppressed from the confirmed table and kept
   in a separate audit-trail section (N2), and candidates whose retest
   never formed are summarized instead of listed row by row (N4).
+
+Failure-cost forensics: for every BROKE-below-T1 near-miss the report
+  quantifies what riding the failed pattern would have cost — the loss at
+  the F5 exit trigger (close < 97% of T1), the final break low, and the
+  eventual low within the pattern horizon — per scan and per stock.
+  Pure helpers: failure_cost_row / failure_cost_summary.
 
 Universe is sma_common.STOCKS, so the report auto-expands with the universe.
 Output: double_bottom_report.md at the repo root (attached to the Friday
@@ -49,6 +52,7 @@ Usage:
 from __future__ import annotations
 
 import os
+import statistics
 import sys
 from collections import Counter
 from datetime import date, timedelta
@@ -82,17 +86,11 @@ DEDUP_DAYS = 10             # candidate T1s within 10 days are the same trough
 CASCADE_LINK_DAYS = 3       # T1 within 3d of the prior event's T2 = continuation, not a fresh bottom
 
 RULES_SUMMARY = (
-    f"T1 = >={DRAWDOWN_MAX:.0%} drawdown trough below the {SMA_WINDOW}-month SMA; "
-    f"bounce >={MIN_BOUNCE:.0%}; retest <={RETEST_ZONE:.0%} of T1 at least "
-    f"{SEPARATION_DAYS} trading days later; lower low <{BREAK_LEVEL:.0%} of T1 "
-    f"invalidates; confirmation >={MIN_RALLY:.0%} off T2 within {RALLY_WINDOW} "
-    "trading days."
-)
-
-ABOVE_RULES_SUMMARY = (
-    f"Identical walk with the T1 side flipped: T1 = >={DRAWDOWN_MAX:.0%} drawdown "
-    f"trough while price is ABOVE the {SMA_WINDOW}-month SMA (uptrend pullback); "
-    "every other rule unchanged."
+    f"T1 = >={DRAWDOWN_MAX:.0%} drawdown trough while price is ABOVE the "
+    f"{SMA_WINDOW}-month SMA (uptrend pullback); bounce >={MIN_BOUNCE:.0%}; "
+    f"retest <={RETEST_ZONE:.0%} of T1 at least {SEPARATION_DAYS} trading days "
+    f"later; lower low <{BREAK_LEVEL:.0%} of T1 invalidates; confirmation "
+    f">={MIN_RALLY:.0%} off T2 within {RALLY_WINDOW} trading days."
 )
 
 
@@ -210,13 +208,14 @@ def detect(
     daily: list[tuple[date, float]],
     monthly: list[tuple[date, float]],
     start: date = START,
-    above: bool = False,
 ) -> dict:
     """Run the full detector on one ticker's data. Pure — no network.
 
-    above=False (default): T1 must print BELOW the 50-month SMA (the
-    confirmed distress rule).  above=True: T1 must print ABOVE it (the
-    inverted uptrend-pullback scan).  Every later rule is identical.
+    T1 must print while price is ABOVE the 50-month SMA (uptrend pullback
+    double bottoms).  The below-SMA orientation was removed 2026-12: the
+    zero-bias head-to-head (PR #19/#20 analysis) showed the above-SMA walk
+    converts significantly better (30.1% vs 18.9%, p=0.0035) with far
+    shallower failure tails, so only it is published.
     """
     pts, kind, autopsy = month_points(daily, monthly, start)
     result: dict = {
@@ -233,7 +232,7 @@ def detect(
     n = len(pts)
     cands: list[tuple[int, date, float]] = []
     for k in range(LOOKBACK_HIGH_DAYS, n):
-        d1, c1, b1, _s1, ok = pts[k]
+        d1, c1, _b1, _s1, ok = pts[k]
         if not ok:
             continue
         prior = [c for _d, c, _b, _s, _o in pts[k - LOOKBACK_HIGH_DAYS : k + 1]]
@@ -244,10 +243,7 @@ def detect(
         )
         if c1 > lo:
             continue
-        if above:
-            if c1 <= _s1:  # inverted: T1 strictly above the 50m SMA
-                continue
-        elif not b1:
+        if c1 <= _s1:  # T1 strictly above the 50m SMA (uptrend pullback)
             continue
         cands.append((k, d1, c1))
 
@@ -293,6 +289,10 @@ def detect(
             )
             continue
         if retest is None:
+            # E2: if the 600-day horizon runs past the last data point, the
+            # pattern may still resolve - label it open, not failed.
+            open_end = d1 + timedelta(days=PATTERN_HORIZON_DAYS) > pts[-1][0]
+            suffix = " \u2014 horizon still open at data end" if open_end else ""
             best = None
             for mm in range(jp + 1, min(n, jp + 300)):
                 rel = pts[mm][1] / c1 - 1
@@ -309,6 +309,21 @@ def detect(
                         "why": (
                             "retest never entered "
                             f"{RETEST_ZONE:.0%} zone (closest {best[1]:+.1%})"
+                            f"{suffix}"
+                        ),
+                    }
+                )
+            else:
+                # E1: never lose a candidate silently - with no data after
+                # the peak there is nothing to evaluate; report it unresolved.
+                result["nears"].append(
+                    {
+                        "t1": d1, "t1_close": c1, "peak_date": pts[jp][0],
+                        "peak": peak, "t2": None, "t2_close": None,
+                        "t1_t2_days": None, "sma_at_t2": None,
+                        "why": (
+                            "no data after the peak to evaluate a retest "
+                            f"\u2014 unresolved{suffix}"
                         ),
                     }
                 )
@@ -363,9 +378,7 @@ def fetch_all() -> dict[str, dict]:
     for ticker in STOCKS:
         monthly = fetch_yahoo_closes(ticker, "1mo", "max")
         daily = fetch_yahoo_closes(ticker, "1d", "10y")  # F3: Yahoo caps at 10y
-        res = detect(daily, monthly)
-        res["above"] = detect(daily, monthly, above=True)
-        out[ticker] = res
+        out[ticker] = detect(daily, monthly)
     return out
 
 
@@ -377,10 +390,7 @@ def _collapse_per_ticker(
     dups = 0
     links: list[tuple[str, dict]] = []
     for t, r in sorted(results.items()):
-        if key.startswith("above_"):
-            events = r["above"][key[len("above_"):]]
-        else:
-            events = r[key]
+        events = r[key]
         k, nd, lk = collapse_events(events, cascades=cascades)
         kept.extend((t, e) for e in k)
         dups += nd
@@ -428,6 +438,162 @@ def _mode(why: str) -> str:
     return "other"
 
 
+def failure_cost_row(e: dict, pts: list[tuple]) -> dict:
+    """F5-exit economics for one BROKE-below-T1 near-miss (pure).
+
+    Scenario: a trader buys at T1 and rides the failed pattern. The F5
+    invalidation (close < BREAK_LEVEL * T1) is the exit. This computes:
+      - trigger: the first close below BREAK_LEVEL * T1 after the bounce
+        peak (the day the exit rule fires) and the loss vs T1 there;
+      - break low: the lowest in-zone close (what the near-miss row shows);
+      - eventual low: the lowest close within PATTERN_HORIZON_DAYS of T1
+        (how much worse it got after the exit).
+    """
+    t1, c1, pk_d = e["t1"], e["t1_close"], e["peak_date"]
+    horizon = t1 + timedelta(days=PATTERN_HORIZON_DAYS)
+    trig_d = trig_c = None
+    for d, c, *_rest in pts:
+        if d <= pk_d:
+            continue
+        if c < c1 * BREAK_LEVEL:
+            trig_d, trig_c = d, c
+            break
+    lo, lo_d = c1, t1
+    for d, c, *_rest in pts:
+        if t1 < d <= horizon and c < lo:
+            lo, lo_d = c, d
+    return {
+        "t1": t1, "t1_close": c1,
+        "trig_date": trig_d, "trig_close": trig_c,
+        "break_low_date": e["t2"], "break_low": e["t2_close"],
+        "final_low": lo, "final_low_date": lo_d,
+    }
+
+
+def failure_cost_summary(rows: list[dict]) -> dict | None:
+    """Aggregate per-event F5-exit economics into scan-level stats (pure).
+
+    Returns None when there is nothing measurable (no BROKE rows, or none
+    with a trigger close — an empty/edge case the render must skip).
+    """
+    trig = [r for r in rows if r["trig_close"] is not None]
+    if not trig:
+        return None
+
+    def pct(x: float, base: float) -> float:
+        return (x / base - 1) * 100
+
+    trig_loss = [pct(r["trig_close"], r["t1_close"]) for r in trig]
+    brk_loss = [pct(r["break_low"], r["t1_close"]) for r in rows]
+    extra = [pct(r["final_low"], r["trig_close"]) for r in trig]
+    hold = [(r["trig_date"] - r["t1"]).days for r in trig]
+    return {
+        "n": len(rows),
+        "trig_med": statistics.median(trig_loss),
+        "trig_mean": statistics.fmean(trig_loss),
+        "trig_worst": min(trig_loss),
+        "hold_med": statistics.median(hold),
+        "hold_min": min(hold),
+        "hold_max": max(hold),
+        "brk_med": statistics.median(brk_loss),
+        "brk_worst": min(brk_loss),
+        "extra_med": statistics.median(extra),
+        "extra_worst": min(extra),
+        "kept_falling": sum(1 for x in extra if x < -1),
+        "kept_total": len(extra),
+    }
+
+
+def _failure_cost_section(
+    lines: list[str], results: dict[str, dict], nears: list[tuple[str, dict]],
+    label: str,
+) -> None:
+    """Append the failure-cost forensics section for one scan (E3-guarded)."""
+    rows: list[tuple[str, dict, dict]] = []
+    for t, m in nears:
+        if "BROKE" not in m["why"]:
+            continue
+        rows.append((t, m, failure_cost_row(m, results[t]["pts"])))
+    if not rows:
+        return
+    summary = failure_cost_summary([r for _t, _m, r in rows])
+    if summary is None:
+        return
+    lines.append(
+        f"### Failure-cost forensics \u2014 {label}: riding a BROKE failure "
+        f"({summary['n']} events)"
+    )
+    lines.append("")
+    lines.append(
+        "Scenario: buy at T1, the pattern fails, the F5 invalidation "
+        f"(close < {BREAK_LEVEL:.0%} of T1) is the exit."
+    )
+    lines.append("")
+    lines.append("Metric | Value")
+    lines.append("--- | ---")
+    lines.append(
+        f"Loss at the F5 exit trigger | median {summary['trig_med']:+.1f}%, "
+        f"mean {summary['trig_mean']:+.1f}%, worst {summary['trig_worst']:+.1f}%"
+    )
+    lines.append(
+        f"Time T1 \u2192 exit | median {summary['hold_med']:.0f} days "
+        f"(range {summary['hold_min']}-{summary['hold_max']})"
+    )
+    lines.append(
+        f"Final break low vs T1 | median {summary['brk_med']:+.1f}%, "
+        f"worst {summary['brk_worst']:+.1f}%"
+    )
+    lines.append(
+        f"Extra decline the exit avoided | median {summary['extra_med']:+.1f}% "
+        f"more, max {summary['extra_worst']:+.1f}% more"
+    )
+    lines.append(
+        f"Kept falling after the exit | {summary['kept_falling']} of "
+        f"{summary['kept_total']}"
+    )
+    lines.append("")
+    # Per stock
+    per: dict[str, list[dict]] = {}
+    for t, _m, r in rows:
+        per.setdefault(t, []).append(r)
+    lines.append("Stock | BROKE | exit loss med | exit worst | worst eventual low")
+    lines.append("--- | --- | --- | --- | ---")
+
+    def pct(x: float, base: float) -> float:
+        return (x / base - 1) * 100
+
+    for t in sorted(per, key=lambda k: (-len(per[k]), k)):
+        evs = per[t]
+        tl = [pct(r["trig_close"], r["t1_close"]) for r in evs if r["trig_close"]]
+        el = [pct(r["final_low"], r["t1_close"]) for r in evs]
+        lines.append(
+            f"{t} | {len(evs)} | {statistics.median(tl):+.1f}% | "
+            f"{min(tl):+.1f}% | {min(el):+.1f}%"
+        )
+    lines.append("")
+    # Worst rides detail
+    lines.append("Worst 5 by eventual low:")
+    lines.append("")
+    lines.append("Stock | T1 | Exit | Break low | Eventual low")
+    lines.append("--- | --- | --- | --- | ---")
+    for t, _m, r in sorted(rows, key=lambda x: pct(x[2]["final_low"], x[2]["t1_close"]))[:5]:
+        if r["trig_close"] is None:
+            exit_txt = "no trigger close"
+        else:
+            exit_txt = (
+                f"{r['trig_date']} @ {r['trig_close']:.2f} "
+                f"({pct(r['trig_close'], r['t1_close']):+.1f}%)"
+            )
+        lines.append(
+            f"{t} | {r['t1']} @ {r['t1_close']:.2f} | {exit_txt} "
+            f"| {r['break_low_date']} @ {r['break_low']:.2f} "
+            f"({pct(r['break_low'], r['t1_close']):+.1f}%) "
+            f"| {r['final_low_date']} @ {r['final_low']:.2f} "
+            f"({pct(r['final_low'], r['t1_close']):+.1f}%)"
+        )
+    lines.append("")
+
+
 def _no_retest_summary(
     lines: list[str], title: str, nears: list[tuple[str, dict]]
 ) -> None:
@@ -459,7 +625,9 @@ def render(results: dict[str, dict]) -> str:
     retest never formed move to a compact summary.
     """
     lines: list[str] = []
-    lines.append("# Stock double bottoms \u2014 50-month SMA (below + above price)")
+    lines.append(
+        "# Stock double bottoms \u2014 50-month SMA (T1 above price, uptrend pullback)"
+    )
     lines.append("")
     lines.append(f"Generated: {date.today().isoformat()} | Universe: {len(STOCKS)} stocks")
     lines.append(f"Rules: {RULES_SUMMARY}")
@@ -474,11 +642,11 @@ def render(results: dict[str, dict]) -> str:
     )
     lines.append("")
 
-    # ================= below-SMA scan (the confirmed rule) =================
+    # ================== the scan: T1 above the 50m SMA ======================
     raw_n = sum(len(r["passes"]) for r in results.values())
     passes, dups, links = _collapse_per_ticker(results, "passes")
     lines.append(
-        f"## \u2705 Double bottoms confirmed \u2014 price BELOW the 50m SMA at T1 "
+        f"## \u2705 Double bottoms confirmed \u2014 T1 above the 50m SMA "
         f"({len(passes)} episode signals)"
     )
     lines.append("")
@@ -524,66 +692,22 @@ def render(results: dict[str, dict]) -> str:
         for t, m in nears
         if m["t2"] is None or "never entered" in m["why"]
     ]
-    lines.append(f"## \u274c Near-misses \u2014 retest came but broke a rule ({len(formed)})")
-    lines.append("")
-    lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Failed at")
-    lines.append("--- | --- | --- | --- | --- | --- | ---")
-    for t, m in formed:
-        lines.append(_near_row(t, m))
-    lines.append("")
-    _no_retest_summary(
-        lines,
-        "No-retest candidates \u2014 summary (below-SMA walk: the rally ran away "
-        "or the bounce never reached +10%; nothing to retest)",
-        noretest,
-    )
-
-    # ============ inverted scan: T1 ABOVE the 50m SMA (uptrend pullback) ====
-    araw_n = sum(len(r["above"]["passes"]) for r in results.values())
-    apasses, adups, alinks = _collapse_per_ticker(results, "above_passes")
-    lines.append(
-        f"## \u2705 Double bottoms confirmed \u2014 price ABOVE the 50m SMA at T1 "
-        f"({len(apasses)} episode signals)"
-    )
-    lines.append("")
-    lines.append(f"Rules: {ABOVE_RULES_SUMMARY}")
-    lines.append("")
-    lines.append(
-        f"_Raw walk: {araw_n} candidate rows \u2192 {adups} same-bottom duplicate(s) "
-        f"removed \u2192 {len(alinks)} continuation(s) suppressed \u2192 "
-        f"{len(apasses)} signals._"
-    )
-    lines.append("")
-    lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Rally off T2")
-    lines.append("--- | --- | --- | --- | --- | --- | ---")
-    for t, p in apasses:
-        lines.append(_pass_row(t, p))
-    lines.append("")
-
-    if alinks:
-        lines.append(f"### Continuations \u2014 episode chains suppressed ({len(alinks)})")
+    if formed:  # E3: never render empty section shells
+        lines.append(f"## \u274c Near-misses \u2014 retest came but broke a rule ({len(formed)})")
         lines.append("")
-        lines.append(
-            "The prior confirmed T2 became this pattern's T1: one ongoing episode, "
-            "not a fresh double bottom. Kept here for the audit trail."
+        lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Failed at")
+        lines.append("--- | --- | --- | --- | --- | --- | ---")
+        for t, m in formed:
+            lines.append(_near_row(t, m))
+        lines.append("")
+    if noretest:
+        _no_retest_summary(
+            lines,
+            "No-retest candidates \u2014 summary (the rally ran away or the bounce "
+            "never reached +10%; nothing to retest)",
+            noretest,
         )
-        lines.append("")
-        lines.append("Stock | Prior confirmed T2 | This T1 | T2 | Rally off T2")
-        lines.append("--- | --- | --- | --- | ---")
-        for t, p in alinks:
-            lines.append(
-                f"{t} | {p['cascade_of_t2']} | {p['t1']} @ {p['t1_close']:.2f} "
-                f"| {p['t2']} @ {p['t2_close']:.2f} | +{p['rally'] * 100:.0f}%"
-            )
-        lines.append("")
-
-    anears, _adn, _ = _collapse_per_ticker(results, "above_nears", cascades=False)
-    _no_retest_summary(
-        lines,
-        "Above-SMA near-misses \u2014 summary (full walk identical to the "
-        "below-SMA rules)",
-        anears,
-    )
+    _failure_cost_section(lines, results, nears, "above-SMA")
 
     lines.append("## \U0001F440 Live watch \u2014 price vs the 50-month SMA now")
     lines.append("")
@@ -627,12 +751,9 @@ def main() -> int:
     n_passes = sum(
         len(collapse_events(r["passes"])[0]) for r in results.values()
     )
-    n_above = sum(
-        len(collapse_events(r["above"]["passes"])[0]) for r in results.values()
-    )
     print(
         f"double_bottom_report: wrote {out_path} "
-        f"({n_passes} below-SMA + {n_above} above-SMA episode signals, "
+        f"({n_passes} above-SMA episode signals, "
         f"across {len(results)} stocks; event-level accounting)"
     )
     return 0

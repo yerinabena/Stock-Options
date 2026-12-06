@@ -19,6 +19,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 import drift_guard
 import double_bottom_report
 import email_report
+from double_bottom_report import (
+    failure_cost_row,
+    failure_cost_summary,
+)
 from backtest_50sma import WINDOW, crossings, qualifies, sma_series
 from drift_guard import (
     completed_months,
@@ -384,7 +388,7 @@ def _weekdays(start: date, end: date) -> list[date]:
 
 
 def test_double_bottom_detector():
-    """Synthetic fixtures for the confirmed v5 rule set (F1-F5)."""
+    """Synthetic fixtures for the v5 rule set (F1-F5), above-SMA orientation."""
     days = _weekdays(date(2015, 1, 1), date(2026, 6, 30))
     idx = {d: i for i, d in enumerate(days)}
 
@@ -393,7 +397,6 @@ def test_double_bottom_detector():
         anchors = sorted(path)
         out = []
         for i, d in enumerate(days):
-            # piecewise-linear close at day i
             lo = max(a for a, _ in anchors if a <= i)
             hi = min(a for a, _ in anchors if a >= i)
             clo = dict(anchors)[lo]
@@ -402,112 +405,194 @@ def test_double_bottom_detector():
             out.append((d, c))
         return out
 
-    # --- scenario 1: full pass. Flat 100, drop to 78 (T1), bounce to 92
-    # (+17.9%), retest to 79.5 in the <=80.34 zone, rally to 90 (+13%).
-    daily = daily_from(
-        [
+    def base_path(t1: float, peak: float, retest: float, tail: float) -> list:
+        """Flat 100 (SMA ~100) -> run-up 140 -> trough at t1 (still ABOVE the
+        SMA) -> bounce to peak -> retest -> tail.  Every scenario reuses it."""
+        return [
             (0, 100.0),
-            (idx[date(2025, 1, 2)], 100.0),
-            (idx[date(2025, 2, 3)], 78.0),   # T1 zone
-            (idx[date(2025, 2, 10)], 78.0),
-            (idx[date(2025, 3, 14)], 92.0),  # peak, ~15 trading days after T1
-            (idx[date(2025, 4, 15)], 79.5),  # retest zone entry well after 15d
-            (idx[date(2025, 4, 22)], 79.5),
-            (idx[date(2025, 6, 30)], 90.0),  # +13% off T2
-            (len(days) - 1, 90.0),
+            (idx[date(2024, 6, 3)], 100.0),
+            (idx[date(2025, 1, 2)], 140.0),
+            (idx[date(2025, 2, 3)], t1),
+            (idx[date(2025, 2, 10)], t1),
+            (idx[date(2025, 3, 14)], peak),
+            (idx[date(2025, 4, 15)], retest),
+            (idx[date(2025, 4, 22)], retest),
+            (idx[date(2025, 6, 30)], tail),
+            (len(days) - 1, tail),
         ]
-    )
+
+    # --- scenario 1: full pass.  T1 117 (above the ~100 SMA, -16.4% off the
+    # 140 lookback high), bounce 137 (+17%), retest 119 (<= 1.03*117),
+    # rally 132 (+11% off T2).
+    daily = daily_from(base_path(117.0, 137.0, 119.0, 132.0))
     r = double_bottom_report.detect(daily, [])
     assert r["valid"], "synthetic daily coverage must make the window valid"
     assert len(r["passes"]) == 1, r["nears"]
     p = r["passes"][0]
-    assert p["t1_close"] == 78.0 and p["t2_close"] == 79.5, p
+    assert p["t1_close"] == 117.0 and p["t2_close"] == 119.0, p
     assert p["rally"] >= 0.10
+    for key in ("kind", "valid", "passes", "nears", "pts"):
+        assert key in r, key
 
-    # --- scenario 2: lower-low break (F5). Same shape but retest sinks to 74.
-    daily = daily_from(
-        [
-            (0, 100.0),
-            (idx[date(2025, 1, 2)], 100.0),
-            (idx[date(2025, 2, 3)], 78.0),
-            (idx[date(2025, 2, 10)], 78.0),
-            (idx[date(2025, 3, 14)], 92.0),
-            (idx[date(2025, 4, 15)], 79.5),
-            (idx[date(2025, 4, 29)], 74.0),  # < 0.97 * 78 = 75.66
-            (idx[date(2025, 6, 30)], 90.0),
-            (len(days) - 1, 90.0),
-        ]
-    )
+    # --- scenario 2: lower-low break (F5).  Same shape but the retest sinks
+    # to 112 (< 0.97 * 117 = 113.49).
+    daily = daily_from(base_path(117.0, 137.0, 119.0, 132.0)[:6]
+                       + [(idx[date(2025, 4, 29)], 112.0)]
+                       + base_path(117.0, 137.0, 119.0, 132.0)[7:])
     r = double_bottom_report.detect(daily, [])
     assert not r["passes"]
-    # The 74.0 lower low itself also spawns a fresh T1 candidate later (fine);
-    # what matters is that the original pattern is reported as BROKEN.
     assert any("BROKE below T1" in m["why"] for m in r["nears"]), r["nears"]
 
-    # --- scenario 3: bounce never reaches +10%.
-    daily = daily_from(
-        [
-            (0, 100.0),
-            (idx[date(2025, 1, 2)], 100.0),
-            (idx[date(2025, 2, 3)], 78.0),
-            (idx[date(2025, 2, 10)], 78.0),
-            (idx[date(2025, 3, 14)], 84.0),  # only +7.7%
-            (idx[date(2025, 4, 15)], 79.5),
-            (idx[date(2025, 4, 22)], 79.5),
-            (idx[date(2025, 6, 30)], 86.0),
-            (len(days) - 1, 86.0),
-        ]
-    )
+    # --- scenario 3: bounce never reaches +10% (peak 126 = +7.7% off 117).
+    daily = daily_from(base_path(117.0, 126.0, 119.5, 128.0))
     r = double_bottom_report.detect(daily, [])
     assert not r["passes"]
     assert len(r["nears"]) == 1 and "bounce" in r["nears"][0]["why"], r["nears"]
 
     # --- scenario 4 (F4 churn): only zone entries < 15 trading days after T1,
-    # then the price runs away — no retest, near-miss with 'never entered'.
-    daily = daily_from(
-        [
-            (0, 100.0),
-            (idx[date(2025, 1, 2)], 100.0),
-            (idx[date(2025, 2, 3)], 78.0),
-            (idx[date(2025, 2, 6)], 79.9),   # zone entry at T1+3: churn, skipped
-            (idx[date(2025, 3, 14)], 95.0),  # +21% bounce, then never re-enters
-            (idx[date(2025, 6, 30)], 95.0),
-            (len(days) - 1, 95.0),
-        ]
-    )
+    # then the price runs away - no retest, near-miss with 'never entered'.
+    path = base_path(117.0, 138.0, 119.0, 138.0)
+    path[5] = (idx[date(2025, 2, 6)], 118.9)   # zone entry at T1+3: churn
+    path[6] = (idx[date(2025, 3, 14)], 138.0)  # +18% bounce, never re-enters
+    path[7] = (idx[date(2025, 6, 30)], 138.0)
+    daily = daily_from(path)
     r = double_bottom_report.detect(daily, [])
     assert not r["passes"]
     assert len(r["nears"]) == 1 and "never entered" in r["nears"][0]["why"], r["nears"]
 
-    # --- scenario 5 (inverted scan, above=True): T1 prints while price is
-    # ABOVE the 50-month SMA.  Flat 100 for years (SMA ~100), run-up to 140,
-    # then a 16% drawdown trough at 117 (still far above the SMA).  Bounce to
-    # 137 (+17%), retest to 119 (<= 1.03*117 = 120.5), rally to 132 (+11%).
-    # The same fixture must produce ZERO passes in the default below-mode.
-    daily = daily_from(
-        [
-            (0, 100.0),
-            (idx[date(2024, 6, 3)], 100.0),
-            (idx[date(2025, 1, 2)], 140.0),
-            (idx[date(2025, 2, 3)], 117.0),  # T1 zone, above the 50m SMA
-            (idx[date(2025, 2, 10)], 117.0),
-            (idx[date(2025, 3, 14)], 137.0),  # peak, +17% off T1
-            (idx[date(2025, 4, 15)], 119.0),  # retest zone entry well after 15d
-            (idx[date(2025, 4, 22)], 119.0),
-            (idx[date(2025, 6, 30)], 132.0),  # +11% off T2
-            (len(days) - 1, 132.0),
-        ]
-    )
-    r_below = double_bottom_report.detect(daily, [])
-    r_above = double_bottom_report.detect(daily, [], above=True)
-    assert not r_below["passes"], "above-SMA trough must NOT pass the below rule"
-    assert len(r_above["passes"]) == 1, r_above["nears"]
-    p = r_above["passes"][0]
-    assert p["t1_close"] == 117.0 and p["t2_close"] == 119.0, p
-    assert p["rally"] >= 0.10, p
-    # the inverted result must carry the same structure as the default one
-    for key in ("kind", "valid", "passes", "nears", "pts"):
-        assert key in r_above, key
+    # --- scenario 5 (E1/E2 hardening): a T1 with a valid bounce that runs
+    # into the FINAL data day.  The candidate must surface as an explicit
+    # unresolved near row (never silently dropped), and its 600-day horizon
+    # must be flagged as still open at data end.
+    path = [
+        (0, 100.0),
+        (idx[date(2025, 5, 20)], 100.0),
+        (idx[date(2026, 5, 20)], 140.0),  # lookback high, price above the SMA
+        (idx[date(2026, 6, 8)], 117.0),   # sharp -16.4% drop into the T1 zone
+        (idx[date(2026, 6, 12)], 117.0),  # 5-day zone: one deduped candidate
+        (len(days) - 1, 132.0),           # +12.8% bounce, peaks on the FINAL day
+    ]
+    daily = daily_from(path)
+    r = double_bottom_report.detect(daily, [])
+    assert not r["passes"]
+    assert len(r["nears"]) == 1, r["nears"]
+    assert "unresolved" in r["nears"][0]["why"], r["nears"]
+    assert "horizon still open" in r["nears"][0]["why"], r["nears"]
+
+
+def test_http_get_json_retry():
+    """Transient network failures retry with backoff; permanent 4xx fail fast."""
+    import urllib.error
+
+    from sma_common import http_get_json
+
+    class _Resp:
+        def __init__(self, data: bytes):
+            self._d = data
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return self._d
+
+    sleeps: list[int] = []
+
+    # transient URLError twice, then success
+    calls = {"n": 0}
+
+    def flaky(request, timeout=0):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise urllib.error.URLError("connection reset")
+        return _Resp(b'{"ok": true}')
+
+    out = http_get_json("https://x", attempts=3, sleep=sleeps.append, opener=flaky)
+    assert out == {"ok": True}, out
+    assert calls["n"] == 3 and sleeps == [2, 4], (calls, sleeps)
+
+    # transient HTTP 503 once, then success
+    calls["n"] = 0
+    sleeps.clear()
+
+    def flaky_503(request, timeout=0):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise urllib.error.HTTPError("u", 503, "service unavailable", {}, None)
+        return _Resp(b"[1, 2]")
+
+    assert http_get_json("https://x", attempts=3, sleep=sleeps.append, opener=flaky_503) == [1, 2]
+    assert sleeps == [2], sleeps
+
+    # permanent 404 raises immediately - no retry, no sleep
+    def perm(request, timeout=0):
+        raise urllib.error.HTTPError("u", 404, "not found", {}, None)
+
+    try:
+        http_get_json("https://x", attempts=3, sleep=sleeps.append, opener=perm)
+        raise AssertionError("404 must raise immediately")
+    except urllib.error.HTTPError:
+        pass
+    assert sleeps == [2], sleeps  # unchanged: no sleep was added
+
+    # exhausted transient failures -> RuntimeError naming the attempts
+    def always_down(request, timeout=0):
+        raise TimeoutError("timed out")
+
+    try:
+        http_get_json("https://x", attempts=3, sleep=lambda _s: None, opener=always_down)
+        raise AssertionError("exhaustion must raise")
+    except RuntimeError as exc:
+        assert "3x in a row" in str(exc), exc
+
+
+def test_render_edges():
+    """Render must survive empty results and never print empty shells (E3)."""
+
+    def blank():
+        return {
+            "kind": "DAILY", "autopsy": [], "valid": True,
+            "passes": [], "nears": [], "pts": [],
+        }
+
+    def p(t1: str, t2: str, rally: float = 0.2) -> dict:
+        return {
+            "t1": date.fromisoformat(t1), "t1_close": 100.0,
+            "peak_date": date.fromisoformat(t1), "peak": 110.0,
+            "t2": date.fromisoformat(t2), "t2_close": 101.0,
+            "t1_t2_days": 30, "sma_at_t2": 90.0, "rally": rally,
+        }
+
+    results = {t: blank() for t in double_bottom_report.STOCKS}
+
+    # all-empty: sections with nothing to show must not render shells
+    out = double_bottom_report.render(results)
+    assert "retest came but broke a rule" not in out, "empty shell rendered"
+    assert "No-retest candidates" not in out
+    assert "Continuations" not in out
+    assert "(0 episode signals)" in out
+
+    # one pass + one cascade link + one no-retest near for the first stock
+    first = double_bottom_report.STOCKS[0]
+    ev = p("2025-01-02", "2025-03-03")
+    link = dict(p("2025-03-03", "2025-04-07"), cascade_of_t2=date(2025, 3, 3))
+    near = {
+        "t1": date(2024, 5, 1), "t1_close": 50.0,
+        "peak_date": date(2024, 5, 10), "peak": 53.0,
+        "t2": None, "t2_close": None, "t1_t2_days": None,
+        "sma_at_t2": None, "why": "bounce 7% < 10% before any retest",
+    }
+    results[first]["passes"] = [ev, link]
+    results[first]["nears"] = [near]
+    out = double_bottom_report.render(results)
+    assert "Continuations \u2014 episode chains suppressed (1)" in out, "link missing"
+    assert f"{first} | 2025-03-03 | 2025-03-03 @ 100.00" in out, "link row malformed"
+    assert "retest came but broke a rule" not in out, "near with t2=None misfiled"
+    assert "No-retest candidates" in out, "no-retest summary missing"
+    assert "(1 episode signals)" in out  # the cascade was suppressed
 
 
 def test_collapse_events():
@@ -628,6 +713,52 @@ def test_email_skip_empty_secrets():
                 os.environ[k] = v
 
 
+def test_failure_cost_forensics():
+    """Failure-cost forensics: F5-exit economics must be computed from the
+    trigger (first close < 97% of T1 after the peak), the in-zone break low,
+    and the eventual low inside the pattern horizon - not re-derived from
+    presentation rows."""
+    from datetime import date as _d
+
+    def pt(d, c):
+        return (d, c, c < 100.0, 100.0, True)
+
+    pts = [
+        pt(_d(2024, 1, 2), 100.0),   # T1
+        pt(_d(2024, 2, 15), 112.0),  # bounce peak (+12%)
+        pt(_d(2024, 3, 1), 99.0),    # retest zone entry, no break yet
+        pt(_d(2024, 3, 5), 96.0),    # F5 trigger: first close < 97% of T1
+        pt(_d(2024, 3, 20), 91.0),   # break low
+        pt(_d(2024, 6, 1), 80.0),    # eventual low inside the horizon
+    ]
+    event = {
+        "t1": _d(2024, 1, 2), "t1_close": 100.0,
+        "peak_date": _d(2024, 2, 15), "peak": 112.0,
+        "t2": _d(2024, 3, 20), "t2_close": 91.0,
+        "t1_t2_days": 48, "sma_at_t2": 100.0,
+        "why": "retest BROKE below T1: lower low 91.00 on 2024-03-20",
+    }
+    row = failure_cost_row(event, pts)
+    assert row["trig_date"] == _d(2024, 3, 5)
+    assert row["trig_close"] == 96.0
+    assert row["break_low"] == 91.0
+    assert row["final_low"] == 80.0
+    assert row["final_low_date"] == _d(2024, 6, 1)
+    summary = failure_cost_summary([row])
+    assert summary is not None
+    assert summary["n"] == 1
+    assert abs(summary["trig_med"] - (-4.0)) < 1e-9   # 96/100 - 1
+    assert abs(summary["brk_med"] - (-9.0)) < 1e-9    # 91/100 - 1
+    assert abs(summary["extra_med"] - (80 / 96 - 1) * 100) < 1e-9
+    assert summary["kept_falling"] == 1 and summary["kept_total"] == 1
+    assert summary["hold_med"] == (row["trig_date"] - event["t1"]).days
+    # Edge: no trigger close (pathological row) -> summary None, never crash
+    empty = failure_cost_summary([])
+    assert empty is None
+    r2 = dict(row, trig_close=None, trig_date=None)
+    assert failure_cost_summary([r2]) is None
+
+
 def main() -> int:
     test_rule_gate()
     test_rising_check()
@@ -645,6 +776,9 @@ def main() -> int:
     test_seal_series_append_only()
     test_double_bottom_detector()
     test_collapse_events()
+    test_failure_cost_forensics()
+    test_http_get_json_retry()
+    test_render_edges()
     test_smtp_send_with_retry()
     test_email_skip_empty_secrets()
     print("selftest_gates: all checks passed")
