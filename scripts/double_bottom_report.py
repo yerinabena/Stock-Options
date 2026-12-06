@@ -37,6 +37,12 @@ Event-level accounting (forensic audit N1/N2/N4): the detection walk is
   in a separate audit-trail section (N2), and candidates whose retest
   never formed are summarized instead of listed row by row (N4).
 
+Failure-cost forensics: for every BROKE-below-T1 near-miss the report
+  quantifies what riding the failed pattern would have cost — the loss at
+  the F5 exit trigger (close < 97% of T1), the final break low, and the
+  eventual low within the pattern horizon — per scan and per stock.
+  Pure helpers: failure_cost_row / failure_cost_summary.
+
 Universe is sma_common.STOCKS, so the report auto-expands with the universe.
 Output: double_bottom_report.md at the repo root (attached to the Friday
 ledger email by scripts/email_report.py). DRY_RUN=1 prints to stdout.
@@ -49,6 +55,7 @@ Usage:
 from __future__ import annotations
 
 import os
+import statistics
 import sys
 from collections import Counter
 from datetime import date, timedelta
@@ -447,6 +454,162 @@ def _mode(why: str) -> str:
     return "other"
 
 
+def failure_cost_row(e: dict, pts: list[tuple]) -> dict:
+    """F5-exit economics for one BROKE-below-T1 near-miss (pure).
+
+    Scenario: a trader buys at T1 and rides the failed pattern. The F5
+    invalidation (close < BREAK_LEVEL * T1) is the exit. This computes:
+      - trigger: the first close below BREAK_LEVEL * T1 after the bounce
+        peak (the day the exit rule fires) and the loss vs T1 there;
+      - break low: the lowest in-zone close (what the near-miss row shows);
+      - eventual low: the lowest close within PATTERN_HORIZON_DAYS of T1
+        (how much worse it got after the exit).
+    """
+    t1, c1, pk_d = e["t1"], e["t1_close"], e["peak_date"]
+    horizon = t1 + timedelta(days=PATTERN_HORIZON_DAYS)
+    trig_d = trig_c = None
+    for d, c, *_rest in pts:
+        if d <= pk_d:
+            continue
+        if c < c1 * BREAK_LEVEL:
+            trig_d, trig_c = d, c
+            break
+    lo, lo_d = c1, t1
+    for d, c, *_rest in pts:
+        if t1 < d <= horizon and c < lo:
+            lo, lo_d = c, d
+    return {
+        "t1": t1, "t1_close": c1,
+        "trig_date": trig_d, "trig_close": trig_c,
+        "break_low_date": e["t2"], "break_low": e["t2_close"],
+        "final_low": lo, "final_low_date": lo_d,
+    }
+
+
+def failure_cost_summary(rows: list[dict]) -> dict | None:
+    """Aggregate per-event F5-exit economics into scan-level stats (pure).
+
+    Returns None when there is nothing measurable (no BROKE rows, or none
+    with a trigger close — an empty/edge case the render must skip).
+    """
+    trig = [r for r in rows if r["trig_close"] is not None]
+    if not trig:
+        return None
+
+    def pct(x: float, base: float) -> float:
+        return (x / base - 1) * 100
+
+    trig_loss = [pct(r["trig_close"], r["t1_close"]) for r in trig]
+    brk_loss = [pct(r["break_low"], r["t1_close"]) for r in rows]
+    extra = [pct(r["final_low"], r["trig_close"]) for r in trig]
+    hold = [(r["trig_date"] - r["t1"]).days for r in trig]
+    return {
+        "n": len(rows),
+        "trig_med": statistics.median(trig_loss),
+        "trig_mean": statistics.fmean(trig_loss),
+        "trig_worst": min(trig_loss),
+        "hold_med": statistics.median(hold),
+        "hold_min": min(hold),
+        "hold_max": max(hold),
+        "brk_med": statistics.median(brk_loss),
+        "brk_worst": min(brk_loss),
+        "extra_med": statistics.median(extra),
+        "extra_worst": min(extra),
+        "kept_falling": sum(1 for x in extra if x < -1),
+        "kept_total": len(extra),
+    }
+
+
+def _failure_cost_section(
+    lines: list[str], results: dict[str, dict], nears: list[tuple[str, dict]],
+    label: str,
+) -> None:
+    """Append the failure-cost forensics section for one scan (E3-guarded)."""
+    rows: list[tuple[str, dict, dict]] = []
+    for t, m in nears:
+        if "BROKE" not in m["why"]:
+            continue
+        rows.append((t, m, failure_cost_row(m, results[t]["pts"])))
+    if not rows:
+        return
+    summary = failure_cost_summary([r for _t, _m, r in rows])
+    if summary is None:
+        return
+    lines.append(
+        f"### Failure-cost forensics \u2014 {label}: riding a BROKE failure "
+        f"({summary['n']} events)"
+    )
+    lines.append("")
+    lines.append(
+        "Scenario: buy at T1, the pattern fails, the F5 invalidation "
+        f"(close < {BREAK_LEVEL:.0%} of T1) is the exit."
+    )
+    lines.append("")
+    lines.append("Metric | Value")
+    lines.append("--- | ---")
+    lines.append(
+        f"Loss at the F5 exit trigger | median {summary['trig_med']:+.1f}%, "
+        f"mean {summary['trig_mean']:+.1f}%, worst {summary['trig_worst']:+.1f}%"
+    )
+    lines.append(
+        f"Time T1 \u2192 exit | median {summary['hold_med']:.0f} days "
+        f"(range {summary['hold_min']}-{summary['hold_max']})"
+    )
+    lines.append(
+        f"Final break low vs T1 | median {summary['brk_med']:+.1f}%, "
+        f"worst {summary['brk_worst']:+.1f}%"
+    )
+    lines.append(
+        f"Extra decline the exit avoided | median {summary['extra_med']:+.1f}% "
+        f"more, max {summary['extra_worst']:+.1f}% more"
+    )
+    lines.append(
+        f"Kept falling after the exit | {summary['kept_falling']} of "
+        f"{summary['kept_total']}"
+    )
+    lines.append("")
+    # Per stock
+    per: dict[str, list[dict]] = {}
+    for t, _m, r in rows:
+        per.setdefault(t, []).append(r)
+    lines.append("Stock | BROKE | exit loss med | exit worst | worst eventual low")
+    lines.append("--- | --- | --- | --- | ---")
+
+    def pct(x: float, base: float) -> float:
+        return (x / base - 1) * 100
+
+    for t in sorted(per, key=lambda k: (-len(per[k]), k)):
+        evs = per[t]
+        tl = [pct(r["trig_close"], r["t1_close"]) for r in evs if r["trig_close"]]
+        el = [pct(r["final_low"], r["t1_close"]) for r in evs]
+        lines.append(
+            f"{t} | {len(evs)} | {statistics.median(tl):+.1f}% | "
+            f"{min(tl):+.1f}% | {min(el):+.1f}%"
+        )
+    lines.append("")
+    # Worst rides detail
+    lines.append("Worst 5 by eventual low:")
+    lines.append("")
+    lines.append("Stock | T1 | Exit | Break low | Eventual low")
+    lines.append("--- | --- | --- | --- | ---")
+    for t, _m, r in sorted(rows, key=lambda x: pct(x[2]["final_low"], x[2]["t1_close"]))[:5]:
+        if r["trig_close"] is None:
+            exit_txt = "no trigger close"
+        else:
+            exit_txt = (
+                f"{r['trig_date']} @ {r['trig_close']:.2f} "
+                f"({pct(r['trig_close'], r['t1_close']):+.1f}%)"
+            )
+        lines.append(
+            f"{t} | {r['t1']} @ {r['t1_close']:.2f} | {exit_txt} "
+            f"| {r['break_low_date']} @ {r['break_low']:.2f} "
+            f"({pct(r['break_low'], r['t1_close']):+.1f}%) "
+            f"| {r['final_low_date']} @ {r['final_low']:.2f} "
+            f"({pct(r['final_low'], r['t1_close']):+.1f}%)"
+        )
+    lines.append("")
+
+
 def _no_retest_summary(
     lines: list[str], title: str, nears: list[tuple[str, dict]]
 ) -> None:
@@ -558,6 +721,7 @@ def render(results: dict[str, dict]) -> str:
             "or the bounce never reached +10%; nothing to retest)",
             noretest,
         )
+    _failure_cost_section(lines, results, nears, "below-SMA")
 
     # ============ inverted scan: T1 ABOVE the 50m SMA (uptrend pullback) ====
     araw_n = sum(len(r["above"]["passes"]) for r in results.values())
@@ -606,6 +770,7 @@ def render(results: dict[str, dict]) -> str:
             "below-SMA rules)",
             anears,
         )
+    _failure_cost_section(lines, results, anears, "above-SMA")
 
     lines.append("## \U0001F440 Live watch \u2014 price vs the 50-month SMA now")
     lines.append("")

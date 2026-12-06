@@ -19,6 +19,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 import drift_guard
 import double_bottom_report
 import email_report
+from double_bottom_report import (
+    failure_cost_row,
+    failure_cost_summary,
+)
 from backtest_50sma import WINDOW, crossings, qualifies, sma_series
 from drift_guard import (
     completed_months,
@@ -765,6 +769,52 @@ def test_email_skip_empty_secrets():
                 os.environ[k] = v
 
 
+def test_failure_cost_forensics():
+    """Failure-cost forensics: F5-exit economics must be computed from the
+    trigger (first close < 97% of T1 after the peak), the in-zone break low,
+    and the eventual low inside the pattern horizon - not re-derived from
+    presentation rows."""
+    from datetime import date as _d
+
+    def pt(d, c):
+        return (d, c, c < 100.0, 100.0, True)
+
+    pts = [
+        pt(_d(2024, 1, 2), 100.0),   # T1
+        pt(_d(2024, 2, 15), 112.0),  # bounce peak (+12%)
+        pt(_d(2024, 3, 1), 99.0),    # retest zone entry, no break yet
+        pt(_d(2024, 3, 5), 96.0),    # F5 trigger: first close < 97% of T1
+        pt(_d(2024, 3, 20), 91.0),   # break low
+        pt(_d(2024, 6, 1), 80.0),    # eventual low inside the horizon
+    ]
+    event = {
+        "t1": _d(2024, 1, 2), "t1_close": 100.0,
+        "peak_date": _d(2024, 2, 15), "peak": 112.0,
+        "t2": _d(2024, 3, 20), "t2_close": 91.0,
+        "t1_t2_days": 48, "sma_at_t2": 100.0,
+        "why": "retest BROKE below T1: lower low 91.00 on 2024-03-20",
+    }
+    row = failure_cost_row(event, pts)
+    assert row["trig_date"] == _d(2024, 3, 5)
+    assert row["trig_close"] == 96.0
+    assert row["break_low"] == 91.0
+    assert row["final_low"] == 80.0
+    assert row["final_low_date"] == _d(2024, 6, 1)
+    summary = failure_cost_summary([row])
+    assert summary is not None
+    assert summary["n"] == 1
+    assert abs(summary["trig_med"] - (-4.0)) < 1e-9   # 96/100 - 1
+    assert abs(summary["brk_med"] - (-9.0)) < 1e-9    # 91/100 - 1
+    assert abs(summary["extra_med"] - (80 / 96 - 1) * 100) < 1e-9
+    assert summary["kept_falling"] == 1 and summary["kept_total"] == 1
+    assert summary["hold_med"] == (row["trig_date"] - event["t1"]).days
+    # Edge: no trigger close (pathological row) -> summary None, never crash
+    empty = failure_cost_summary([])
+    assert empty is None
+    r2 = dict(row, trig_close=None, trig_date=None)
+    assert failure_cost_summary([r2]) is None
+
+
 def main() -> int:
     test_rule_gate()
     test_rising_check()
@@ -782,6 +832,7 @@ def main() -> int:
     test_seal_series_append_only()
     test_double_bottom_detector()
     test_collapse_events()
+    test_failure_cost_forensics()
     test_http_get_json_retry()
     test_render_edges()
     test_smtp_send_with_retry()
