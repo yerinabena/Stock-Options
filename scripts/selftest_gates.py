@@ -479,6 +479,36 @@ def test_double_bottom_detector():
     assert not r["passes"]
     assert len(r["nears"]) == 1 and "never entered" in r["nears"][0]["why"], r["nears"]
 
+    # --- scenario 5 (inverted scan, above=True): T1 prints while price is
+    # ABOVE the 50-month SMA.  Flat 100 for years (SMA ~100), run-up to 140,
+    # then a 16% drawdown trough at 117 (still far above the SMA).  Bounce to
+    # 137 (+17%), retest to 119 (<= 1.03*117 = 120.5), rally to 132 (+11%).
+    # The same fixture must produce ZERO passes in the default below-mode.
+    daily = daily_from(
+        [
+            (0, 100.0),
+            (idx[date(2024, 6, 3)], 100.0),
+            (idx[date(2025, 1, 2)], 140.0),
+            (idx[date(2025, 2, 3)], 117.0),  # T1 zone, above the 50m SMA
+            (idx[date(2025, 2, 10)], 117.0),
+            (idx[date(2025, 3, 14)], 137.0),  # peak, +17% off T1
+            (idx[date(2025, 4, 15)], 119.0),  # retest zone entry well after 15d
+            (idx[date(2025, 4, 22)], 119.0),
+            (idx[date(2025, 6, 30)], 132.0),  # +11% off T2
+            (len(days) - 1, 132.0),
+        ]
+    )
+    r_below = double_bottom_report.detect(daily, [])
+    r_above = double_bottom_report.detect(daily, [], above=True)
+    assert not r_below["passes"], "above-SMA trough must NOT pass the below rule"
+    assert len(r_above["passes"]) == 1, r_above["nears"]
+    p = r_above["passes"][0]
+    assert p["t1_close"] == 117.0 and p["t2_close"] == 119.0, p
+    assert p["rally"] >= 0.10, p
+    # the inverted result must carry the same structure as the default one
+    for key in ("kind", "valid", "passes", "nears", "pts"):
+        assert key in r_above, key
+
 
 def test_smtp_send_with_retry():
     """Transient drops retry; credential rejection fails fast with guidance."""
