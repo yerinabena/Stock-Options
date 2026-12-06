@@ -1,6 +1,6 @@
-"""Standing double-bottom report — 50-month SMA above price.
+"""Standing double-bottom report — 50-month SMA, both orientations.
 
-Pattern (rule confirmed by the user, detector hardened across v1-v5):
+Primary rule (confirmed by the user, detector hardened across v1-v5):
   T1  a >= 15% drawdown trough (close <= 85% of the prior 60-trading-day high,
       local minimum within +/-10 days) printing while price is BELOW the
       50-month SMA (50 completed true month-end closes strictly before the
@@ -24,6 +24,11 @@ Feed safety (the v5 structural-gap fixes, kept verbatim):
       tickers become valid around Mar 2021.
   F4  zone entries within 15 trading days of T1 are ignored (churn).
   F5  sequential anatomy with lower-low invalidation.
+
+The INVERTED scan (price ABOVE the 50-month SMA at T1 — uptrend pullback
+double bottoms) reuses the identical walk with the single T1-side flip
+(`above=True`); its confirmed table and a near-miss summary are appended
+to the same report file.
 
 Universe is sma_common.STOCKS, so the report auto-expands with the universe.
 Output: double_bottom_report.md at the repo root (attached to the Friday
@@ -74,6 +79,12 @@ RULES_SUMMARY = (
     f"{SEPARATION_DAYS} trading days later; lower low <{BREAK_LEVEL:.0%} of T1 "
     f"invalidates; confirmation >={MIN_RALLY:.0%} off T2 within {RALLY_WINDOW} "
     "trading days."
+)
+
+ABOVE_RULES_SUMMARY = (
+    f"Identical walk with the T1 side flipped: T1 = >={DRAWDOWN_MAX:.0%} drawdown "
+    f"trough while price is ABOVE the {SMA_WINDOW}-month SMA (uptrend pullback); "
+    "every other rule unchanged."
 )
 
 
@@ -133,8 +144,14 @@ def detect(
     daily: list[tuple[date, float]],
     monthly: list[tuple[date, float]],
     start: date = START,
+    above: bool = False,
 ) -> dict:
-    """Run the full detector on one ticker's data. Pure — no network."""
+    """Run the full detector on one ticker's data. Pure — no network.
+
+    above=False (default): T1 must print BELOW the 50-month SMA (the
+    confirmed distress rule).  above=True: T1 must print ABOVE it (the
+    inverted uptrend-pullback scan).  Every later rule is identical.
+    """
     pts, kind, autopsy = month_points(daily, monthly, start)
     result: dict = {
         "kind": kind,
@@ -161,7 +178,10 @@ def detect(
         )
         if c1 > lo:
             continue
-        if not b1:
+        if above:
+            if c1 <= _s1:  # inverted: T1 strictly above the 50m SMA
+                continue
+        elif not b1:
             continue
         cands.append((k, d1, c1))
 
@@ -277,7 +297,9 @@ def fetch_all() -> dict[str, dict]:
     for ticker in STOCKS:
         monthly = fetch_yahoo_closes(ticker, "1mo", "max")
         daily = fetch_yahoo_closes(ticker, "1d", "10y")  # F3: Yahoo caps at 10y
-        out[ticker] = detect(daily, monthly)
+        res = detect(daily, monthly)
+        res["above"] = detect(daily, monthly, above=True)
+        out[ticker] = res
     return out
 
 
@@ -333,6 +355,61 @@ def render(results: dict[str, dict]) -> str:
             )
     lines.append("")
 
+    # --- inverted scan: T1 printed ABOVE the 50-month SMA (uptrend pullback) ---
+    apasses = [
+        (t, p) for t, r in sorted(results.items()) for p in r["above"]["passes"]
+    ]
+    lines.append(
+        f"## \u2705 Double bottoms confirmed \u2014 price ABOVE the 50m SMA at T1 "
+        f"({len(apasses)})"
+    )
+    lines.append("")
+    lines.append(f"Rules: {ABOVE_RULES_SUMMARY}")
+    lines.append("")
+    lines.append("Stock | T1 | Peak | T2 | T1\u2192T2 | 50m SMA at T2 | Rally off T2")
+    lines.append("--- | --- | --- | --- | --- | --- | ---")
+    for t, p in sorted(apasses, key=lambda x: (x[0], x[1]["t1"])):
+        lines.append(
+            f"{t} | {p['t1']} @ {p['t1_close']:.2f} "
+            f"| {p['peak_date']} @ {p['peak']:.2f} (+{(p['peak'] / p['t1_close'] - 1) * 100:.0f}%) "
+            f"| {p['t2']} @ {p['t2_close']:.2f} ({(p['t2_close'] / p['t1_close'] - 1) * 100:+.1f}%) "
+            f"| {p['t1_t2_days']} days "
+            f"| {p['sma_at_t2']:.2f} (price {(p['t2_close'] / p['sma_at_t2'] - 1) * 100:+.1f}%) "
+            f"| +{p['rally'] * 100:.0f}%"
+        )
+    lines.append("")
+
+    anears = [(t, m) for t, r in sorted(results.items()) for m in r["above"]["nears"]]
+
+    def _mode(why: str) -> str:
+        if "BROKE" in why:
+            return "BROKE below T1"
+        if "never entered" in why:
+            return "never retested (churn)"
+        if why.startswith("bounce"):
+            return "bounce <10%"
+        if why.startswith("rally"):
+            return "rally off T2 <10%"
+        return "other"
+
+    modes = Counter(_mode(m["why"]) for _t, m in anears)
+    per_stock = Counter(t for t, _m in anears)
+    lines.append(
+        f"### Above-SMA near-misses \u2014 summary ({len(anears)} candidates, "
+        "full walk identical to the below-SMA rules)"
+    )
+    lines.append("")
+    lines.append("Failure mode | Count")
+    lines.append("--- | ---")
+    for mode, cnt in modes.most_common():
+        lines.append(f"{mode} | {cnt}")
+    lines.append("")
+    lines.append("Stock | Near-misses")
+    lines.append("--- | ---")
+    for t, cnt in per_stock.most_common():
+        lines.append(f"{t} | {cnt}")
+    lines.append("")
+
     lines.append("## 👀 Live watch — price vs the 50-month SMA now")
     lines.append("")
     lines.append("Stock | Close | 50m SMA | Depth | Note")
@@ -370,9 +447,11 @@ def main() -> int:
     out_path = REPO_ROOT / "double_bottom_report.md"
     out_path.write_text(report)
     n_passes = sum(len(r["passes"]) for r in results.values())
+    n_above = sum(len(r["above"]["passes"]) for r in results.values())
     print(
         f"double_bottom_report: wrote {out_path} "
-        f"({n_passes} confirmed double bottoms across {len(results)} stocks)"
+        f"({n_passes} confirmed below-SMA double bottoms, "
+        f"{n_above} above-SMA, across {len(results)} stocks)"
     )
     return 0
 
