@@ -32,8 +32,7 @@ for code, title, tks, k in LEDGERS:
         if p['streak'] == NEED[k] - 1 and p['p_above'] >= MIN_ODDS and p['days_left'] <= MAX_DAYS:
             hits.append(dict(kind='pre_recovery', rule='best', ledger=code, title=title, ticker=t, ref_date=str(period_end(k)),
                              period_end=str(period_end(k)), price=p['price'], required=p['required'], gap=p['gap'], odds=p['p_above'],
-                             days_left=p['days_left'], streak=p['streak'], need=NEED[k], slid=str(ep[-1]['date']), deep=ep[-1]['deep'],
-                             ch6=ep[-1].get('ch6')))
+                             days_left=p['days_left'], streak=p['streak'], need=NEED[k], slid=str(ep[-1]['date']), deep=ep[-1]['deep']))
 seen = {alertlog._key(e) for e in alertlog.load()}
 new = [h for h in hits if alertlog._key(h) not in seen]
 alertlog.append(new, today)
@@ -44,12 +43,12 @@ if new:
     rows = ''.join(f"<tr><td>{h['ledger']} {h['title']}</td><td><b>{h['ticker']}</b>{' ⚠ UNVERIFIED' if h['ticker'] in UNVERIFIED else ''}</td>"
                    f"<td>{h['slid']}</td><td>{pc(h['deep'])}</td><td>{h['price']:.2f}</td><td><b>{h['required']:.2f}</b></td><td>{pc(h['gap'])}</td>"
                    f"<td>{h['period_end']} ({h['days_left']} trading days)</td><td>{h['streak']} of {h['need']}</td><td><b>{h['odds']:.0%}</b></td>"
-                   f"<td>{pc(h['ch6']) if h['ch6'] is not None else 'n/a'}</td></tr>" for h in sorted(new, key=lambda h: -h['odds']))
+                   "</tr>" for h in sorted(new, key=lambda h: -h['odds']))
     open('prealert.html', 'w', encoding='utf-8').write(
         f"<h2>🔔 Pre-recovery: the next close can confirm — {today}</h2>"
         "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
         "<th>Price now</th><th>Close needed at period end</th><th>Distance</th><th>Deciding close</th><th>Closes above so far</th>"
-        "<th>Odds of confirming</th><th>6-month change</th></tr>" + rows + "</table>"
+        "<th>Odds of confirming</th></tr>" + rows + "</table>"
         "<p>NOT a confirmed recovery yet. The recovery confirms only if the stock closes at or above 'Close needed' on the deciding close "
         "(month-end for 20/50-month lists, the 14-day bar's last Friday for 200-week). 'Close needed' is exact; the odds are rough "
         "(random walk on the stock's own 60-day volatility; historically within 0–9 points, slightly optimistic in the 10–40% range). "

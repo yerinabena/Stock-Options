@@ -56,7 +56,6 @@ def main():
             ('Recovered', lambda r: f"{r['rec']} ({pc(r['recgap'])})" if r['rec'] != 'None' else 'ONGOING'),
             ('Beat market 6m', lambda r: (f"{float(r['rs']):+.1%}" if r.get('rs') not in (None, 'None') else 'n/a')),
             ('Volume vs before (info)', lambda r: (f"{float(r['vol_ratio']):.2f}x" if r.get('vol_ratio') not in (None, 'None') else 'n/a')),
-            ('6-month change (tag)', lambda r: (f"{float(r['ch6']):+.1%}" if r.get('ch6') not in (None, 'None') else 'n/a')),
             ('Rise from dip low (tag)', lambda r: (('⚠️ Weak bounce: ' if r.get('weak') in (True, 'True') else '') + f"{float(r['bounce']):+.1%}") if r.get('bounce') not in (None, 'None') else 'n/a'),
             ('Live now (not yet confirmed)', lambda r: r.get('live', 'n/a'))]
     DESC = {'current': "CURRENT rules — drop ≤ −1% or ≥2 bars below, span ≥ 60 days; recovery = 1 completed close above the SMA.",
@@ -78,8 +77,6 @@ def main():
                  "In 2018–2026 data on today's stocks (in-sample; ⭐ was chosen after testing about 20 filters on the same data), ⭐ recoveries fell back "
                  "below the SMA within 3 months (13 weeks for 200w) 20% of the time vs 41% for unstarred. Part of this is mechanical "
                  "(a close 5% above the SMA must fall further to cross back). No evidence that ⭐ stocks beat unstarred ones over 12 months.</p>"
-                 "<p><b>6-month change (information only — every alert is still sent):</b> close vs 126 trading days earlier. "
-                 "Backtest (175 BEST 200-week stock recoveries, 2018–2025, in-sample): positive 87% higher 12 months later vs 83% for all; within noise, tracked live.</p>"
                  "<p><b>⚠️ Weak bounce (information only):</b> the recovery close is less than 25% above the lowest close of the dip. "
                  "Backtest (330 unique BEST stock recoveries, 2018–2025, in-sample thresholds): weak bounces were higher 12 months later 67% of the time (95% range 57–77%, same as random entry); "
                  "bounces of 50%+ were higher 84% (78–90%). Tracked live.</p>")
@@ -139,7 +136,7 @@ def main():
     # ---------- ALERT LOG (permanent) + live scorecard ----------
     import alertlog
     log_rows = [dict(kind='recovery', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['rec'], price=res[r['ticker']]['live']['price'] if False else None,
-                     star=r.get('star'), ch6=r.get('ch6'), bounce=r.get('bounce'), weak=r.get('weak')) for r in rec if not r.get('repeat')]
+                     star=r.get('star'), bounce=r.get('bounce'), weak=r.get('weak')) for r in rec if not r.get('repeat')]
     for lr in log_rows:   # price at the confirming close
         t = lr['ticker']; lr['price'] = next((c for dd, c in _eng.LAST_DAILY[t] if str(dd) == lr['ref_date']), None)
     log_rows += [dict(kind='new_episode', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['qdate']) for r in new if not r.get('repeat')]

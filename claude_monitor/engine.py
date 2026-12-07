@@ -263,7 +263,6 @@ def annotate_quality(res, daily_all):
                     before = [v for dd, v in vol.items() if e['date'] - timedelta(days=120) <= dd < e['date']]
                     # TAGS (info only, added 2026-12-03; backtest 175 BEST-200w stock recoveries 2018-25: 86-87% higher at 12m vs 83% all; unproven)
                     cl = [c for dd, c in d if dd <= ref]
-                    e['ch6'] = (cl[-1] / cl[-127] - 1) if len(cl) >= 127 else None
                     # BOUNCE tag (info only, added 2026-12-07): rise from the lowest daily close since the episode began.
                     # Backtest 330 unique BEST stock recoveries 2018-25: <25% won 67% at 12m (95% range 57-77%, = random),
                     # >=50% won 84% (78-90%). Thresholds set in-sample; tracked live in alert_log.
