@@ -1,6 +1,6 @@
 # 20-month SMA episode ledger — 10 ETFs (post-50m-recovery, rolling)
 
-Window: 2018-01-01 to 2026-12-06. Same episode format and
+Window: 2018-01-01 to 2026-12-07. Same episode format and
 de-noise rule as the 50-month ETF ledger and the 20-month stock ledger.
 Crossing = month-end close falls below its 20-month SMA after being at or
 above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below

@@ -10,7 +10,7 @@
 - drift-guard: 336 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -26,7 +26,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 284 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -42,7 +42,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 305 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -56,7 +56,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 333 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -70,7 +70,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 225 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -84,7 +84,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 306 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -98,7 +98,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 336 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -112,7 +112,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 253 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -126,7 +126,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 336 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -142,7 +142,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 335 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -158,7 +158,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 249 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -172,9 +172,9 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 33 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2024-03-20 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
-Insufficient history for the 200w SMA (141 completed weekly bars; need 200+).
+Insufficient history for the 200w SMA (142 completed weekly bars; need 200+).
 
 ## AMAT — Applied Materials Inc.
 
@@ -186,7 +186,7 @@ Insufficient history for the 200w SMA (141 completed weekly bars; need 200+).
 - drift-guard: 249 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -200,7 +200,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 249 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -216,7 +216,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 150 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -230,7 +230,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 208 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -244,12 +244,12 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 75 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 2 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 2 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Fri 2025-01-03 | 47.07 | 47.38 | -0.65% | 18 | 126 days | Fri 2025-05-09 (recovered +0.25% above SMA) | -17.69% on Fri 2025-04-04 | ref 47.07 OK
-2 | Fri 2025-11-14 | 43.17 | 45.80 | -5.73% | 55 | 378 days so far | ONGOING as of Fri 2026-11-27 | -35.42% on Thu 2026-06-18 | ref 43.17 OK
+2 | Fri 2025-11-14 | 43.17 | 45.80 | -5.73% | 56 | 385 days so far | ONGOING as of Fri 2026-12-04 | -35.42% on Thu 2026-06-18 | ref 43.17 OK
 
 ## CDNS — Cadence Design Systems Inc.
 
@@ -261,7 +261,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 238 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -275,9 +275,9 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 18 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2025-06-12 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
-Insufficient history for the 200w SMA (77 completed weekly bars; need 200+).
+Insufficient history for the 200w SMA (78 completed weekly bars; need 200+).
 
 ## CRWD — CrowdStrike Holdings Inc.
 
@@ -289,7 +289,7 @@ Insufficient history for the 200w SMA (77 completed weekly bars; need 200+).
 - drift-guard: 90 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -305,7 +305,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 442 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 4 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -324,7 +324,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 87 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -340,7 +340,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 124 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -354,7 +354,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 316 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 3 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -372,7 +372,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 204 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -386,7 +386,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 248 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 3 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -403,7 +403,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 341 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 4 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -422,7 +422,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 60 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-15 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -435,7 +435,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 252 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -449,7 +449,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 444 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 3 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -467,7 +467,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 110 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 4 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 4 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -486,7 +486,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 244 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -500,7 +500,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 249 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 3 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -518,7 +518,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 335 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -532,7 +532,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 116 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 3 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 3 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -550,11 +550,11 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 244 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Fri 2026-09-18 | 147.61 | 149.98 | -1.58% | 11 | 70 days so far | ONGOING as of Fri 2026-11-27 | -33.42% on Fri 2026-11-20 | ref 147.61 OK
+1 | Fri 2026-09-18 | 147.61 | 149.98 | -1.58% | 12 | 77 days so far | ONGOING as of Fri 2026-12-04 | -35.89% on Fri 2026-12-04 | ref 147.61 OK
 
 ## PANW — Palo Alto Networks Inc.
 
@@ -566,7 +566,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 172 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -580,7 +580,7 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 75 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
 No week-end close slid below the 200w SMA on or after 2018-01-01.
 
@@ -594,9 +594,9 @@ No week-end close slid below the 200w SMA on or after 2018-01-01.
 - drift-guard: 5 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2026-07-10 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 0 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 0 verified alert(s)
 
-Insufficient history for the 200w SMA (21 completed weekly bars; need 200+).
+Insufficient history for the 200w SMA (22 completed weekly bars; need 200+).
 
 ## TSM — Taiwan Semiconductor Manufacturing ADR
 
@@ -608,7 +608,7 @@ Insufficient history for the 200w SMA (21 completed weekly bars; need 200+).
 - drift-guard: 350 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 2 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 2 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -625,7 +625,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 125 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 2 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 2 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -642,7 +642,7 @@ Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | De
 - drift-guard: 249 sealed baseline bar(s) visible, 0 alarm(s)
 - cross-source coverage: 2021-12-06 to 2026-12-04
 
-### 200-week SMA episode ledger 2018-01-01 to 2026-11-27: 1 verified alert(s)
+### 200-week SMA episode ledger 2018-01-01 to 2026-12-04: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -699,7 +699,7 @@ TXN | Fri 2026-12-04 | 282.19 | 226.48 | 198.17 | 112.06 | above all 3 | +7.41% 
 
 Passing (included in all consolidated tables): XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI, AAPL.
 
-## Consolidated 200-week SMA episode ledger (2018-01-01 → 2026-11-27) — passing tickers only
+## Consolidated 200-week SMA episode ledger (2018-01-01 → 2026-12-04) — passing tickers only
 
 Ticker | # | Slid below | Close | 200w SMA | Gap | Weeks | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -722,46 +722,46 @@ Rule check per ticker: the established pass rule gate (price above the 20m/50m/2
 
 Ticker | Last week-end | Close | 200w SMA | Gap now | Price vs 200w | Gate verdict
 --- | --- | --- | --- | --- | --- | ---
-XLP | 2026-11-27 | 92.62 | 78.89 | +17.40% | above | PASS
-RSP | 2026-11-27 | 219.78 | 176.29 | +24.67% | above | PASS
-SOXX | 2026-11-27 | 137.60 | 89.59 | +53.60% | above | PASS
-QQQ | 2026-11-27 | 654.41 | 509.25 | +28.50% | above | PASS
-ACWI | 2026-11-27 | 151.38 | 121.66 | +24.43% | above | PASS
-VTI | 2026-11-27 | 359.90 | 286.35 | +25.69% | above | PASS
-XLK | 2026-11-27 | 160.81 | 120.58 | +33.36% | above | PASS
-SPYM | 2026-11-27 | 85.71 | 68.16 | +25.75% | above | PASS
-XLV | 2026-11-27 | 185.38 | 144.84 | +27.99% | above | PASS
-XLI | 2026-11-27 | 170.65 | 136.56 | +24.96% | above | PASS
-AAPL | 2026-11-27 | 345.87 | 228.35 | +51.46% | above | PASS
-ALAB | 2026-11-27 | 201.43 | insufficient history (141 completed weekly bars; need 200+) | n/a | n/a | FAIL: price below 20m SMA; insufficient history for 50m SMA (< 51 monthly bars); last 2 monthly bars not both green (-27.33% then -15.25%)
-AMAT | 2026-11-27 | 321.60 | 234.08 | +37.39% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-23.72% then -14.99%)
-AMD | 2026-11-27 | 451.14 | 202.86 | +122.39% | above | FAIL: last 2 monthly bars not both green (-17.48% then -15.26%)
-ANET | 2026-11-27 | 196.05 | 101.00 | +94.10% | above | FAIL: last 2 monthly bars not both green (-17.06% then +7.86%)
-AVGO | 2026-11-27 | 317.18 | 216.71 | +46.36% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-7.15% then -0.55%)
-BSY | 2026-11-27 | 42.83 | 45.46 | -5.78% | NO — BELOW 200w | FAIL: price below 50m SMA
-CDNS | 2026-11-27 | 292.62 | 288.91 | +1.28% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-0.70% then -6.40%)
-CHYM | 2026-11-27 | 35.24 | insufficient history (77 completed weekly bars; need 200+) | n/a | n/a | FAIL: insufficient history (< 21 monthly bars)
-CRWD | 2026-11-27 | 267.31 | 99.43 | +168.84% | above | FAIL: last 2 monthly bars not both green (-5.41% then -6.07%)
-CSCO | 2026-11-27 | 109.46 | 66.55 | +64.49% | above | FAIL: last 2 monthly bars not both green (-2.90% then -6.10%)
-DDOG | 2026-11-27 | 186.54 | 135.38 | +37.79% | above | FAIL: last 2 monthly bars not both green (-14.09% then -27.38%)
-DELL | 2026-11-27 | 355.17 | 152.16 | +133.43% | above | FAIL: last 2 monthly bars not both green (-21.13% then -22.60%)
-ENTG | 2026-11-27 | 159.35 | 109.53 | +45.48% | above | FAIL: last 2 monthly bars not both green (+0.21% then -5.22%)
-FTNT | 2026-11-27 | 178.25 | 87.90 | +102.79% | above | FAIL: last 2 monthly bars not both green (-23.88% then +6.13%)
-GLW | 2026-11-27 | 112.93 | 69.26 | +63.04% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-19.80% then -11.93%)
-IBM | 2026-11-27 | 270.61 | 213.24 | +26.90% | above | FAIL: last 2 monthly bars not both green (+17.22% then -4.88%)
-IOT | 2026-11-27 | 43.02 | 35.16 | +22.36% | above | FAIL: last 2 monthly bars not both green (+10.33% then -3.78%)
-LRCX | 2026-11-27 | 196.50 | 129.68 | +51.53% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-27.21% then -17.16%)
-LSCC | 2026-11-27 | 144.03 | 78.12 | +84.37% | above | FAIL: last 2 monthly bars not both green (-25.99% then +23.06%)
-MDB | 2026-11-27 | 260.09 | 309.74 | -16.03% | NO — BELOW 200w | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (+1.25% then -7.10%)
-MSFT | 2026-11-27 | 450.00 | 413.95 | +8.71% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (+1.76% then -6.65%)
-MU | 2026-11-27 | 727.08 | 251.49 | +189.11% | above | FAIL: last 2 monthly bars not both green (-16.93% then -21.96%)
-NVDA | 2026-11-27 | 138.81 | 124.79 | +11.23% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-10.39% then -25.45%)
-OKTA | 2026-11-27 | 228.41 | 96.85 | +135.85% | above | FAIL: last 2 monthly bars not both green (-0.42% then +3.82%)
-ORCL | 2026-11-27 | 97.52 | 152.07 | -35.87% | NO — BELOW 200w | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-4.83% then -15.48%)
-PANW | 2026-11-27 | 466.61 | 185.07 | +152.13% | above | FAIL: last 2 monthly bars not both green (-7.91% then +10.41%)
-PLTR | 2026-11-27 | 177.92 | 84.73 | +109.97% | above | FAIL: last 2 monthly bars not both green (-1.57% then -8.54%)
-SKHY | 2026-11-27 | 132.32 | insufficient history (21 completed weekly bars; need 200+) | n/a | n/a | FAIL: insufficient history (< 21 monthly bars)
-TSM | 2026-11-27 | 358.41 | 217.99 | +64.42% | above | FAIL: last 2 monthly bars not both green (-10.97% then -10.04%)
-TWLO | 2026-11-27 | 188.73 | 107.32 | +75.86% | above | FAIL: last 2 monthly bars not both green (-29.89% then -8.56%)
-TXN | 2026-11-27 | 282.19 | 198.61 | +42.08% | above | FAIL: last 2 monthly bars not both green (+7.41% then -5.45%)
+XLP | 2026-12-04 | 92.62 | 78.99 | +17.26% | above | PASS
+RSP | 2026-12-04 | 219.78 | 176.62 | +24.44% | above | PASS
+SOXX | 2026-12-04 | 137.60 | 90.04 | +52.83% | above | PASS
+QQQ | 2026-12-04 | 654.41 | 511.00 | +28.07% | above | PASS
+ACWI | 2026-12-04 | 151.38 | 121.96 | +24.13% | above | PASS
+VTI | 2026-12-04 | 359.90 | 287.11 | +25.35% | above | PASS
+XLK | 2026-12-04 | 160.81 | 121.03 | +32.87% | above | PASS
+SPYM | 2026-12-04 | 85.71 | 68.34 | +25.41% | above | PASS
+XLV | 2026-12-04 | 185.38 | 145.11 | +27.75% | above | PASS
+XLI | 2026-12-04 | 170.65 | 136.90 | +24.65% | above | PASS
+AAPL | 2026-12-04 | 345.87 | 229.31 | +50.83% | above | PASS
+ALAB | 2026-12-04 | 201.43 | insufficient history (142 completed weekly bars; need 200+) | n/a | n/a | FAIL: price below 20m SMA; insufficient history for 50m SMA (< 51 monthly bars); last 2 monthly bars not both green (-27.33% then -15.25%)
+AMAT | 2026-12-04 | 321.60 | 235.09 | +36.80% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-23.72% then -14.99%)
+AMD | 2026-12-04 | 451.14 | 204.68 | +120.41% | above | FAIL: last 2 monthly bars not both green (-17.48% then -15.26%)
+ANET | 2026-12-04 | 196.05 | 101.82 | +92.55% | above | FAIL: last 2 monthly bars not both green (-17.06% then +7.86%)
+AVGO | 2026-12-04 | 317.18 | 218.00 | +45.50% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-7.15% then -0.55%)
+BSY | 2026-12-04 | 42.83 | 45.47 | -5.80% | NO — BELOW 200w | FAIL: price below 50m SMA
+CDNS | 2026-12-04 | 292.62 | 289.45 | +1.10% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-0.70% then -6.40%)
+CHYM | 2026-12-04 | 35.24 | insufficient history (78 completed weekly bars; need 200+) | n/a | n/a | FAIL: insufficient history (< 21 monthly bars)
+CRWD | 2026-12-04 | 267.31 | 100.62 | +165.65% | above | FAIL: last 2 monthly bars not both green (-5.41% then -6.07%)
+CSCO | 2026-12-04 | 109.46 | 66.85 | +63.74% | above | FAIL: last 2 monthly bars not both green (-2.90% then -6.10%)
+DDOG | 2026-12-04 | 186.54 | 135.91 | +37.25% | above | FAIL: last 2 monthly bars not both green (-14.09% then -27.38%)
+DELL | 2026-12-04 | 355.17 | 153.72 | +131.05% | above | FAIL: last 2 monthly bars not both green (-21.13% then -22.60%)
+ENTG | 2026-12-04 | 159.35 | 109.91 | +44.99% | above | FAIL: last 2 monthly bars not both green (+0.21% then -5.22%)
+FTNT | 2026-12-04 | 178.25 | 88.52 | +101.36% | above | FAIL: last 2 monthly bars not both green (-23.88% then +6.13%)
+GLW | 2026-12-04 | 112.93 | 69.65 | +62.14% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-19.80% then -11.93%)
+IBM | 2026-12-04 | 270.61 | 213.91 | +26.51% | above | FAIL: last 2 monthly bars not both green (+17.22% then -4.88%)
+IOT | 2026-12-04 | 43.02 | 35.30 | +21.87% | above | FAIL: last 2 monthly bars not both green (+10.33% then -3.78%)
+LRCX | 2026-12-04 | 196.50 | 130.39 | +50.70% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-27.21% then -17.16%)
+LSCC | 2026-12-04 | 144.03 | 78.44 | +83.62% | above | FAIL: last 2 monthly bars not both green (-25.99% then +23.06%)
+MDB | 2026-12-04 | 260.09 | 309.93 | -16.08% | NO — BELOW 200w | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (+1.25% then -7.10%)
+MSFT | 2026-12-04 | 450.00 | 414.91 | +8.46% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (+1.76% then -6.65%)
+MU | 2026-12-04 | 727.08 | 254.82 | +185.34% | above | FAIL: last 2 monthly bars not both green (-16.93% then -21.96%)
+NVDA | 2026-12-04 | 138.81 | 125.38 | +10.71% | above | FAIL: price below 20m SMA; last 2 monthly bars not both green (-10.39% then -25.45%)
+OKTA | 2026-12-04 | 228.41 | 97.60 | +134.02% | above | FAIL: last 2 monthly bars not both green (-0.42% then +3.82%)
+ORCL | 2026-12-04 | 97.52 | 152.11 | -35.89% | NO — BELOW 200w | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-4.83% then -15.48%)
+PANW | 2026-12-04 | 466.61 | 187.00 | +149.52% | above | FAIL: last 2 monthly bars not both green (-7.91% then +10.41%)
+PLTR | 2026-12-04 | 177.92 | 85.58 | +107.89% | above | FAIL: last 2 monthly bars not both green (-1.57% then -8.54%)
+SKHY | 2026-12-04 | 132.32 | insufficient history (22 completed weekly bars; need 200+) | n/a | n/a | FAIL: insufficient history (< 21 monthly bars)
+TSM | 2026-12-04 | 358.41 | 219.30 | +63.43% | above | FAIL: last 2 monthly bars not both green (-10.97% then -10.04%)
+TWLO | 2026-12-04 | 188.73 | 107.95 | +74.83% | above | FAIL: last 2 monthly bars not both green (-29.89% then -8.56%)
+TXN | 2026-12-04 | 282.19 | 199.11 | +41.73% | above | FAIL: last 2 monthly bars not both green (+7.41% then -5.45%)
 

@@ -1,6 +1,6 @@
 # 50-month SMA episode ledger — saved artifact
 
-Generated 2026-12-06; window 2018-01-01 to 2026-12-06.
+Generated 2026-12-07; window 2018-01-01 to 2026-12-07.
 Primary focus per instruction: the 50-month SMA episode ledger, saved on every run.
 Alert rule: depth <= -1% OR below for 2+ month-end closes, AND calendar span >= 60 days (completed-months SMA convention,
 verified against TradingView screenshots to <= 0.06%). Windows: full 2018-01-01

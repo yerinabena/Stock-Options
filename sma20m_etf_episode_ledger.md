@@ -1,6 +1,6 @@
 # 20-month SMA episode ledger — 10 ETFs (saved artifact)
 
-Generated 2026-12-06; window 2018-01-01 to date. Month-end closes derived from the validated Yahoo daily series. Post-recovery anchor = latest VERIFIED 50m recovery per ETF (de-noise
+Generated 2026-12-07; window 2018-01-01 to date. Month-end closes derived from the validated Yahoo daily series. Post-recovery anchor = latest VERIFIED 50m recovery per ETF (de-noise
 rule applied; noise episodes excluded; ongoing episodes block).
 
 ## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)
