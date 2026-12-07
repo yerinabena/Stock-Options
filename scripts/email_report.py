@@ -38,6 +38,7 @@ REPORTS = [
     ("backtest_200w_results.md", "200w SMA backtest (weekly)"),
     ("sma200w_episode_ledger.md", "200w SMA episode ledger"),
     ("double_bottom_report.md", "Stock double bottoms above the 50-month SMA (2018-01-01 to date)"),
+    ("sma200x2w_report.md", "200x2w (7.9y) SMA state \u2014 secular-line episodes and anchor passes"),
 ]
 
 
