@@ -895,6 +895,83 @@ def test_failure_cost_forensics():
     assert failure_cost_summary([r2]) is None
 
 
+def test_sma200x2w():
+    """200x2w state report: bucketing, SMA onset, de-noise (depth OR 2+ bars,
+    span >= 60d), ongoing episodes, insufficient history, anchor parsing."""
+    import sma200x2w_report as m
+
+    def daily(closes, start=date(2009, 12, 1)):
+        out = []
+        d = start
+        for c in closes:
+            while d.weekday() >= 5:
+                d = d + timedelta(days=1)
+            out.append((d, c))
+            d = d + timedelta(days=1)
+        return out
+
+    # 1. bucketing: 25 daily bars -> 2 buckets of 10 + 5 remainder dropped;
+    #    the bar's close is the LAST close in the bucket.
+    closes = [float(i) for i in range(1, 26)]
+    b = m.to_buckets(daily(closes))
+    assert len(b) == 2, len(b)
+    assert b[0][1] == 10.0 and b[1][1] == 20.0
+
+    # 2. insufficient history: < 200 buckets -> "not yet defined", no crash
+    r = m.evaluate(daily(closes), None)
+    assert r["state"] == "not yet defined" and r["buckets"] == 2
+
+    # 3. no-crossing series: flat 100 for 2200 bars -> state above, no episodes
+    r = m.evaluate(daily([100.0] * 2200), None)
+    assert r["state"] == "above" and r["episodes"] == []
+
+    # 4. de-noise: a shallow 1-bar dip (< -1%, recovered next bar) is discarded
+    #    because span < 60 days and n_below < 2.
+    flat = [100.0] * 2200
+    dip = list(flat)
+    dip[2100] = 98.9          # -1.1% for exactly one bucket
+    r = m.evaluate(daily(dip), None)
+    assert r["state"] == "above" and r["episodes"] == []
+
+    # 5. deep sustained break IS an episode: 100 buckets (~140 days) below at -20%.
+    brk = [100.0] * 2200
+    for i in range(2100, 2200):
+        brk[i] = 80.0
+    r = m.evaluate(daily(brk), None)
+    assert r["state"] == "below" and len(r["episodes"]) == 1
+    ep = r["episodes"][0]
+    assert "recovered" not in ep                      # ongoing, always listed
+    assert ep["deepest"] <= -0.20 + 1e-9              # 80/100-1 = -0.19999... in float
+
+    # 6. short-span deep dip (< 60 days) is discarded even at -20%:
+    #    10 buckets = ~14 calendar days, far below the 60-day rule.
+    short = list(flat)
+    for i in range(2100, 2110):
+        short[i] = 80.0
+    r = m.evaluate(daily(short), None)
+    assert r["state"] == "above" and r["episodes"] == []
+
+    # 7. anchor parsing: exact committed format + graceful absence.
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        p = m.Path(td) / m.ANCHOR_FILE
+        p.write_text("- joint anchor = Fri 2025-08-29 (latest recovery across all 10 ETFs)\n")
+        assert m.parse_joint_anchor(m.Path(td)) == date(2025, 8, 29)
+        p.write_text("no anchor line here\n")
+        assert m.parse_joint_anchor(m.Path(td)) is None
+        assert m.parse_joint_anchor(m.Path(td) / "nonexistent") is None
+
+    # 8. render: degraded ticker listed, never guessed; report renders with anchor
+    res = {t: {"state": "degraded", "buckets": 0, "episodes": [],
+               "error": "TestError: boom"} for t in m.STOCKS[:1]}
+    res.update({t: {"state": "not yet defined", "buckets": 10,
+                    "episodes": [], "error": None} for t in m.STOCKS[1:]})
+    text = m.render(res, date(2025, 8, 29), "2026-12-07 00:00 UTC")
+    assert "DEGRADED" in text and "TestError: boom" in text
+    assert "line not yet defined" in text
+    assert "Joint ETF 50m recovery anchor" in text and "2025-08-29" in text
+
+
 def main() -> int:
     test_rule_gate()
     test_rising_check()
@@ -914,6 +991,7 @@ def main() -> int:
     test_double_bottom_watch()
     test_collapse_events()
     test_failure_cost_forensics()
+    test_sma200x2w()
     test_http_get_json_retry()
     test_render_edges()
     test_smtp_send_with_retry()

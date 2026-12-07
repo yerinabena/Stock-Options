@@ -81,6 +81,9 @@ def build_comment() -> str:
     db_path = REPO_ROOT / "double_bottom_report.md"
     if db_path.exists():
         lines += ["", "---", "", db_path.read_text()]
+    x2w_path = REPO_ROOT / "sma200x2w_report.md"
+    if x2w_path.exists():
+        lines += ["", "---", "", x2w_path.read_text()]
     comment = "\n".join(lines)
     if len(comment) > MAX_COMMENT_CHARS:
         comment = (

@@ -72,6 +72,13 @@ jobs:
         # to the ledger email by scripts/email_report.py.
         if: (github.event_name == 'schedule' && github.event.schedule == '35 21 * * 5') || inputs.send_ledgers == true
         run: python scripts/double_bottom_report.py
+      - name: Generate 200x2w (7.9y) SMA state report
+        # Standing Friday artifact: per-stock state vs the secular line
+        # (SMA-200 of 10-trading-day buckets ~ 7.9 years), de-noised episode
+        # list, joint-ETF-anchor flags. Attached to the ledger email and
+        # embedded in the tracking-issue package.
+        if: (github.event_name == 'schedule' && github.event.schedule == '35 21 * * 5') || inputs.send_ledgers == true
+        run: python scripts/sma200x2w_report.py
       - name: Email committed ledger reports (all runs 2018-to-date)
         # Automatic weekly: Friday's scheduled run emails the full ledger
         # history. Manual dispatch opts in via the send_ledgers checkbox.
