@@ -1,9 +1,16 @@
 # ETF & Stocks SMA Monitor
 
-Monitors 10 ETFs and 18 stocks weekly. ETFs alert when the price crosses below
+Monitors 10 ETFs and 32 stocks daily. ETFs alert when the price crosses below
 its 50-day or 50-month SMA. Stocks are additionally evaluated against the pass
 rule (price ABOVE the 20m/50m/200m completed-month SMAs and the last 2
 completed monthly bars green) and alert on fresh 20-month SMA crossings.
+
+Stocks also run a standalone double-bottom engine (T1 trough above the 50m SMA
+-> +10% bounce -> retest <= 1.03x T1 after 15+ trading days -> T2 >= 95% of T1
+-> lower-low invalidation -> confirmation rally within 120 trading days) with a
+live W4/W5 watch (F6 floor violation = STAND DOWN; break below T1 = EXIT),
+plus a 200x2w secular-line state report (SMA-200 of 10-trading-day buckets,
+~7.9 years).
 
 **Monitored ETFs:** XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI
 **Monitored stocks (32):** AAPL, ALAB, AMAT, AMD, ANET, AVGO, BSY, CDNS, CHYM, CRWD, CSCO, DDOG, DELL, ENTG, FTNT, GLW, IBM, IOT, LRCX, LSCC, MDB, MSFT, MU, NVDA, OKTA, ORCL, PANW, PLTR, SKHY, TSM, TWLO, TXN
@@ -12,10 +19,10 @@ completed monthly bars green) and alert on fresh 20-month SMA crossings.
 ## Free hosting: GitHub Actions (recommended, $0, zero credentials)
 
 `.github/workflows/etf-sma-monitor.yml` runs `scripts/etf_sma_monitor.py`
-weekly on GitHub's infrastructure — stdlib only, no paid APIs, no secrets to
-configure. Delivery is via GitHub issues: the weekly digest is commented on the
-"ETF 50-SMA weekly monitor log" issue, and a fresh crossing opens a dedicated
-`ALERT: …` issue. With repository notifications enabled (default for the
+daily on GitHub's infrastructure — stdlib only, no paid APIs, no secrets to
+configure. Delivery is via GitHub issues: the digest is commented on the
+"ETF 50-SMA weekly monitor log" issue, and a fresh crossing or episode recovery
+opens a dedicated `ALERT: …` issue. With repository notifications enabled (default for the
 owner), every digest and alert arrives as an email from GitHub.
 
 Setup: merge/land this on `main` and enable Actions. That is all.
@@ -23,8 +30,13 @@ Setup: merge/land this on `main` and enable Actions. That is all.
 - Optional Gmail delivery instead: add repo secrets `GMAIL_ADDRESS` and
   `GMAIL_APP_PASSWORD` (a Google app password); the script then emails the
   digest via SMTP and skips issue delivery.
-- Schedule: Fridays 21:35 UTC (16:35 EST / 17:35 EDT — always after the
-  US close).
+- Schedule: daily 21:35 UTC (16:35 EST / 17:35 EDT — always after the US
+  close). Monday–Thursday runs stay silent unless there is fresh news (a
+  crossing, an episode recovery, or a double-bottom watch transition); Friday
+  delivers the full ledger package — 12 reports including the double-bottom
+  report and the 200x2w secular-line state — to the tracking issue, plus an
+  email when the Gmail secrets are configured. Friday 20:15 UTC refreshes the
+  committed ledgers.
 - Note: GitHub disables scheduled workflows after ~60 days of repo
   inactivity; any commit or re-enabling in the Actions tab restores it.
 - The same script runs anywhere: `python scripts/etf_sma_monitor.py`.
@@ -63,7 +75,7 @@ Setup: merge/land this on `main` and enable Actions. That is all.
   - Date monotonicity per series.
   - Cross-source verification of the latest close against stockanalysis.com (same trading date); deviation > 0.5%
     disqualifies the evaluation.
-- The weekly digest email doubles as a dead-man's switch: no email means the monitor
+- The Friday report email doubles as a dead-man's switch: no email means the monitor
   is not running.
 
 ## Drift guard (sealed baseline)
@@ -85,6 +97,7 @@ trail. See `docs/drift-guard.md`.
   universe, month-end series builder, rising check, pass rule); one copy, no drift
 - `scripts/drift_guard.py` + `data/baseline/month_end_closes.json` — sealed anti-drift baseline
 - `scripts/seal_baseline.py` — append-only seal step (CI runs it before backtests)
+- `scripts/sma200x2w_report.py` — 200x2w (7.9y) secular-line state report (Friday tier)
 - `scripts/selftest_gates.py` — offline gate selftests (pass rule, de-noise,
   drift guard negative tests); wired into both GitHub Actions workflows
 - `docs/weekly-task-runbook.md` — Vibe scheduled task alternative when managed
