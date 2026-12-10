@@ -22,10 +22,27 @@ for rn in ('current', 'best'):
                                      first_above=str(e['first_above']), rec=str(e['rec']), recgap=e['recgap'], deep=e['deep'], deepd=str(e['deepd']), rs=e.get('rs'),
                                      bounce=e.get('bounce'), weak=e.get('weak')))
 import engine as _eng
+# ---- ALERT SCREEN (owner 2026-12-10): stock recoveries must pass screen.py; ETFs skip it
+import screen as _scr
+_scr.DAILY.update(_eng.LAST_DAILY)
+screened_out = []
+for h in list(hits):
+    if h['ticker'] in ETF: continue
+    s_ = _scr.screen_cached(h['ticker'])
+    if not s_['passed']: hits.remove(h); screened_out.append(dict(h, screen_fails=s_['fails']))
+if screened_out:
+    import alertlog as _al
+    _al.append([dict(kind='screened_out', rule=h['rule'], ledger=h['ledger'], ticker=h['ticker'], ref_date=h['rec'], fails=h['screen_fails'], via='instant',
+                    price=next((c for dd, c in _eng.LAST_DAILY[h['ticker']] if str(dd) == h['rec']), None)) for h in screened_out], today)
+    print('screened out (no alert):', [(h['ticker'], h['ledger']) for h in screened_out])
+
+_dark = [h['ticker'] for h in screened_out if any(f.startswith('data unavailable') for f in (h.get('screen_fails') or h.get('fails') or []))]
+if _dark:   # fail-closed must never be silent: the screen could not get data, so say so
+    open('instant_warning.html', 'a', encoding='utf-8').write("<h2>⚠️ Alert screen could not get fundamentals for " + ', '.join(sorted(set(_dark))) +
+        "</h2><p>These stocks hit a signal but were held back because the screen's data (Yahoo/SEC) did not load. Check them by hand.</p>")
 stale = [t for t in res if res[t]['last'] != str(today)]
-if os.path.exists('instant_warning.html'): os.remove('instant_warning.html')
 if today.weekday() < 5 and len(stale) > len(res) * 0.2:
-    open('instant_warning.html', 'w', encoding='utf-8').write(
+    open('instant_warning.html', 'a', encoding='utf-8').write(
         f"<h2>⚠️ Instant recovery check could not run on today's close — {today}</h2><p>{len(stale)} of {len(res)} tickers have no close for today yet "
         "(data not posted, or a market holiday). Any recovery confirmed today will appear in Saturday's weekly report.</p>")
 if _eng.PROBLEMS: print('data problems:', _eng.PROBLEMS)
@@ -45,5 +62,5 @@ if hits:
         "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule</th><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
         "<th>First close above</th><th>Recovery confirmed (margin)</th><th>Beat market 6m</th><th>Rise from dip low</th></tr>" + rows + "</table>"
         "<p>Confirmed on a completed close (month-end for 20/50-month lists, Friday for 200-week). ⭐ = closed ≥5% above the SMA and beat VTI over 6 months "
-        "(in-sample: fell back within 3 months 20% vs 41% unstarred; no evidence of better 12-month returns). ⚠️ Weak bounce = recovery less than 25% above the lowest close of the dip (backtest 2018-25: 67% higher at 12 months, same as random; 50%+ bounces 84%; information only, tracked live). It will also appear in Saturday's weekly report. "
+        "(in-sample: fell back within 3 months 20% vs 41% unstarred; no evidence of better 12-month returns). ⚠️ Weak bounce = recovery less than 25% above the lowest close of the dip (backtest 2018-25: 67% higher at 12 months, same as random; 50%+ bounces 84%; information only, tracked live). Stocks passed the 10-condition alert screen (Technology, market cap over $10B, PEG under 1, EPS growth next year above 0%, EPS and sales growth TTM over 10%, ROIC over 10%, institutional ownership over 60%, beta over 1, average volume over $1M a day); ETFs skip it. It will also appear in Saturday's weekly report. "
         "Signal history only, not investment advice.</p>")

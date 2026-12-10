@@ -12,6 +12,7 @@ from engine import run_all, ETF, STK, UNVERIFIED
 LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'),
            ('A3', 'ETFs · 200-week SMA', ETF, '200w'), ('B1', 'Stocks · 20-month SMA', STK, '20m'),
            ('B2', 'Stocks · 50-month SMA', STK, '50m'), ('B3', 'Stocks · 200-week SMA', STK, '200w')]
+GATE_NOTE = "<p><b>Alert screen (owner rule, 2026-12-10):</b> a STOCK alert is sent only if it passes all 10 conditions: Technology sector, market cap over $10B, PEG under 1, EPS growth next year above 0%, EPS growth TTM over 10%, sales growth TTM over 10%, ROIC over 10%, institutional ownership over 60%, beta over 1, average volume over $1M a day. ETFs skip the screen. Missing data counts as a fail. Values come from Yahoo and SEC filings and approximate Finviz's definitions. The screen has not been backtested (no point-in-time fundamentals).</p>"
 LOOKBACK = int(sys.argv[1]) if len(sys.argv) > 1 else 7
 # Catch-up window: also report events from the previous week, so a single failed or skipped
 # Saturday run never loses a recovery. Events older than LOOKBACK are tagged as a repeat.
@@ -40,7 +41,17 @@ def main():
                     if not e['rec']: ongoing.append(row)
                 for e in res[t][rname]['pending'][k]:
                     early.append(dict(rule=rname, ledger=code, title=title, ticker=t, live=live, **{x: str(v) for x, v in e.items()}))
-    out = dict(run_date=str(today), since=str(since), recoveries=rec, new_episodes=new, ongoing=ongoing, early_warning=early,
+    # ---- ALERT SCREEN (owner 2026-12-10): stock recoveries must pass screen.py; failures listed, not alerted
+    import screen as _scr
+    _scr.DAILY.update(engine.LAST_DAILY)
+    screened_out, keep = [], []
+    for r in rec:
+        if r['ticker'] in ETF: keep.append(r); continue
+        s_ = _scr.screen_cached(r['ticker'])
+        if s_['passed']: r['screen'] = 'passed'; keep.append(r)
+        else: r['screen_fails'] = '; '.join(s_['fails']); screened_out.append(r)
+    rec = keep
+    out = dict(run_date=str(today), since=str(since), recoveries=rec, screened_out=screened_out, new_episodes=new, ongoing=ongoing, early_warning=early,
                last_month_end=res[ETF[0]]['last_month_end'], last_week_end=res[ETF[0]]['last_week_end'])
     json.dump(out, open('alert.json', 'w'), indent=1)
     def tbl(rows, cols):
@@ -120,6 +131,11 @@ def main():
             elif not in_ep and px_['gap'] < 0 and (1 - p) >= 0.20:
                 risk.append(dict(kind='breakdown_risk', rule='best', ledger=code, ledger_key=k, ticker=t, ref_date=str(today), price=px_['price'],
                                  required=px_['required'], gap=px_['gap'], days_left=px_['days_left'], odds=1 - p, period_end=str(pend_end[k])))
+    approach_out = []
+    for a_ in list(approach):
+        if a_['ticker'] in ETF: continue
+        s_ = _scr.screen_cached(a_['ticker'])
+        if not s_['passed']: approach.remove(a_); approach_out.append(dict(a_, screen_fails='; '.join(s_['fails'])))
     approach.sort(key=lambda x: -x['odds']); risk.sort(key=lambda x: -x['odds'])
     def lead_tbl(rows, odds_label):
         if not rows: return '<p><i>None.</i></p>'
@@ -137,6 +153,8 @@ def main():
     import alertlog
     log_rows = [dict(kind='recovery', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['rec'], price=res[r['ticker']]['live']['price'] if False else None,
                      star=r.get('star'), bounce=r.get('bounce'), weak=r.get('weak')) for r in rec if not r.get('repeat')]
+    log_rows += [dict(kind='screened_out', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['rec'], fails=r['screen_fails'], via='weekly')
+                 for r in screened_out if not r.get('repeat')]
     for lr in log_rows:   # price at the confirming close
         t = lr['ticker']; lr['price'] = next((c for dd, c in _eng.LAST_DAILY[t] if str(dd) == lr['ref_date']), None)
     log_rows += [dict(kind='new_episode', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['qdate']) for r in new if not r.get('repeat')]
@@ -190,9 +208,13 @@ def main():
     import engine as _eng
     probs = ("<h3>⚠ Data problems — excluded from this report (no alerts for these tickers)</h3><ul>"
              + ''.join(f"<li><b>{t}</b>: {html.escape(r)}</li>" for t, r in sorted(_eng.PROBLEMS.items())) + "</ul>") if _eng.PROBLEMS else "<p>Data check: all tickers passed.</p>"
+    so_rows = [(r['rule'].upper(), f"{r['ledger']} {r['title']}", r['ticker'], 'Recovered ' + r['rec'], r['screen_fails']) for r in screened_out if not r.get('repeat')] +               [('BEST', a_['ledger'], a_['ticker'], f"Approaching recovery ({a_['odds']:.0%} odds)", a_['screen_fails']) for a_ in approach_out]
+    screen_html = (GATE_NOTE + f"<h3>🚫 Failed the alert screen — not alerted ({len(so_rows)})</h3>" +
+                   ("<p><i>None.</i></p>" if not so_rows else "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule</th><th>List</th><th>Ticker</th><th>Event</th><th>Failed</th></tr>"
+                    + ''.join(f"<tr><td>{a}</td><td>{b}</td><td><b>{c}</b></td><td>{d}</td><td>{html.escape(e)}</td></tr>" for a, b, c, d, e in so_rows) + "</table>"))
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
             + section('current') + section('best') +
             log_html + "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)

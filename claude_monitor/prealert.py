@@ -35,6 +35,20 @@ for code, title, tks, k in LEDGERS:
                              days_left=p['days_left'], streak=p['streak'], need=NEED[k], slid=str(ep[-1]['date']), deep=ep[-1]['deep']))
 seen = {alertlog._key(e) for e in alertlog.load()}
 new = [h for h in hits if alertlog._key(h) not in seen]
+# ---- ALERT SCREEN (owner 2026-12-10): stocks must pass screen.py; ETFs skip it
+import screen as _scr
+_scr.DAILY.update(engine.LAST_DAILY)
+screened_out = []
+for h in list(new):
+    if h['ticker'] in ETF: continue
+    s_ = _scr.screen_cached(h['ticker'])
+    if not s_['passed']: new.remove(h); screened_out.append(dict(h, kind='screened_out', fails=s_['fails']))
+alertlog.append(screened_out, today)   # logged once per period (same dedupe key), never emailed
+_dark = [h['ticker'] for h in screened_out if any(f.startswith('data unavailable') for f in (h.get('screen_fails') or h.get('fails') or []))]
+if _dark:   # fail-closed must never be silent: the screen could not get data, so say so
+    open('prealert.html', 'a', encoding='utf-8').write("<h2>⚠️ Alert screen could not get fundamentals for " + ', '.join(sorted(set(_dark))) +
+        "</h2><p>These stocks hit a signal but were held back because the screen's data (Yahoo/SEC) did not load. Check them by hand.</p>")
+if screened_out: print('screened out (no alert):', [(h['ticker'], h['ledger']) for h in screened_out])
 alertlog.append(new, today)
 print(json.dumps({'date': str(today), 'candidates': len(hits), 'new': [(h['ticker'], h['ledger'], round(h['odds'], 2)) for h in new]}))
 if new:
@@ -44,7 +58,7 @@ if new:
                    f"<td>{h['slid']}</td><td>{pc(h['deep'])}</td><td>{h['price']:.2f}</td><td><b>{h['required']:.2f}</b></td><td>{pc(h['gap'])}</td>"
                    f"<td>{h['period_end']} ({h['days_left']} trading days)</td><td>{h['streak']} of {h['need']}</td><td><b>{h['odds']:.0%}</b></td>"
                    "</tr>" for h in sorted(new, key=lambda h: -h['odds']))
-    open('prealert.html', 'w', encoding='utf-8').write(
+    open('prealert.html', 'a', encoding='utf-8').write(
         f"<h2>🔔 Pre-recovery: the next close can confirm — {today}</h2>"
         "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
         "<th>Price now</th><th>Close needed at period end</th><th>Distance</th><th>Deciding close</th><th>Closes above so far</th>"
@@ -52,5 +66,5 @@ if new:
         "<p>NOT a confirmed recovery yet. The recovery confirms only if the stock closes at or above 'Close needed' on the deciding close "
         "(month-end for 20/50-month lists, the 14-day bar's last Friday for 200-week). 'Close needed' is exact; the odds are rough "
         "(random walk on the stock's own 60-day volatility; historically within 0–9 points, slightly optimistic in the 10–40% range). "
-        "Each stock is announced once per period; the confirmation, if it happens, comes in the instant email that evening. "
+        "Stocks passed the 10-condition alert screen; ETFs skip it. Each stock is announced once per period; the confirmation, if it happens, comes in the instant email that evening. "
         "Signal history only, not investment advice.</p>")

@@ -21,12 +21,12 @@ def scorecard(daily, vti, today):
     """Score logged alerts whose horizon has passed. daily: ticker -> [(date, close)]."""
     L = load(); rows = []
     for e in L:
-        if e['kind'] == 'recovery' and e['ticker'] in daily:
+        if e['kind'] in ('recovery', 'screened_out') and e.get('price') and e['ticker'] in daily:
             d0 = date.fromisoformat(e['ref_date']); p0 = float(e['price'])
             for h, days in (('3m', 91), ('6m', 182), ('12m', 365)):
                 if d0 + timedelta(days=days) <= today:
                     p1 = _px(daily[e['ticker']], d0 + timedelta(days=days)); v0 = _px(vti, d0); v1 = _px(vti, d0 + timedelta(days=days))
-                    if p1 and v0 and v1: rows.append(('recovery', e.get('rule'), h, p1 / p0 - 1, (p1 / p0) - (v1 / v0)))
+                    if p1 and v0 and v1: rows.append((e['kind'], e.get('rule'), h, p1 / p0 - 1, (p1 / p0) - (v1 / v0)))
         if e['kind'] in ('approach', 'breakdown_risk') and e.get('period_end') and date.fromisoformat(e['period_end']) < today and 'outcome' in e:
             rows.append((e['kind'], e.get('rule'), 'odds', float(e['odds']), float(e['outcome'])))
     out = {'logged_total': len(L), 'by_kind': {}}
@@ -34,6 +34,7 @@ def scorecard(daily, vti, today):
     rec = {}
     for kind, rule, h, r, x in rows:
         if kind == 'recovery': rec.setdefault((rule, h), []).append((r, x))
+        if kind == 'screened_out': rec.setdefault((f'{rule} SCREENED-OUT', h), []).append((r, x))   # did the screen block winners or losers?
     out['recovery'] = {f'{k[0]} {k[1]}': dict(n=len(v), higher=sum(r > 0 for r, _ in v) / len(v), median=statistics.median(r for r, _ in v),
                                              beat_market=sum(x > 0 for _, x in v) / len(v)) for k, v in rec.items()}
     return out
