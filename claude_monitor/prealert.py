@@ -66,5 +66,5 @@ if new:
         "<p>NOT a confirmed recovery yet. The recovery confirms only if the stock closes at or above 'Close needed' on the deciding close "
         "(month-end for 20/50-month lists, the 14-day bar's last Friday for 200-week). 'Close needed' is exact; the odds are rough "
         "(random walk on the stock's own 60-day volatility; historically within 0–9 points, slightly optimistic in the 10–40% range). "
-        "Stocks passed the 9-condition alert screen; ETFs skip it. Each stock is announced once per period; the confirmation, if it happens, comes in the instant email that evening. "
+        "Stocks passed the 10-condition alert screen; ETFs skip it. Each stock is announced once per period; the confirmation, if it happens, comes in the instant email that evening. "
         "Signal history only, not investment advice.</p>")

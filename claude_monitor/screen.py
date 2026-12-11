@@ -1,4 +1,4 @@
-"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 9 conditions.
+"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 10 conditions.
 Institutional ownership > 60% removed by the owner 2026-12-11.
 ETFs skip the screen. RSI(14) < 50 was dropped by the owner (it blocked 82% of recoveries).
 Fail-closed: a condition whose data is missing counts as FAILED ("no data"), never guessed.
@@ -12,6 +12,7 @@ RULES = [('Sector = Technology', 'sector', lambda v: v == 'Technology'),
          ('Market cap > $10B', 'mcap', lambda v: v > 10e9),
          ('PEG < 1', 'peg', lambda v: 0 < v < 1),
          ('EPS growth next year > 10%', 'eps_ny', lambda v: v > 0.10),   # owner 2026-12-11 (was > 0%)
+         ('Sales growth next year > 10%', 'sales_ny', lambda v: v > 0.10),   # owner 2026-12-11
          ('EPS growth TTM > 1%', 'eps_ttm', lambda v: v > 0.01),   # owner 2026-12-11 (was > 10%)
          ('Sales growth TTM > 1%', 'sales_ttm', lambda v: v > 0.01),   # owner 2026-12-11 (was > 10%)
          ('ROIC > 10%', 'roic', lambda v: v > 0.10),
@@ -83,6 +84,7 @@ def fundamentals(t):
     v['peg'] = _raw(j.get('defaultKeyStatistics'), 'pegRatio')
     v['beta'] = _raw(j.get('summaryDetail'), 'beta')
     v['eps_ny'] = next((_raw(x, 'growth') for x in (j.get('earningsTrend') or {}).get('trend', []) if x.get('period') == '+1y'), None)
+    v['sales_ny'] = next((_raw(x.get('revenueEstimate'), 'growth') for x in (j.get('earningsTrend') or {}).get('trend', []) if x.get('period') == '+1y'), None)
     av, px = _raw(j.get('summaryDetail'), 'averageVolume'), _raw(j.get('price'), 'regularMarketPrice')
     v['dollar_vol'] = av * px if av and px else None
     try:
