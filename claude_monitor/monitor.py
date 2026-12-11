@@ -12,7 +12,7 @@ from engine import run_all, ETF, STK, UNVERIFIED
 LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'),
            ('A3', 'ETFs · 200-week SMA', ETF, '200w'), ('B1', 'Stocks · 20-month SMA', STK, '20m'),
            ('B2', 'Stocks · 50-month SMA', STK, '50m'), ('B3', 'Stocks · 200-week SMA', STK, '200w')]
-GATE_NOTE = "<p><b>Alert screen (owner rule, 2026-12-10):</b> a STOCK alert is sent only if it passes all 10 conditions: Technology sector, market cap over $10B, PEG under 1, EPS growth next year above 0%, EPS growth TTM over 10%, sales growth TTM over 10%, ROIC over 10%, institutional ownership over 60%, beta over 1, average volume over $1M a day. ETFs skip the screen. Missing data counts as a fail. Values come from Yahoo and SEC filings and approximate Finviz's definitions. The screen has not been backtested (no point-in-time fundamentals).</p>"
+GATE_NOTE = "<p><b>Alert screen (owner rule, 2026-12-10):</b> a STOCK alert is sent only if it passes all 9 conditions: Technology sector, market cap over $10B, PEG under 1, EPS growth next year above 0%, EPS growth TTM over 10%, sales growth TTM over 10%, ROIC over 10%, beta over 1, average volume over $1M a day. ETFs skip the screen. Missing data counts as a fail. Values come from Yahoo and SEC filings and approximate Finviz's definitions. The screen has not been backtested (no point-in-time fundamentals).</p>"
 LOOKBACK = int(sys.argv[1]) if len(sys.argv) > 1 else 7
 # Catch-up window: also report events from the previous week, so a single failed or skipped
 # Saturday run never loses a recovery. Events older than LOOKBACK are tagged as a repeat.

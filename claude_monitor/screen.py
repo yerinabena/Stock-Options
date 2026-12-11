@@ -1,7 +1,8 @@
-"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 10 conditions.
+"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 9 conditions.
+Institutional ownership > 60% removed by the owner 2026-12-11.
 ETFs skip the screen. RSI(14) < 50 was dropped by the owner (it blocked 82% of recoveries).
 Fail-closed: a condition whose data is missing counts as FAILED ("no data"), never guessed.
-Sources: Yahoo quoteSummary + annual timeseries (sector, market cap, PEG, beta, institutional %, EPS growth next year,
+Sources: Yahoo quoteSummary + annual timeseries (sector, market cap, PEG, beta, EPS growth next year,
 avg volume, ROIC); SEC EDGAR companyfacts for TTM EPS and sales growth (Yahoo quarter-on-year-ago growth if SEC has none).
 Definitions approximate Finviz's; they are not Finviz's own numbers."""
 import json, time, urllib.request, http.cookiejar
@@ -14,7 +15,6 @@ RULES = [('Sector = Technology', 'sector', lambda v: v == 'Technology'),
          ('EPS growth TTM > 10%', 'eps_ttm', lambda v: v > 0.10),
          ('Sales growth TTM > 10%', 'sales_ttm', lambda v: v > 0.10),
          ('ROIC > 10%', 'roic', lambda v: v > 0.10),
-         ('Institutional ownership > 60%', 'inst', lambda v: v > 0.60),
          ('Beta > 1', 'beta', lambda v: v > 1),
          ('Avg volume > $1M a day', 'dollar_vol', lambda v: v > 1e6)]
 _op = None; _crumb = None; _cik = None
@@ -82,7 +82,6 @@ def fundamentals(t):
     v['mcap'] = _raw(j.get('price'), 'marketCap')
     v['peg'] = _raw(j.get('defaultKeyStatistics'), 'pegRatio')
     v['beta'] = _raw(j.get('summaryDetail'), 'beta')
-    v['inst'] = _raw(j.get('majorHoldersBreakdown'), 'institutionsPercentHeld')
     v['eps_ny'] = next((_raw(x, 'growth') for x in (j.get('earningsTrend') or {}).get('trend', []) if x.get('period') == '+1y'), None)
     av, px = _raw(j.get('summaryDetail'), 'averageVolume'), _raw(j.get('price'), 'regularMarketPrice')
     v['dollar_vol'] = av * px if av and px else None
