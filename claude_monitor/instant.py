@@ -56,6 +56,9 @@ if today.weekday() < 5 and len(stale) > len(res) * 0.2:
     open('instant_warning.html', 'a', encoding='utf-8').write(
         f"<h2>⚠️ Instant recovery check could not run on today's close — {today}</h2><p>{len(stale)} of {len(res)} tickers have no close for today yet "
         "(data not posted, or a market holiday). Any recovery confirmed today will appear in Saturday's weekly report.</p>")
+import panic   # simulated Fear & Greed below 10 -> one info alert per panic (owner-approved 2026-12-11)
+_ph = panic.check(today)
+if _ph: open('instant_warning.html', 'a', encoding='utf-8').write(_ph)
 if _eng.PROBLEMS: print('data problems:', _eng.PROBLEMS)
 print(json.dumps({'date': str(today), 'confirmed_today': len(hits), 'tickers': sorted({(h['ticker'], h['ledger'], h['rule'].upper()) for h in hits})}))
 if hits:

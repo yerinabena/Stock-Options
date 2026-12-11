@@ -62,6 +62,9 @@ if _dark:   # fail-closed must never be silent: the screen could not get data, s
         "</h2><p>These stocks hit a signal but were held back because the screen's data (Yahoo/SEC) did not load. Check them by hand.</p>")
 if screened_out: print('screened out (no alert):', [(h['ticker'], h['ledger']) for h in screened_out])
 alertlog.append(new, today)
+import panic   # simulated Fear & Greed below 10 -> one info alert per panic (owner-approved 2026-12-11)
+_ph = panic.check(today)
+if _ph: open('prealert.html', 'a', encoding='utf-8').write(_ph)
 print(json.dumps({'date': str(today), 'candidates': len(hits), 'new': [(h['ticker'], h['ledger'], round(h['odds'], 2)) for h in new]}))
 if new:
     json.dump(new, open('prealert.json', 'w'), indent=1, default=str)
