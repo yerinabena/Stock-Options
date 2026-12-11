@@ -151,6 +151,16 @@ def main():
         f"<h3>📉 At risk of breaking below ({len(risk)}) — above the SMA now, odds ≥ 20% of closing below this period</h3>{lead_tbl(risk, 'Odds of closing below')}")
     # ---------- ALERT LOG (permanent) + live scorecard ----------
     import alertlog
+    # ---- MARKET MOOD (info only, owner 2026-12-11): simulated Fear & Greed + VIX. Never blocks an alert.
+    try:
+        import fng as _fng
+        _md, _msc, _mb, _mem, _mvx = _fng.latest()
+        MOOD = dict(fng=_msc, fng_band=_mb, vix=round(_mvx, 1) if _mvx else None)
+        MOOD_HTML = (f"<p><b>Market mood: {_mem} {_mb}</b> — simulated Fear &amp; Greed {_msc:.0f}/100, VIX {_mvx:.1f} ({_md}). "
+                     "Information only. Our own rebuild of CNN's 7-signal method from free data (3 signals are stand-ins), not CNN's number. "
+                     "Backtest 2018–2025: recoveries won 72–80% in every mood band, no clear edge; VIX 25+ on the recovery day won 92% (51 trades, about 4–5 market events).</p>")
+    except Exception as _e:
+        MOOD = dict(fng=None, fng_band=None, vix=None); MOOD_HTML = f"<p><b>Market mood:</b> unavailable today ({type(_e).__name__}).</p>"
     log_rows = [dict(kind='recovery', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['rec'], price=res[r['ticker']]['live']['price'] if False else None,
                      star=r.get('star'), bounce=r.get('bounce'), weak=r.get('weak')) for r in rec if not r.get('repeat')]
     log_rows += [dict(kind='screened_out', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['rec'], fails=r['screen_fails'], via='weekly')
@@ -159,6 +169,7 @@ def main():
         t = lr['ticker']; lr['price'] = next((c for dd, c in _eng.LAST_DAILY[t] if str(dd) == lr['ref_date']), None)
     log_rows += [dict(kind='new_episode', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['qdate']) for r in new if not r.get('repeat')]
     log_rows += approach + risk
+    for lr in log_rows: lr.update(MOOD)
     added = alertlog.append(log_rows, today)
     def _above_at(t, k):
         def f(day):
@@ -214,7 +225,7 @@ def main():
                     + ''.join(f"<tr><td>{a}</td><td>{b}</td><td><b>{c}</b></td><td>{d}</td><td>{html.escape(e)}</td></tr>" for a, b, c, d, e in so_rows) + "</table>"))
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{MOOD_HTML}{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
             + section('current') + section('best') +
             log_html + "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)

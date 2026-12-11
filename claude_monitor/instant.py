@@ -22,6 +22,17 @@ for rn in ('current', 'best'):
                                      first_above=str(e['first_above']), rec=str(e['rec']), recgap=e['recgap'], deep=e['deep'], deepd=str(e['deepd']), rs=e.get('rs'),
                                      bounce=e.get('bounce'), weak=e.get('weak')))
 import engine as _eng
+
+# ---- MARKET MOOD (info only, owner 2026-12-11): simulated Fear & Greed + VIX. Never blocks an alert.
+try:
+    import fng as _fng
+    _md, _msc, _mb, _mem, _mvx = _fng.latest()
+    MOOD = dict(fng=_msc, fng_band=_mb, vix=round(_mvx, 1) if _mvx else None)
+    MOOD_HTML = (f"<p><b>Market mood: {_mem} {_mb}</b> — simulated Fear &amp; Greed {_msc:.0f}/100, VIX {_mvx:.1f} ({_md}). "
+                 "Information only. Our own rebuild of CNN's 7-signal method from free data (3 signals are stand-ins), not CNN's number. "
+                 "Backtest 2018–2025: recoveries won 72–80% in every mood band, no clear edge; VIX 25+ on the recovery day won 92% (51 trades, about 4–5 market events).</p>")
+except Exception as _e:
+    MOOD = dict(fng=None, fng_band=None, vix=None); MOOD_HTML = f"<p><b>Market mood:</b> unavailable today ({type(_e).__name__}).</p>"
 # ---- ALERT SCREEN (owner 2026-12-10): stock recoveries must pass screen.py; ETFs skip it
 import screen as _scr
 _scr.DAILY.update(_eng.LAST_DAILY)
@@ -49,7 +60,7 @@ if _eng.PROBLEMS: print('data problems:', _eng.PROBLEMS)
 print(json.dumps({'date': str(today), 'confirmed_today': len(hits), 'tickers': sorted({(h['ticker'], h['ledger'], h['rule'].upper()) for h in hits})}))
 if hits:
     import alertlog
-    alertlog.append([dict(kind='recovery', rule=h['rule'], ledger=h['ledger'], ticker=h['ticker'], ref_date=h['rec'], star=h['star'], bounce=h['bounce'], weak=h['weak'],
+    alertlog.append([dict(kind='recovery', **MOOD, rule=h['rule'], ledger=h['ledger'], ticker=h['ticker'], ref_date=h['rec'], star=h['star'], bounce=h['bounce'], weak=h['weak'],
                           price=next((c for dd, c in _eng.LAST_DAILY[h['ticker']] if str(dd) == h['rec']), None), via='instant') for h in hits], today)
     json.dump(hits, open('instant.json', 'w'), indent=1)
     pc = lambda x: f"{x*100:+.1f}%"
@@ -58,7 +69,7 @@ if hits:
                    f"<td>{pc(h['rs']) if h['rs'] is not None else 'n/a'}</td>"
                    f"<td>{('⚠️ Weak bounce: ' if h['weak'] else '') + pc(h['bounce']) if h['bounce'] is not None else 'n/a'}</td></tr>" for h in hits)
     open('instant.html', 'w', encoding='utf-8').write(
-        f"<h2>✅ Recovery confirmed on today's close — {today}</h2>"
+        f"<h2>✅ Recovery confirmed on today's close — {today}</h2>" + MOOD_HTML +
         "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule</th><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
         "<th>First close above</th><th>Recovery confirmed (margin)</th><th>Beat market 6m</th><th>Rise from dip low</th></tr>" + rows + "</table>"
         "<p>Confirmed on a completed close (month-end for 20/50-month lists, Friday for 200-week). ⭐ = closed ≥5% above the SMA and beat VTI over 6 months "

@@ -35,6 +35,18 @@ for code, title, tks, k in LEDGERS:
                              days_left=p['days_left'], streak=p['streak'], need=NEED[k], slid=str(ep[-1]['date']), deep=ep[-1]['deep']))
 seen = {alertlog._key(e) for e in alertlog.load()}
 new = [h for h in hits if alertlog._key(h) not in seen]
+
+# ---- MARKET MOOD (info only, owner 2026-12-11): simulated Fear & Greed + VIX. Never blocks an alert.
+try:
+    import fng as _fng
+    _md, _msc, _mb, _mem, _mvx = _fng.latest()
+    MOOD = dict(fng=_msc, fng_band=_mb, vix=round(_mvx, 1) if _mvx else None)
+    MOOD_HTML = (f"<p><b>Market mood: {_mem} {_mb}</b> — simulated Fear &amp; Greed {_msc:.0f}/100, VIX {_mvx:.1f} ({_md}). "
+                 "Information only. Our own rebuild of CNN's 7-signal method from free data (3 signals are stand-ins), not CNN's number. "
+                 "Backtest 2018–2025: recoveries won 72–80% in every mood band, no clear edge; VIX 25+ on the recovery day won 92% (51 trades, about 4–5 market events).</p>")
+except Exception as _e:
+    MOOD = dict(fng=None, fng_band=None, vix=None); MOOD_HTML = f"<p><b>Market mood:</b> unavailable today ({type(_e).__name__}).</p>"
+for h in new: h.update(MOOD)
 # ---- ALERT SCREEN (owner 2026-12-10): stocks must pass screen.py; ETFs skip it
 import screen as _scr
 _scr.DAILY.update(engine.LAST_DAILY)
@@ -59,7 +71,7 @@ if new:
                    f"<td>{h['period_end']} ({h['days_left']} trading days)</td><td>{h['streak']} of {h['need']}</td><td><b>{h['odds']:.0%}</b></td>"
                    "</tr>" for h in sorted(new, key=lambda h: -h['odds']))
     open('prealert.html', 'a', encoding='utf-8').write(
-        f"<h2>🔔 Pre-recovery: the next close can confirm — {today}</h2>"
+        f"<h2>🔔 Pre-recovery: the next close can confirm — {today}</h2>" + MOOD_HTML +
         "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
         "<th>Price now</th><th>Close needed at period end</th><th>Distance</th><th>Deciding close</th><th>Closes above so far</th>"
         "<th>Odds of confirming</th></tr>" + rows + "</table>"
