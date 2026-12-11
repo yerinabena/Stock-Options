@@ -67,14 +67,19 @@ if hits:
                           price=next((c for dd, c in _eng.LAST_DAILY[h['ticker']] if str(dd) == h['rec']), None), via='instant') for h in hits], today)
     json.dump(hits, open('instant.json', 'w'), indent=1)
     pc = lambda x: f"{x*100:+.1f}%"
-    rows = ''.join(f"<tr><td>{h['rule'].upper()}</td><td>{h['ledger']} {h['title']}</td><td>{'⭐ ' if h['star'] else ''}{h['ticker']}{' ⚠ UNVERIFIED' if h['ticker'] in UNVERIFIED else ''}</td>"
+    def _rows(H): return ''.join(f"<tr><td>{h['rule'].upper()}</td><td>{h['ledger']} {h['title']}</td><td>{'⭐ ' if h['star'] else ''}{h['ticker']}{' ⚠ UNVERIFIED' if h['ticker'] in UNVERIFIED else ''}</td>"
                    f"<td>{h['date']}</td><td>{pc(h['deep'])} ({h['deepd']})</td><td>{h['first_above']}</td><td><b>{h['rec']}</b> ({pc(h['recgap'])})</td>"
                    f"<td>{pc(h['rs']) if h['rs'] is not None else 'n/a'}</td>"
-                   f"<td>{('⚠️ Weak bounce: ' if h['weak'] else '') + pc(h['bounce']) if h['bounce'] is not None else 'n/a'}</td></tr>" for h in hits)
-    open('instant.html', 'w', encoding='utf-8').write(
-        f"<h2>✅ Recovery confirmed on today's close — {today}</h2>" + MOOD_HTML +
-        "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule</th><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
+                   f"<td>{('⚠️ Weak bounce: ' if h['weak'] else '') + pc(h['bounce']) if h['bounce'] is not None else 'n/a'}</td></tr>" for h in H)
+    _E = [h for h in hits if h['ticker'] in ETF]; _S = [h for h in hits if h['ticker'] not in ETF]
+    def _sect(H, head, note):
+        rows = _rows(H)
+        return (head + note + "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule</th><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
         "<th>First close above</th><th>Recovery confirmed (margin)</th><th>Beat market 6m</th><th>Rise from dip low</th></tr>" + rows + "</table>"
         "<p>Confirmed on a completed close (month-end for 20/50-month lists, Friday for 200-week). ⭐ = closed ≥5% above the SMA and beat VTI over 6 months "
         "(in-sample: fell back within 3 months 20% vs 41% unstarred; no evidence of better 12-month returns). ⚠️ Weak bounce = recovery less than 25% above the lowest close of the dip (backtest 2018-25: 67% higher at 12 months, same as random; 50%+ bounces 84%; information only, tracked live). Stocks passed the 10-condition alert screen (Technology, market cap over $10B, PEG under 1, EPS growth next year above 10%, sales growth next year above 10%, EPS and sales growth TTM over 1%, ROIC over 10%, beta over 1, average volume over $1M a day); ETFs skip it. It will also appear in Saturday's weekly report. "
         "Signal history only, not investment advice.</p>")
+    _html = f"<h2>✅ Recovery confirmed on today's close — {today}</h2>" + MOOD_HTML
+    if _E: _html += _sect(_E, '<h3>ETFs</h3>', '<p><b>ETF signals — tested on data the rules never saw (2000–2017):</b> 65 recoveries won 86% at 12 months vs 73% for random entry, but they bunch into 18 market episodes, of which 14 were positive (78%, 95% range 56–94%) — not clearly better than random. Lost in 2001–02 and 2008. Expect drops of up to about 29%.</p>')
+    if _S: _html += _sect(_S, '<h3>ℹ️ Stocks — information only (no proven edge)</h3>', '<p><b>ℹ️ Information only — no proven edge.</b> Tested on data the rules never saw (2000–2017): 750 stock recoveries won 64% at 12 months vs 65% for random entry; in 2000–02 31% vs 37%. The edge appears only in 2018–2025, the years the rules were picked on.</p>')
+    open('instant.html', 'w', encoding='utf-8').write(_html)

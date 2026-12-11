@@ -76,7 +76,8 @@ def main():
         f = lambda rows: [r for r in rows if r['rule'] == rn]
         R, N, O, E = f(rec), f(new), f(ongoing), f(early)
         return (f"<hr><h2>{'①' if rn == 'current' else '②'} {DESC[rn]}</h2>"
-                f"<h3>✅ Recoveries this week ({len(R)})</h3>{tbl(R, cols)}"
+                f"<h3>✅ ETF recoveries this week ({len([r for r in R if r['ticker'] in ETF])})</h3>{tbl([r for r in R if r['ticker'] in ETF], cols)}"
+                f"<h3>ℹ️ Stock recoveries this week — information only, no proven edge ({len([r for r in R if r['ticker'] not in ETF])})</h3>{tbl([r for r in R if r['ticker'] not in ETF], cols)}"
                 f"<h3>⚠️ New episodes this week ({len(N)})</h3>{tbl(N, cols)}"
                 f"<h3>Still below — recovery watch ({len(O)})</h3>{tbl(O, cols)}"
                 f"<h3>👀 Early warning — crossed below, not yet confirmed ({len(E)})</h3>{tbl(E, cols)}")
@@ -225,7 +226,7 @@ def main():
                     + ''.join(f"<tr><td>{a}</td><td>{b}</td><td><b>{c}</b></td><td>{d}</td><td>{html.escape(e)}</td></tr>" for a, b, c, d, e in so_rows) + "</table>"))
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{MOOD_HTML}{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{MOOD_HTML}<p><b>Tested on data the rules never saw (2000–2017):</b> ETF recoveries won 86% at 12 months vs 73% for random entry, but counted by market episode it is 14 of 18 (78%, 95% range 56–94%) — not clearly better than random. <b>Stock recoveries won 64% vs 65% random (750 recoveries) — no proven edge; stock signals are information only.</b> The stock edge appears only in 2018–2025, the years the rules were picked on.</p>{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
             + section('current') + section('best') +
             log_html + "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)

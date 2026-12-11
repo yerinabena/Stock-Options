@@ -69,13 +69,14 @@ print(json.dumps({'date': str(today), 'candidates': len(hits), 'new': [(h['ticke
 if new:
     json.dump(new, open('prealert.json', 'w'), indent=1, default=str)
     pc = lambda x: f"{x*100:+.1f}%"
-    rows = ''.join(f"<tr><td>{h['ledger']} {h['title']}</td><td><b>{h['ticker']}</b>{' ⚠ UNVERIFIED' if h['ticker'] in UNVERIFIED else ''}</td>"
+    def _rows(H): return ''.join(f"<tr><td>{h['ledger']} {h['title']}</td><td><b>{h['ticker']}</b>{' ⚠ UNVERIFIED' if h['ticker'] in UNVERIFIED else ''}</td>"
                    f"<td>{h['slid']}</td><td>{pc(h['deep'])}</td><td>{h['price']:.2f}</td><td><b>{h['required']:.2f}</b></td><td>{pc(h['gap'])}</td>"
                    f"<td>{h['period_end']} ({h['days_left']} trading days)</td><td>{h['streak']} of {h['need']}</td><td><b>{h['odds']:.0%}</b></td>"
-                   "</tr>" for h in sorted(new, key=lambda h: -h['odds']))
-    open('prealert.html', 'a', encoding='utf-8').write(
-        f"<h2>🔔 Pre-recovery: the next close can confirm — {today}</h2>" + MOOD_HTML +
-        "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
+                   "</tr>" for h in sorted(H, key=lambda h: -h['odds']))
+    _E = [h for h in new if h['ticker'] in ETF]; _S = [h for h in new if h['ticker'] not in ETF]
+    def _sect(H, head, note):
+        rows = _rows(H)
+        return (head + note + "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
         "<th>Price now</th><th>Close needed at period end</th><th>Distance</th><th>Deciding close</th><th>Closes above so far</th>"
         "<th>Odds of confirming</th></tr>" + rows + "</table>"
         "<p>NOT a confirmed recovery yet. The recovery confirms only if the stock closes at or above 'Close needed' on the deciding close "
@@ -83,3 +84,7 @@ if new:
         "(random walk on the stock's own 60-day volatility; historically within 0–9 points, slightly optimistic in the 10–40% range). "
         "Stocks passed the 10-condition alert screen; ETFs skip it. Each stock is announced once per period; the confirmation, if it happens, comes in the instant email that evening. "
         "Signal history only, not investment advice.</p>")
+    _html = f"<h2>🔔 Pre-recovery: the next close can confirm — {today}</h2>" + MOOD_HTML
+    if _E: _html += _sect(_E, '<h3>ETFs</h3>', '<p><b>ETF signals — tested on data the rules never saw (2000–2017):</b> 65 recoveries won 86% at 12 months vs 73% for random entry, but they bunch into 18 market episodes, of which 14 were positive (78%, 95% range 56–94%) — not clearly better than random. Lost in 2001–02 and 2008. Expect drops of up to about 29%.</p>')
+    if _S: _html += _sect(_S, '<h3>ℹ️ Stocks — information only (no proven edge)</h3>', '<p><b>ℹ️ Information only — no proven edge.</b> Tested on data the rules never saw (2000–2017): 750 stock recoveries won 64% at 12 months vs 65% for random entry; in 2000–02 31% vs 37%. The edge appears only in 2018–2025, the years the rules were picked on.</p>')
+    open('prealert.html', 'a', encoding='utf-8').write(_html)

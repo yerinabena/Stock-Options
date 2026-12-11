@@ -31,6 +31,6 @@ def check(today):
             "was higher 12 months later 9 of 9 times, median about +9%. This is roughly what holding SPY returns in a typical year, "
             "so it is not proof of an edge. The first day below 10 is usually <b>not</b> the bottom: prices fell a further 15% after the "
             "Oct 2018 alert and 25% after the Feb 2020 alert before recovering. Our stock recovery signals tend to confirm 3–6 months "
-            "after a panic low.</p>"
+            "after a panic low. <b>Longer check (VIX spike proxy, 2007–2025, 18 events):</b> the S&amp;P 500 was higher 12 months later only 12 of 18 times, median +11%, vs 82% / +12% for buying on a random day; in 2007–2008 the same kind of signal was followed by losses 6 of 7 times (worst −43%). A panic reading alone is not a buy signal.</p>"
             "<p>Simulated index: our own rebuild of CNN's 7-signal Fear &amp; Greed from free data (3 signals are stand-ins), not CNN's "
             "number. One alert per panic (no repeat within 60 days). Information only, not investment advice.</p>")
