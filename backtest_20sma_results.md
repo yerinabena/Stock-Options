@@ -1,6 +1,6 @@
 # 20-month SMA episode ledger — attached stocks
 
-Window: 2018-01-01 to 2026-12-07. Format identical to the 50-month ETF ledger. Crossing = month-end close falls below its 20-month SMA after being at or above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days. Current status uses completed months only (verified TradingView convention).
+Window: 2018-01-01 to 2026-12-11. Format identical to the 50-month ETF ledger. Crossing = month-end close falls below its 20-month SMA after being at or above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below for 2+ month-ends, AND calendar span >= 60 days. Current status uses completed months only (verified TradingView convention).
 Month-end closes are derived from the Yahoo daily series (validated source); Yahoo monthly bars are used only for pre-daily history and are autopsied against the daily-derived month-ends in the overlap.
 
 ## AAPL — Apple Inc.
@@ -9,7 +9,7 @@ Month-end closes are derived from the Yahoo daily series (validated source); Yah
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 40/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 34.25 vs daily month-end 28.95 (18.28%); 2017-03-01 yahoo 38.19 vs daily month-end 35.92 (6.33%); 2017-06-01 yahoo 41.00 vs daily month-end 36.01 (13.87%); 2017-09-01 yahoo 42.96 vs daily month-end 38.53 (11.50%); 2017-12-01 yahoo 44.53 vs daily month-end 42.31 (5.25%); 2018-03-01 yahoo 46.72 vs daily month-end 41.94 (11.38%))
 - drift-guard: 249 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
 
@@ -26,10 +26,10 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 ## ALAB — Astera Labs Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 109 extra bar(s) in already-seen months (e.g. 2024-03, 2024-04, 2024-05, 2024-06, 2024-07, 2024-08, 2024-09, 2024-10) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 110 extra bar(s) in already-seen months (e.g. 2024-03, 2024-04, 2024-05, 2024-06, 2024-07, 2024-08, 2024-09, 2024-10) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 15/34 bars deviate > 0.5% (e.g. 2024-04-29 yahoo 76.96 vs daily month-end 84.76 (9.20%); 2024-07-29 yahoo 42.38 vs daily month-end 43.84 (3.33%); 2024-10-28 yahoo 72.65 vs daily month-end 70.16 (3.55%); 2024-12-30 yahoo 140.93 vs daily month-end 132.45 (6.40%); 2025-03-31 yahoo 52.94 vs daily month-end 59.67 (11.28%); 2025-04-28 yahoo 71.27 vs daily month-end 65.31 (9.13%))
 - drift-guard: 33 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2024-03-20 to 2026-12-04
+- cross-source coverage: 2024-03-20 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s)
 
@@ -45,7 +45,7 @@ Insufficient history for the 50m SMA (34 monthly bars; need 51+).
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 40/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 36.22 vs daily month-end 32.27 (12.24%); 2017-03-01 yahoo 45.88 vs daily month-end 38.90 (17.94%); 2017-06-01 yahoo 45.12 vs daily month-end 41.31 (9.22%); 2017-09-01 yahoo 52.77 vs daily month-end 52.09 (1.31%); 2017-12-01 yahoo 57.59 vs daily month-end 51.12 (12.66%); 2018-03-01 yahoo 50.78 vs daily month-end 55.61 (8.69%))
 - drift-guard: 249 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
 
@@ -66,7 +66,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 40/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 14.46 vs daily month-end 11.34 (27.51%); 2017-03-01 yahoo 11.19 vs daily month-end 14.55 (23.09%); 2017-06-01 yahoo 13.00 vs daily month-end 12.48 (4.17%); 2017-09-01 yahoo 10.89 vs daily month-end 12.75 (14.59%); 2017-12-01 yahoo 12.11 vs daily month-end 10.28 (17.80%); 2018-03-01 yahoo 13.73 vs daily month-end 10.05 (36.62%))
 - drift-guard: 249 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
 
@@ -89,7 +89,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 150 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 2 verified alert(s)
 
@@ -110,7 +110,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 208 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
 
@@ -127,10 +127,10 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 ## BSY — Bentley Systems Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 249 extra bar(s) in already-seen months (e.g. 2020-09, 2020-10, 2020-11, 2020-12, 2021-01, 2021-02, 2021-03, 2021-04) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 250 extra bar(s) in already-seen months (e.g. 2020-09, 2020-10, 2020-11, 2020-12, 2021-01, 2021-02, 2021-03, 2021-04) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 37/76 bars deviate > 0.5% (e.g. 2020-09-28 yahoo 30.17 vs daily month-end 31.40 (3.92%); 2020-11-30 yahoo 34.16 vs daily month-end 35.27 (3.15%); 2021-03-29 yahoo 47.94 vs daily month-end 46.93 (2.15%); 2021-05-31 yahoo 61.70 vs daily month-end 57.36 (7.57%); 2021-08-30 yahoo 67.18 vs daily month-end 64.49 (4.17%); 2021-09-27 yahoo 61.40 vs daily month-end 60.64 (1.25%))
 - drift-guard: 75 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 2 verified alert(s)
 
@@ -144,7 +144,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | Tue 2024-12-31 | 46.70 | 46.98 | -0.61% | 5 | 150 days | Fri 2025-05-30 (recovered +0.98% above SMA) | -16.79% on Mon 2025-03-31 | ref 46.70 OK
-2 | Fri 2025-11-28 | 41.96 | 46.32 | -9.41% | 14 | 371 days so far | ONGOING as of Fri 2026-12-04 | -33.15% on Tue 2026-06-30 | ref 41.96 OK
+2 | Fri 2025-11-28 | 41.96 | 46.32 | -9.41% | 14 | 378 days so far | ONGOING as of Fri 2026-12-11 | -33.15% on Tue 2026-06-30 | ref 41.96 OK
 
 ## CDNS — Cadence Design Systems Inc.
 
@@ -152,7 +152,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 39/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 30.90 vs daily month-end 25.22 (22.52%); 2017-03-01 yahoo 35.14 vs daily month-end 31.40 (11.91%); 2017-06-01 yahoo 39.29 vs daily month-end 33.49 (17.32%); 2017-09-01 yahoo 43.91 vs daily month-end 39.47 (11.25%); 2017-12-01 yahoo 38.77 vs daily month-end 41.82 (7.29%); 2018-03-01 yahoo 42.45 vs daily month-end 36.77 (15.45%))
 - drift-guard: 238 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s)
 
@@ -167,10 +167,10 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 ## CHYM — Chime Financial Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 354 extra bar(s) in already-seen months (e.g. 2025-06, 2025-07, 2025-08, 2025-09, 2025-10, 2025-11, 2025-12, 2026-01) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 359 extra bar(s) in already-seen months (e.g. 2025-06, 2025-07, 2025-08, 2025-09, 2025-10, 2025-11, 2025-12, 2026-01) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/19 bars deviate > 0.5%
 - drift-guard: 18 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2025-06-12 to 2026-12-04
+- cross-source coverage: 2025-06-12 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s)
 
@@ -183,10 +183,10 @@ Insufficient history for the 50m SMA (19 monthly bars; need 51+).
 ## CRWD — CrowdStrike Holdings Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 301 extra bar(s) in already-seen months (e.g. 2019-06, 2019-07, 2019-08, 2019-09, 2019-10, 2019-11, 2019-12, 2020-01) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 302 extra bar(s) in already-seen months (e.g. 2019-06, 2019-07, 2019-08, 2019-09, 2019-10, 2019-11, 2019-12, 2020-01) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 47/91 bars deviate > 0.5% (e.g. 2019-07-29 yahoo 22.00 vs daily month-end 22.27 (1.19%); 2019-09-30 yahoo 15.96 vs daily month-end 14.58 (9.48%); 2019-10-28 yahoo 12.12 vs daily month-end 12.48 (2.83%); 2019-12-30 yahoo 12.69 vs daily month-end 12.47 (1.76%); 2020-03-30 yahoo 14.45 vs daily month-end 13.92 (3.84%); 2020-04-27 yahoo 17.30 vs daily month-end 16.92 (2.29%))
 - drift-guard: 90 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 2 verified alert(s)
 
@@ -205,7 +205,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 442 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
 
@@ -227,10 +227,10 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 ## DDOG — Datadog Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 290 extra bar(s) in already-seen months (e.g. 2019-09, 2019-10, 2019-11, 2019-12, 2020-01, 2020-02, 2020-03, 2020-04) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 291 extra bar(s) in already-seen months (e.g. 2019-09, 2019-10, 2019-11, 2019-12, 2020-01, 2020-02, 2020-03, 2020-04) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 46/88 bars deviate > 0.5% (e.g. 2019-09-30 yahoo 34.72 vs daily month-end 33.91 (2.39%); 2019-10-28 yahoo 34.02 vs daily month-end 33.59 (1.28%); 2019-12-30 yahoo 37.42 vs daily month-end 37.78 (0.95%); 2020-03-30 yahoo 34.69 vs daily month-end 35.98 (3.59%); 2020-06-29 yahoo 89.59 vs daily month-end 86.95 (3.04%); 2020-08-31 yahoo 79.57 vs daily month-end 83.55 (4.76%))
 - drift-guard: 87 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
 
@@ -253,7 +253,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 124 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
 
@@ -273,7 +273,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 316 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
 
@@ -298,7 +298,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 204 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 5 verified alert(s)
 
@@ -320,7 +320,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 39/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 27.61 vs daily month-end 24.27 (13.76%); 2017-03-01 yahoo 29.10 vs daily month-end 27.00 (7.78%); 2017-06-01 yahoo 28.76 vs daily month-end 30.05 (4.29%); 2017-09-01 yahoo 32.39 vs daily month-end 29.92 (8.26%); 2017-12-01 yahoo 29.08 vs daily month-end 31.99 (9.10%); 2018-03-01 yahoo 27.17 vs daily month-end 27.88 (2.55%))
 - drift-guard: 248 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
 
@@ -345,7 +345,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - audit: month-end series: 220 calendar gaps > 45d (e.g. 1962-01-01 -> 1962-04-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 36/41 bars deviate > 0.5% (e.g. 2017-04-01 yahoo 147.07 vs daily month-end 153.24 (4.03%); 2018-01-01 yahoo 146.68 vs daily month-end 156.50 (6.27%); 2018-04-01 yahoo 133.56 vs daily month-end 138.59 (3.63%); 2018-07-01 yahoo 144.56 vs daily month-end 138.56 (4.33%); 2018-10-01 yahoo 108.67 vs daily month-end 110.35 (1.52%); 2019-01-01 yahoo 134.89 vs daily month-end 128.51 (4.97%))
 - drift-guard: 341 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 8 verified alert(s)
 
@@ -358,7 +358,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 5 | Wed 2022-08-31 | 128.45 | 129.89 | -1.11% | 2 | 61 days | Mon 2022-10-31 (recovered +5.27% above SMA) | -8.71% on Fri 2022-09-30 | ref 128.45 OK
 6 | Tue 2023-02-28 | 129.30 | 132.03 | -2.07% | 4 | 122 days | Fri 2023-06-30 (recovered +1.40% above SMA) | -3.84% on Fri 2023-04-28 | ref 129.30 OK
 7 | Fri 2026-02-27 | 240.21 | 252.98 | -5.05% | 3 | 91 days | Fri 2026-05-29 (recovered +14.20% above SMA) | -10.10% on Thu 2026-04-30 | ref 240.21 OK
-8 | Fri 2026-07-31 | 223.65 | 264.31 | -15.38% | 5 | 126 days | Fri 2026-12-04 (recovered +2.21% above SMA) | -16.45% on Wed 2026-09-30 | ref 223.65 OK
+8 | Fri 2026-07-31 | 223.65 | 264.31 | -15.38% | 5 | 133 days | Fri 2026-12-11 (recovered +3.70% above SMA) | -16.45% on Wed 2026-09-30 | ref 223.65 OK
 
 ### 50-month SMA episode ledger 2018-01-01 to date: 2 verified alert(s)
 
@@ -370,10 +370,10 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 ## IOT — Samsara Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 200 extra bar(s) in already-seen months (e.g. 2021-12, 2022-01, 2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 201 extra bar(s) in already-seen months (e.g. 2021-12, 2022-01, 2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 34/61 bars deviate > 0.5% (e.g. 2022-01-31 yahoo 20.56 vs daily month-end 18.10 (13.59%); 2022-02-28 yahoo 15.52 vs daily month-end 17.48 (11.21%); 2022-03-28 yahoo 16.30 vs daily month-end 16.02 (1.75%); 2022-05-30 yahoo 11.55 vs daily month-end 11.25 (2.67%); 2022-06-27 yahoo 12.39 vs daily month-end 11.17 (10.92%); 2022-08-29 yahoo 12.79 vs daily month-end 14.87 (13.99%))
 - drift-guard: 60 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-15 to 2026-12-04
+- cross-source coverage: 2021-12-15 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s)
 
@@ -390,7 +390,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 - audit: month-end series: 131 calendar gaps > 45d (e.g. 1984-05-01 -> 1984-08-01)
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 39/41 bars deviate > 0.5% (e.g. 2017-02-01 yahoo 14.48 vs daily month-end 11.85 (22.20%); 2017-05-01 yahoo 15.95 vs daily month-end 15.52 (2.76%); 2017-08-01 yahoo 20.86 vs daily month-end 16.60 (25.66%); 2018-02-01 yahoo 18.51 vs daily month-end 19.19 (3.54%); 2018-05-01 yahoo 19.06 vs daily month-end 19.82 (3.80%); 2018-08-01 yahoo 14.17 vs daily month-end 17.31 (18.12%))
 - drift-guard: 252 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
 
@@ -411,7 +411,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 444 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 6 verified alert(s)
 
@@ -435,10 +435,10 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 ## MDB — MongoDB Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 367 extra bar(s) in already-seen months (e.g. 2017-10, 2017-11, 2017-12, 2018-01, 2018-02, 2018-03, 2018-04, 2018-05) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 368 extra bar(s) in already-seen months (e.g. 2017-10, 2017-11, 2017-12, 2018-01, 2018-02, 2018-03, 2018-04, 2018-05) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 56/111 bars deviate > 0.5% (e.g. 2017-10-30 yahoo 29.63 vs daily month-end 30.48 (2.79%); 2017-11-27 yahoo 27.80 vs daily month-end 28.53 (2.56%); 2018-01-29 yahoo 26.52 vs daily month-end 27.11 (2.18%); 2018-02-26 yahoo 35.25 vs daily month-end 32.21 (9.44%); 2018-04-30 yahoo 36.97 vs daily month-end 35.99 (2.72%); 2018-05-28 yahoo 46.52 vs daily month-end 47.13 (1.29%))
 - drift-guard: 110 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 2 verified alert(s)
 
@@ -460,7 +460,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 40/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 63.98 vs daily month-end 62.14 (2.96%); 2017-03-01 yahoo 69.84 vs daily month-end 65.86 (6.04%); 2017-06-01 yahoo 74.77 vs daily month-end 68.93 (8.47%); 2017-09-01 yahoo 84.17 vs daily month-end 74.49 (13.00%); 2017-12-01 yahoo 93.77 vs daily month-end 85.54 (9.62%); 2018-03-01 yahoo 98.84 vs daily month-end 91.27 (8.29%))
 - drift-guard: 244 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
 
@@ -480,7 +480,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 39/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 23.44 vs daily month-end 21.92 (6.93%); 2017-03-01 yahoo 30.77 vs daily month-end 28.90 (6.47%); 2017-06-01 yahoo 31.97 vs daily month-end 29.86 (7.07%); 2017-09-01 yahoo 42.39 vs daily month-end 39.33 (7.78%); 2017-12-01 yahoo 48.81 vs daily month-end 41.12 (18.70%); 2018-03-01 yahoo 57.59 vs daily month-end 52.14 (10.45%))
 - drift-guard: 249 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
 
@@ -502,7 +502,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 335 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 2 verified alert(s)
 
@@ -521,7 +521,7 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/116 bars deviate > 0.5%
 - drift-guard: 116 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
 
@@ -543,7 +543,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 36/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 42.59 vs daily month-end 38.45 (10.77%); 2017-03-01 yahoo 45.39 vs daily month-end 44.61 (1.75%); 2017-09-01 yahoo 49.06 vs daily month-end 48.35 (1.47%); 2017-12-01 yahoo 50.67 vs daily month-end 47.28 (7.17%); 2018-03-01 yahoo 46.72 vs daily month-end 45.75 (2.12%); 2018-06-01 yahoo 48.58 vs daily month-end 44.06 (10.26%))
 - drift-guard: 244 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
 
@@ -552,13 +552,13 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 1 | Fri 2020-02-28 | 49.46 | 51.92 | -4.74% | 2 | 62 days | Thu 2020-04-30 (recovered +1.52% above SMA) | -6.98% on Tue 2020-03-31 | ref 49.46 OK (sealed)
 2 | Fri 2022-04-29 | 73.40 | 75.81 | -3.18% | 7 | 215 days | Wed 2022-11-30 (recovered +3.86% above SMA) | -22.33% on Fri 2022-09-30 | ref 73.40 OK
 3 | Fri 2026-01-30 | 164.58 | 184.88 | -10.98% | 4 | 119 days | Fri 2026-05-29 (recovered +19.30% above SMA) | -21.44% on Fri 2026-02-27 | ref 164.58 OK
-4 | Tue 2026-06-30 | 146.55 | 188.19 | -22.12% | 7 | 157 days so far | ONGOING as of Fri 2026-12-04 | -45.07% on Fri 2026-12-04 | ref 146.55 OK
+4 | Tue 2026-06-30 | 146.55 | 188.19 | -22.12% | 7 | 164 days so far | ONGOING as of Fri 2026-12-11 | -45.39% on Fri 2026-12-11 | ref 146.55 OK
 
 ### 50-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s)
 
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | Wed 2026-09-30 | 137.30 | 143.11 | -4.06% | 4 | 65 days so far | ONGOING as of Fri 2026-12-04 | -33.03% on Fri 2026-12-04 | ref 137.30 OK
+1 | Wed 2026-09-30 | 137.30 | 143.11 | -4.06% | 4 | 72 days so far | ONGOING as of Fri 2026-12-11 | -33.43% on Fri 2026-12-11 | ref 137.30 OK
 
 ## PANW — Palo Alto Networks Inc.
 
@@ -566,7 +566,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 172 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
 
@@ -584,10 +584,10 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 ## PLTR — Palantir Technologies Inc.
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 248 extra bar(s) in already-seen months (e.g. 2020-10, 2020-11, 2020-12, 2021-01, 2021-02, 2021-03, 2021-04, 2021-05) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 249 extra bar(s) in already-seen months (e.g. 2020-10, 2020-11, 2020-12, 2021-01, 2021-02, 2021-03, 2021-04, 2021-05) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 42/76 bars deviate > 0.5% (e.g. 2020-09-28 yahoo 9.20 vs daily month-end 9.50 (3.16%); 2020-11-30 yahoo 23.85 vs daily month-end 27.11 (12.03%); 2021-03-29 yahoo 23.07 vs daily month-end 23.29 (0.94%); 2021-05-31 yahoo 24.03 vs daily month-end 22.95 (4.71%); 2021-06-28 yahoo 24.44 vs daily month-end 26.36 (7.28%); 2021-08-30 yahoo 26.64 vs daily month-end 26.34 (1.14%))
 - drift-guard: 75 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s)
 
@@ -602,10 +602,10 @@ No month-end close slid below the 50m SMA on or after 2018-01-01.
 ## SKHY — SKHY (as provided by user)
 
 - audit: daily and month-end series clean (monotonic, no gaps)
-- autopsy: yahoo monthly series has 98 extra bar(s) in already-seen months (e.g. 2026-07, 2026-08, 2026-09, 2026-10, 2026-11, 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
+- autopsy: yahoo monthly series has 103 extra bar(s) in already-seen months (e.g. 2026-07, 2026-08, 2026-09, 2026-10, 2026-11, 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/6 bars deviate > 0.5%
 - drift-guard: 5 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2026-07-10 to 2026-12-04
+- cross-source coverage: 2026-07-10 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 0 verified alert(s)
 
@@ -621,7 +621,7 @@ Insufficient history for the 50m SMA (6 monthly bars; need 51+).
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 350 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
 
@@ -645,7 +645,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
 - drift-guard: 125 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 2 verified alert(s)
 
@@ -667,7 +667,7 @@ Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | De
 - autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
 - autopsy: yahoo monthly vs daily-derived month-end overlap: 38/41 bars deviate > 0.5% (e.g. 2016-12-01 yahoo 76.62 vs daily month-end 72.97 (5.00%); 2017-03-01 yahoo 82.49 vs daily month-end 80.56 (2.40%); 2017-06-01 yahoo 82.82 vs daily month-end 76.93 (7.66%); 2017-09-01 yahoo 97.29 vs daily month-end 89.64 (8.53%); 2017-12-01 yahoo 108.35 vs daily month-end 104.44 (3.74%); 2018-03-01 yahoo 111.91 vs daily month-end 103.89 (7.72%))
 - drift-guard: 249 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-06 to 2026-12-04
+- cross-source coverage: 2021-12-13 to 2026-12-11
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 6 verified alert(s)
 
@@ -693,38 +693,38 @@ Pass rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of 
 
 Ticker | As of | Close | 20m SMA | 50m SMA | 200m SMA | Price vs stack | Last 2 bars | Verdict
 --- | --- | --- | --- | --- | --- | --- | --- | ---
-AAPL | Fri 2026-12-04 | 345.87 | 272.08 | 223.73 | 89.19 | above all 3 | +3.49% then +2.72% | PASS
-ALAB | Fri 2026-12-04 | 201.43 | 205.68 | n/a | n/a | below 20m | -27.33% then -15.25% | FAIL: price below 20m SMA; insufficient history for 50m SMA (< 51 monthly bars); last 2 monthly bars not both green (-27.33% then -15.25%)
-AMAT | Fri 2026-12-04 | 321.60 | 329.08 | 226.82 | 89.05 | below 20m | -23.72% then -14.99% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-23.72% then -14.99%)
-AMD | Fri 2026-12-04 | 451.14 | 306.08 | 195.86 | 71.73 | above all 3 | -17.48% then -15.26% | FAIL: last 2 monthly bars not both green (-17.48% then -15.26%)
-ANET | Fri 2026-12-04 | 196.05 | 146.34 | 96.96 | n/a | above 20m and 50m (no 200m yet) | -17.06% then +7.86% | FAIL: last 2 monthly bars not both green (-17.06% then +7.86%)
-AVGO | Fri 2026-12-04 | 317.18 | 335.67 | 205.78 | 66.37 | below 20m | -7.15% then -0.55% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-7.15% then -0.55%)
-BSY | Fri 2026-12-04 | 42.83 | 41.48 | 44.95 | n/a | below 50m | +28.01% then +2.37% | FAIL: price below 50m SMA
-CDNS | Fri 2026-12-04 | 292.62 | 326.08 | 280.56 | 107.56 | below 20m | -0.70% then -6.40% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-0.70% then -6.40%)
-CHYM | Fri 2026-12-04 | 35.24 | n/a | n/a | n/a | n/a (insufficient history) | +4.92% then +20.43% | FAIL: insufficient history (< 21 monthly bars)
-CRWD | Fri 2026-12-04 | 267.31 | 151.65 | 96.55 | n/a | above 20m and 50m (no 200m yet) | -5.41% then -6.07% | FAIL: last 2 monthly bars not both green (-5.41% then -6.07%)
-CSCO | Fri 2026-12-04 | 109.46 | 86.22 | 65.61 | 41.46 | above all 3 | -2.90% then -6.10% | FAIL: last 2 monthly bars not both green (-2.90% then -6.10%)
-DDOG | Fri 2026-12-04 | 186.54 | 170.82 | 132.54 | n/a | above 20m and 50m (no 200m yet) | -14.09% then -27.38% | FAIL: last 2 monthly bars not both green (-14.09% then -27.38%)
-DELL | Fri 2026-12-04 | 355.17 | 239.17 | 145.47 | n/a | above 20m and 50m (no 200m yet) | -21.13% then -22.60% | FAIL: last 2 monthly bars not both green (-21.13% then -22.60%)
-ENTG | Fri 2026-12-04 | 159.35 | 113.65 | 107.70 | 53.41 | above all 3 | +0.21% then -5.22% | FAIL: last 2 monthly bars not both green (+0.21% then -5.22%)
-FTNT | Fri 2026-12-04 | 178.25 | 111.55 | 86.21 | 33.03 | above all 3 | -23.88% then +6.13% | FAIL: last 2 monthly bars not both green (-23.88% then +6.13%)
-GLW | Fri 2026-12-04 | 112.93 | 114.14 | 67.86 | 35.97 | below 20m | -19.80% then -11.93% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-19.80% then -11.93%)
-IBM | Fri 2026-12-04 | 270.61 | 263.32 | 209.37 | 144.89 | above all 3 | +17.22% then -4.88% | FAIL: last 2 monthly bars not both green (+17.22% then -4.88%)
-IOT | Fri 2026-12-04 | 43.02 | 36.73 | 33.29 | n/a | above 20m and 50m (no 200m yet) | +10.33% then -3.78% | FAIL: last 2 monthly bars not both green (+10.33% then -3.78%)
-LRCX | Fri 2026-12-04 | 196.50 | 205.70 | 125.13 | 44.03 | below 20m | -27.21% then -17.16% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-27.21% then -17.16%)
-LSCC | Fri 2026-12-04 | 144.03 | 90.65 | 77.51 | 31.08 | above all 3 | -25.99% then +23.06% | FAIL: last 2 monthly bars not both green (-25.99% then +23.06%)
-MDB | Fri 2026-12-04 | 260.09 | 311.70 | 302.02 | n/a | below 20m, 50m | +1.25% then -7.10% | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (+1.25% then -7.10%)
-MSFT | Fri 2026-12-04 | 450.00 | 466.14 | 401.44 | 172.61 | below 20m | +1.76% then -6.65% | FAIL: price below 20m SMA; last 2 monthly bars not both green (+1.76% then -6.65%)
-MU | Fri 2026-12-04 | 727.08 | 483.27 | 243.32 | 86.54 | above all 3 | -16.93% then -21.96% | FAIL: last 2 monthly bars not both green (-16.93% then -21.96%)
-NVDA | Fri 2026-12-04 | 138.81 | 183.36 | 116.69 | 32.92 | below 20m | -10.39% then -25.45% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-10.39% then -25.45%)
-OKTA | Fri 2026-12-04 | 228.41 | 118.67 | 96.26 | n/a | above 20m and 50m (no 200m yet) | -0.42% then +3.82% | FAIL: last 2 monthly bars not both green (-0.42% then +3.82%)
-ORCL | Fri 2026-12-04 | 97.52 | 179.69 | 145.22 | 65.78 | below 20m, 50m | -4.83% then -15.48% | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-4.83% then -15.48%)
-PANW | Fri 2026-12-04 | 466.61 | 245.78 | 181.61 | n/a | above 20m and 50m (no 200m yet) | -7.91% then +10.41% | FAIL: last 2 monthly bars not both green (-7.91% then +10.41%)
-PLTR | Fri 2026-12-04 | 177.92 | 156.10 | 79.49 | n/a | above 20m and 50m (no 200m yet) | -1.57% then -8.54% | FAIL: last 2 monthly bars not both green (-1.57% then -8.54%)
-SKHY | Fri 2026-12-04 | 132.32 | n/a | n/a | n/a | n/a (insufficient history) | -18.97% then -14.58% | FAIL: insufficient history (< 21 monthly bars)
-TSM | Fri 2026-12-04 | 358.41 | 330.83 | 208.78 | 82.41 | above all 3 | -10.97% then -10.04% | FAIL: last 2 monthly bars not both green (-10.97% then -10.04%)
-TWLO | Fri 2026-12-04 | 188.73 | 155.53 | 105.05 | n/a | above 20m and 50m (no 200m yet) | -29.89% then -8.56% | FAIL: last 2 monthly bars not both green (-29.89% then -8.56%)
-TXN | Fri 2026-12-04 | 282.19 | 226.48 | 198.17 | 108.64 | above all 3 | +7.41% then -5.45% | FAIL: last 2 monthly bars not both green (+7.41% then -5.45%)
+AAPL | Fri 2026-12-11 | 339.46 | 272.08 | 223.73 | 89.19 | above all 3 | +3.49% then +2.72% | PASS
+ALAB | Fri 2026-12-11 | 182.93 | 205.68 | n/a | n/a | below 20m | -27.33% then -15.25% | FAIL: price below 20m SMA; insufficient history for 50m SMA (< 51 monthly bars); last 2 monthly bars not both green (-27.33% then -15.25%)
+AMAT | Fri 2026-12-11 | 307.58 | 329.08 | 226.82 | 89.05 | below 20m | -23.72% then -14.99% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-23.72% then -14.99%)
+AMD | Fri 2026-12-11 | 414.74 | 306.08 | 195.86 | 71.73 | above all 3 | -17.48% then -15.26% | FAIL: last 2 monthly bars not both green (-17.48% then -15.26%)
+ANET | Fri 2026-12-11 | 188.38 | 146.34 | 96.96 | n/a | above 20m and 50m (no 200m yet) | -17.06% then +7.86% | FAIL: last 2 monthly bars not both green (-17.06% then +7.86%)
+AVGO | Fri 2026-12-11 | 346.59 | 335.67 | 205.78 | 66.37 | above all 3 | -7.15% then -0.55% | FAIL: last 2 monthly bars not both green (-7.15% then -0.55%)
+BSY | Fri 2026-12-11 | 40.21 | 41.48 | 44.95 | n/a | below 20m, 50m | +28.01% then +2.37% | FAIL: price below 20m SMA; price below 50m SMA
+CDNS | Fri 2026-12-11 | 300.71 | 326.08 | 280.56 | 107.56 | below 20m | -0.70% then -6.40% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-0.70% then -6.40%)
+CHYM | Fri 2026-12-11 | 34.15 | n/a | n/a | n/a | n/a (insufficient history) | +4.92% then +20.43% | FAIL: insufficient history (< 21 monthly bars)
+CRWD | Fri 2026-12-11 | 231.60 | 151.65 | 96.55 | n/a | above 20m and 50m (no 200m yet) | -5.41% then -6.07% | FAIL: last 2 monthly bars not both green (-5.41% then -6.07%)
+CSCO | Fri 2026-12-11 | 117.85 | 86.22 | 65.61 | 41.46 | above all 3 | -2.90% then -6.10% | FAIL: last 2 monthly bars not both green (-2.90% then -6.10%)
+DDOG | Fri 2026-12-11 | 166.68 | 170.82 | 132.54 | n/a | below 20m | -14.09% then -27.38% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-14.09% then -27.38%)
+DELL | Fri 2026-12-11 | 297.57 | 239.17 | 145.47 | n/a | above 20m and 50m (no 200m yet) | -21.13% then -22.60% | FAIL: last 2 monthly bars not both green (-21.13% then -22.60%)
+ENTG | Fri 2026-12-11 | 139.87 | 113.65 | 107.70 | 53.41 | above all 3 | +0.21% then -5.22% | FAIL: last 2 monthly bars not both green (+0.21% then -5.22%)
+FTNT | Fri 2026-12-11 | 174.94 | 111.55 | 86.21 | 33.03 | above all 3 | -23.88% then +6.13% | FAIL: last 2 monthly bars not both green (-23.88% then +6.13%)
+GLW | Fri 2026-12-11 | 101.83 | 114.14 | 67.86 | 35.97 | below 20m | -19.80% then -11.93% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-19.80% then -11.93%)
+IBM | Fri 2026-12-11 | 274.77 | 263.32 | 209.37 | 144.89 | above all 3 | +17.22% then -4.88% | FAIL: last 2 monthly bars not both green (+17.22% then -4.88%)
+IOT | Fri 2026-12-11 | 40.83 | 36.73 | 33.29 | n/a | above 20m and 50m (no 200m yet) | +10.33% then -3.78% | FAIL: last 2 monthly bars not both green (+10.33% then -3.78%)
+LRCX | Fri 2026-12-11 | 180.99 | 205.70 | 125.13 | 44.03 | below 20m | -27.21% then -17.16% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-27.21% then -17.16%)
+LSCC | Fri 2026-12-11 | 146.56 | 90.65 | 77.51 | 31.08 | above all 3 | -25.99% then +23.06% | FAIL: last 2 monthly bars not both green (-25.99% then +23.06%)
+MDB | Fri 2026-12-11 | 252.22 | 311.70 | 302.02 | n/a | below 20m, 50m | +1.25% then -7.10% | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (+1.25% then -7.10%)
+MSFT | Fri 2026-12-11 | 441.14 | 466.14 | 401.44 | 172.61 | below 20m | +1.76% then -6.65% | FAIL: price below 20m SMA; last 2 monthly bars not both green (+1.76% then -6.65%)
+MU | Fri 2026-12-11 | 752.99 | 483.27 | 243.32 | 86.54 | above all 3 | -16.93% then -21.96% | FAIL: last 2 monthly bars not both green (-16.93% then -21.96%)
+NVDA | Fri 2026-12-11 | 127.89 | 183.36 | 116.69 | 32.92 | below 20m | -10.39% then -25.45% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-10.39% then -25.45%)
+OKTA | Fri 2026-12-11 | 195.73 | 118.67 | 96.26 | n/a | above 20m and 50m (no 200m yet) | -0.42% then +3.82% | FAIL: last 2 monthly bars not both green (-0.42% then +3.82%)
+ORCL | Fri 2026-12-11 | 96.93 | 179.69 | 145.22 | 65.78 | below 20m, 50m | -4.83% then -15.48% | FAIL: price below 20m SMA; price below 50m SMA; last 2 monthly bars not both green (-4.83% then -15.48%)
+PANW | Fri 2026-12-11 | 442.55 | 245.78 | 181.61 | n/a | above 20m and 50m (no 200m yet) | -7.91% then +10.41% | FAIL: last 2 monthly bars not both green (-7.91% then +10.41%)
+PLTR | Fri 2026-12-11 | 180.15 | 156.10 | 79.49 | n/a | above 20m and 50m (no 200m yet) | -1.57% then -8.54% | FAIL: last 2 monthly bars not both green (-1.57% then -8.54%)
+SKHY | Fri 2026-12-11 | 127.10 | n/a | n/a | n/a | n/a (insufficient history) | -18.97% then -14.58% | FAIL: insufficient history (< 21 monthly bars)
+TSM | Fri 2026-12-11 | 330.37 | 330.83 | 208.78 | 82.41 | below 20m | -10.97% then -10.04% | FAIL: price below 20m SMA; last 2 monthly bars not both green (-10.97% then -10.04%)
+TWLO | Fri 2026-12-11 | 166.82 | 155.53 | 105.05 | n/a | above 20m and 50m (no 200m yet) | -29.89% then -8.56% | FAIL: last 2 monthly bars not both green (-29.89% then -8.56%)
+TXN | Fri 2026-12-11 | 276.91 | 226.48 | 198.17 | 108.64 | above all 3 | +7.41% then -5.45% | FAIL: last 2 monthly bars not both green (+7.41% then -5.45%)
 
 Passing (included in all consolidated tables): AAPL.
 
@@ -746,7 +746,7 @@ AAPL | 1 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08
 
 ## All stocks — consolidated 20-month SMA episode ledger (after the 50m recovery of all 10 ETFs → 2018-01-01 to date)
 
-Ledger window: 2018-01-01 → 2026-12-07 (full window, as required). The joint 50m recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-29. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
+Ledger window: 2018-01-01 → 2026-12-11 (full window, as required). The joint 50m recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-29. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -754,7 +754,7 @@ AAPL | 1 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-
 AAPL | 2 | Wed 2022-11-30 | 148.03 | 152.10 | -2.67% | 4 | 121 days | Fri 2023-03-31 (recovered +6.75% above SMA) | -14.53% on Fri 2022-12-30 | ref 148.03 OK
 AAPL | 3 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08-29 (recovered +8.84% above SMA) | -3.76% on Fri 2025-05-30 | ref 200.85 OK
 
-Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-07), of which 0 began after the joint 50m recovery anchor Fri 2025-08-29 (broken out below); 31 tickers removed by the pass rule gate.
+Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-11), of which 0 began after the joint 50m recovery anchor Fri 2025-08-29 (broken out below); 31 tickers removed by the pass rule gate.
 
 ### Of which began after the joint 50m recovery anchor (Fri 2025-08-29)
 
@@ -780,7 +780,7 @@ Anchor derivation (50m episodes per ETF, clean daily-derived series):
 
 ## All stocks — consolidated 20-month SMA episode ledger (after the 200W recovery of all 10 ETFs → 2018-01-01 to date)
 
-Ledger window: 2018-01-01 → 2026-12-07 (full window, as required). The joint 200-WEEK recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-22. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
+Ledger window: 2018-01-01 → 2026-12-11 (full window, as required). The joint 200-WEEK recovery of all 10 ETFs is the gate that switches this all-stocks ledger ON; its anchor is Fri 2025-08-22. Tickers whose PRICE is below the 20m/50m/200m stack, or whose last 2 completed monthly bars are not both rising (green), are removed (see removal section).
 
 Ticker | # | Slid below | Close | 20m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -788,7 +788,7 @@ AAPL | 1 | Mon 2018-12-31 | 39.44 | 44.04 | -10.46% | 3 | 88 days | Fri 2019-03-
 AAPL | 2 | Wed 2022-11-30 | 148.03 | 152.10 | -2.67% | 4 | 121 days | Fri 2023-03-31 (recovered +6.75% above SMA) | -14.53% on Fri 2022-12-30 | ref 148.03 OK
 AAPL | 3 | Fri 2025-05-30 | 200.85 | 208.71 | -3.76% | 3 | 91 days | Fri 2025-08-29 (recovered +8.84% above SMA) | -3.76% on Fri 2025-05-30 | ref 200.85 OK
 
-Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-07), of which 0 began after the joint 200W recovery anchor Fri 2025-08-22 (broken out below); 31 tickers removed by the pass rule gate.
+Full-window consolidated: 3 verified alerts (2018-01-01 → 2026-12-11), of which 0 began after the joint 200W recovery anchor Fri 2025-08-22 (broken out below); 31 tickers removed by the pass rule gate.
 
 ### Of which began after the joint 200W recovery anchor (Fri 2025-08-22)
 
@@ -840,38 +840,38 @@ Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month a
 
 Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-AAPL | Fri 2026-12-04 | 345.87 | 272.08 | +27.12% | 223.73 | yes | yes | yes | 89.19 | yes | yes | yes
-ALAB | Fri 2026-12-04 | 201.43 | 205.68 | -2.07% | insufficient history (< 51 monthly bars) | NO — BELOW 20m | n/a | n/a | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-AMAT | Fri 2026-12-04 | 321.60 | 329.08 | -2.27% | 226.82 | NO — BELOW 20m | yes | yes | 89.05 | yes | yes | yes
-AMD | Fri 2026-12-04 | 451.14 | 306.08 | +47.39% | 195.86 | yes | yes | yes | 71.73 | yes | yes | yes
-ANET | Fri 2026-12-04 | 196.05 | 146.34 | +33.97% | 96.96 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-AVGO | Fri 2026-12-04 | 317.18 | 335.67 | -5.51% | 205.78 | NO — BELOW 20m | yes | yes | 66.37 | yes | yes | yes
-BSY | Fri 2026-12-04 | 42.83 | 41.48 | +3.25% | 44.95 | yes | NO — BELOW 50m | NO — 20m BELOW 50m | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-CDNS | Fri 2026-12-04 | 292.62 | 326.08 | -10.26% | 280.56 | NO — BELOW 20m | yes | yes | 107.56 | yes | yes | yes
-CHYM | Fri 2026-12-04 | 35.24 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
-CRWD | Fri 2026-12-04 | 267.31 | 151.65 | +76.27% | 96.55 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-CSCO | Fri 2026-12-04 | 109.46 | 86.22 | +26.96% | 65.61 | yes | yes | yes | 41.46 | yes | yes | yes
-DDOG | Fri 2026-12-04 | 186.54 | 170.82 | +9.20% | 132.54 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-DELL | Fri 2026-12-04 | 355.17 | 239.17 | +48.50% | 145.47 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-ENTG | Fri 2026-12-04 | 159.35 | 113.65 | +40.21% | 107.70 | yes | yes | yes | 53.41 | yes | yes | yes
-FTNT | Fri 2026-12-04 | 178.25 | 111.55 | +59.79% | 86.21 | yes | yes | yes | 33.03 | yes | yes | yes
-GLW | Fri 2026-12-04 | 112.93 | 114.14 | -1.06% | 67.86 | NO — BELOW 20m | yes | yes | 35.97 | yes | yes | yes
-IBM | Fri 2026-12-04 | 270.61 | 263.32 | +2.77% | 209.37 | yes | yes | yes | 144.89 | yes | yes | yes
-IOT | Fri 2026-12-04 | 43.02 | 36.73 | +17.12% | 33.29 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-LRCX | Fri 2026-12-04 | 196.50 | 205.70 | -4.47% | 125.13 | NO — BELOW 20m | yes | yes | 44.03 | yes | yes | yes
-LSCC | Fri 2026-12-04 | 144.03 | 90.65 | +58.89% | 77.51 | yes | yes | yes | 31.08 | yes | yes | yes
-MDB | Fri 2026-12-04 | 260.09 | 311.70 | -16.56% | 302.02 | NO — BELOW 20m | NO — BELOW 50m | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-MSFT | Fri 2026-12-04 | 450.00 | 466.14 | -3.46% | 401.44 | NO — BELOW 20m | yes | yes | 172.61 | yes | yes | yes
-MU | Fri 2026-12-04 | 727.08 | 483.27 | +50.45% | 243.32 | yes | yes | yes | 86.54 | yes | yes | yes
-NVDA | Fri 2026-12-04 | 138.81 | 183.36 | -24.30% | 116.69 | NO — BELOW 20m | yes | yes | 32.92 | yes | yes | yes
-OKTA | Fri 2026-12-04 | 228.41 | 118.67 | +92.47% | 96.26 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-ORCL | Fri 2026-12-04 | 97.52 | 179.69 | -45.73% | 145.22 | NO — BELOW 20m | NO — BELOW 50m | yes | 65.78 | yes | yes | yes
-PANW | Fri 2026-12-04 | 466.61 | 245.78 | +89.85% | 181.61 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-PLTR | Fri 2026-12-04 | 177.92 | 156.10 | +13.98% | 79.49 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-SKHY | Fri 2026-12-04 | 132.32 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
-TSM | Fri 2026-12-04 | 358.41 | 330.83 | +8.34% | 208.78 | yes | yes | yes | 82.41 | yes | yes | yes
-TWLO | Fri 2026-12-04 | 188.73 | 155.53 | +21.35% | 105.05 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
-TXN | Fri 2026-12-04 | 282.19 | 226.48 | +24.60% | 198.17 | yes | yes | yes | 108.64 | yes | yes | yes
+AAPL | Fri 2026-12-11 | 339.46 | 272.08 | +24.76% | 223.73 | yes | yes | yes | 89.19 | yes | yes | yes
+ALAB | Fri 2026-12-11 | 182.93 | 205.68 | -11.06% | insufficient history (< 51 monthly bars) | NO — BELOW 20m | n/a | n/a | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+AMAT | Fri 2026-12-11 | 307.58 | 329.08 | -6.53% | 226.82 | NO — BELOW 20m | yes | yes | 89.05 | yes | yes | yes
+AMD | Fri 2026-12-11 | 414.74 | 306.08 | +35.50% | 195.86 | yes | yes | yes | 71.73 | yes | yes | yes
+ANET | Fri 2026-12-11 | 188.38 | 146.34 | +28.73% | 96.96 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+AVGO | Fri 2026-12-11 | 346.59 | 335.67 | +3.25% | 205.78 | yes | yes | yes | 66.37 | yes | yes | yes
+BSY | Fri 2026-12-11 | 40.21 | 41.48 | -3.06% | 44.95 | NO — BELOW 20m | NO — BELOW 50m | NO — 20m BELOW 50m | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+CDNS | Fri 2026-12-11 | 300.71 | 326.08 | -7.78% | 280.56 | NO — BELOW 20m | yes | yes | 107.56 | yes | yes | yes
+CHYM | Fri 2026-12-11 | 34.15 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
+CRWD | Fri 2026-12-11 | 231.60 | 151.65 | +52.72% | 96.55 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+CSCO | Fri 2026-12-11 | 117.85 | 86.22 | +36.69% | 65.61 | yes | yes | yes | 41.46 | yes | yes | yes
+DDOG | Fri 2026-12-11 | 166.68 | 170.82 | -2.43% | 132.54 | NO — BELOW 20m | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+DELL | Fri 2026-12-11 | 297.57 | 239.17 | +24.42% | 145.47 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+ENTG | Fri 2026-12-11 | 139.87 | 113.65 | +23.07% | 107.70 | yes | yes | yes | 53.41 | yes | yes | yes
+FTNT | Fri 2026-12-11 | 174.94 | 111.55 | +56.82% | 86.21 | yes | yes | yes | 33.03 | yes | yes | yes
+GLW | Fri 2026-12-11 | 101.83 | 114.14 | -10.78% | 67.86 | NO — BELOW 20m | yes | yes | 35.97 | yes | yes | yes
+IBM | Fri 2026-12-11 | 274.77 | 263.32 | +4.35% | 209.37 | yes | yes | yes | 144.89 | yes | yes | yes
+IOT | Fri 2026-12-11 | 40.83 | 36.73 | +11.14% | 33.29 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+LRCX | Fri 2026-12-11 | 180.99 | 205.70 | -12.01% | 125.13 | NO — BELOW 20m | yes | yes | 44.03 | yes | yes | yes
+LSCC | Fri 2026-12-11 | 146.56 | 90.65 | +61.68% | 77.51 | yes | yes | yes | 31.08 | yes | yes | yes
+MDB | Fri 2026-12-11 | 252.22 | 311.70 | -19.08% | 302.02 | NO — BELOW 20m | NO — BELOW 50m | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+MSFT | Fri 2026-12-11 | 441.14 | 466.14 | -5.36% | 401.44 | NO — BELOW 20m | yes | yes | 172.61 | yes | yes | yes
+MU | Fri 2026-12-11 | 752.99 | 483.27 | +55.81% | 243.32 | yes | yes | yes | 86.54 | yes | yes | yes
+NVDA | Fri 2026-12-11 | 127.89 | 183.36 | -30.26% | 116.69 | NO — BELOW 20m | yes | yes | 32.92 | yes | yes | yes
+OKTA | Fri 2026-12-11 | 195.73 | 118.67 | +64.93% | 96.26 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+ORCL | Fri 2026-12-11 | 96.93 | 179.69 | -46.06% | 145.22 | NO — BELOW 20m | NO — BELOW 50m | yes | 65.78 | yes | yes | yes
+PANW | Fri 2026-12-11 | 442.55 | 245.78 | +80.06% | 181.61 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+PLTR | Fri 2026-12-11 | 180.15 | 156.10 | +15.40% | 79.49 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+SKHY | Fri 2026-12-11 | 127.10 | insufficient history (< 21 monthly bars) | - | insufficient history (< 51 monthly bars) | n/a | n/a | n/a | n/a | n/a | n/a | n/a
+TSM | Fri 2026-12-11 | 330.37 | 330.83 | -0.14% | 208.78 | NO — BELOW 20m | yes | yes | 82.41 | yes | yes | yes
+TWLO | Fri 2026-12-11 | 166.82 | 155.53 | +7.27% | 105.05 | yes | yes | yes | insufficient history (< 201 monthly bars) | n/a | n/a | n/a
+TXN | Fri 2026-12-11 | 276.91 | 226.48 | +22.27% | 198.17 | yes | yes | yes | 108.64 | yes | yes | yes
 
-Rule breaches: 11 — see NO rows above.
+Rule breaches: 12 — see NO rows above.
 
