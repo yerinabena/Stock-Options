@@ -59,6 +59,14 @@ if today.weekday() < 5 and len(stale) > len(res) * 0.2:
 import panic   # simulated Fear & Greed below 10 -> one info alert per panic (owner-approved 2026-12-11)
 _ph = panic.check(today)
 if _ph: open('instant_warning.html', 'a', encoding='utf-8').write(_ph)
+import macd   # weekly MACD rising through -0.75, ETFs only (owner request 2026-12-12), info only
+try:
+    _dm = {t: engine.LAST_DAILY[t] for t in ETF if t in engine.LAST_DAILY}
+    for _t in macd.ETFS_EXTRA: _dm[_t] = engine.fetch(_t)
+    _mh = macd.check(today, _dm)
+    if _mh: open('instant_warning.html', 'a', encoding='utf-8').write(_mh + macd.HISTORY_NOTE)
+except Exception as _e:
+    open('instant_warning.html', 'a', encoding='utf-8').write(f"<h2>⚠️ Weekly MACD check failed: {html.escape(str(_e))}</h2>")
 if _eng.PROBLEMS: print('data problems:', _eng.PROBLEMS)
 print(json.dumps({'date': str(today), 'confirmed_today': len(hits), 'tickers': sorted({(h['ticker'], h['ledger'], h['rule'].upper()) for h in hits})}))
 if hits:

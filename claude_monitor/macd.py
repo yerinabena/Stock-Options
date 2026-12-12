@@ -1,0 +1,69 @@
+"""Weekly MACD alert (owner request 2026-12-12): MACD line (12, 26, 9 EMA on weekly closes, TradingView defaults)
+rising and crossing above -0.75 on a COMPLETED week ("wait for timeframe closes"). ETFs only.
+Information only. Note: MACD is in dollars, so -0.75 means a much smaller move for a $600 ETF than a $60 one."""
+from datetime import date, timedelta
+import alertlog
+
+LEVEL = -0.75
+# Backtest 2026-12-12 (13 ETFs, full Yahoo history): 131 signals, 79% higher 12 months later (median +15%, worst -48%)
+# vs 77% for any week (median +11%); pre-2018 71%. Signals bunch into 59 months. No clear edge.
+HISTORY_NOTE = ("<p><b>History (13 ETFs, all available data):</b> 131 past signals; 79% were higher 12 months later (median +15%, "
+                "worst −48%) vs 77% for buying in any week (median +11%). Before 2018: 71%. Not clearly better than random.</p>")
+ETFS_EXTRA = ['IJR']   # owner's chart (iShares Core S&P Small-Cap) — not in engine.ETF
+
+
+def weekly(daily, today):
+    """Last close of each Mon-Fri week whose Friday has been reached (today counts: runs after the close)."""
+    last = {}
+    for d, c in daily:
+        last[d - timedelta(days=d.weekday())] = (d, c)
+    return [last[k] for k in sorted(last) if k + timedelta(days=4) <= today]
+
+
+def _ema(xs, n):
+    a, out, e = 2 / (n + 1), [], None
+    for x in xs:
+        e = x if e is None else a * x + (1 - a) * e
+        out.append(e)
+    return out
+
+
+def macd(closes):
+    m = [f - s for f, s in zip(_ema(closes, 12), _ema(closes, 26))]
+    return m, _ema(m, 9)
+
+
+def crosses(wk):
+    """Weeks where MACD rose through LEVEL: previous week below, this week at/above."""
+    m, sig = macd([c for _, c in wk])
+    return [(wk[i][0], wk[i][1], m[i - 1], m[i], sig[i]) for i in range(30, len(wk)) if m[i - 1] < LEVEL <= m[i]]
+
+
+def check(today, daily_map):
+    """daily_map: ticker -> [(date, close)]. Returns alert HTML for crosses on the latest completed week, else None."""
+    hits = []
+    for t, daily in sorted(daily_map.items()):
+        wk = weekly(daily, today)
+        if len(wk) < 40:
+            continue
+        c = crosses(wk)
+        if c and c[-1][0] == wk[-1][0]:
+            hits.append((t,) + c[-1])
+    if not hits:
+        return None
+    new = [h for h in hits if alertlog.append([dict(kind='macd_cross', ticker=h[0], ref_date=str(h[1]), price=h[2], macd=round(h[4], 4))], today)]
+    if not new:
+        return None
+    rows = ''.join(f"<tr><td>{t}</td><td>{d}</td><td>{p:.2f}</td><td>{m0:.2f} → {m1:.2f}</td><td>{s:.2f}</td></tr>" for t, d, p, m0, m1, s in new)
+    return ("<h2>📈 Weekly MACD crossed above −0.75 (rising)</h2><table border=1 cellpadding=4>"
+            "<tr><th>ETF</th><th>Week close</th><th>Close</th><th>MACD last week → this week</th><th>Signal line</th></tr>" + rows +
+            "</table><p>MACD 12/26/9 on weekly closes, completed weeks only. MACD is measured in dollars, so the same −0.75 level "
+            "is a much smaller move for a high-priced ETF. Information only, not investment advice.</p>")
+
+
+if __name__ == '__main__':
+    import engine
+    for t in engine.ETF + ETFS_EXTRA:
+        wk = weekly(engine.fetch(t), date.today())
+        m, _ = macd([c for _, c in wk])
+        print(t, wk[-1][0], f"{wk[-1][1]:.2f}", f"MACD {m[-1]:.2f}", 'crosses:', len(crosses(wk)))
