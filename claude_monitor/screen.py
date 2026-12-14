@@ -1,4 +1,4 @@
-"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 10 conditions.
+"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 8 conditions (TTM EPS/sales growth rules removed by owner 2026-12-14).
 Institutional ownership > 60% removed by the owner 2026-12-11.
 ETFs skip the screen. RSI(14) < 50 was dropped by the owner (it blocked 82% of recoveries).
 Fail-closed: a condition whose data is missing counts as FAILED ("no data"), never guessed.
@@ -13,8 +13,6 @@ RULES = [('Sector = Technology', 'sector', lambda v: v == 'Technology'),
          ('PEG < 1', 'peg', lambda v: 0 < v < 1),
          ('EPS growth next year > 10%', 'eps_ny', lambda v: v > 0.10),   # owner 2026-12-11 (was > 0%)
          ('Sales growth next year > 10%', 'sales_ny', lambda v: v > 0.10),   # owner 2026-12-11
-         ('EPS growth TTM > 1%', 'eps_ttm', lambda v: v > 0.01),   # owner 2026-12-11 (was > 10%)
-         ('Sales growth TTM > 1%', 'sales_ttm', lambda v: v > 0.01),   # owner 2026-12-11 (was > 10%)
          ('ROIC > 10%', 'roic', lambda v: v > 0.10),
          ('Beta > 1', 'beta', lambda v: v > 1),
          ('Avg volume > $1M a day', 'dollar_vol', lambda v: v > 1e6)]
