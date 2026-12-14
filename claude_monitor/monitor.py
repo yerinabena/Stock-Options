@@ -224,9 +224,24 @@ def main():
     screen_html = (GATE_NOTE + f"<h3>🚫 Failed the alert screen — not alerted ({len(so_rows)})</h3>" +
                    ("<p><i>None.</i></p>" if not so_rows else "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule</th><th>List</th><th>Ticker</th><th>Event</th><th>Failed</th></tr>"
                     + ''.join(f"<tr><td>{a}</td><td>{b}</td><td><b>{c}</b></td><td>{d}</td><td>{html.escape(e)}</td></tr>" for a, b, c, d, e in so_rows) + "</table>"))
+    # Friday alerts folded into this Saturday report (owner 2026-12-14): weekly MACD (ETFs + IJR) and the panic check for Friday's close.
+    EXTRA_HTML = ''
+    try:
+        import engine, macd
+        _dm = {t: engine.LAST_DAILY[t] for t in ETF if t in engine.LAST_DAILY}
+        for _t in macd.ETFS_EXTRA: _dm[_t] = engine.fetch(_t)
+        _mh = macd.check(today, _dm)
+        EXTRA_HTML += (_mh + macd.HISTORY_NOTE) if _mh else "<p><b>📈 Weekly MACD (ETFs + IJR, rising through −0.75):</b> no new crosses this week.</p>"
+    except Exception as _e:
+        EXTRA_HTML += f"<h2>⚠️ Weekly MACD check failed: {html.escape(str(_e))}</h2>"
+    try:
+        import panic
+        EXTRA_HTML += panic.check(today) or ''
+    except Exception as _e:
+        EXTRA_HTML += f"<h2>⚠️ Panic check failed: {html.escape(str(_e))}</h2>"
     body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{MOOD_HTML}<p><b>Tested on data the rules never saw (2000–2017):</b> ETF recoveries won 86% at 12 months vs 73% for random entry, but counted by market episode it is 14 of 18 (78%, 95% range 56–94%) — not clearly better than random. <b>Stock recoveries won 64% vs 65% random (750 recoveries) — no proven edge; stock signals are information only.</b> The stock edge appears only in 2018–2025, the years the rules were picked on.</p>{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{MOOD_HTML}{EXTRA_HTML}<p><b>Tested on data the rules never saw (2000–2017):</b> ETF recoveries won 86% at 12 months vs 73% for random entry, but counted by market episode it is 14 of 18 (78%, 95% range 56–94%) — not clearly better than random. <b>Stock recoveries won 64% vs 65% random (750 recoveries) — no proven edge; stock signals are information only.</b> The stock edge appears only in 2018–2025, the years the rules were picked on.</p>{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
             + section('current') + section('best') +
             log_html + "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)
