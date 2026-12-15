@@ -234,6 +234,11 @@ def main():
         EXTRA_HTML += (_mh + macd.HISTORY_NOTE) if _mh else "<p><b>📈 Weekly MACD (ETFs + IJR, rising through −0.75):</b> no new crosses this week.</p>"
     except Exception as _e:
         EXTRA_HTML += f"<h2>⚠️ Weekly MACD check failed: {html.escape(str(_e))}</h2>"
+    try:   # monthly MACD catch-up (alert log stops repeats from the month-end instant email)
+        _dmm = dict(engine.LAST_DAILY); _dmm.update({_t: engine.fetch(_t) for _t in macd.ETFS_EXTRA})
+        EXTRA_HTML += macd.check_monthly(today, _dmm) or "<p><b>📈 Monthly MACD (all tickers, rising through −0.75):</b> no new crosses.</p>"
+    except Exception as _e:
+        EXTRA_HTML += f"<h2>⚠️ Monthly MACD check failed: {html.escape(str(_e))}</h2>"
     try:
         import panic
         EXTRA_HTML += panic.check(today) or ''

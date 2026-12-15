@@ -60,6 +60,12 @@ import panic   # simulated Fear & Greed below 10 -> one info alert per panic (ow
 _ph = panic.check(today)
 if _ph: open('instant_warning.html', 'a', encoding='utf-8').write(_ph)
 # Weekly MACD alert moved to the Saturday weekly report (monitor.py), owner 2026-12-14.
+try:   # monthly MACD rising through -0.75 on month-end close (owner 2026-12-14)
+    import macd as _macd
+    _dm = dict(_eng.LAST_DAILY); _dm.update({_t: _eng.fetch(_t) for _t in _macd.ETFS_EXTRA})
+    _mm = _macd.check_monthly(today, _dm)
+    if _mm: open('instant_warning.html', 'a', encoding='utf-8').write(_mm)
+except Exception as _e: open('instant_warning.html', 'a', encoding='utf-8').write(f"<h2>⚠️ Monthly MACD check failed: {html.escape(str(_e))}</h2>")
 if _eng.PROBLEMS: print('data problems:', _eng.PROBLEMS)
 print(json.dumps({'date': str(today), 'confirmed_today': len(hits), 'tickers': sorted({(h['ticker'], h['ledger'], h['rule'].upper()) for h in hits})}))
 if hits:

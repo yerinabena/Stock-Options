@@ -67,3 +67,40 @@ if __name__ == '__main__':
         wk = weekly(engine.fetch(t), date.today())
         m, _ = macd([c for _, c in wk])
         print(t, wk[-1][0], f"{wk[-1][1]:.2f}", f"MACD {m[-1]:.2f}", 'crosses:', len(crosses(wk)))
+
+
+# ---- Monthly MACD alert (owner request 2026-12-14): MACD 12/26/9 on MONTHLY closes rising through -0.75,
+# completed months only. All stocks + ETFs (+IJR). Not backtested. Information only.
+def _last_weekday(y, m):
+    d = date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)
+    while d.weekday() > 4: d -= timedelta(days=1)
+    return d
+
+
+def monthly(daily, today):
+    """Last close of each completed month. The current month counts only on/after its last weekday with today's close in."""
+    last = {}
+    for d, c in daily:
+        last[(d.year, d.month)] = (d, c)
+    out = []
+    for k in sorted(last):
+        if k < (today.year, today.month): out.append(last[k])
+        elif k == (today.year, today.month) and today >= _last_weekday(*k) and last[k][0] == today: out.append(last[k])
+    return out
+
+
+def check_monthly(today, daily_map):
+    hits = []
+    for t, daily in sorted(daily_map.items()):
+        mo = monthly(daily, today)
+        if len(mo) < 40: continue
+        c = crosses(mo)
+        if c and c[-1][0] == mo[-1][0] and (today - mo[-1][0]).days <= 40:
+            hits.append((t,) + c[-1])
+    new = [h for h in hits if alertlog.append([dict(kind='macd_cross_monthly', ticker=h[0], ref_date=str(h[1]), price=h[2], macd=round(h[4], 4))], today)]
+    if not new: return None
+    rows = ''.join(f"<tr><td>{t}</td><td>{d}</td><td>{p:.2f}</td><td>{m0:.2f} → {m1:.2f}</td><td>{s:.2f}</td></tr>" for t, d, p, m0, m1, s in new)
+    return ("<h2>📈 Monthly MACD crossed above −0.75 (rising)</h2><table border=1 cellpadding=4>"
+            "<tr><th>Ticker</th><th>Month close</th><th>Close</th><th>MACD last month → this month</th><th>Signal line</th></tr>" + rows +
+            "</table><p>MACD 12/26/9 on monthly closes, completed months only. MACD is in dollars, so −0.75 is a tiny move for a "
+            "high-priced stock and a big one for a cheap one. Not backtested. Information only, not investment advice.</p>")
