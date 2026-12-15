@@ -1,4 +1,4 @@
-"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 9 conditions (TTM sales growth rule removed by owner 2026-12-14; GAAP EPS last 12 months > $5 a share 2026-12-14, SEC filings, two methods must agree).
+"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 8 conditions (PEG removed by owner 2026-12-14; TTM sales growth rule removed by owner 2026-12-14; GAAP EPS last 12 months > $5 a share 2026-12-14, SEC filings, two methods must agree).
 Institutional ownership > 60% removed by the owner 2026-12-11.
 ETFs skip the screen. RSI(14) < 50 was dropped by the owner (it blocked 82% of recoveries).
 Fail-closed: a condition whose data is missing counts as FAILED ("no data"), never guessed.
@@ -10,7 +10,6 @@ from datetime import date, timedelta
 UA = 'Mozilla/5.0'; SEC_UA = {'User-Agent': 'sma-recovery-monitor yerinabena@gmail.com'}
 RULES = [('Sector = Technology', 'sector', lambda v: v == 'Technology'),
          ('Market cap > $10B', 'mcap', lambda v: v > 10e9),
-         ('PEG < 1', 'peg', lambda v: 0 < v < 1),
          ('EPS growth next year > 10%', 'eps_ny', lambda v: v > 0.10),   # owner 2026-12-11 (was > 0%)
          ('Sales growth next year > 10%', 'sales_ny', lambda v: v > 0.10),   # owner 2026-12-11
          ('GAAP EPS (last 12 months) > $5', 'eps_ttm', lambda v: v > 5),   # owner 2026-12-14: level not growth; GAAP diluted, SEC, two-method check (gaap_eps.py)
