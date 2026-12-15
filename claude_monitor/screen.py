@@ -1,4 +1,4 @@
-"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 8 conditions (TTM EPS/sales growth rules removed by owner 2026-12-14).
+"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 9 conditions (TTM sales growth rule removed by owner 2026-12-14; GAAP TTM EPS growth > 1% restored 2026-12-14, SEC filings only).
 Institutional ownership > 60% removed by the owner 2026-12-11.
 ETFs skip the screen. RSI(14) < 50 was dropped by the owner (it blocked 82% of recoveries).
 Fail-closed: a condition whose data is missing counts as FAILED ("no data"), never guessed.
@@ -13,6 +13,7 @@ RULES = [('Sector = Technology', 'sector', lambda v: v == 'Technology'),
          ('PEG < 1', 'peg', lambda v: 0 < v < 1),
          ('EPS growth next year > 10%', 'eps_ny', lambda v: v > 0.10),   # owner 2026-12-11 (was > 0%)
          ('Sales growth next year > 10%', 'sales_ny', lambda v: v > 0.10),   # owner 2026-12-11
+         ('GAAP EPS growth TTM > 1%', 'eps_ttm', lambda v: v > 0.01),   # owner 2026-12-14: GAAP diluted EPS from SEC only
          ('ROIC > 10%', 'roic', lambda v: v > 0.10),
          ('Beta > 1', 'beta', lambda v: v > 1),
          ('Avg volume > $1M a day', 'dollar_vol', lambda v: v > 1e6)]
@@ -93,7 +94,7 @@ def fundamentals(t):
     eps, rev = _sec_ttm_growth(t); v['src_growth'] = 'SEC TTM'
     if eps is None or rev is None:
         fd = j.get('financialData') or {}; v['src_growth'] = 'Yahoo (latest quarter vs year ago)'
-        eps = eps if eps is not None else _raw(fd, 'earningsGrowth'); rev = rev if rev is not None else _raw(fd, 'revenueGrowth')
+        rev = rev if rev is not None else _raw(fd, 'revenueGrowth')
     v['eps_ttm'], v['sales_ttm'] = eps, rev
     return v
 DAILY = {}   # set by callers: engine.LAST_DAILY (ticker -> [(date, close)]); used for the beta fallback

@@ -82,7 +82,7 @@ if new:
         "<p>NOT a confirmed recovery yet. The recovery confirms only if the stock closes at or above 'Close needed' on the deciding close "
         "(month-end for 20/50-month lists, the 14-day bar's last Friday for 200-week). 'Close needed' is exact; the odds are rough "
         "(random walk on the stock's own 60-day volatility; historically within 0–9 points, slightly optimistic in the 10–40% range). "
-        "Stocks passed the 8-condition alert screen; ETFs skip it. Each stock is announced once per period; the confirmation, if it happens, comes in the instant email that evening. "
+        "Stocks passed the 9-condition alert screen; ETFs skip it. Each stock is announced once per period; the confirmation, if it happens, comes in the instant email that evening. "
         "Signal history only, not investment advice.</p>")
     _html = f"<h2>🔔 Pre-recovery: the next close can confirm — {today}</h2>" + MOOD_HTML
     if _E: _html += _sect(_E, '<h3>ETFs</h3>', '<p><b>ETF signals — tested on data the rules never saw (2000–2017):</b> 65 recoveries won 86% at 12 months vs 73% for random entry, but they bunch into 18 market episodes, of which 14 were positive (78%, 95% range 56–94%) — not clearly better than random. Lost in 2001–02 and 2008. Expect drops of up to about 29%.</p>')
