@@ -11,7 +11,7 @@ UA = 'Mozilla/5.0'; SEC_UA = {'User-Agent': 'sma-recovery-monitor yerinabena@gma
 RULES = [('Sector = Technology', 'sector', lambda v: v == 'Technology'),
          ('Market cap > $10B', 'mcap', lambda v: v > 10e9),
          ('EPS growth next year > 10%', 'eps_ny', lambda v: v > 0.10),   # owner 2026-12-11 (was > 0%)
-         ('Sales growth next year > 10%', 'sales_ny', lambda v: v > 0.10),   # owner 2026-12-11
+         ('Sales growth next year > 10% OR net margin growth next year > 10%', 'growth_or', lambda v: v),   # owner 2026-12-14 (was sales only)
          ('GAAP EPS (last 12 months) > $5', 'eps_ttm', lambda v: v > 5),   # owner 2026-12-14: level not growth; GAAP diluted, SEC, two-method check (gaap_eps.py)
          ('ROIC > 10%', 'roic', lambda v: v > 0.10),
          ('Beta > 1', 'beta', lambda v: v > 1),
@@ -97,6 +97,9 @@ def fundamentals(t):
     y = _raw(j.get('defaultKeyStatistics'), 'trailingEps')   # 3rd check (owner 2026-12-14): SEC vs Yahoo > 25% apart = no data
     if eps is not None and (y is None or abs(eps - y) > 0.25 * abs(y)): eps = None; v['src_growth'] = 'SEC/Yahoo EPS disagree or Yahoo missing'
     v['eps_ttm'], v['sales_ttm'] = eps, rev
+    # Net margin growth next year = (1 + EPS growth) / (1 + sales growth) - 1 (analyst consensus, shares assumed flat; owner 2026-12-14)
+    v['margin_ny'] = (1 + v['eps_ny']) / (1 + v['sales_ny']) - 1 if v.get('eps_ny') is not None and v.get('sales_ny') is not None and v['sales_ny'] > -1 else None
+    v['growth_or'] = True if (v.get('sales_ny') or 0) > 0.10 or (v.get('margin_ny') or 0) > 0.10 else (None if v.get('sales_ny') is None and v.get('margin_ny') is None else False)
     return v
 DAILY = {}   # set by callers: engine.LAST_DAILY (ticker -> [(date, close)]); used for the beta fallback
 def _beta_from_prices(t):
