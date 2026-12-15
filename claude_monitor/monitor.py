@@ -237,6 +237,7 @@ def main():
     try:   # monthly MACD catch-up (alert log stops repeats from the month-end instant email)
         _dmm = dict(engine.LAST_DAILY); _dmm.update({_t: engine.fetch(_t) for _t in macd.ETFS_EXTRA})
         EXTRA_HTML += macd.check_monthly(today, _dmm) or "<p><b>📈 Monthly MACD (all tickers, rising through −0.75):</b> no new crosses.</p>"
+        EXTRA_HTML += macd.check_double(today, _dmm) or "<p><b>📈 Weekly + monthly MACD crossed above signal (all tickers, within 6 weeks):</b> none new.</p>"
     except Exception as _e:
         EXTRA_HTML += f"<h2>⚠️ Monthly MACD check failed: {html.escape(str(_e))}</h2>"
     try:

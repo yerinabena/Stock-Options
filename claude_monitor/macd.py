@@ -78,14 +78,14 @@ def _last_weekday(y, m):
 
 
 def monthly(daily, today):
-    """Last close of each completed month. The current month counts only on/after its last weekday with today's close in."""
+    """Last close of each completed month. The current month counts once its last weekday's close is in (month-end evening or the weekend after)."""
     last = {}
     for d, c in daily:
         last[(d.year, d.month)] = (d, c)
     out = []
     for k in sorted(last):
         if k < (today.year, today.month): out.append(last[k])
-        elif k == (today.year, today.month) and today >= _last_weekday(*k) and last[k][0] == today: out.append(last[k])
+        elif k == (today.year, today.month) and last[k][0] >= _last_weekday(*k) and today >= last[k][0]: out.append(last[k])
     return out
 
 
@@ -104,3 +104,43 @@ def check_monthly(today, daily_map):
             "<tr><th>Ticker</th><th>Month close</th><th>Close</th><th>MACD last month → this month</th><th>Signal line</th></tr>" + rows +
             "</table><p>MACD 12/26/9 on monthly closes, completed months only. MACD is in dollars, so −0.75 is a tiny move for a "
             "high-priced stock and a big one for a cheap one. Not backtested. Information only, not investment advice.</p>")
+
+
+# ---- Weekly + monthly MACD double cross (owner request 2026-12-15): in the same calendar month the MACD line crossed
+# ABOVE its signal line on the weekly chart AND on the monthly chart (12/26/9, completed bars only). All tickers. Not backtested.
+def sig_crosses(bars):
+    """Bars (date, close) where MACD crossed above its signal line."""
+    m, s = macd([c for _, c in bars])
+    return [bars[i] for i in range(35, len(bars)) if m[i - 1] <= s[i - 1] and m[i] > s[i]]
+
+
+GAP_DAYS = 42   # weekly and monthly crosses count as "together" if within 6 weeks of each other (either order)
+
+
+def double_crosses(daily, today):
+    """Events (date, close) when the 2nd of a weekly + monthly bullish MACD/signal cross pair completes."""
+    mo, wk = monthly(daily, today), weekly(daily, today)
+    if len(mo) < 40: return []
+    wx, mx = sig_crosses(wk), sig_crosses(mo)
+    ev = {}
+    for md, mc in mx:
+        for wd, wc in wx:
+            if abs((md - wd).days) <= GAP_DAYS:
+                e = (md, mc) if md >= wd else (wd, wc)
+                ev[e[0]] = e
+    return [ev[k] for k in sorted(ev)]
+
+
+def check_double(today, daily_map):
+    hits = []
+    for t, daily in sorted(daily_map.items()):
+        bars = monthly(daily, today)[-1:] + weekly(daily, today)[-1:]
+        dc = double_crosses(daily, today)
+        if dc and any(dc[-1][0] == b[0] for b in bars) and (today - dc[-1][0]).days <= 10:
+            hits.append((t,) + dc[-1])
+    new = [h for h in hits if alertlog.append([dict(kind='macd_double_cross', ticker=h[0], ref_date=str(h[1]), price=h[2])], today)]
+    if not new: return None
+    rows = ''.join(f"<tr><td>{t}</td><td>{d}</td><td>{p:.2f}</td></tr>" for t, d, p in new)
+    return ("<h2>📈 MACD crossed above its signal line on BOTH the weekly and monthly chart (within 6 weeks)</h2><table border=1 cellpadding=4>"
+            "<tr><th>Ticker</th><th>Month close</th><th>Close</th></tr>" + rows +
+            "</table><p>MACD 12/26/9, completed weeks and months only. Not backtested. Information only, not investment advice.</p>")
