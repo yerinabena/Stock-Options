@@ -1,4 +1,4 @@
-"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 9 conditions (TTM sales growth rule removed by owner 2026-12-14; GAAP TTM EPS growth > 5% 2026-12-14, SEC filings, two methods must agree).
+"""Owner's alert screen (2026-12-10). A STOCK alert is sent only if it passes all 9 conditions (TTM sales growth rule removed by owner 2026-12-14; GAAP EPS last 12 months > $5 a share 2026-12-14, SEC filings, two methods must agree).
 Institutional ownership > 60% removed by the owner 2026-12-11.
 ETFs skip the screen. RSI(14) < 50 was dropped by the owner (it blocked 82% of recoveries).
 Fail-closed: a condition whose data is missing counts as FAILED ("no data"), never guessed.
@@ -13,7 +13,7 @@ RULES = [('Sector = Technology', 'sector', lambda v: v == 'Technology'),
          ('PEG < 1', 'peg', lambda v: 0 < v < 1),
          ('EPS growth next year > 10%', 'eps_ny', lambda v: v > 0.10),   # owner 2026-12-11 (was > 0%)
          ('Sales growth next year > 10%', 'sales_ny', lambda v: v > 0.10),   # owner 2026-12-11
-         ('GAAP EPS growth TTM > 5%', 'eps_ttm', lambda v: v > 0.05),   # owner 2026-12-14: GAAP diluted EPS, SEC, two-method check (gaap_eps.py)
+         ('GAAP EPS (last 12 months) > $5', 'eps_ttm', lambda v: v > 5),   # owner 2026-12-14: level not growth; GAAP diluted, SEC, two-method check (gaap_eps.py)
          ('ROIC > 10%', 'roic', lambda v: v > 0.10),
          ('Beta > 1', 'beta', lambda v: v > 1),
          ('Avg volume > $1M a day', 'dollar_vol', lambda v: v > 1e6)]
@@ -71,7 +71,7 @@ def _sec_ttm_growth(t):
         if abs((date.fromisoformat(pend) - prev).days) > 10: return None
         a, b = ttm(rows, end), ttm(rows, pend)
         return (a / b - 1) if a is not None and b and b > 0 else None
-    import gaap_eps; eps = gaap_eps.growth(f)[0]
+    import gaap_eps; eps = gaap_eps.ttm(f)
     rev = growth(series(['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet'], 'USD'))
     return eps, rev
 def fundamentals(t):
@@ -95,6 +95,8 @@ def fundamentals(t):
     if eps is None or rev is None:
         fd = j.get('financialData') or {}; v['src_growth'] = 'Yahoo (latest quarter vs year ago)'
         rev = rev if rev is not None else _raw(fd, 'revenueGrowth')
+    y = _raw(j.get('defaultKeyStatistics'), 'trailingEps')   # 3rd check (owner 2026-12-14): SEC vs Yahoo > 25% apart = no data
+    if eps is not None and (y is None or abs(eps - y) > 0.25 * abs(y)): eps = None; v['src_growth'] = 'SEC/Yahoo EPS disagree or Yahoo missing'
     v['eps_ttm'], v['sales_ttm'] = eps, rev
     return v
 DAILY = {}   # set by callers: engine.LAST_DAILY (ticker -> [(date, close)]); used for the beta fallback

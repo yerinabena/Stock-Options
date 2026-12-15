@@ -47,3 +47,9 @@ def growth(us_gaap):
     if not (_agree(a1, b1) and _agree(a0, b0)): d['why'] = 'methods disagree'; return None, d
     if a0 <= 0: d['why'] = 'prior 12-month EPS <= 0'; return None, d
     return a1 / a0 - 1, d
+def ttm(us_gaap):
+    """Current 12-month GAAP diluted EPS ($/share), two methods must agree, else None (owner rule 2026-12-14: > $5)."""
+    P = periods(us_gaap)
+    if not P: return None
+    end = max(k[1] for k in P); a, b = _ttm_a(_quarters(P), end), _ttm_b(P, end)
+    return a if _agree(a, b) else None
