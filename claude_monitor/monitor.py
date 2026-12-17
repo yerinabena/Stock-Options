@@ -248,7 +248,6 @@ def main():
     _best = [r for r in rec if r['rule'] == 'best' and not r.get('repeat')]
     _etf_r = [r for r in _best if r['ticker'] in ETF]; _stk_r = [r for r in _best if r['ticker'] not in ETF]
     _new = [r for r in new if r['rule'] == 'best' and not r.get('repeat')]
-    _ft_warn = [r for r in ft if r[5]]
     _appr = ', '.join(f"{a_['ticker']} {a_['odds']:.0%}" for a_ in approach[:8])
     _scored = sum(v['n'] for v in sc['recovery'].values())
     EXEC = ("<div style='border:2px solid #1f3864;padding:12px;margin-bottom:16px'>"
@@ -257,7 +256,6 @@ def main():
             f"<tr><td><b>Stock recoveries passing the screen</b> (information only)</td><td>{len(_stk_r)}</td><td>{_tk(_stk_r)}</td></tr>"
             f"<tr><td><b>New declines below the average</b></td><td>{len(_new)}</td><td>{_tk(_new)}</td></tr>"
             f"<tr><td><b>Approaching recovery</b> (≥20% odds this period)</td><td>{len(approach)}</td><td>{_appr or 'none'}</td></tr>"
-            f"<tr><td><b>Recent recoveries slipping back</b></td><td>{len({r[1] for r in _ft_warn})}</td><td>{', '.join(sorted({r[1] for r in _ft_warn})) or 'none'}</td></tr>"
             f"<tr><td><b>Data problems</b></td><td>{len(_eng.PROBLEMS)}</td><td>{', '.join(sorted(_eng.PROBLEMS)) or 'all tickers passed'}</td></tr>"
             f"<tr><td><b>Track record</b></td><td>{_scored}</td><td>{'recovery checks scored so far' if _scored else 'none scored yet — first 3-month results due 3 months after the first logged recovery'}</td></tr>"
             "</table><p><b>Bottom line:</b> on data the rules never saw, ETF recoveries were higher 12 months later in 14 of 18 market episodes (78%), not clearly better than random; "
@@ -265,7 +263,7 @@ def main():
             "<h2>Detail</h2>")
     body = (f"{EXEC}<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
-            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{MOOD_HTML}{EXTRA_HTML}<p><b>Tested on data the rules never saw (2000–2017):</b> ETF recoveries won 86% at 12 months vs 73% for random entry, but counted by market episode it is 14 of 18 (78%, 95% range 56–94%) — not clearly better than random. <b>Stock recoveries won 64% vs 65% random (750 recoveries) — no proven edge; stock signals are information only.</b> The stock edge appears only in 2018–2025, the years the rules were picked on.</p>{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
+            f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{MOOD_HTML}{EXTRA_HTML}<p><b>Tested on data the rules never saw (2000–2017):</b> ETF recoveries won 86% at 12 months vs 73% for random entry, but counted by market episode it is 14 of 18 (78%, 95% range 56–94%) — not clearly better than random. <b>Stock recoveries won 64% vs 65% random (750 recoveries) — no proven edge; stock signals are information only.</b> The stock edge appears only in 2018–2025, the years the rules were picked on.</p>{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}"
             + section('current') + section('best') +
             log_html + "<p><i>Independent engine (Claude), raw Yahoo daily data. Signal history only — not investment advice.</i></p>")
     open('alert.html', 'w', encoding='utf-8').write(body)
