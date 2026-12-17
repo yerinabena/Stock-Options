@@ -148,8 +148,7 @@ def main():
         "<p>'Close needed' is exact: the SMA at period end includes that close, so the stock is at/above the SMA if it closes at or above the average of the previous n−1 completed closes. "
         "Odds are rough (random-walk model with the stock's own 60-day volatility). Checked against 2018–2026: predictions matched outcomes within 0–9 points, "
         "and were slightly optimistic in the 10–40% range. A recovery still needs 2 consecutive month-end closes (4 consecutive 14-day closes for 200-week).</p>"
-        f"<h3>📈 Approaching recovery ({len(approach)}) — in an episode, odds ≥ 20% of closing above the SMA this period</h3>{lead_tbl(approach, 'Odds of closing above')}"
-        f"<h3>📉 At risk of breaking below ({len(risk)}) — above the SMA now, odds ≥ 20% of closing below this period</h3>{lead_tbl(risk, 'Odds of closing below')}")
+        f"<h3>📈 Approaching recovery ({len(approach)}) — in an episode, odds ≥ 20% of closing above the SMA this period</h3>{lead_tbl(approach, 'Odds of closing above')}")
     # ---------- ALERT LOG (permanent) + live scorecard ----------
     import alertlog
     # ---- MARKET MOOD (info only, owner 2026-12-11): simulated Fear & Greed + VIX. Never blocks an alert.
@@ -169,7 +168,7 @@ def main():
     for lr in log_rows:   # price at the confirming close
         t = lr['ticker']; lr['price'] = next((c for dd, c in _eng.LAST_DAILY[t] if str(dd) == lr['ref_date']), None)
     log_rows += [dict(kind='new_episode', rule=r['rule'], ledger=r['ledger'], ticker=r['ticker'], ref_date=r['qdate']) for r in new if not r.get('repeat')]
-    log_rows += approach + risk
+    log_rows += approach   # breakdown_risk removed from report and log (owner 2026-12-17)
     for lr in log_rows: lr.update(MOOD)
     added = alertlog.append(log_rows, today)
     def _above_at(t, k):
@@ -212,8 +211,8 @@ def main():
         "(median +51%) vs 76% (median +15%) for those that fell back. A caution flag only — selling on dips made results worse in testing.</p>"
         + (f"<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>List</th><th>Ticker</th><th>Recovered</th><th>Support (SMA)</th>"
            f"<th>Lowest close since</th><th>Status</th><th>Days since</th></tr>{ft_rows}</table>" if ft else "<p><i>No BEST recoveries in the last 6 months.</i></p>"))
-    log_html = (f"<hr><h2>📒 Alert log — real alerts, scored as they mature</h2><p>{sc['logged_total']} alerts logged permanently so far "
-                f"({', '.join(f'{k}: {v}' for k, v in sc['by_kind'].items())}); {added} added this run. Recovery alerts are scored at 3, 6 and 12 months; "
+    log_html = (f"<hr><h2>📒 Alert log — real alerts, scored as they mature</h2><p>{sc['logged_total'] - sc['by_kind'].get('breakdown_risk', 0)} alerts logged permanently so far "
+                f"({', '.join(f'{k}: {v}' for k, v in sc['by_kind'].items() if k != 'breakdown_risk')}); {added} added this run. Recovery alerts are scored at 3, 6 and 12 months; "
                 "leading alerts are scored when their period ends.</p>"
                 + (f"<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule · horizon</th><th>Scored</th><th>Higher</th><th>Median</th><th>Beat market</th></tr>{sc_rows}</table>"
                    if sc_rows else "<p><i>No logged recovery is old enough to score yet (first scores arrive 3 months after the first logged recovery).</i></p>"))
@@ -245,7 +244,26 @@ def main():
         EXTRA_HTML += panic.check(today) or ''
     except Exception as _e:
         EXTRA_HTML += f"<h2>⚠️ Panic check failed: {html.escape(str(_e))}</h2>"
-    body = (f"<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
+    def _tk(rows): return ', '.join(sorted({r['ticker'] for r in rows})) or 'none'
+    _best = [r for r in rec if r['rule'] == 'best' and not r.get('repeat')]
+    _etf_r = [r for r in _best if r['ticker'] in ETF]; _stk_r = [r for r in _best if r['ticker'] not in ETF]
+    _new = [r for r in new if r['rule'] == 'best' and not r.get('repeat')]
+    _ft_warn = [r for r in ft if r[5]]
+    _appr = ', '.join(f"{a_['ticker']} {a_['odds']:.0%}" for a_ in approach[:8])
+    _scored = sum(v['n'] for v in sc['recovery'].values())
+    EXEC = ("<div style='border:2px solid #1f3864;padding:12px;margin-bottom:16px'>"
+            f"<h2 style='margin-top:0'>Executive summary — week ending {out['last_week_end']}</h2><table cellpadding=6 style='border-collapse:collapse'>"
+            f"<tr><td><b>ETF recoveries (main signal)</b></td><td>{len(_etf_r)}</td><td>{_tk(_etf_r)}</td></tr>"
+            f"<tr><td><b>Stock recoveries passing the screen</b> (information only)</td><td>{len(_stk_r)}</td><td>{_tk(_stk_r)}</td></tr>"
+            f"<tr><td><b>New declines below the average</b></td><td>{len(_new)}</td><td>{_tk(_new)}</td></tr>"
+            f"<tr><td><b>Approaching recovery</b> (≥20% odds this period)</td><td>{len(approach)}</td><td>{_appr or 'none'}</td></tr>"
+            f"<tr><td><b>Recent recoveries slipping back</b></td><td>{len({r[1] for r in _ft_warn})}</td><td>{', '.join(sorted({r[1] for r in _ft_warn})) or 'none'}</td></tr>"
+            f"<tr><td><b>Data problems</b></td><td>{len(_eng.PROBLEMS)}</td><td>{', '.join(sorted(_eng.PROBLEMS)) or 'all tickers passed'}</td></tr>"
+            f"<tr><td><b>Track record</b></td><td>{_scored}</td><td>{'recovery checks scored so far' if _scored else 'none scored yet — first 3-month results due 3 months after the first logged recovery'}</td></tr>"
+            "</table><p><b>Bottom line:</b> on data the rules never saw, ETF recoveries were higher 12 months later in 14 of 18 market episodes (78%), not clearly better than random; "
+            "stock signals have no proven edge and are information only. MACD and market-mood items are below. Not investment advice.</p></div>"
+            "<h2>Detail</h2>")
+    body = (f"{EXEC}<h2>Weekly SMA recovery monitor — {today} — two rule sets side by side</h2>"
             f"<p>Window: recoveries/new episodes closed after {since} (previous week re-shown as 'repeat'). Completed bars only "
             f"(last month-end {out['last_month_end']}, last week-end {out['last_week_end']}).</p>{MOOD_HTML}{EXTRA_HTML}<p><b>Tested on data the rules never saw (2000–2017):</b> ETF recoveries won 86% at 12 months vs 73% for random entry, but counted by market episode it is 14 of 18 (78%, 95% range 56–94%) — not clearly better than random. <b>Stock recoveries won 64% vs 65% random (750 recoveries) — no proven edge; stock signals are information only.</b> The stock edge appears only in 2018–2025, the years the rules were picked on.</p>{summary}{screen_html}{probs}{star_note}{etf_table}{leading_html}{follow_html}"
             + section('current') + section('best') +
