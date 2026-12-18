@@ -3,8 +3,8 @@ Writes instant.json / instant.html ONLY if a recovery was confirmed on today's c
 import json, html, os
 from datetime import datetime, timezone
 from engine import run_all, ETF, STK, UNVERIFIED
-LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'), ('A3', 'ETFs · 200-week SMA', ETF, '200w'),
-           ('B1', 'Stocks · 20-month SMA', STK, '20m'), ('B2', 'Stocks · 50-month SMA', STK, '50m'), ('B3', 'Stocks · 200-week SMA', STK, '200w')]
+LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'),
+           ('B1', 'Stocks · 20-month SMA', STK, '20m'), ('B2', 'Stocks · 50-month SMA', STK, '50m')]  # 200-week removed (owner 2026-12-17)
 from engine import market_today
 today = market_today()
 for f in ('instant.json', 'instant.html', 'instant_warning.html'):
@@ -85,7 +85,7 @@ if hits:
         rows = _rows(H)
         return (head + note + "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>Rule</th><th>List</th><th>Ticker</th><th>Slid below</th><th>Deepest</th>"
         "<th>First close above</th><th>Recovery confirmed (margin)</th><th>Beat market 6m</th><th>Rise from dip low</th></tr>" + rows + "</table>"
-        "<p>Confirmed on a completed close (month-end for 20/50-month lists, Friday for 200-week). ⭐ = closed ≥5% above the SMA and beat VTI over 6 months "
+        "<p>Confirmed on a completed close (month-end). ⭐ = closed ≥5% above the SMA and beat VTI over 6 months "
         "(in-sample: fell back within 3 months 20% vs 41% unstarred; no evidence of better 12-month returns). ⚠️ Weak bounce = recovery less than 25% above the lowest close of the dip (backtest 2018-25: 67% higher at 12 months, same as random; 50%+ bounces 84%; information only, tracked live). Stocks passed the 8-condition alert screen (Technology, market cap over $10B, EPS growth next year above 10%, revenue growth next year above 10% or net profit margin growth next year above 10%, GAAP EPS over the last 12 months above $5 a share (SEC filings, checked two ways), ROIC over 10%, beta over 1, average volume over $1M a day); ETFs skip it. It will also appear in Saturday's weekly report. "
         "Signal history only, not investment advice.</p>")
     _html = f"<h2>✅ Recovery confirmed on today's close — {today}</h2>" + MOOD_HTML

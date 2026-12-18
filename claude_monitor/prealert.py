@@ -9,8 +9,8 @@ import json, os, calendar
 from datetime import timedelta, date
 import engine, selftest, alertlog
 from engine import run_all, ETF, STK, UNVERIFIED, market_today, BIWEEK_EPOCH
-LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'), ('A3', 'ETFs · 200-week SMA', ETF, '200w'),
-           ('B1', 'Stocks · 20-month SMA', STK, '20m'), ('B2', 'Stocks · 50-month SMA', STK, '50m'), ('B3', 'Stocks · 200-week SMA', STK, '200w')]
+LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'),
+           ('B1', 'Stocks · 20-month SMA', STK, '20m'), ('B2', 'Stocks · 50-month SMA', STK, '50m')]  # 200-week removed (owner 2026-12-17)
 NEED = {'20m': 2, '50m': 2, '200w': 4}
 MIN_ODDS, MAX_DAYS = 0.50, 5
 today = market_today()
@@ -80,7 +80,7 @@ if new:
         "<th>Price now</th><th>Close needed at period end</th><th>Distance</th><th>Deciding close</th><th>Closes above so far</th>"
         "<th>Odds of confirming</th></tr>" + rows + "</table>"
         "<p>NOT a confirmed recovery yet. The recovery confirms only if the stock closes at or above 'Close needed' on the deciding close "
-        "(month-end for 20/50-month lists, the 14-day bar's last Friday for 200-week). 'Close needed' is exact; the odds are rough "
+        "(month-end). 'Close needed' is exact; the odds are rough "
         "(random walk on the stock's own 60-day volatility; historically within 0–9 points, slightly optimistic in the 10–40% range). "
         "Stocks passed the 8-condition alert screen; ETFs skip it. Each stock is announced once per period; the confirmation, if it happens, comes in the instant email that evening. "
         "Signal history only, not investment advice.</p>")

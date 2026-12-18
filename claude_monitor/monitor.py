@@ -1,6 +1,6 @@
 """Weekly recovery monitor (Claude's independent engine).
 
-Ledgers: A1-A3 ETFs (50m, 20m, 200w) and B1-B3 stocks (20m, 50m, 200w).
+Ledgers: A1-A2 ETFs (50m, 20m) and B1-B2 stocks (20m, 50m). 200-week removed (owner 2026-12-17).
 Stateless: a RECOVERY is an episode whose recovery bar closed in the last
 LOOKBACK days; a NEW episode is one whose crossing bar closed in that window
 (it may still fail the de-noise rule later). Writes alert.json + alert.html.
@@ -10,8 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from engine import run_all, ETF, STK, UNVERIFIED
 
 LEDGERS = [('A1', 'ETFs · 50-month SMA', ETF, '50m'), ('A2', 'ETFs · 20-month SMA', ETF, '20m'),
-           ('A3', 'ETFs · 200-week SMA', ETF, '200w'), ('B1', 'Stocks · 20-month SMA', STK, '20m'),
-           ('B2', 'Stocks · 50-month SMA', STK, '50m'), ('B3', 'Stocks · 200-week SMA', STK, '200w')]
+           ('B1', 'Stocks · 20-month SMA', STK, '20m'), ('B2', 'Stocks · 50-month SMA', STK, '50m')]
 GATE_NOTE = "<p><b>Alert screen (owner rule, 2026-12-10):</b> a STOCK alert is sent only if it passes all 8 conditions: Technology sector, market cap over $10B, EPS growth next year above 10%, revenue growth next year above 10% or net profit margin growth next year above 10%, GAAP EPS over the last 12 months above $5 a share (SEC filings, checked two ways), ROIC over 10%, beta over 1, average volume over $1M a day. ETFs skip the screen. Missing data counts as a fail. Values come from Yahoo and SEC filings and approximate Finviz's definitions. The screen has not been backtested (no point-in-time fundamentals).</p>"
 LOOKBACK = int(sys.argv[1]) if len(sys.argv) > 1 else 7
 # Catch-up window: also report events from the previous week, so a single failed or skipped
@@ -71,7 +70,7 @@ def main():
             ('Live now (not yet confirmed)', lambda r: r.get('live', 'n/a'))]
     DESC = {'current': "CURRENT rules — drop ≤ −1% or ≥2 bars below, span ≥ 60 days; recovery = 1 completed close above the SMA.",
             'best': ("BEST rules (simulation) — 20-month: ≤ −2% or ≥2 bars, ≥30 days, 2 month-end closes above; "
-                     "50-month: ≤ −1% or ≥2 bars, ≥30 days, 2 month-end closes; 200-week: 14-day bars, 100-bar SMA (≈200 weeks), ≤ −2% or ≥3 bars, no minimum span, 4 consecutive 14-day closes above (≈8 weeks).")}
+                     "50-month: ≤ −1% or ≥2 bars, ≥30 days, 2 month-end closes.")}
     def section(rn):
         f = lambda rows: [r for r in rows if r['rule'] == rn]
         R, N, O, E = f(rec), f(new), f(ongoing), f(early)
@@ -86,7 +85,7 @@ def main():
                + "</table>")
     star_note = ("<p>⭐ = recovery closed ≥5% above the SMA <b>and</b> the stock beat the market (VTI) over the prior 6 months. "
                  "In 2018–2026 data on today's stocks (in-sample; ⭐ was chosen after testing about 20 filters on the same data), ⭐ recoveries fell back "
-                 "below the SMA within 3 months (13 weeks for 200w) 20% of the time vs 41% for unstarred. Part of this is mechanical "
+                 "below the SMA within 3 months 20% of the time vs 41% for unstarred. Part of this is mechanical "
                  "(a close 5% above the SMA must fall further to cross back). No evidence that ⭐ stocks beat unstarred ones over 12 months.</p>"
                  "<p><b>⚠️ Weak bounce (information only):</b> the recovery close is less than 25% above the lowest close of the dip. "
                  "Backtest (330 unique BEST stock recoveries, 2018–2025, in-sample thresholds): weak bounces were higher 12 months later 67% of the time (95% range 57–77%, same as random entry); "
@@ -106,9 +105,9 @@ def main():
             x = res[t]['touch'].get(lab)
             if x: parts.append(f"{lab}: low {x['low_gap']:+.1%}" + (' 🟡 touched, ' + ('held' if x['close_above'] else 'closed below') if x['touched'] else ''))
         return '<br>'.join(parts)
-    etf_rows = ''.join(f"<tr><td><b>{t}</b>{' (broad)' if t in BROAD else ''}</td><td>{(res[t]['live']['price'] if t in res else float('nan')):.2f}</td><td>{etf_cell(t, '20m')}</td><td>{etf_cell(t, '50m')}</td><td>{etf_cell(t, '200w')}</td><td>{touch_cell(t)}</td></tr>" for t in ETF)
+    etf_rows = ''.join(f"<tr><td><b>{t}</b>{' (broad)' if t in BROAD else ''}</td><td>{(res[t]['live']['price'] if t in res else float('nan')):.2f}</td><td>{etf_cell(t, '20m')}</td><td>{etf_cell(t, '50m')}</td><td>{touch_cell(t)}</td></tr>" for t in ETF)
     etf_table = ("<h3>A. ETF status — all 10 ETFs (live price vs SMA)</h3>"
-                 "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Price</th><th>A2 · 20-month</th><th>A1 · 50-month</th><th>A3 · 200-week</th><th>20-month SMA support test (broad ETFs, info only)</th></tr>"
+                 "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Price</th><th>A2 · 20-month</th><th>A1 · 50-month</th><th>20-month SMA support test (broad ETFs, info only)</th></tr>"
                  + etf_rows + "</table><p>🟡 = the month's low came within 1% of (or below) the 20-month SMA. Broad ETFs 2003–2026: after a touch, 82% were higher 12 months later vs 81% for any random month (no edge), and 19% fell more than 20% within the year vs 13% random. The confirmed close-based recovery was stronger: 92% higher, worst −27% (51 cases). ETFs appear in the tables below only when they have a recovery, new episode, ongoing episode or early warning.</p>")
     # ---------- LEADING ALERTS (before the close that decides) ----------
     import calendar
@@ -146,7 +145,7 @@ def main():
     leading_html = ("<hr><h2>🔭 Leading alerts — BEST rules (before the deciding close)</h2>"
         "<p>'Close needed' is exact: the SMA at period end includes that close, so the stock is at/above the SMA if it closes at or above the average of the previous n−1 completed closes. "
         "Odds are rough (random-walk model with the stock's own 60-day volatility). Checked against 2018–2026: predictions matched outcomes within 0–9 points, "
-        "and were slightly optimistic in the 10–40% range. A recovery still needs 2 consecutive month-end closes (4 consecutive 14-day closes for 200-week).</p>"
+        "and were slightly optimistic in the 10–40% range. A recovery still needs 2 consecutive month-end closes.</p>"
         f"<h3>📈 Approaching recovery ({len(approach)}) — in an episode, odds ≥ 20% of closing above the SMA this period</h3>{lead_tbl(approach, 'Odds of closing above')}")
     # ---------- ALERT LOG (permanent) + live scorecard ----------
     import alertlog
