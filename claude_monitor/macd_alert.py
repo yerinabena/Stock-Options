@@ -187,7 +187,7 @@ if __name__ == '__main__':
             "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Month end</th><th>Close</th><th>MACD</th>"
             "<th>Signal</th><th>Histogram</th><th>Status</th><th>Last sell signal</th><th>Last buy signal</th><th>This month so far (NOT final)</th></tr>" + body + "</table>"
             + track_html + (f"<p>Data problems: {'; '.join(errors)}</p>" if errors else '')
-            + "<p>This rule has not been backtested here; a monthly MACD cross is a lagging momentum signal. Information only, not investment advice.</p>")
+            + "<p>Backtested 2003-2017 and 2018-today (see track record): the BUY signal beat a random month in both periods; the SELL signal had only a small edge at 6 months and none at 12 months. A monthly MACD cross is a lagging signal. Information only, not investment advice.</p>")
     print(presend_check(rows, html, new, nb, es, eb))
     open('macd.html', 'w', encoding='utf-8').write(html)
     print(json.dumps({'run_date': str(today), 'new_sells': [r['ticker'] for r in new], 'new_buys': [r['ticker'] for r in nb], 'early_sells': [r['ticker'] for r in es], 'early_buys': [r['ticker'] for r in eb], 'errors': errors}))
