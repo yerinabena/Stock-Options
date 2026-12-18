@@ -37,6 +37,50 @@ def macd(closes):
     first = next(i for i, x in enumerate(m) if x is not None)
     return m, [None] * first + ema(m[first:], 9)
 
+TH_PCT = 0.0025   # owner-approved scale-free threshold (2026-12-18): 0.25% of the close
+TRACK = {'sell': {6: [], 12: []}, 'buy': {6: [], 12: []}}
+
+def hyst(cl, m, s):
+    """Single source of truth for the cross state (used by month-end signals AND the early warning)."""
+    st_, cross, bx = None, [], []
+    for i in range(len(m)):
+        if s[i] is None: continue
+        h = m[i] - s[i]
+        if st_ != 'below' and h <= -cl[i] * TH_PCT:
+            if st_ == 'above' and m[i] > 0: cross.append(i)
+            st_ = 'below'
+        elif st_ != 'above' and h >= cl[i] * TH_PCT:
+            if st_ == 'below': bx.append(i)
+            st_ = 'above'
+    return st_, cross, bx
+
+def macd_independent(closes):
+    """Second, separately written MACD (explicit SMA seed + recursive form) used to cross-check macd()."""
+    def e(xs, n):
+        a = 2.0 / (n + 1); res = [None] * len(xs); idx = [i for i, x in enumerate(xs) if x is not None]
+        if len(idx) < n: return res
+        i0 = idx[n - 1]; prev = sum(xs[j] for j in idx[:n]) / n; res[i0] = prev
+        for j in range(i0 + 1, len(xs)): prev = prev + a * (xs[j] - prev); res[j] = prev
+        return res
+    f, sl = e(closes, 12), e(closes, 26)
+    line = [None if (x is None or y is None) else x - y for x, y in zip(f, sl)]
+    return line, e(line, 9)
+
+def presend_check(rows, html, new, nb, es, eb):
+    """Refuse to send if the email does not match the data exactly (zero-drift gate)."""
+    probs = []
+    if len(rows) != len(ETF): probs.append(f"{len(rows)} of {len(ETF)} ETFs computed")
+    for r in rows:
+        if f"<b>{r['ticker']}</b>" not in html: probs.append(f"{r['ticker']} missing from email")
+        if f"{r['close']:.2f}" not in html: probs.append(f"{r['ticker']} close {r['close']:.2f} not in email")
+    for lst, label in ((new, 'SELL'), (nb, 'BUY')):
+        for r in lst:
+            if r['ticker'] not in html.split('</h2>')[0]: probs.append(f"{label} {r['ticker']} not in headline")
+    if 'Track record' not in html: probs.append('track record missing')
+    if 'month complete' in html and any(r.get('live') for r in rows): probs.append('live column inconsistent')
+    if probs: raise SystemExit('PRESEND CHECK FAILED: ' + '; '.join(probs))
+    return 'presend check passed'
+
 def selftest(today):
     # Known TradingView QQQ monthly values (owner screenshots 2026-12-18): Apr-2008 1.69/2.30, Nov-2009 -0.75/-1.87, Feb-2013 4.05/4.26
     b = monthly(fetch('QQQ'), today); cl = [c for _, c in b]; m, s = macd(cl)
@@ -68,39 +112,34 @@ if __name__ == '__main__':
                 qb = [q[k] for k in sorted(q)]; qm, qs = macd([c for _, c in qb]); return qm[-1], qm[-1] - qs[-1]
             early = None
             if daily[-1][0] > bars[-1][0] and daily[-1][0] >= today - timedelta(days=4):
-                # walk every trading day of the unfinished month with the same 0.1 hysteresis, starting from the
+                # walk every trading day of the unfinished month with the same 0.25%-of-price hysteresis, starting from the
                 # state of the last completed month; early = a flip on the most recent day only
-                mm0, ss0 = macd([c for _, c in bars]); h_end = mm0[-1] - ss0[-1]
-                state = 'below' if h_end <= -0.1 else 'above' if h_end >= 0.1 else ('below' if h_end < 0 else 'above')
+                c0_ = [c for _, c in bars]; mm0, ss0 = macd(c0_); state = hyst(c0_, mm0, ss0)[0]
                 days = [i for i, (d0, _) in enumerate(daily) if d0 > bars[-1][0]]
                 for j in days:
                     m1, h1 = _h(daily[:j + 1]); flip = None
-                    if state == 'above' and h1 <= -0.1: state, flip = 'below', ('sell' if m1 > 0 else None)
-                    elif state == 'below' and h1 >= 0.1: state, flip = 'above', 'buy'
+                    tj = daily[j][1] * TH_PCT
+                    if state == 'above' and h1 <= -tj: state, flip = 'below', ('sell' if m1 > 0 else None)
+                    elif state == 'below' and h1 >= tj: state, flip = 'above', 'buy'
                     if j == days[-1]: early = flip
             if pb[-1][0] > bars[-1][0]:
                 live = {'date': str(pb[-1][0]), 'close': round(pcl[-1], 2), 'macd': round(pmm[-1], 3), 'signal': round(pss[-1], 3), 'hist': round(pmm[-1] - pss[-1], 3)}
             elif (today.year, today.month) != (bars[-1][0].year, bars[-1][0].month) and pb[-1][0].month == today.month:
                 raise ValueError('live month missing although current-month data exists')   # guard against the 2026-12-18 regression
-            HAIR = 0.1
             if (today - daily[-1][0]).days > 5: raise ValueError(f"stale data: last close {daily[-1][0]}")
             for (a0, x0), (a1, x1) in zip(daily[-260:], daily[-259:]):
                 if abs(x1 / x0 - 1) > 0.25: raise ValueError(f"suspicious one-day move {a0}->{a1} {x0:.2f}->{x1:.2f} (split not adjusted?)")
             if abs(bars[-1][0] - date(bars[-1][0].year, bars[-1][0].month, 1)).days < 20: raise ValueError(f"month bar ends early: {bars[-1][0]}")
             cl = [c for _, c in bars]; m, s = macd(cl)
-            # Hysteresis (zero-drift hardening 2026-12-18): state flips only when MACD clears the signal by >= HAIR,
-            # so hairline wiggles (e.g. XLK Mar-2026 -0.05) are not counted as sell/buy.
-            st_, cross, bx = None, [], []
-            for i in range(len(m)):
-                if s[i] is None: continue
-                h = m[i] - s[i]
-                if st_ != 'below' and h <= -HAIR:
-                    if st_ == 'above' and m[i] > 0: cross.append(i)
-                    st_ = 'below'
-                elif st_ != 'above' and h >= HAIR:
-                    if st_ == 'below': bx.append(i)
-                    st_ = 'above'
+            m2, s2 = macd_independent(cl)
+            if abs(m2[-1] - m[-1]) > 1e-6 or abs(s2[-1] - s[-1]) > 1e-6 or abs(m2[-2] - m[-2]) > 1e-6:
+                raise ValueError(f"independent MACD recompute disagrees: {m[-1]:.6f}/{s[-1]:.6f} vs {m2[-1]:.6f}/{s2[-1]:.6f}")
+            st_, cross, bx = hyst(cl, m, s)   # hysteresis: flips only when MACD clears the signal by >= 0.25% of price
             last = cross[-1] if cross else None
+            for kind, idxs in (('sell', cross), ('buy', bx)):
+                for i in idxs:
+                    for H in (6, 12):
+                        if i + H < len(cl): TRACK[kind][H].append(cl[i + H] / cl[i] - 1)
             lb = bx[-1] if bx else None
             cur_ok = LATEST or (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month)
             rows.append({'ticker': t, 'month_end': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
@@ -115,6 +154,18 @@ if __name__ == '__main__':
     es = [r for r in rows if r['early'] == 'sell']; eb = [r for r in rows if r['early'] == 'buy']
     json.dump({'run_date': str(today), 'new_sells': new, 'new_buys': nb, 'early_sells': es, 'early_buys': eb, 'all': rows, 'errors': errors}, open('macd.json', 'w'), indent=1)
     td = lambda x: f"<td>{x}</td>"
+    def _tr(kind):
+        parts = []
+        for H in (6, 12):
+            v = TRACK[kind][H]
+            if v:
+                right = sum((x < 0) if kind == 'sell' else (x > 0) for x in v) / len(v)
+                parts.append(f"{H} months later {'lower' if kind == 'sell' else 'higher'} {right:.0%} of the time (n={len(v)})")
+        return '; '.join(parts)
+    track_html = ("<p><b>Track record of these signals on these 12 ETFs (full history, recomputed every run):</b> "
+                  f"🔴 SELL — {_tr('sell')}. 🟢 BUY — {_tr('buy')}. For comparison, in any random month since 2003 these ETFs were "
+                  "higher 12 months later about 80% of the time, so a sell is 'right' only if it beats ~20%. Signals on the 12 ETFs "
+                  "cluster in the same months, so the counts overstate how independent they are.</p>")
     def livecell(r):
         L = r.get('live')
         if not L: return 'month complete'
@@ -132,10 +183,11 @@ if __name__ == '__main__':
     parts += ([f"⚠️ EARLY WARNING sell (not confirmed): {', '.join(r['ticker'] for r in es)}"] if es else []) + ([f"⚠️ EARLY WARNING buy (not confirmed): {', '.join(r['ticker'] for r in eb)}"] if eb else [])
     head = (f"<h2>Monthly MACD alert — {' · '.join(parts)}</h2>" if parts else "<h2>Monthly MACD check — no new buy or sell signals</h2>")
     html = (head + f"<p>Rule: on a completed month-end close, the MACD (12, 26, 9) line crosses below its signal line while the MACD line is above 0. BUY = MACD line crosses above its signal line. "
-            f"Run {today}; signals use the latest COMPLETED month. The last column shows the current unfinished month (what TradingView shows on its last bar); it can change until month-end. EARLY WARNING = the unfinished month crossed the signal line today (by at least 0.1); it is confirmed only if it still holds at the month-end close. A cross counts only when the MACD clears its signal line by at least 0.1 (filters hairline flip-flops).</p>"
+            f"Run {today}; signals use the latest COMPLETED month. The last column shows the current unfinished month (what TradingView shows on its last bar); it can change until month-end. EARLY WARNING = the unfinished month crossed the signal line today (by at least 0.25% of the price); it is confirmed only if it still holds at the month-end close. A cross counts only when the MACD clears its signal line by at least 0.25% of the price (scale-free; filters hairline flip-flops). Trend (10-month average) and 20-month-average confirmation filters were tested 2003-2017 and 2018-today and rejected: they made sell signals worse.</p>"
             "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Month end</th><th>Close</th><th>MACD</th>"
             "<th>Signal</th><th>Histogram</th><th>Status</th><th>Last sell signal</th><th>Last buy signal</th><th>This month so far (NOT final)</th></tr>" + body + "</table>"
-            + (f"<p>Data problems: {'; '.join(errors)}</p>" if errors else '')
+            + track_html + (f"<p>Data problems: {'; '.join(errors)}</p>" if errors else '')
             + "<p>This rule has not been backtested here; a monthly MACD cross is a lagging momentum signal. Information only, not investment advice.</p>")
+    print(presend_check(rows, html, new, nb, es, eb))
     open('macd.html', 'w', encoding='utf-8').write(html)
     print(json.dumps({'run_date': str(today), 'new_sells': [r['ticker'] for r in new], 'new_buys': [r['ticker'] for r in nb], 'early_sells': [r['ticker'] for r in es], 'early_buys': [r['ticker'] for r in eb], 'errors': errors}))

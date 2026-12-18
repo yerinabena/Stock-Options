@@ -1,0 +1,35 @@
+"""Edge-case tests for macd_alert (run: python -m pytest claude_monitor/tests -q, from repo root)."""
+import sys, os, random
+from datetime import date
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import macd_alert as M
+
+def test_independent_matches():
+    random.seed(1); xs = [100.0]
+    for _ in range(300): xs.append(xs[-1] * (1 + random.gauss(0.005, 0.04)))
+    m, s = M.macd(xs); m2, s2 = M.macd_independent(xs)
+    for a, b in zip(m[40:], m2[40:]): assert abs(a - b) < 1e-9
+    for a, b in zip(s[40:], s2[40:]): assert abs(a - b) < 1e-9
+
+def test_hairline_cross_ignored():
+    cl = [100.0] * 5; m = [2.0, 0.95, 2.0, 2.0, 2.0]; s = [1.0, 0.99, 1.0, 1.0, 1.0]   # dip of -0.04 < 0.25 threshold
+    st, sells, buys = M.hyst(cl, m, s)
+    assert sells == [] and buys == [] and st == 'above'
+
+def test_real_cross_counted_and_needs_macd_above_zero():
+    cl = [100.0] * 4
+    st, sells, buys = M.hyst(cl, [2, 1, 2, 2], [1, 2, 1, 1])         # 1-2 = -1 <= -0.25 -> sell, then buy
+    assert sells == [1] and buys == [2]
+    st, sells, buys = M.hyst(cl, [-1, -3, -1, -1], [-2, -2, -2, -2])  # crosses below while MACD < 0 -> no sell
+    assert sells == []
+
+def test_monthly_drops_unfinished_month():
+    daily = [(date(2026, 11, 27), 1.0), (date(2026, 11, 30), 2.0), (date(2026, 12, 15), 3.0)]
+    bars = M.monthly(daily, date(2026, 12, 15))
+    assert bars[-1] == (date(2026, 11, 30), 2.0)
+
+def test_monthly_holiday_month_end():
+    # month whose last weekday is a holiday: last trading day (Dec 30) must be the bar close
+    daily = [(date(2027, 12, 30), 5.0), (date(2028, 1, 3), 6.0)]
+    bars = M.monthly(daily, date(2028, 1, 10))
+    assert bars[0] == (date(2027, 12, 30), 5.0)
