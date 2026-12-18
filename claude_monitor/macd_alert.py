@@ -78,6 +78,10 @@ if __name__ == '__main__':
                     if state == 'above' and h1 <= -0.1: state, flip = 'below', ('sell' if m1 > 0 else None)
                     elif state == 'below' and h1 >= 0.1: state, flip = 'above', 'buy'
                     if j == days[-1]: early = flip
+            if pb[-1][0] > bars[-1][0]:
+                live = {'date': str(pb[-1][0]), 'close': round(pcl[-1], 2), 'macd': round(pmm[-1], 3), 'signal': round(pss[-1], 3), 'hist': round(pmm[-1] - pss[-1], 3)}
+            elif (today.year, today.month) != (bars[-1][0].year, bars[-1][0].month) and pb[-1][0].month == today.month:
+                raise ValueError('live month missing although current-month data exists')   # guard against the 2026-12-18 regression
             HAIR = 0.1
             if (today - daily[-1][0]).days > 5: raise ValueError(f"stale data: last close {daily[-1][0]}")
             for (a0, x0), (a1, x1) in zip(daily[-260:], daily[-259:]):
