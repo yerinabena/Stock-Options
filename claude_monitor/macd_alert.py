@@ -60,8 +60,24 @@ if __name__ == '__main__':
             for d0, c0 in daily: pm[(d0.year, d0.month)] = (d0, c0)
             pb = [pm[k] for k in sorted(pm)]; pcl = [c for _, c in pb]; pmm, pss = macd(pcl)   # includes the unfinished month
             live = None
-            if pb[-1][0] > bars[-1][0]:
-                live = {'date': str(pb[-1][0]), 'close': round(pcl[-1], 2), 'macd': round(pmm[-1], 3), 'signal': round(pss[-1], 3), 'hist': round(pmm[-1] - pss[-1], 3)}
+            # Early warning (owner 2026-12-18): did the UNFINISHED month cross the signal line TODAY? Compare today's live
+            # value with yesterday's (daily[:-1]); fires once, on the day of the crossing. Not a confirmed signal.
+            def _h(dd):
+                q = {}
+                for d0, c0 in dd: q[(d0.year, d0.month)] = (d0, c0)
+                qb = [q[k] for k in sorted(q)]; qm, qs = macd([c for _, c in qb]); return qm[-1], qm[-1] - qs[-1]
+            early = None
+            if daily[-1][0] > bars[-1][0] and daily[-1][0] >= today - timedelta(days=4):
+                # walk every trading day of the unfinished month with the same 0.1 hysteresis, starting from the
+                # state of the last completed month; early = a flip on the most recent day only
+                mm0, ss0 = macd([c for _, c in bars]); h_end = mm0[-1] - ss0[-1]
+                state = 'below' if h_end <= -0.1 else 'above' if h_end >= 0.1 else ('below' if h_end < 0 else 'above')
+                days = [i for i, (d0, _) in enumerate(daily) if d0 > bars[-1][0]]
+                for j in days:
+                    m1, h1 = _h(daily[:j + 1]); flip = None
+                    if state == 'above' and h1 <= -0.1: state, flip = 'below', ('sell' if m1 > 0 else None)
+                    elif state == 'below' and h1 >= 0.1: state, flip = 'above', 'buy'
+                    if j == days[-1]: early = flip
             HAIR = 0.1
             if (today - daily[-1][0]).days > 5: raise ValueError(f"stale data: last close {daily[-1][0]}")
             for (a0, x0), (a1, x1) in zip(daily[-260:], daily[-259:]):
@@ -86,13 +102,14 @@ if __name__ == '__main__':
             rows.append({'ticker': t, 'month_end': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
                          'signal': round(s[-1], 3), 'hist': round(m[-1] - s[-1], 3),
                          'state': 'below' if m[-1] < s[-1] else 'above', 'new_sell': last == len(m) - 1 and cur_ok, 'new_buy': lb == len(m) - 1 and cur_ok,
-                         'last_buy': str(bars[lb][0]) if lb is not None else None, 'months_since_buy': (len(m) - 1 - lb) if lb is not None else None, 'live': live, 
+                         'last_buy': str(bars[lb][0]) if lb is not None else None, 'months_since_buy': (len(m) - 1 - lb) if lb is not None else None, 'live': live, 'early': early, 
                          'last_sell': str(bars[last][0]) if last is not None else None,
                          'months_since_sell': (len(m) - 1 - last) if last is not None else None})
         except Exception as e:
             errors.append(f"{t}: {e}")
     new = [r for r in rows if r['new_sell']]; nb = [r for r in rows if r['new_buy']]
-    json.dump({'run_date': str(today), 'new_sells': new, 'new_buys': nb, 'all': rows, 'errors': errors}, open('macd.json', 'w'), indent=1)
+    es = [r for r in rows if r['early'] == 'sell']; eb = [r for r in rows if r['early'] == 'buy']
+    json.dump({'run_date': str(today), 'new_sells': new, 'new_buys': nb, 'early_sells': es, 'early_buys': eb, 'all': rows, 'errors': errors}, open('macd.json', 'w'), indent=1)
     td = lambda x: f"<td>{x}</td>"
     def livecell(r):
         L = r.get('live')
@@ -108,12 +125,13 @@ if __name__ == '__main__':
                    + td(f"{r['hist']:+.2f}") + td(status(r))
                    + td(f"{r['last_sell']} ({r['months_since_sell']} mo ago)" if r['last_sell'] else 'none') + td(f"{r['last_buy']} ({r['months_since_buy']} mo ago)" if r['last_buy'] else 'none') + td(livecell(r)) + '</tr>' for r in rows)
     parts = ([f"🔴 SELL: {', '.join(r['ticker'] for r in new)}"] if new else []) + ([f"🟢 BUY: {', '.join(r['ticker'] for r in nb)}"] if nb else [])
+    parts += ([f"⚠️ EARLY WARNING sell (not confirmed): {', '.join(r['ticker'] for r in es)}"] if es else []) + ([f"⚠️ EARLY WARNING buy (not confirmed): {', '.join(r['ticker'] for r in eb)}"] if eb else [])
     head = (f"<h2>Monthly MACD alert — {' · '.join(parts)}</h2>" if parts else "<h2>Monthly MACD check — no new buy or sell signals</h2>")
     html = (head + f"<p>Rule: on a completed month-end close, the MACD (12, 26, 9) line crosses below its signal line while the MACD line is above 0. BUY = MACD line crosses above its signal line. "
-            f"Run {today}; signals use the latest COMPLETED month. The last column shows the current unfinished month (what TradingView shows on its last bar); it can change until month-end. A cross counts only when the MACD clears its signal line by at least 0.1 (filters hairline flip-flops).</p>"
+            f"Run {today}; signals use the latest COMPLETED month. The last column shows the current unfinished month (what TradingView shows on its last bar); it can change until month-end. EARLY WARNING = the unfinished month crossed the signal line today (by at least 0.1); it is confirmed only if it still holds at the month-end close. A cross counts only when the MACD clears its signal line by at least 0.1 (filters hairline flip-flops).</p>"
             "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Month end</th><th>Close</th><th>MACD</th>"
             "<th>Signal</th><th>Histogram</th><th>Status</th><th>Last sell signal</th><th>Last buy signal</th><th>This month so far (NOT final)</th></tr>" + body + "</table>"
             + (f"<p>Data problems: {'; '.join(errors)}</p>" if errors else '')
             + "<p>This rule has not been backtested here; a monthly MACD cross is a lagging momentum signal. Information only, not investment advice.</p>")
     open('macd.html', 'w', encoding='utf-8').write(html)
-    print(json.dumps({'run_date': str(today), 'new_sells': [r['ticker'] for r in new], 'new_buys': [r['ticker'] for r in nb], 'errors': errors}))
+    print(json.dumps({'run_date': str(today), 'new_sells': [r['ticker'] for r in new], 'new_buys': [r['ticker'] for r in nb], 'early_sells': [r['ticker'] for r in es], 'early_buys': [r['ticker'] for r in eb], 'errors': errors}))
