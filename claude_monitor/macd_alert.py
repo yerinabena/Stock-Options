@@ -1,7 +1,7 @@
-"""Weekly MACD sell alert (owner request 2026-12-18).
-SELL = on a COMPLETED weekly close, MACD(12,26,9) line crosses below its signal line
-(previous week MACD >= signal, this week MACD < signal). All ETFs in engine.ETF.
-Writes macd.json and macd.html. Information only, not investment advice."""
+"""Monthly MACD sell alert (owner request 2026-12-18: monthly bars, MACD above 0).
+SELL = on a COMPLETED month-end close, the MACD(12,26,9) line crosses below its signal line
+(previous month MACD >= signal, this month MACD < signal) AND the MACD line is above 0.
+All ETFs in engine.ETF. Writes macd.json and macd.html. Information only, not investment advice."""
 import json, sys
 from datetime import datetime, timedelta
 from engine import fetch, ETF, market_today
@@ -14,53 +14,63 @@ def ema(xs, n):
         out.append(s)
     return out
 
-def weekly(daily, today):
-    wk = {}
-    for d, c in daily: wk[d.isocalendar()[:2]] = (d, c)
-    bars = [wk[k] for k in sorted(wk)]
+def monthly(daily, today):
+    mo = {}
+    for d, c in daily: mo[(d.year, d.month)] = (d, c)
+    bars = [mo[k] for k in sorted(mo)]
     try:
         from zoneinfo import ZoneInfo
         ny = datetime.now(ZoneInfo('America/New_York'))
     except Exception:
         ny = datetime.utcnow() - timedelta(hours=5)
-    cur = today.isocalendar()[:2]
-    done = today.weekday() >= 4 and (today.weekday() > 4 or ny.hour >= 16)   # Friday after 4 pm ET
-    if bars and bars[-1][0].isocalendar()[:2] == cur and not done: bars = bars[:-1]
+    nxt = today + timedelta(days=1)
+    while nxt.weekday() >= 5: nxt += timedelta(days=1)
+    done = nxt.month != today.month and ny.hour >= 16          # last weekday of the month, after 4 pm ET
+    if bars and (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month) and not done:
+        bars = bars[:-1]                                         # drop the unfinished month
     return bars
 
 def macd(closes):
     e12, e26 = ema(closes, 12), ema(closes, 26)
     m = [a - b if a is not None and b is not None else None for a, b in zip(e12, e26)]
     first = next(i for i, x in enumerate(m) if x is not None)
-    sig = [None] * first + ema(m[first:], 9)
-    return m, sig
+    return m, [None] * first + ema(m[first:], 9)
 
-today = market_today()
-rows, errors = [], []
-for t in ETF:
-    try:
-        bars = weekly(fetch(t), today)
-        cl = [c for _, c in bars]; m, s = macd(cl)
-        cross = [i for i in range(1, len(m)) if s[i] is not None and s[i-1] is not None and m[i-1] >= s[i-1] and m[i] < s[i]]
-        last = cross[-1] if cross else None
-        rows.append({'ticker': t, 'week': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
-                     'signal': round(s[-1], 3), 'hist': round(m[-1] - s[-1], 3), 'state': 'below' if m[-1] < s[-1] else 'above',
-                     'new_sell': last == len(m) - 1, 'last_sell_week': str(bars[last][0]) if last is not None else None,
-                     'weeks_since_sell': (len(m) - 1 - last) if last is not None else None})
-    except Exception as e:
-        errors.append(f"{t}: {e}")
-new = [r for r in rows if r['new_sell']]
-json.dump({'run_date': str(today), 'new_sells': new, 'all': rows, 'errors': errors}, open('macd.json', 'w'), indent=1)
-td = lambda x: f"<td>{x}</td>"
-body = ''.join('<tr' + (" style='background:#fde2e2'" if r['new_sell'] else '') + '>' + td('<b>' + r['ticker'] + '</b>') + td(r['week']) + td(f"{r['close']:.2f}")
-               + td(f"{r['macd']:+.2f}") + td(f"{r['signal']:+.2f}") + td(f"{r['hist']:+.2f}")
-               + td(('🔴 SELL — crossed below this week' if r['new_sell'] else ('below signal' if r['state'] == 'below' else 'above signal')))
-               + td(f"{r['last_sell_week']} ({r['weeks_since_sell']} wk ago)" if r['last_sell_week'] else 'none') + '</tr>' for r in rows)
-head = (f"<h2>🔴 Weekly MACD SELL alert — {len(new)} ETF(s): {', '.join(r['ticker'] for r in new)}</h2>" if new
-        else "<h2>Weekly MACD sell check — no new sell signals this week</h2>")
-html = (head + f"<p>Rule: on a completed weekly close, MACD (12, 26, 9) line crosses below its signal line. Run {today}; latest completed week shown.</p>"
-        "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Week ending</th><th>Close</th><th>MACD</th><th>Signal</th><th>Histogram</th><th>Status</th><th>Last sell cross</th></tr>"
-        + body + "</table>" + (f"<p>Data problems: {'; '.join(errors)}</p>" if errors else '')
-        + "<p>This rule has not been backtested here; a weekly MACD cross is a lagging momentum signal and often whipsaws. Information only, not investment advice.</p>")
-open('macd.html', 'w', encoding='utf-8').write(html)
-print(json.dumps({'run_date': str(today), 'new_sells': [r['ticker'] for r in new], 'errors': errors}))
+if __name__ == '__main__':
+    today = market_today()
+    LATEST = '--latest' in sys.argv   # report the last completed month even if it closed before today
+    rows, errors = [], []
+    for t in ETF:
+        try:
+            bars = monthly(fetch(t), today)
+            cl = [c for _, c in bars]; m, s = macd(cl)
+            cross = [i for i in range(1, len(m)) if s[i] is not None and s[i-1] is not None
+                     and m[i-1] >= s[i-1] and m[i] < s[i] and m[i] > 0]
+            last = cross[-1] if cross else None
+            rows.append({'ticker': t, 'month_end': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
+                         'signal': round(s[-1], 3), 'hist': round(m[-1] - s[-1], 3),
+                         'state': 'below' if m[-1] < s[-1] else 'above', 'new_sell': last == len(m) - 1 and (LATEST or (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month)),
+                         'last_sell': str(bars[last][0]) if last is not None else None,
+                         'months_since_sell': (len(m) - 1 - last) if last is not None else None})
+        except Exception as e:
+            errors.append(f"{t}: {e}")
+    new = [r for r in rows if r['new_sell']]
+    json.dump({'run_date': str(today), 'new_sells': new, 'all': rows, 'errors': errors}, open('macd.json', 'w'), indent=1)
+    td = lambda x: f"<td>{x}</td>"
+    def status(r):
+        if r['new_sell']: return '🔴 SELL — crossed below this month (MACD above 0)'
+        return ('below signal' if r['state'] == 'below' else 'above signal') + (', MACD above 0' if r['macd'] > 0 else ', MACD below 0')
+    body = ''.join('<tr' + (" style='background:#fde2e2'" if r['new_sell'] else '') + '>' + td('<b>' + r['ticker'] + '</b>')
+                   + td(r['month_end']) + td(f"{r['close']:.2f}") + td(f"{r['macd']:+.2f}") + td(f"{r['signal']:+.2f}")
+                   + td(f"{r['hist']:+.2f}") + td(status(r))
+                   + td(f"{r['last_sell']} ({r['months_since_sell']} mo ago)" if r['last_sell'] else 'none') + '</tr>' for r in rows)
+    head = (f"<h2>🔴 Monthly MACD SELL alert — {len(new)} ETF(s): {', '.join(r['ticker'] for r in new)}</h2>" if new
+            else "<h2>Monthly MACD sell check — no new sell signals</h2>")
+    html = (head + f"<p>Rule: on a completed month-end close, the MACD (12, 26, 9) line crosses below its signal line while the MACD line is above 0. "
+            f"Run {today}; latest completed month shown.</p>"
+            "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Month end</th><th>Close</th><th>MACD</th>"
+            "<th>Signal</th><th>Histogram</th><th>Status</th><th>Last sell signal</th></tr>" + body + "</table>"
+            + (f"<p>Data problems: {'; '.join(errors)}</p>" if errors else '')
+            + "<p>This rule has not been backtested here; a monthly MACD cross is a lagging momentum signal. Information only, not investment advice.</p>")
+    open('macd.html', 'w', encoding='utf-8').write(html)
+    print(json.dumps({'run_date': str(today), 'new_sells': [r['ticker'] for r in new], 'errors': errors}))
