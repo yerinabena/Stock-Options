@@ -49,3 +49,19 @@ def test_live_verdict_applies_threshold():
     assert 'CONFIRM SELL' in M.live_verdict({**base, 'live': {'close': 100, 'macd': 5, 'hist': -0.30}})
     assert 'no sell' in M.live_verdict({**base, 'live': {'close': 100, 'macd': -1, 'hist': -0.30}})
     assert 'CONFIRM BUY' in M.live_verdict({'state': 'below', 'live': {'close': 100, 'macd': 1, 'hist': 0.30}})
+
+def test_holiday_month_end_catchup_fires_once():
+    import macd_alert as M
+    from datetime import date
+    may = date(2027, 5, 28)                       # Fri; Mon May 31 = Memorial Day
+    d1 = [(may, 1.0), (date(2027, 6, 1), 1.0)]
+    assert M.holiday_catchup(may, d1, date(2027, 6, 1)) is True          # first June trading day -> report May once
+    d2 = d1 + [(date(2027, 6, 2), 1.0)]
+    assert M.holiday_catchup(may, d2, date(2027, 6, 2)) is False         # second day -> no duplicate
+    nov = date(2026, 11, 30)                      # normal month end -> never via catch-up
+    assert M.holiday_catchup(nov, [(nov, 1.0), (date(2026, 12, 1), 1.0)], date(2026, 12, 1)) is False
+
+def test_none_state_handled():
+    import macd_alert as M
+    assert M.state_label({'state': None}).startswith('no confirmed state')
+    assert M.live_verdict({'state': None, 'live': {'close': 100, 'macd': 1, 'hist': -5}}) == 'no confirmed state yet'

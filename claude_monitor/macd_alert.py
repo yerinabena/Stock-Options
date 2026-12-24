@@ -31,6 +31,17 @@ def monthly(daily, today):
         bars = bars[:-1]                                         # drop the unfinished month
     return bars
 
+def holiday_catchup(last_bar, daily, today):
+    """Audit fix 2026-12-24: if the month's last weekday was a market holiday (e.g. Memorial Day May 31 2027), the
+    month-end run never saw a finished month. Report that month once, on the first trading day of the next month."""
+    lw = date(last_bar.year, last_bar.month, 28)
+    while (lw + timedelta(days=1)).month == last_bar.month: lw += timedelta(days=1)
+    while lw.weekday() >= 5: lw -= timedelta(days=1)            # last weekday of the bar's month
+    if last_bar >= lw: return False                              # normal month-end: handled by the month-end run
+    nm = (last_bar.year + (last_bar.month == 12), last_bar.month % 12 + 1)
+    if (today.year, today.month) != nm: return False
+    return sum(1 for d0, _ in daily if (d0.year, d0.month) == nm) == 1 and daily[-1][0] == today
+
 def macd(closes):
     e12, e26 = ema(closes, 12), ema(closes, 26)
     m = [a - b if a is not None and b is not None else None for a, b in zip(e12, e26)]
@@ -68,7 +79,8 @@ def macd_independent(closes):
 
 def state_label(r):
     """Confirmed (0.25%-hysteresis) state, never the raw sign; notes an unconfirmed hairline cross."""
-    conf = 'below' if r['state'] == 'below' else 'above'
+    if r['state'] is None: return 'no confirmed state yet (never cleared the 0.25% margin)'
+    conf = r['state']
     txt = f"confirmed {conf} signal"
     if r.get('raw_side') and r['raw_side'] != conf:
         txt += f" (hairline cross {r['raw_side']}, under the 0.25% margin: not a signal)"
@@ -77,6 +89,7 @@ def state_label(r):
 def live_verdict(r):
     """What the unfinished month would mean if it closed today, using the same 0.25% rule as month-end."""
     L = r['live']; thr = L['close'] * TH_PCT; h = L['hist']
+    if r['state'] is None: return 'no confirmed state yet'
     if r['state'] == 'above' and h <= -thr:
         return '⚠️ would CONFIRM SELL if the month closed today' if L['macd'] > 0 else 'below by the margin, but MACD below 0: no sell'
     if r['state'] == 'below' and h >= thr:
@@ -159,7 +172,7 @@ if __name__ == '__main__':
                     for H in (6, 12):
                         if i + H < len(cl): TRACK[kind][H].append(cl[i + H] / cl[i] - 1)
             lb = bx[-1] if bx else None
-            cur_ok = LATEST or (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month)
+            cur_ok = LATEST or (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month) or holiday_catchup(bars[-1][0], daily, today)
             rows.append({'ticker': t, 'month_end': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
                          'signal': round(s[-1], 3), 'hist': round(m[-1] - s[-1], 3),
                          'state': st_, 'raw_side': 'below' if m[-1] < s[-1] else 'above', 'new_sell': last == len(m) - 1 and cur_ok, 'new_buy': lb == len(m) - 1 and cur_ok,
@@ -199,7 +212,10 @@ if __name__ == '__main__':
                    + td(f"{r['last_sell']} ({r['months_since_sell']} mo ago)" if r['last_sell'] else 'none') + td(f"{r['last_buy']} ({r['months_since_buy']} mo ago)" if r['last_buy'] else 'none') + td(livecell(r)) + '</tr>' for r in rows)
     parts = ([f"🔴 SELL: {', '.join(r['ticker'] for r in new)}"] if new else []) + ([f"🟢 BUY: {', '.join(r['ticker'] for r in nb)}"] if nb else [])
     parts += ([f"⚠️ EARLY WARNING sell (not confirmed): {', '.join(r['ticker'] for r in es)}"] if es else []) + ([f"⚠️ EARLY WARNING buy (not confirmed): {', '.join(r['ticker'] for r in eb)}"] if eb else [])
-    head = (f"<h2>Monthly MACD alert — {' · '.join(parts)}</h2>" if parts else "<h2>Monthly MACD check — no new buy or sell signals</h2>")
+    ws = [r['ticker'] for r in rows if r.get('live') and 'CONFIRM SELL' in live_verdict(r)]
+    wb = [r['ticker'] for r in rows if r.get('live') and 'CONFIRM BUY' in live_verdict(r)]
+    pend = ''.join(f" · if the month closed today: {k} {', '.join(v)} (not final)" for k, v in (('SELL', ws), ('BUY', wb)) if v)
+    head = (f"<h2>Monthly MACD alert — {' · '.join(parts)}</h2>" if parts else f"<h2>Monthly MACD check — no new confirmed signals{pend}</h2>")
     html = (head + f"<p>Rule: on a completed month-end close, the MACD (12, 26, 9) line crosses below its signal line while the MACD line is above 0. BUY = MACD line crosses above its signal line. "
             f"Run {today}; signals use the latest COMPLETED month. The last column shows the current unfinished month (what TradingView shows on its last bar); it can change until month-end. EARLY WARNING = the unfinished month crossed the signal line today (by at least 0.25% of the price); it is confirmed only if it still holds at the month-end close. A cross counts only when the MACD clears its signal line by at least 0.25% of the price (scale-free; filters hairline flip-flops). Trend (10-month average) and 20-month-average confirmation filters were tested 2003-2017 and 2018-today and rejected: they made sell signals worse.</p>"
             "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Month end</th><th>Close</th><th>MACD</th>"
