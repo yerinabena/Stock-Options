@@ -66,6 +66,24 @@ def macd_independent(closes):
     line = [None if (x is None or y is None) else x - y for x, y in zip(f, sl)]
     return line, e(line, 9)
 
+def state_label(r):
+    """Confirmed (0.25%-hysteresis) state, never the raw sign; notes an unconfirmed hairline cross."""
+    conf = 'below' if r['state'] == 'below' else 'above'
+    txt = f"confirmed {conf} signal"
+    if r.get('raw_side') and r['raw_side'] != conf:
+        txt += f" (hairline cross {r['raw_side']}, under the 0.25% margin: not a signal)"
+    return txt
+
+def live_verdict(r):
+    """What the unfinished month would mean if it closed today, using the same 0.25% rule as month-end."""
+    L = r['live']; thr = L['close'] * TH_PCT; h = L['hist']
+    if r['state'] == 'above' and h <= -thr:
+        return '⚠️ would CONFIRM SELL if the month closed today' if L['macd'] > 0 else 'below by the margin, but MACD below 0: no sell'
+    if r['state'] == 'below' and h >= thr:
+        return '⚠️ would CONFIRM BUY if the month closed today'
+    need = (-thr - h) if r['state'] == 'above' else (thr - h)
+    return f"no change (confirmed {r['state']}; a flip needs the gap to move {abs(need):.2f} more)"
+
 def presend_check(rows, html, new, nb, es, eb):
     """Refuse to send if the email does not match the data exactly (zero-drift gate)."""
     probs = []
@@ -144,7 +162,7 @@ if __name__ == '__main__':
             cur_ok = LATEST or (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month)
             rows.append({'ticker': t, 'month_end': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
                          'signal': round(s[-1], 3), 'hist': round(m[-1] - s[-1], 3),
-                         'state': 'below' if m[-1] < s[-1] else 'above', 'new_sell': last == len(m) - 1 and cur_ok, 'new_buy': lb == len(m) - 1 and cur_ok,
+                         'state': st_, 'raw_side': 'below' if m[-1] < s[-1] else 'above', 'new_sell': last == len(m) - 1 and cur_ok, 'new_buy': lb == len(m) - 1 and cur_ok,
                          'last_buy': str(bars[lb][0]) if lb is not None else None, 'months_since_buy': (len(m) - 1 - lb) if lb is not None else None, 'live': live, 'early': early, 
                          'last_sell': str(bars[last][0]) if last is not None else None,
                          'months_since_sell': (len(m) - 1 - last) if last is not None else None})
@@ -169,12 +187,12 @@ if __name__ == '__main__':
     def livecell(r):
         L = r.get('live')
         if not L: return 'month complete'
-        flip = ('⚠️ now BELOW signal' if L['hist'] < 0 <= r['hist'] else '⚠️ now ABOVE signal' if L['hist'] > 0 >= r['hist'] else ('below' if L['hist'] < 0 else 'above') + ' signal')
+        flip = live_verdict(r)
         return f"{L['date']}: close {L['close']:.2f}, MACD {L['macd']:+.2f} / signal {L['signal']:+.2f} ({L['hist']:+.2f}) — {flip}"
     def status(r):
         if r['new_buy']: return '🟢 BUY — crossed above this month'
         if r['new_sell']: return '🔴 SELL — crossed below this month (MACD above 0)'
-        return ('below signal' if r['state'] == 'below' else 'above signal') + (', MACD above 0' if r['macd'] > 0 else ', MACD below 0')
+        return state_label(r) + (', MACD above 0' if r['macd'] > 0 else ', MACD below 0')
     body = ''.join('<tr' + (" style='background:#fde2e2'" if r['new_sell'] else (" style='background:#e2f5e6'" if r['new_buy'] else '')) + '>' + td('<b>' + r['ticker'] + '</b>')
                    + td(r['month_end']) + td(f"{r['close']:.2f}") + td(f"{r['macd']:+.2f}") + td(f"{r['signal']:+.2f}")
                    + td(f"{r['hist']:+.2f}") + td(status(r))

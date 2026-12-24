@@ -33,3 +33,19 @@ def test_monthly_holiday_month_end():
     daily = [(date(2027, 12, 30), 5.0), (date(2028, 1, 3), 6.0)]
     bars = M.monthly(daily, date(2028, 1, 10))
     assert bars[0] == (date(2027, 12, 30), 5.0)
+
+def test_state_label_uses_confirmed_state_not_raw_sign():
+    import macd_alert as M
+    r = {'state': 'above', 'raw_side': 'below'}
+    t = M.state_label(r)
+    assert t.startswith('confirmed above') and 'hairline' in t, t
+    assert M.state_label({'state': 'below', 'raw_side': 'below'}) == 'confirmed below signal'
+
+def test_live_verdict_applies_threshold():
+    import macd_alert as M
+    base = {'state': 'above'}
+    # 0.25% of 100 = 0.25: -0.20 is a hairline -> no change; -0.30 clears it -> would confirm sell
+    assert M.live_verdict({**base, 'live': {'close': 100, 'macd': 5, 'hist': -0.20}}).startswith('no change')
+    assert 'CONFIRM SELL' in M.live_verdict({**base, 'live': {'close': 100, 'macd': 5, 'hist': -0.30}})
+    assert 'no sell' in M.live_verdict({**base, 'live': {'close': 100, 'macd': -1, 'hist': -0.30}})
+    assert 'CONFIRM BUY' in M.live_verdict({'state': 'below', 'live': {'close': 100, 'macd': 1, 'hist': 0.30}})
