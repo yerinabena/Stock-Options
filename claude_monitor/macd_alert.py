@@ -7,6 +7,7 @@ import json, sys
 from datetime import date, datetime, timedelta
 from engine import fetch, ETF, market_today
 from leading import odds_close_above, daily_vol
+from nyse_cal import nyse_holidays, is_trading_day, next_trading_day, trading_days_left
 
 def ema(xs, n):
     k = 2 / (n + 1); out = []; s = None
@@ -32,32 +33,15 @@ def monthly(daily, today):
         bars = bars[:-1]                                         # drop the unfinished month
     return bars
 
-def _nth_wd(y, mth, wd, n):            # n-th weekday (0=Mon) of a month; n=-1 -> last
-    if n > 0:
-        d = date(y, mth, 1); d += timedelta(days=(wd - d.weekday()) % 7); return d + timedelta(weeks=n - 1)
-    d = date(y + (mth == 12), mth % 12 + 1, 1) - timedelta(days=1); return d - timedelta(days=(d.weekday() - wd) % 7)
-def _observed(d): return d - timedelta(days=1) if d.weekday() == 5 else d + timedelta(days=1) if d.weekday() == 6 else d
-def _easter(y):
-    a = y % 19; b, c = divmod(y, 100); d, e = divmod(b, 4); f = (b + 8) // 25; g = (b - f + 1) // 3
-    h = (19 * a + b - d - g + 15) % 30; i, k = divmod(c, 4); l = (32 + 2 * e + 2 * i - h - k) % 7; m = (a + 11 * h + 22 * l) // 451
-    mo, dy = divmod(h + l - 7 * m + 114, 31); return date(y, mo, dy + 1)
-def nyse_holidays(y):
-    """NYSE full-day holidays (rule-based; one-off closures such as national days of mourning are not included)."""
-    h = {_nth_wd(y, 1, 0, 3), _nth_wd(y, 2, 0, 3), _easter(y) - timedelta(days=2), _nth_wd(y, 5, 0, -1), _observed(date(y, 7, 4)),
-         _nth_wd(y, 9, 0, 1), _nth_wd(y, 11, 3, 4), _observed(date(y, 12, 25))}
-    if date(y, 1, 1).weekday() != 5: h.add(_observed(date(y, 1, 1)))    # Sat Jan 1 is not observed on Fri Dec 31
-    if y >= 2022: h.add(_observed(date(y, 6, 19)))
-    return h
-def is_trading_day(d): return d.weekday() < 5 and d not in nyse_holidays(d.year)
-def next_trading_day(d):
-    d += timedelta(days=1)
-    while not is_trading_day(d): d += timedelta(days=1)
-    return d
-def trading_days_left(d):
-    """Trading days after d in d's month."""
-    n, x = 0, next_trading_day(d)
-    while x.month == d.month: n += 1; x = next_trading_day(x)
-    return n
+def in_catchup_window(bar_date, today, n=3):
+    """True on the first n NYSE trading days of the month after bar_date's month (gap fix 2026-12-24: a failed month-end
+    run must not lose a confirmed signal; the cloud task de-duplicates against alerts already in Gmail)."""
+    nm = (bar_date.year + (bar_date.month == 12), bar_date.month % 12 + 1)
+    if (today.year, today.month) != nm: return False
+    k, x = 0, date(today.year, today.month, 1)
+    while x <= today:
+        k += is_trading_day(x); x += timedelta(days=1)
+    return 1 <= k <= n and is_trading_day(today)
 
 def solve_flip(cl, state):
     """Exact month-end close that flips the confirmed state (MACD hist and MACD are linear in the last close).
@@ -226,9 +210,11 @@ if __name__ == '__main__':
                         if i + H < len(cl): TRACK[kind][H].append(cl[i + H] / cl[i] - 1)
             lb = bx[-1] if bx else None
             cur_ok = LATEST or (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month)
+            catch = (not cur_ok) and in_catchup_window(bars[-1][0], today)
             rows.append({'ticker': t, 'month_end': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
                          'signal': round(s[-1], 3), 'hist': round(m[-1] - s[-1], 3),
                          'state': st_, 'raw_side': 'below' if m[-1] < s[-1] else 'above', 'new_sell': last == len(m) - 1 and cur_ok, 'new_buy': lb == len(m) - 1 and cur_ok,
+                         'catchup_sell': bool(catch and last == len(m) - 1), 'catchup_buy': bool(catch and lb == len(m) - 1),
                          'last_buy': str(bars[lb][0]) if lb is not None else None, 'months_since_buy': (len(m) - 1 - lb) if lb is not None else None, 'live': live, 'early': early, 'flip': flip, 
                          'last_sell': str(bars[last][0]) if last is not None else None,
                          'months_since_sell': (len(m) - 1 - last) if last is not None else None})
@@ -236,7 +222,9 @@ if __name__ == '__main__':
             errors.append(f"{t}: {e}")
     new = [r for r in rows if r['new_sell']]; nb = [r for r in rows if r['new_buy']]
     es = [r for r in rows if r['early'] == 'sell']; eb = [r for r in rows if r['early'] == 'buy']
-    json.dump({'run_date': str(today), 'new_sells': new, 'new_buys': nb, 'early_sells': es, 'early_buys': eb, 'all': rows, 'errors': errors}, open('macd.json', 'w'), indent=1)
+    cs = [r for r in rows if r['catchup_sell']]; cb = [r for r in rows if r['catchup_buy']]
+    json.dump({'run_date': str(today), 'new_sells': new, 'new_buys': nb, 'early_sells': es, 'early_buys': eb,
+               'catchup_sells': cs, 'catchup_buys': cb, 'all': rows, 'errors': errors}, open('macd.json', 'w'), indent=1)
     td = lambda x: f"<td>{x}</td>"
     def _tr(kind):
         parts = []
@@ -272,6 +260,7 @@ if __name__ == '__main__':
                    + td(f"{r['hist']:+.2f}") + td(status(r))
                    + td(f"{r['last_sell']} ({r['months_since_sell']} mo ago)" if r['last_sell'] else 'none') + td(f"{r['last_buy']} ({r['months_since_buy']} mo ago)" if r['last_buy'] else 'none') + td(livecell(r)) + td(flipcell(r)) + '</tr>' for r in rows)
     parts = ([f"🔴 SELL: {', '.join(r['ticker'] for r in new)}"] if new else []) + ([f"🟢 BUY: {', '.join(r['ticker'] for r in nb)}"] if nb else [])
+    parts += ([f"↩️ CATCH-UP (last month's confirmed signal; ignore if already received): " + ', '.join(f"{r['ticker']} {'SELL' if r['catchup_sell'] else 'BUY'} {r['month_end']}" for r in cs + cb)] if cs or cb else [])
     parts += ([f"⚠️ EARLY WARNING sell (not confirmed): {', '.join(r['ticker'] for r in es)}"] if es else []) + ([f"⚠️ EARLY WARNING buy (not confirmed): {', '.join(r['ticker'] for r in eb)}"] if eb else [])
     ws = [r['ticker'] for r in rows if r.get('live') and 'CONFIRM SELL' in live_verdict(r)]
     wb = [r['ticker'] for r in rows if r.get('live') and 'CONFIRM BUY' in live_verdict(r)]
@@ -285,4 +274,4 @@ if __name__ == '__main__':
             + "<p>Backtested 2003-2017 and 2018-today (see track record): the BUY signal beat a random month in both periods; the SELL signal had only a small edge at 6 months and none at 12 months. A monthly MACD cross is a lagging signal. Information only, not investment advice.</p>")
     print(presend_check(rows, html, new, nb, es, eb))
     open('macd.html', 'w', encoding='utf-8').write(html)
-    print(json.dumps({'run_date': str(today), 'new_sells': [r['ticker'] for r in new], 'new_buys': [r['ticker'] for r in nb], 'early_sells': [r['ticker'] for r in es], 'early_buys': [r['ticker'] for r in eb], 'errors': errors}))
+    print(json.dumps({'run_date': str(today), 'new_sells': [r['ticker'] for r in new], 'new_buys': [r['ticker'] for r in nb], 'early_sells': [r['ticker'] for r in es], 'early_buys': [r['ticker'] for r in eb], 'catchup_sells': [r['ticker'] for r in cs], 'catchup_buys': [r['ticker'] for r in cb], 'errors': errors}))

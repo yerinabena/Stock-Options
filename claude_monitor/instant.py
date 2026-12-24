@@ -52,7 +52,8 @@ if _dark:   # fail-closed must never be silent: the screen could not get data, s
     open('instant_warning.html', 'a', encoding='utf-8').write("<h2>⚠️ Alert screen could not get fundamentals for " + ', '.join(sorted(set(_dark))) +
         "</h2><p>These stocks hit a signal but were held back because the screen's data (Yahoo/SEC) did not load. Check them by hand.</p>")
 stale = [t for t in res if res[t]['last'] != str(today)]
-if today.weekday() < 5 and len(stale) > len(res) * 0.2:
+from nyse_cal import is_trading_day as _itd
+if _itd(today) and len(stale) > len(res) * 0.2:   # holiday-aware (2026-12-24): no false 'could not run' on market holidays
     open('instant_warning.html', 'a', encoding='utf-8').write(
         f"<h2>⚠️ Instant recovery check could not run on today's close — {today}</h2><p>{len(stale)} of {len(res)} tickers have no close for today yet "
         "(data not posted, or a market holiday). Any recovery confirmed today will appear in Saturday's weekly report.</p>")

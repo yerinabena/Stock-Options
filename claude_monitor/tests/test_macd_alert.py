@@ -99,3 +99,15 @@ def test_month_end_only_on_last_trading_day_no_duplicate():
     assert not M.is_trading_day(date(2027, 5, 31))      # holiday run must not count as month-end
     b = bars_on(date(2027, 5, 31))
     assert b[-1][0].month == 4                           # May treated as unfinished on the holiday -> no 2nd confirmation
+
+def test_catchup_window_first_three_trading_days_only():
+    import macd_alert as M
+    from datetime import date
+    nov = date(2026, 11, 30)
+    assert M.in_catchup_window(nov, date(2026, 12, 1)) and M.in_catchup_window(nov, date(2026, 12, 3))
+    assert not M.in_catchup_window(nov, date(2026, 12, 4))          # 4th trading day
+    dec = date(2026, 12, 31)                                         # Jan 1 2027 holiday, Jan 2-3 weekend
+    assert not M.in_catchup_window(dec, date(2027, 1, 1))
+    assert M.in_catchup_window(dec, date(2027, 1, 4)) and M.in_catchup_window(dec, date(2027, 1, 6))
+    assert not M.in_catchup_window(dec, date(2027, 1, 7))
+    assert not M.in_catchup_window(nov, date(2027, 1, 4))           # not the following month

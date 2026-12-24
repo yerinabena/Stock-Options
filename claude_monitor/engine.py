@@ -127,13 +127,9 @@ def market_today():
 
 
 def _weekdays_left(now, same_period):
-    k, n = 1, 0
-    while k < 40:
-        x = now + timedelta(days=k)
-        if not same_period(x): break
-        if x.weekday() < 5: n += 1
-        k += 1
-    return n
+    """Trading days left after `now` in the current period (NYSE holidays excluded; fix 2026-12-24)."""
+    from nyse_cal import trading_days_left_in
+    return trading_days_left_in(now, same_period)
 
 
 def proximity(d, m, w, lme, lwe, now):
@@ -150,8 +146,9 @@ def proximity(d, m, w, lme, lwe, now):
         if len(done) < n: continue
         required = sum(done[-(n - 1):]) / (n - 1)
         # if the current period already completed today, the open period is the next one
-        left = _weekdays_left(now, same) if bars[-1][0] > upto or (now.weekday() < 5 and bars[-1][0] != upto) else 0
-        if now.weekday() < 5 and same(now) and d[-1][0] < now:
+        from nyse_cal import is_trading_day
+        left = _weekdays_left(now, same) if bars[-1][0] > upto or (is_trading_day(now) and bars[-1][0] != upto) else 0
+        if is_trading_day(now) and same(now) and d[-1][0] < now:
             left += 1          # run before today's close: today's close is still to come (fix 2026-12-04)
         if left == 0:
             left = 21 if key != '200w' else 10
@@ -199,14 +196,17 @@ def run_all():
             # A period is complete once its last trading day has closed. Runs happen after the US close
             # (22:30 UTC), so a bar dated today is the final close. Month: no weekday left in the month.
             closed_today = d[-1][0] == now
-            month_done = closed_today and all((now + timedelta(days=k)).month != now.month or (now + timedelta(days=k)).weekday() >= 5 for k in range(1, 4))
+            # fix 2026-12-24: a period is complete once its last NYSE TRADING day has a final close (holiday-aware; also
+            # complete on weekend/holiday runs after that day, which the old weekday rule missed, e.g. Sat 2025-08-30)
+            from nyse_cal import next_trading_day
+            last = d[-1][0]; final = now > last or closed_today
+            month_done = final and next_trading_day(last).month != last.month
             lme = m[-2][0] if ((m[-1][0].year, m[-1][0].month) == (now.year, now.month) and not month_done) else m[-1][0]
             # the current ISO week is complete once Friday has closed (run on Sat/Sun)
-            week_done = now.weekday() >= 5 or (closed_today and now.weekday() == 4)
+            week_done = final and next_trading_day(last).isocalendar()[:2] != last.isocalendar()[:2]
             bkey = lambda x: (x - BIWEEK_EPOCH).days // 14
             bw = period_ends(d, bkey)
-            bucket_last_friday = BIWEEK_EPOCH + timedelta(days=14 * (bkey(now) + 1) - 3)
-            bw_done = now > bucket_last_friday or (now == bucket_last_friday and closed_today)
+            bw_done = final and bkey(next_trading_day(last)) != bkey(last)
             lbe = bw[-2][0] if (bkey(bw[-1][0]) == bkey(now) and not bw_done) else bw[-1][0]
             lwe = w[-2][0] if (w[-1][0].isocalendar()[:2] == now.isocalendar()[:2] and not week_done) else w[-1][0]
             res[t] = {'50d': episodes(d, 50, 4, 4, d[-1][0]), 'last': str(d[-1][0]),

@@ -72,8 +72,10 @@ if __name__ == '__main__':
 # ---- Monthly MACD alert (owner request 2026-12-14): MACD 12/26/9 on MONTHLY closes rising through -0.75,
 # completed months only. All stocks + ETFs (+IJR). Not backtested. Information only.
 def _last_weekday(y, m):
+    """Last NYSE TRADING day of the month (holiday-aware fix 2026-12-24; name kept for callers)."""
+    from nyse_cal import is_trading_day
     d = date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)
-    while d.weekday() > 4: d -= timedelta(days=1)
+    while not is_trading_day(d): d -= timedelta(days=1)
     return d
 
 
