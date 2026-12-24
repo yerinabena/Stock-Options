@@ -69,11 +69,11 @@ for t in ETF:
             vol = daily_vol([c for _, c in daily[max(0, idx0 + j - 61): idx0 + j + 1]])
             fv = flip_view(base + [c0], st0, c0, vol, left)
             if fv: trail.append((left, fv['dist']))
-            if fv and fv['near'] and first_near is None: first_near = left
+            if fv and fv['dist'] <= 0.03 and first_near is None: first_near = left
             if fv and left == 10: A[p]['cal'].append((fv['odds'], (mi in sells) if st0 == 'above' else (mi in buys)))
         confirmed = (mi in sells) if st0 == 'above' else (mi in buys)
         # a flip to 'below' with MACD<=0 is not a sell signal; count it as not confirmed (rule needs MACD>0)
-        SW[p].append((confirmed, trail))
+        SW[p].append((confirmed, trail, st0))
         if first_near is not None:
             A[p]['near_months'] += 1; A[p]['near_hit'] += confirmed
         if confirmed:
@@ -105,8 +105,11 @@ for p, label in (('B', '2018-01 to date'), ('A', '2003-2017 (out-of-sample)')):
 print("\n=== Threshold sweep (warning = flip price within X% of price on any day of the month) ===")
 for p, label in (('B', '2018-to-date'), ('A', '2003-2017')):
     for th in (0.0, 0.01, 0.02, 0.03, 0.05):
-        warn = [(c, max([l for l, dd in tr if dd <= th], default=None)) for c, tr in SW[p]]
-        w = [(c, l) for c, l in warn if l is not None]; conf = sum(c for c, _ in SW[p])
+        warn = [(c, max([l for l, dd in tr if dd <= th], default=None)) for c, tr, _ in SW[p]]
+        ws = [(c, max([l for l, dd in tr if dd <= th], default=None)) for c, tr, s0 in SW[p] if s0 == 'above']
+        ws = [(c, l) for c, l in ws if l is not None]
+        w = [(c, l) for c, l in warn if l is not None]; conf = sum(c for c, _, _ in SW[p])
+        pre = sum(1 for c, l in w if c and l >= 1)
         caught = [l for c, l in w if c]; L = sorted(caught)
         print(f"{label} X={th:.0%}: warning months {len(w)}, confirmed {len(caught)}/{conf} caught, precision {len(caught)/len(w):.0%}, "
-              f"false alarms {len(w)-len(caught)}, median lead {L[len(L)//2] if L else '-'} trading days")
+              f"false alarms {len(w)-len(caught)}, SELL-only precision {sum(c for c, _ in ws)}/{len(ws)} = {sum(c for c, _ in ws)/len(ws):.0%}, flagged before last day {pre}/{conf}, median lead {L[len(L)//2] if L else '-'} trading days")

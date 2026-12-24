@@ -5,10 +5,8 @@ BUY = on a COMPLETED month-end close, the MACD line crosses above its signal lin
 All ETFs in engine.ETF. Writes macd.json and macd.html. Information only, not investment advice."""
 import json, sys
 from datetime import date, datetime, timedelta
-from engine import fetch, ETF, market_today, _weekdays_left
+from engine import fetch, ETF, market_today
 from leading import odds_close_above, daily_vol
-NEAR_PCT = 0.03   # 'near' marker in the flip column only. Backtest 2026-12-24: a 3% EMAIL trigger caught 0 extra signals vs the
-                  # existing early warning (=0%) but 2.2x the false alarms (122 vs 55, 2018+), so it does NOT trigger emails.
 
 def ema(xs, n):
     k = 2 / (n + 1); out = []; s = None
@@ -27,49 +25,66 @@ def monthly(daily, today):
         ny = datetime.now(ZoneInfo('America/New_York'))
     except Exception:
         ny = datetime.utcnow() - timedelta(hours=5)
-    nxt = today + timedelta(days=1)
-    while nxt.weekday() >= 5: nxt += timedelta(days=1)
-    done = nxt.month != today.month and ny.hour >= 16          # last weekday of the month, after 4 pm ET
+    done = next_trading_day(today).month != today.month and ny.hour >= 16   # last NYSE trading day of the month, after 4 pm ET
     if bars and (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month) and not done:
         bars = bars[:-1]                                         # drop the unfinished month
     return bars
 
+def _nth_wd(y, mth, wd, n):            # n-th weekday (0=Mon) of a month; n=-1 -> last
+    if n > 0:
+        d = date(y, mth, 1); d += timedelta(days=(wd - d.weekday()) % 7); return d + timedelta(weeks=n - 1)
+    d = date(y + (mth == 12), mth % 12 + 1, 1) - timedelta(days=1); return d - timedelta(days=(d.weekday() - wd) % 7)
+def _observed(d): return d - timedelta(days=1) if d.weekday() == 5 else d + timedelta(days=1) if d.weekday() == 6 else d
+def _easter(y):
+    a = y % 19; b, c = divmod(y, 100); d, e = divmod(b, 4); f = (b + 8) // 25; g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30; i, k = divmod(c, 4); l = (32 + 2 * e + 2 * i - h - k) % 7; m = (a + 11 * h + 22 * l) // 451
+    mo, dy = divmod(h + l - 7 * m + 114, 31); return date(y, mo, dy + 1)
+def nyse_holidays(y):
+    """NYSE full-day holidays (rule-based; one-off closures such as national days of mourning are not included)."""
+    h = {_nth_wd(y, 1, 0, 3), _nth_wd(y, 2, 0, 3), _easter(y) - timedelta(days=2), _nth_wd(y, 5, 0, -1), _observed(date(y, 7, 4)),
+         _nth_wd(y, 9, 0, 1), _nth_wd(y, 11, 3, 4), _observed(date(y, 12, 25))}
+    if date(y, 1, 1).weekday() != 5: h.add(_observed(date(y, 1, 1)))    # Sat Jan 1 is not observed on Fri Dec 31
+    if y >= 2022: h.add(_observed(date(y, 6, 19)))
+    return h
+def is_trading_day(d): return d.weekday() < 5 and d not in nyse_holidays(d.year)
+def next_trading_day(d):
+    d += timedelta(days=1)
+    while not is_trading_day(d): d += timedelta(days=1)
+    return d
+def trading_days_left(d):
+    """Trading days after d in d's month."""
+    n, x = 0, next_trading_day(d)
+    while x.month == d.month: n += 1; x = next_trading_day(x)
+    return n
+
 def solve_flip(cl, state):
-    """Exact month-end close that flips the confirmed state (MACD hist is linear in the last close).
-    cl = completed monthly closes + the unfinished month's latest close. Returns None if no positive close flips it,
-    or (for a sell) if MACD would be <= 0 at that price (rule needs MACD > 0)."""
-    if state not in ('above', 'below') or len(cl) < 40: return None
+    """Exact month-end close that flips the confirmed state (MACD hist and MACD are linear in the last close).
+    cl = completed monthly closes + the unfinished month's latest close.
+    Returns (flip, macd_zero): flip = close at which the state flips (None if no positive close does);
+    macd_zero = close at which the MACD line = 0 (a SELL also needs MACD > 0, i.e. close above macd_zero)."""
+    if state not in ('above', 'below') or len(cl) < 40: return None, None
     def ms(c):
         m, s = macd(cl[:-1] + [c]); return m[-1], m[-1] - s[-1]
-    a = ms(0.0)[1]; b = (ms(100.0)[1] - a) / 100.0
+    (m0, a), (m1, h1) = ms(0.0), ms(100.0)
+    b = (h1 - a) / 100.0; bm = (m1 - m0) / 100.0
     den = b + TH_PCT if state == 'above' else b - TH_PCT
-    if den <= 0: return None
-    f = -a / den
-    if f <= 0: return None
-    if state == 'above' and ms(f)[0] <= 0: return None
-    return f
+    f = (-a / den) if den > 0 else None
+    z = (-m0 / bm) if bm > 0 else None
+    return (f if f and f > 0 else None), z
 
 def flip_view(cl, state, price, vol, days_left):
-    """dist = move needed to flip (+ = still has to move, <= 0 = already past); odds = rough random-walk chance."""
-    f = solve_flip(cl, state)
+    """What the month-end close must do to flip the confirmed state, plus a rough random-walk probability.
+    SELL: confirms for closes in (macd_zero, flip]; below macd_zero the state still flips but it is NOT a sell signal."""
+    f, z = solve_flip(cl, state)
     if f is None: return None
+    pa = lambda x: odds_close_above(price, x, vol, days_left)
     if state == 'above':
-        dist = price / f - 1; odds = 1 - odds_close_above(price, f, vol, days_left)
-    else:
-        dist = f / price - 1; odds = odds_close_above(price, f, vol, days_left)
-    return {'flip': round(f, 2), 'kind': 'SELL' if state == 'above' else 'BUY', 'dist': round(dist, 4), 'odds': round(odds, 3),
-            'near': dist <= NEAR_PCT}
-
-def holiday_catchup(last_bar, daily, today):
-    """Audit fix 2026-12-24: if the month's last weekday was a market holiday (e.g. Memorial Day May 31 2027), the
-    month-end run never saw a finished month. Report that month once, on the first trading day of the next month."""
-    lw = date(last_bar.year, last_bar.month, 28)
-    while (lw + timedelta(days=1)).month == last_bar.month: lw += timedelta(days=1)
-    while lw.weekday() >= 5: lw -= timedelta(days=1)            # last weekday of the bar's month
-    if last_bar >= lw: return False                              # normal month-end: handled by the month-end run
-    nm = (last_bar.year + (last_bar.month == 12), last_bar.month % 12 + 1)
-    if (today.year, today.month) != nm: return False
-    return sum(1 for d0, _ in daily if (d0.year, d0.month) == nm) == 1 and daily[-1][0] == today
+        lo = z if (z is not None and 0 < z < f) else None
+        if lo is None and z is not None and z >= f:            # MACD <= 0 at every flipping close
+            return {'flip': round(f, 2), 'kind': 'STATE', 'lo': None, 'dist': round(price / f - 1, 4), 'odds': round(1 - pa(f), 3)}
+        odds = (1 - pa(f)) - ((1 - pa(lo)) if lo else 0.0)
+        return {'flip': round(f, 2), 'kind': 'SELL', 'lo': round(lo, 2) if lo else None, 'dist': round(price / f - 1, 4), 'odds': round(odds, 3)}
+    return {'flip': round(f, 2), 'kind': 'BUY', 'lo': None, 'dist': round(f / price - 1, 4), 'odds': round(pa(f), 3)}
 
 def macd(closes):
     e12, e26 = ema(closes, 12), ema(closes, 26)
@@ -191,7 +206,7 @@ if __name__ == '__main__':
             flip = None
             if live:
                 c_done = [c for _, c in bars]; st0 = hyst(c_done, *macd(c_done))[0]
-                left = _weekdays_left(daily[-1][0], lambda x: (x.year, x.month) == (daily[-1][0].year, daily[-1][0].month))
+                left = trading_days_left(daily[-1][0])
                 flip = flip_view(c_done + [daily[-1][1]], st0, daily[-1][1], daily_vol([c for _, c in daily]), left)
             if (today - daily[-1][0]).days > 5: raise ValueError(f"stale data: last close {daily[-1][0]}")
             for (a0, x0), (a1, x1) in zip(daily[-260:], daily[-259:]):
@@ -208,7 +223,7 @@ if __name__ == '__main__':
                     for H in (6, 12):
                         if i + H < len(cl): TRACK[kind][H].append(cl[i + H] / cl[i] - 1)
             lb = bx[-1] if bx else None
-            cur_ok = LATEST or (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month) or holiday_catchup(bars[-1][0], daily, today)
+            cur_ok = LATEST or (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month)
             rows.append({'ticker': t, 'month_end': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
                          'signal': round(s[-1], 3), 'hist': round(m[-1] - s[-1], 3),
                          'state': st_, 'raw_side': 'below' if m[-1] < s[-1] else 'above', 'new_sell': last == len(m) - 1 and cur_ok, 'new_buy': lb == len(m) - 1 and cur_ok,
@@ -240,10 +255,12 @@ if __name__ == '__main__':
         return f"{L['date']}: close {L['close']:.2f}, MACD {L['macd']:+.2f} / signal {L['signal']:+.2f} ({L['hist']:+.2f}) — {flip}"
     def flipcell(r):
         F = r.get('flip')
-        if not F: return 'no flip possible this month' if r.get('live') else '—'
-        pos = 'already past it' if F['dist'] <= 0 else f"needs a {F['dist']:.1%} {'drop' if F['kind'] == 'SELL' else 'rise'}"
-        return (f"{F['kind']} confirms if month closes {'at/below' if F['kind'] == 'SELL' else 'at/above'} "
-                f"<b>{F['flip']:.2f}</b> ({pos}; rough odds {F['odds']:.0%})")
+        if not F: return 'no positive close flips it this month' if r.get('live') else '—'
+        pos = 'already past it' if F['dist'] <= 0 else f"needs a {F['dist']:.1%} {'rise' if F['kind'] == 'BUY' else 'drop'}"
+        if F['kind'] == 'BUY': rng = f"at/above <b>{F['flip']:.2f}</b>"
+        elif F['kind'] == 'SELL': rng = f"at/below <b>{F['flip']:.2f}</b>" + (f" (but above {F['lo']:.2f}, where MACD hits 0)" if F['lo'] else '')
+        else: return f"state flips below at/below <b>{F['flip']:.2f}</b>, but MACD would be &le;0 there: no SELL signal ({pos})"
+        return f"{F['kind']} confirms if month closes {rng} ({pos}; rough odds {F['odds']:.0%})"
     def status(r):
         if r['new_buy']: return '🟢 BUY — crossed above this month'
         if r['new_sell']: return '🔴 SELL — crossed below this month (MACD above 0)'
@@ -259,7 +276,7 @@ if __name__ == '__main__':
     pend = ''.join(f" · if the month closed today: {k} {', '.join(v)} (not final)" for k, v in (('SELL', ws), ('BUY', wb)) if v)
     head = (f"<h2>Monthly MACD alert — {' · '.join(parts)}</h2>" if parts else f"<h2>Monthly MACD check — no new confirmed signals{pend}</h2>")
     html = (head + f"<p>Rule: on a completed month-end close, the MACD (12, 26, 9) line crosses below its signal line while the MACD line is above 0. BUY = MACD line crosses above its signal line. "
-            f"Run {today}; signals use the latest COMPLETED month. FLIP PRICE = the exact month-end close at which the confirmed state flips (MACD is a straight-line function of the month's close, so this is solved exactly); odds are a rough random-walk estimate using the ETF's own 60-day volatility. Backtest 2018-today: when the price was past the flip price on any day of the month, the signal confirmed at month-end 62% of the time (89 of 89 confirmed signals were flagged this way, median 19 trading days early); odds of 80%+ ten trading days before month-end came true 95-98% of the time. The 'This month so far' column shows the current unfinished month (what TradingView shows on its last bar); it can change until month-end. EARLY WARNING = the unfinished month crossed the signal line today (by at least 0.25% of the price); it is confirmed only if it still holds at the month-end close. A cross counts only when the MACD clears its signal line by at least 0.25% of the price (scale-free; filters hairline flip-flops). Trend (10-month average) and 20-month-average confirmation filters were tested 2003-2017 and 2018-today and rejected: they made sell signals worse.</p>"
+            f"Run {today}; signals use the latest COMPLETED month. FLIP PRICE = the exact month-end close at which the confirmed state flips (MACD is a straight-line function of the month's close, so this is solved exactly); odds are a rough random-walk estimate using the ETF's own 60-day volatility. Backtest run 2026-12-24 (macd_leading_research.py; 12 ETFs, 2018-01 to 2026-11): in months where the price was past the flip price on some day, a SELL confirmed 54% of the time (buys and sells combined 62%); 88 of 89 confirmed signals were past the flip before the last trading day (median 19 trading days early); odds of 80%+ ten trading days before month-end came true 98% of the time (95% in 2003-2017). SPY, VOO, SPYM and VTI move almost identically, so these counts overstate independence. The 'This month so far' column shows the current unfinished month (what TradingView shows on its last bar); it can change until month-end. EARLY WARNING = the unfinished month crossed the signal line today (by at least 0.25% of the price); it is confirmed only if it still holds at the month-end close. A cross counts only when the MACD clears its signal line by at least 0.25% of the price (scale-free; filters hairline flip-flops). Trend (10-month average) and 20-month-average confirmation filters were tested 2003-2017 and 2018-today and rejected: they made sell signals worse.</p>"
             "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Month end</th><th>Close</th><th>MACD</th>"
             "<th>Signal</th><th>Histogram</th><th>Status</th><th>Last sell signal</th><th>Last buy signal</th><th>This month so far (NOT final)</th><th>Flip price: month-end close that confirms (exact)</th></tr>" + body + "</table>"
             + track_html + (f"<p>Data problems: {'; '.join(errors)}</p>" if errors else '')

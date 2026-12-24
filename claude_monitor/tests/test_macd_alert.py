@@ -50,16 +50,15 @@ def test_live_verdict_applies_threshold():
     assert 'no sell' in M.live_verdict({**base, 'live': {'close': 100, 'macd': -1, 'hist': -0.30}})
     assert 'CONFIRM BUY' in M.live_verdict({'state': 'below', 'live': {'close': 100, 'macd': 1, 'hist': 0.30}})
 
-def test_holiday_month_end_catchup_fires_once():
+def test_nyse_calendar():
     import macd_alert as M
     from datetime import date
-    may = date(2027, 5, 28)                       # Fri; Mon May 31 = Memorial Day
-    d1 = [(may, 1.0), (date(2027, 6, 1), 1.0)]
-    assert M.holiday_catchup(may, d1, date(2027, 6, 1)) is True          # first June trading day -> report May once
-    d2 = d1 + [(date(2027, 6, 2), 1.0)]
-    assert M.holiday_catchup(may, d2, date(2027, 6, 2)) is False         # second day -> no duplicate
-    nov = date(2026, 11, 30)                      # normal month end -> never via catch-up
-    assert M.holiday_catchup(nov, [(nov, 1.0), (date(2026, 12, 1), 1.0)], date(2026, 12, 1)) is False
+    assert M.nyse_holidays(2026) == {date(2026,1,1), date(2026,1,19), date(2026,2,16), date(2026,4,3), date(2026,5,25),
+                                      date(2026,6,19), date(2026,7,3), date(2026,9,7), date(2026,11,26), date(2026,12,25)}
+    assert M.next_trading_day(date(2027,5,28)) == date(2027,6,1)      # Memorial Day 2027-05-31 -> May 28 is month-end
+    assert M.next_trading_day(date(2026,12,31)) == date(2027,1,4)     # New Year + weekend
+    assert M.trading_days_left(date(2026,12,24)) == 4                 # Dec 28, 29, 30, 31 (Dec 25 is a holiday; 26-27 weekend)
+    assert date(2027,12,31) not in M.nyse_holidays(2027)              # Sat Jan 1 2028 not observed on Fri
 
 def test_none_state_handled():
     import macd_alert as M
@@ -71,8 +70,17 @@ def test_solve_flip_is_exact():
     import math
     cl = [100 * 1.02 ** i * (1 + 0.05 * math.sin(i / 3)) for i in range(120)]   # trending + cycles -> a confirmed state exists
     st = M.hyst(cl[:-1], *M.macd(cl[:-1]))[0]
-    f = M.solve_flip(cl, st)
+    f = M.solve_flip(cl, st)[0]
     assert f is not None
     m, s = M.macd(cl[:-1] + [f]); h = m[-1] - s[-1]
     k = M.TH_PCT * f
     assert abs(h + k) < 1e-9 if st == 'above' else abs(h - k) < 1e-9
+
+def test_flip_view_sell_range_and_state_only():
+    import macd_alert as M, math
+    cl = [100 * 1.02 ** i * (1 + 0.05 * math.sin(i / 3)) for i in range(120)]
+    st = M.hyst(cl[:-1], *M.macd(cl[:-1]))[0]
+    v = M.flip_view(cl, st, cl[-1], 0.01, 5)
+    assert v and v['kind'] in ('SELL', 'BUY', 'STATE') and 0 <= v['odds'] <= 1
+    if v['kind'] == 'SELL' and v['lo']:
+        m, _ = M.macd(cl[:-1] + [v['lo']]); assert abs(m[-1]) < 1e-9          # lo is exactly where MACD = 0
