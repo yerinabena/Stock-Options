@@ -84,3 +84,18 @@ def test_flip_view_sell_range_and_state_only():
     assert v and v['kind'] in ('SELL', 'BUY', 'STATE') and 0 <= v['odds'] <= 1
     if v['kind'] == 'SELL' and v['lo']:
         m, _ = M.macd(cl[:-1] + [v['lo']]); assert abs(m[-1]) < 1e-9          # lo is exactly where MACD = 0
+
+def test_month_end_only_on_last_trading_day_no_duplicate():
+    import macd_alert as M
+    from datetime import date, timedelta
+    def bars_on(today):
+        d = date(2027, 3, 1); daily = []
+        while d <= min(today, date(2027, 5, 28)):
+            if M.is_trading_day(d): daily.append((d, 100.0))
+            d += timedelta(days=1)
+        return M.monthly(daily, today)
+    # after 4 pm ET is assumed by the cloud schedule; test the calendar part via the trading-day rule
+    assert M.is_trading_day(date(2027, 5, 28)) and M.next_trading_day(date(2027, 5, 28)).month == 6
+    assert not M.is_trading_day(date(2027, 5, 31))      # holiday run must not count as month-end
+    b = bars_on(date(2027, 5, 31))
+    assert b[-1][0].month == 4                           # May treated as unfinished on the holiday -> no 2nd confirmation

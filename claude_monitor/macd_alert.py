@@ -25,7 +25,9 @@ def monthly(daily, today):
         ny = datetime.now(ZoneInfo('America/New_York'))
     except Exception:
         ny = datetime.utcnow() - timedelta(hours=5)
-    done = next_trading_day(today).month != today.month and ny.hour >= 16   # last NYSE trading day of the month, after 4 pm ET
+    # last NYSE trading day of the month, after 4 pm ET. The cloud task also fires on weekday holidays (e.g. Mon May 31 2027):
+    # requiring today to be a trading day stops that run from re-confirming the month (duplicate email).
+    done = is_trading_day(today) and next_trading_day(today).month != today.month and ny.hour >= 16
     if bars and (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month) and not done:
         bars = bars[:-1]                                         # drop the unfinished month
     return bars
