@@ -26,9 +26,10 @@ def monthly(daily, today):
         ny = datetime.now(ZoneInfo('America/New_York'))
     except Exception:
         ny = datetime.utcnow() - timedelta(hours=5)
-    # last NYSE trading day of the month, after 4 pm ET. The cloud task also fires on weekday holidays (e.g. Mon May 31 2027):
-    # requiring today to be a trading day stops that run from re-confirming the month (duplicate email).
-    done = is_trading_day(today) and next_trading_day(today).month != today.month and ny.hour >= 16
+    # Audit fix 2026-12-24: the latest month is finished once its last NYSE trading day has a final close. That is the
+    # case on later weekend/holiday runs too (table stays correct); a bar dated today counts only after 4 pm ET.
+    last = bars[-1][0] if bars else None
+    done = bool(last) and next_trading_day(last).month != last.month and (last < today or ny.hour >= 16)
     if bars and (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month) and not done:
         bars = bars[:-1]                                         # drop the unfinished month
     return bars
@@ -209,7 +210,9 @@ if __name__ == '__main__':
                     for H in (6, 12):
                         if i + H < len(cl): TRACK[kind][H].append(cl[i + H] / cl[i] - 1)
             lb = bx[-1] if bx else None
-            cur_ok = LATEST or (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month)
+            # a confirmed signal is NEW only on the month's last trading day itself (no duplicate from a weekday-holiday
+            # run such as Mon 2027-05-31); later runs pick it up via the catch-up window (de-duplicated against Gmail)
+            cur_ok = LATEST or bars[-1][0] == today
             catch = (not cur_ok) and in_catchup_window(bars[-1][0], today)
             rows.append({'ticker': t, 'month_end': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
                          'signal': round(s[-1], 3), 'hist': round(m[-1] - s[-1], 3),

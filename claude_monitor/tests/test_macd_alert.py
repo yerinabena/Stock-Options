@@ -85,20 +85,23 @@ def test_flip_view_sell_range_and_state_only():
     if v['kind'] == 'SELL' and v['lo']:
         m, _ = M.macd(cl[:-1] + [v['lo']]); assert abs(m[-1]) < 1e-9          # lo is exactly where MACD = 0
 
-def test_month_end_only_on_last_trading_day_no_duplicate():
+def test_month_end_holiday_and_weekend_runs():
     import macd_alert as M
     from datetime import date, timedelta
-    def bars_on(today):
+    def bars_on(today, upto):
         d = date(2027, 3, 1); daily = []
-        while d <= min(today, date(2027, 5, 28)):
+        while d <= upto:
             if M.is_trading_day(d): daily.append((d, 100.0))
             d += timedelta(days=1)
         return M.monthly(daily, today)
-    # after 4 pm ET is assumed by the cloud schedule; test the calendar part via the trading-day rule
-    assert M.is_trading_day(date(2027, 5, 28)) and M.next_trading_day(date(2027, 5, 28)).month == 6
-    assert not M.is_trading_day(date(2027, 5, 31))      # holiday run must not count as month-end
-    b = bars_on(date(2027, 5, 31))
-    assert b[-1][0].month == 4                           # May treated as unfinished on the holiday -> no 2nd confirmation
+    # Mon 2027-05-31 (holiday) run with data to Fri May 28: May is finished -> shown (audit fix: table not stale)
+    b = bars_on(date(2027, 5, 31), date(2027, 5, 28))
+    assert b[-1][0] == date(2027, 5, 28)
+    # ...but NOT 'new' (cur_ok needs bar dated today) -> no duplicate of the May 28 alert
+    assert b[-1][0] != date(2027, 5, 31)
+    # stale feed: run Fri May 28 with data only to Wed May 26 -> May not finished
+    b2 = bars_on(date(2027, 5, 28), date(2027, 5, 26))
+    assert b2[-1][0].month == 4
 
 def test_catchup_window_first_three_trading_days_only():
     import macd_alert as M
@@ -111,3 +114,14 @@ def test_catchup_window_first_three_trading_days_only():
     assert M.in_catchup_window(dec, date(2027, 1, 4)) and M.in_catchup_window(dec, date(2027, 1, 6))
     assert not M.in_catchup_window(dec, date(2027, 1, 7))
     assert not M.in_catchup_window(nov, date(2027, 1, 4))           # not the following month
+
+def test_period_complete_engine_rule():
+    from nyse_cal import period_complete
+    from datetime import date
+    mon = lambda last: (lambda x: (x.year, x.month) == (last.year, last.month))
+    assert period_complete(date(2026, 12, 31), mon(date(2026, 12, 31)), date(2026, 12, 31))
+    assert not period_complete(date(2026, 12, 29), mon(date(2026, 12, 29)), date(2027, 1, 2))   # stale across boundary
+    wk = lambda last: (lambda x: x.isocalendar()[:2] == last.isocalendar()[:2])
+    assert period_complete(date(2027, 3, 25), wk(date(2027, 3, 25)), date(2027, 3, 25))          # Good Friday week ends Thu
+    assert period_complete(date(2026, 12, 24), wk(date(2026, 12, 24)), date(2026, 12, 24))       # Dec 25 holiday
+    assert not period_complete(date(2026, 12, 23), wk(date(2026, 12, 23)), date(2026, 12, 26))   # stale mid-week

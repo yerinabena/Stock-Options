@@ -33,3 +33,13 @@ def trading_days_left_in(now, same_period):
     n, x = 0, next_trading_day(now)
     while same_period(x): n += 1; x = next_trading_day(x)
     return n
+
+def last_trading_day_on_or_before(d):
+    while not is_trading_day(d): d -= timedelta(days=1)
+    return d
+
+def period_complete(last_bar, same_period, now):
+    """A period is complete when the latest bar is the period's last NYSE trading day and that close is final
+    (runs happen after the 4 pm ET close, so a bar dated `now` is final). A stale feed (latest bar earlier than
+    the period's last trading day) is NOT complete."""
+    return now >= last_bar and not same_period(next_trading_day(last_bar))

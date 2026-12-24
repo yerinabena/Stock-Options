@@ -112,10 +112,11 @@ def main():
     # ---------- LEADING ALERTS (before the close that decides) ----------
     import calendar
     import engine as _eng
+    from nyse_cal import last_trading_day_on_or_before
     pend_end = {}
     for kk in ('20m', '50m'):
-        pend_end[kk] = date(today.year, today.month, calendar.monthrange(today.year, today.month)[1])
-    pend_end['200w'] = _eng.BIWEEK_EPOCH + timedelta(days=14 * ((today - _eng.BIWEEK_EPOCH).days // 14 + 1) - 3)  # last Friday of the 14-day block (fix 2026-12-04)
+        pend_end[kk] = last_trading_day_on_or_before(date(today.year, today.month, calendar.monthrange(today.year, today.month)[1]))
+    pend_end['200w'] = last_trading_day_on_or_before(_eng.BIWEEK_EPOCH + timedelta(days=14 * ((today - _eng.BIWEEK_EPOCH).days // 14 + 1) - 3))  # last trading day of the 14-day block
     KEYN = {'20m': 2, '50m': 2, '200w': 4}
     approach, risk = [], []
     for code, title, tks, k in LEDGERS:

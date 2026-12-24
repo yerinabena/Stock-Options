@@ -17,11 +17,12 @@ today = market_today()
 for f in ('prealert.json', 'prealert.html'):
     if os.path.exists(f): os.remove(f)
 res = run_all(); print(selftest.run(res, engine.LAST_DAILY))
+from nyse_cal import last_trading_day_on_or_before
 def period_end(k):
     if k == '200w':
         b = (today - BIWEEK_EPOCH).days // 14
-        return BIWEEK_EPOCH + timedelta(days=14 * (b + 1) - 3)       # last Friday of the 14-day block
-    return date(today.year, today.month, calendar.monthrange(today.year, today.month)[1])
+        return last_trading_day_on_or_before(BIWEEK_EPOCH + timedelta(days=14 * (b + 1) - 3))   # last trading day of the 14-day block
+    return last_trading_day_on_or_before(date(today.year, today.month, calendar.monthrange(today.year, today.month)[1]))  # NYSE-aware (2026-12-24)
 hits = []
 for code, title, tks, k in LEDGERS:
     for t in tks:

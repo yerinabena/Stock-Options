@@ -198,17 +198,19 @@ def run_all():
             closed_today = d[-1][0] == now
             # fix 2026-12-24: a period is complete once its last NYSE TRADING day has a final close (holiday-aware; also
             # complete on weekend/holiday runs after that day, which the old weekday rule missed, e.g. Sat 2025-08-30)
-            from nyse_cal import next_trading_day
-            last = d[-1][0]; final = now > last or closed_today
-            month_done = final and next_trading_day(last).month != last.month
-            lme = m[-2][0] if ((m[-1][0].year, m[-1][0].month) == (now.year, now.month) and not month_done) else m[-1][0]
+            # audit fix: the latest bar always sits in m[-1]; use it only if its period is complete, otherwise m[-2]
+            # (also covers a stale feed across a month boundary, e.g. now Jan 2 with last bar Dec 29 -> Dec not final)
+            from nyse_cal import period_complete
+            last = d[-1][0]
+            month_done = period_complete(last, lambda x: (x.year, x.month) == (last.year, last.month), now)
+            lme = m[-1][0] if month_done else m[-2][0]
             # the current ISO week is complete once Friday has closed (run on Sat/Sun)
-            week_done = final and next_trading_day(last).isocalendar()[:2] != last.isocalendar()[:2]
+            week_done = period_complete(last, lambda x: x.isocalendar()[:2] == last.isocalendar()[:2], now)
             bkey = lambda x: (x - BIWEEK_EPOCH).days // 14
             bw = period_ends(d, bkey)
-            bw_done = final and bkey(next_trading_day(last)) != bkey(last)
-            lbe = bw[-2][0] if (bkey(bw[-1][0]) == bkey(now) and not bw_done) else bw[-1][0]
-            lwe = w[-2][0] if (w[-1][0].isocalendar()[:2] == now.isocalendar()[:2] and not week_done) else w[-1][0]
+            bw_done = period_complete(last, lambda x: bkey(x) == bkey(last), now)
+            lbe = bw[-1][0] if bw_done else bw[-2][0]
+            lwe = w[-1][0] if week_done else w[-2][0]
             res[t] = {'50d': episodes(d, 50, 4, 4, d[-1][0]), 'last': str(d[-1][0]),
                       'last_month_end': str(lme), 'last_week_end': str(lwe)}
             for rname, rules in RULESETS.items():

@@ -17,7 +17,8 @@ def weekly(daily, today):
     last = {}
     for d, c in daily:
         last[d - timedelta(days=d.weekday())] = (d, c)
-    return [last[k] for k in sorted(last) if k + timedelta(days=4) <= today]
+    from nyse_cal import period_complete   # holiday-aware (2026-12-24): Good-Friday weeks complete on Thursday's close
+    return [last[k] for k in sorted(last) if period_complete(last[k][0], lambda x, k=k: x - timedelta(days=x.weekday()) == k, today)]
 
 
 def _ema(xs, n):
