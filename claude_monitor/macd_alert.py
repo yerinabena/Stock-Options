@@ -5,7 +5,10 @@ BUY = on a COMPLETED month-end close, the MACD line crosses above its signal lin
 All ETFs in engine.ETF. Writes macd.json and macd.html. Information only, not investment advice."""
 import json, sys
 from datetime import date, datetime, timedelta
-from engine import fetch, ETF, market_today
+from engine import fetch, ETF, market_today, _weekdays_left
+from leading import odds_close_above, daily_vol
+NEAR_PCT = 0.03   # 'near' marker in the flip column only. Backtest 2026-12-24: a 3% EMAIL trigger caught 0 extra signals vs the
+                  # existing early warning (=0%) but 2.2x the false alarms (122 vs 55, 2018+), so it does NOT trigger emails.
 
 def ema(xs, n):
     k = 2 / (n + 1); out = []; s = None
@@ -30,6 +33,32 @@ def monthly(daily, today):
     if bars and (bars[-1][0].year, bars[-1][0].month) == (today.year, today.month) and not done:
         bars = bars[:-1]                                         # drop the unfinished month
     return bars
+
+def solve_flip(cl, state):
+    """Exact month-end close that flips the confirmed state (MACD hist is linear in the last close).
+    cl = completed monthly closes + the unfinished month's latest close. Returns None if no positive close flips it,
+    or (for a sell) if MACD would be <= 0 at that price (rule needs MACD > 0)."""
+    if state not in ('above', 'below') or len(cl) < 40: return None
+    def ms(c):
+        m, s = macd(cl[:-1] + [c]); return m[-1], m[-1] - s[-1]
+    a = ms(0.0)[1]; b = (ms(100.0)[1] - a) / 100.0
+    den = b + TH_PCT if state == 'above' else b - TH_PCT
+    if den <= 0: return None
+    f = -a / den
+    if f <= 0: return None
+    if state == 'above' and ms(f)[0] <= 0: return None
+    return f
+
+def flip_view(cl, state, price, vol, days_left):
+    """dist = move needed to flip (+ = still has to move, <= 0 = already past); odds = rough random-walk chance."""
+    f = solve_flip(cl, state)
+    if f is None: return None
+    if state == 'above':
+        dist = price / f - 1; odds = 1 - odds_close_above(price, f, vol, days_left)
+    else:
+        dist = f / price - 1; odds = odds_close_above(price, f, vol, days_left)
+    return {'flip': round(f, 2), 'kind': 'SELL' if state == 'above' else 'BUY', 'dist': round(dist, 4), 'odds': round(odds, 3),
+            'near': dist <= NEAR_PCT}
 
 def holiday_catchup(last_bar, daily, today):
     """Audit fix 2026-12-24: if the month's last weekday was a market holiday (e.g. Memorial Day May 31 2027), the
@@ -107,6 +136,8 @@ def presend_check(rows, html, new, nb, es, eb):
     for lst, label in ((new, 'SELL'), (nb, 'BUY')):
         for r in lst:
             if r['ticker'] not in html.split('</h2>')[0]: probs.append(f"{label} {r['ticker']} not in headline")
+    for r in rows:
+        if r.get('flip') and f"<b>{r['flip']['flip']:.2f}</b>" not in html: probs.append(f"{r['ticker']} flip price missing from email")
     if 'Track record' not in html: probs.append('track record missing')
     if 'month complete' in html and any(r.get('live') for r in rows): probs.append('live column inconsistent')
     if probs: raise SystemExit('PRESEND CHECK FAILED: ' + '; '.join(probs))
@@ -157,6 +188,11 @@ if __name__ == '__main__':
                 live = {'date': str(pb[-1][0]), 'close': round(pcl[-1], 2), 'macd': round(pmm[-1], 3), 'signal': round(pss[-1], 3), 'hist': round(pmm[-1] - pss[-1], 3)}
             elif (today.year, today.month) != (bars[-1][0].year, bars[-1][0].month) and pb[-1][0].month == today.month:
                 raise ValueError('live month missing although current-month data exists')   # guard against the 2026-12-18 regression
+            flip = None
+            if live:
+                c_done = [c for _, c in bars]; st0 = hyst(c_done, *macd(c_done))[0]
+                left = _weekdays_left(daily[-1][0], lambda x: (x.year, x.month) == (daily[-1][0].year, daily[-1][0].month))
+                flip = flip_view(c_done + [daily[-1][1]], st0, daily[-1][1], daily_vol([c for _, c in daily]), left)
             if (today - daily[-1][0]).days > 5: raise ValueError(f"stale data: last close {daily[-1][0]}")
             for (a0, x0), (a1, x1) in zip(daily[-260:], daily[-259:]):
                 if abs(x1 / x0 - 1) > 0.25: raise ValueError(f"suspicious one-day move {a0}->{a1} {x0:.2f}->{x1:.2f} (split not adjusted?)")
@@ -176,7 +212,7 @@ if __name__ == '__main__':
             rows.append({'ticker': t, 'month_end': str(bars[-1][0]), 'close': round(cl[-1], 2), 'macd': round(m[-1], 3),
                          'signal': round(s[-1], 3), 'hist': round(m[-1] - s[-1], 3),
                          'state': st_, 'raw_side': 'below' if m[-1] < s[-1] else 'above', 'new_sell': last == len(m) - 1 and cur_ok, 'new_buy': lb == len(m) - 1 and cur_ok,
-                         'last_buy': str(bars[lb][0]) if lb is not None else None, 'months_since_buy': (len(m) - 1 - lb) if lb is not None else None, 'live': live, 'early': early, 
+                         'last_buy': str(bars[lb][0]) if lb is not None else None, 'months_since_buy': (len(m) - 1 - lb) if lb is not None else None, 'live': live, 'early': early, 'flip': flip, 
                          'last_sell': str(bars[last][0]) if last is not None else None,
                          'months_since_sell': (len(m) - 1 - last) if last is not None else None})
         except Exception as e:
@@ -202,6 +238,12 @@ if __name__ == '__main__':
         if not L: return 'month complete'
         flip = live_verdict(r)
         return f"{L['date']}: close {L['close']:.2f}, MACD {L['macd']:+.2f} / signal {L['signal']:+.2f} ({L['hist']:+.2f}) — {flip}"
+    def flipcell(r):
+        F = r.get('flip')
+        if not F: return 'no flip possible this month' if r.get('live') else '—'
+        pos = 'already past it' if F['dist'] <= 0 else f"needs a {F['dist']:.1%} {'drop' if F['kind'] == 'SELL' else 'rise'}"
+        return (f"{F['kind']} confirms if month closes {'at/below' if F['kind'] == 'SELL' else 'at/above'} "
+                f"<b>{F['flip']:.2f}</b> ({pos}; rough odds {F['odds']:.0%})")
     def status(r):
         if r['new_buy']: return '🟢 BUY — crossed above this month'
         if r['new_sell']: return '🔴 SELL — crossed below this month (MACD above 0)'
@@ -209,7 +251,7 @@ if __name__ == '__main__':
     body = ''.join('<tr' + (" style='background:#fde2e2'" if r['new_sell'] else (" style='background:#e2f5e6'" if r['new_buy'] else '')) + '>' + td('<b>' + r['ticker'] + '</b>')
                    + td(r['month_end']) + td(f"{r['close']:.2f}") + td(f"{r['macd']:+.2f}") + td(f"{r['signal']:+.2f}")
                    + td(f"{r['hist']:+.2f}") + td(status(r))
-                   + td(f"{r['last_sell']} ({r['months_since_sell']} mo ago)" if r['last_sell'] else 'none') + td(f"{r['last_buy']} ({r['months_since_buy']} mo ago)" if r['last_buy'] else 'none') + td(livecell(r)) + '</tr>' for r in rows)
+                   + td(f"{r['last_sell']} ({r['months_since_sell']} mo ago)" if r['last_sell'] else 'none') + td(f"{r['last_buy']} ({r['months_since_buy']} mo ago)" if r['last_buy'] else 'none') + td(livecell(r)) + td(flipcell(r)) + '</tr>' for r in rows)
     parts = ([f"🔴 SELL: {', '.join(r['ticker'] for r in new)}"] if new else []) + ([f"🟢 BUY: {', '.join(r['ticker'] for r in nb)}"] if nb else [])
     parts += ([f"⚠️ EARLY WARNING sell (not confirmed): {', '.join(r['ticker'] for r in es)}"] if es else []) + ([f"⚠️ EARLY WARNING buy (not confirmed): {', '.join(r['ticker'] for r in eb)}"] if eb else [])
     ws = [r['ticker'] for r in rows if r.get('live') and 'CONFIRM SELL' in live_verdict(r)]
@@ -217,9 +259,9 @@ if __name__ == '__main__':
     pend = ''.join(f" · if the month closed today: {k} {', '.join(v)} (not final)" for k, v in (('SELL', ws), ('BUY', wb)) if v)
     head = (f"<h2>Monthly MACD alert — {' · '.join(parts)}</h2>" if parts else f"<h2>Monthly MACD check — no new confirmed signals{pend}</h2>")
     html = (head + f"<p>Rule: on a completed month-end close, the MACD (12, 26, 9) line crosses below its signal line while the MACD line is above 0. BUY = MACD line crosses above its signal line. "
-            f"Run {today}; signals use the latest COMPLETED month. The last column shows the current unfinished month (what TradingView shows on its last bar); it can change until month-end. EARLY WARNING = the unfinished month crossed the signal line today (by at least 0.25% of the price); it is confirmed only if it still holds at the month-end close. A cross counts only when the MACD clears its signal line by at least 0.25% of the price (scale-free; filters hairline flip-flops). Trend (10-month average) and 20-month-average confirmation filters were tested 2003-2017 and 2018-today and rejected: they made sell signals worse.</p>"
+            f"Run {today}; signals use the latest COMPLETED month. FLIP PRICE = the exact month-end close at which the confirmed state flips (MACD is a straight-line function of the month's close, so this is solved exactly); odds are a rough random-walk estimate using the ETF's own 60-day volatility. Backtest 2018-today: when the price was past the flip price on any day of the month, the signal confirmed at month-end 62% of the time (89 of 89 confirmed signals were flagged this way, median 19 trading days early); odds of 80%+ ten trading days before month-end came true 95-98% of the time. The 'This month so far' column shows the current unfinished month (what TradingView shows on its last bar); it can change until month-end. EARLY WARNING = the unfinished month crossed the signal line today (by at least 0.25% of the price); it is confirmed only if it still holds at the month-end close. A cross counts only when the MACD clears its signal line by at least 0.25% of the price (scale-free; filters hairline flip-flops). Trend (10-month average) and 20-month-average confirmation filters were tested 2003-2017 and 2018-today and rejected: they made sell signals worse.</p>"
             "<table border=1 cellpadding=5 style='border-collapse:collapse'><tr><th>ETF</th><th>Month end</th><th>Close</th><th>MACD</th>"
-            "<th>Signal</th><th>Histogram</th><th>Status</th><th>Last sell signal</th><th>Last buy signal</th><th>This month so far (NOT final)</th></tr>" + body + "</table>"
+            "<th>Signal</th><th>Histogram</th><th>Status</th><th>Last sell signal</th><th>Last buy signal</th><th>This month so far (NOT final)</th><th>Flip price: month-end close that confirms (exact)</th></tr>" + body + "</table>"
             + track_html + (f"<p>Data problems: {'; '.join(errors)}</p>" if errors else '')
             + "<p>Backtested 2003-2017 and 2018-today (see track record): the BUY signal beat a random month in both periods; the SELL signal had only a small edge at 6 months and none at 12 months. A monthly MACD cross is a lagging signal. Information only, not investment advice.</p>")
     print(presend_check(rows, html, new, nb, es, eb))

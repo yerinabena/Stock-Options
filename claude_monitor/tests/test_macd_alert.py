@@ -65,3 +65,14 @@ def test_none_state_handled():
     import macd_alert as M
     assert M.state_label({'state': None}).startswith('no confirmed state')
     assert M.live_verdict({'state': None, 'live': {'close': 100, 'macd': 1, 'hist': -5}}) == 'no confirmed state yet'
+
+def test_solve_flip_is_exact():
+    import macd_alert as M
+    import math
+    cl = [100 * 1.02 ** i * (1 + 0.05 * math.sin(i / 3)) for i in range(120)]   # trending + cycles -> a confirmed state exists
+    st = M.hyst(cl[:-1], *M.macd(cl[:-1]))[0]
+    f = M.solve_flip(cl, st)
+    assert f is not None
+    m, s = M.macd(cl[:-1] + [f]); h = m[-1] - s[-1]
+    k = M.TH_PCT * f
+    assert abs(h + k) < 1e-9 if st == 'above' else abs(h - k) < 1e-9
