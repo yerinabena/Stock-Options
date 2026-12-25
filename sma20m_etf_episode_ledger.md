@@ -1,22 +1,22 @@
 # 20-month SMA episode ledger — 10 ETFs (saved artifact)
 
-Generated 2026-12-18; window 2018-01-01 to date. Month-end closes derived from the validated Yahoo daily series. Post-recovery anchor = latest VERIFIED 50m recovery per ETF (de-noise
+Generated 2026-12-25; window 2018-01-01 to date. Month-end closes derived from the validated Yahoo daily series. Post-recovery anchor = latest VERIFIED 50m recovery per ETF (de-noise
 rule applied; noise episodes excluded; ongoing episodes block).
 
 ## Current 20-month status (with rule check: price above 20m/50m/200m, 20m above 50m, both above 200m)
 
 Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Fri 2026-12-18 | 89.01 | 82.75 | +7.57% | 78.68 | yes | yes | yes | 57.26 | yes | yes | yes
-RSP | Fri 2026-12-18 | 215.23 | 197.94 | +8.74% | 174.69 | yes | yes | yes | 109.51 | yes | yes | yes
-SOXX | Fri 2026-12-18 | 148.03 | 124.28 | +19.11% | 86.71 | yes | yes | yes | 35.42 | yes | yes | yes
-QQQ | Fri 2026-12-18 | 675.75 | 629.33 | +7.38% | 494.73 | yes | yes | yes | 237.32 | yes | yes | yes
-ACWI | Fri 2026-12-18 | 149.00 | 143.85 | +3.58% | 119.54 | yes | yes | yes | 78.35 | yes | yes | yes
-VTI | Fri 2026-12-18 | 359.34 | 339.05 | +5.98% | 280.94 | yes | yes | yes | 162.50 | yes | yes | yes
-XLK | Fri 2026-12-18 | 167.71 | 152.18 | +10.21% | 117.09 | yes | yes | yes | 53.15 | yes | yes | yes
-SPYM | Fri 2026-12-18 | 85.42 | 80.99 | +5.46% | 66.83 | yes | yes | yes | 37.85 | yes | yes | yes
-XLV | Fri 2026-12-18 | 178.02 | 152.85 | +16.47% | 144.68 | yes | yes | yes | 92.07 | yes | yes | yes
-XLI | Fri 2026-12-18 | 166.11 | 161.86 | +2.62% | 134.32 | yes | yes | yes | 79.76 | yes | yes | yes
+XLP | Thu 2026-12-24 | 89.01 | 82.75 | +7.57% | 78.68 | yes | yes | yes | 57.26 | yes | yes | yes
+RSP | Thu 2026-12-24 | 217.85 | 197.94 | +10.06% | 174.69 | yes | yes | yes | 109.51 | yes | yes | yes
+SOXX | Thu 2026-12-24 | 141.76 | 124.28 | +14.07% | 86.71 | yes | yes | yes | 35.42 | yes | yes | yes
+QQQ | Thu 2026-12-24 | 680.84 | 629.33 | +8.19% | 494.73 | yes | yes | yes | 237.32 | yes | yes | yes
+ACWI | Thu 2026-12-24 | 151.95 | 143.85 | +5.63% | 119.54 | yes | yes | yes | 78.35 | yes | yes | yes
+VTI | Thu 2026-12-24 | 364.72 | 339.05 | +7.57% | 280.94 | yes | yes | yes | 162.50 | yes | yes | yes
+XLK | Thu 2026-12-24 | 167.56 | 152.18 | +10.11% | 117.09 | yes | yes | yes | 53.15 | yes | yes | yes
+SPYM | Thu 2026-12-24 | 87.07 | 80.99 | +7.50% | 66.83 | yes | yes | yes | 37.85 | yes | yes | yes
+XLV | Thu 2026-12-24 | 181.48 | 152.85 | +18.73% | 144.68 | yes | yes | yes | 92.07 | yes | yes | yes
+XLI | Thu 2026-12-24 | 169.66 | 161.86 | +4.82% | 134.32 | yes | yes | yes | 79.76 | yes | yes | yes
 
 ## Removed from analysis — FAILED the pass rule (price above 20m > 50m > 200m + last 2 monthly bars green)
 
@@ -24,16 +24,16 @@ Pass rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of 
 
 Ticker | As of | Close | 20m SMA | 50m SMA | 200m SMA | Price vs stack | Last 2 bars | Verdict
 --- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Fri 2026-12-18 | 89.01 | 82.75 | 78.68 | 57.26 | above all 3 | — | PASS
-RSP | Fri 2026-12-18 | 215.23 | 197.94 | 174.69 | 109.51 | above all 3 | — | PASS
-SOXX | Fri 2026-12-18 | 148.03 | 124.28 | 86.71 | 35.42 | above all 3 | — | PASS
-QQQ | Fri 2026-12-18 | 675.75 | 629.33 | 494.73 | 237.32 | above all 3 | — | PASS
-ACWI | Fri 2026-12-18 | 149.00 | 143.85 | 119.54 | 78.35 | above all 3 | — | PASS
-VTI | Fri 2026-12-18 | 359.34 | 339.05 | 280.94 | 162.50 | above all 3 | — | PASS
-XLK | Fri 2026-12-18 | 167.71 | 152.18 | 117.09 | 53.15 | above all 3 | — | PASS
-SPYM | Fri 2026-12-18 | 85.42 | 80.99 | 66.83 | 37.85 | above all 3 | — | PASS
-XLV | Fri 2026-12-18 | 178.02 | 152.85 | 144.68 | 92.07 | above all 3 | — | PASS
-XLI | Fri 2026-12-18 | 166.11 | 161.86 | 134.32 | 79.76 | above all 3 | — | PASS
+XLP | Thu 2026-12-24 | 89.01 | 82.75 | 78.68 | 57.26 | above all 3 | — | PASS
+RSP | Thu 2026-12-24 | 217.85 | 197.94 | 174.69 | 109.51 | above all 3 | — | PASS
+SOXX | Thu 2026-12-24 | 141.76 | 124.28 | 86.71 | 35.42 | above all 3 | — | PASS
+QQQ | Thu 2026-12-24 | 680.84 | 629.33 | 494.73 | 237.32 | above all 3 | — | PASS
+ACWI | Thu 2026-12-24 | 151.95 | 143.85 | 119.54 | 78.35 | above all 3 | — | PASS
+VTI | Thu 2026-12-24 | 364.72 | 339.05 | 280.94 | 162.50 | above all 3 | — | PASS
+XLK | Thu 2026-12-24 | 167.56 | 152.18 | 117.09 | 53.15 | above all 3 | — | PASS
+SPYM | Thu 2026-12-24 | 87.07 | 80.99 | 66.83 | 37.85 | above all 3 | — | PASS
+XLV | Thu 2026-12-24 | 181.48 | 152.85 | 144.68 | 92.07 | above all 3 | — | PASS
+XLI | Thu 2026-12-24 | 169.66 | 161.86 | 134.32 | 79.76 | above all 3 | — | PASS
 
 Passing (included in all consolidated tables): XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI.
 
@@ -126,16 +126,16 @@ Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month a
 
 Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Fri 2026-12-18 | 89.01 | 82.75 | +7.57% | 78.68 | yes | yes | yes | 57.26 | yes | yes | yes
-RSP | Fri 2026-12-18 | 215.23 | 197.94 | +8.74% | 174.69 | yes | yes | yes | 109.51 | yes | yes | yes
-SOXX | Fri 2026-12-18 | 148.03 | 124.28 | +19.11% | 86.71 | yes | yes | yes | 35.42 | yes | yes | yes
-QQQ | Fri 2026-12-18 | 675.75 | 629.33 | +7.38% | 494.73 | yes | yes | yes | 237.32 | yes | yes | yes
-ACWI | Fri 2026-12-18 | 149.00 | 143.85 | +3.58% | 119.54 | yes | yes | yes | 78.35 | yes | yes | yes
-VTI | Fri 2026-12-18 | 359.34 | 339.05 | +5.98% | 280.94 | yes | yes | yes | 162.50 | yes | yes | yes
-XLK | Fri 2026-12-18 | 167.71 | 152.18 | +10.21% | 117.09 | yes | yes | yes | 53.15 | yes | yes | yes
-SPYM | Fri 2026-12-18 | 85.42 | 80.99 | +5.46% | 66.83 | yes | yes | yes | 37.85 | yes | yes | yes
-XLV | Fri 2026-12-18 | 178.02 | 152.85 | +16.47% | 144.68 | yes | yes | yes | 92.07 | yes | yes | yes
-XLI | Fri 2026-12-18 | 166.11 | 161.86 | +2.62% | 134.32 | yes | yes | yes | 79.76 | yes | yes | yes
+XLP | Thu 2026-12-24 | 89.01 | 82.75 | +7.57% | 78.68 | yes | yes | yes | 57.26 | yes | yes | yes
+RSP | Thu 2026-12-24 | 217.85 | 197.94 | +10.06% | 174.69 | yes | yes | yes | 109.51 | yes | yes | yes
+SOXX | Thu 2026-12-24 | 141.76 | 124.28 | +14.07% | 86.71 | yes | yes | yes | 35.42 | yes | yes | yes
+QQQ | Thu 2026-12-24 | 680.84 | 629.33 | +8.19% | 494.73 | yes | yes | yes | 237.32 | yes | yes | yes
+ACWI | Thu 2026-12-24 | 151.95 | 143.85 | +5.63% | 119.54 | yes | yes | yes | 78.35 | yes | yes | yes
+VTI | Thu 2026-12-24 | 364.72 | 339.05 | +7.57% | 280.94 | yes | yes | yes | 162.50 | yes | yes | yes
+XLK | Thu 2026-12-24 | 167.56 | 152.18 | +10.11% | 117.09 | yes | yes | yes | 53.15 | yes | yes | yes
+SPYM | Thu 2026-12-24 | 87.07 | 80.99 | +7.50% | 66.83 | yes | yes | yes | 37.85 | yes | yes | yes
+XLV | Thu 2026-12-24 | 181.48 | 152.85 | +18.73% | 144.68 | yes | yes | yes | 92.07 | yes | yes | yes
+XLI | Thu 2026-12-24 | 169.66 | 161.86 | +4.82% | 134.32 | yes | yes | yes | 79.76 | yes | yes | yes
 
 Rule check: all ETFs with sufficient history hold price above the 20m, 50m and 200m SMAs, with the 20m SMA above the 50m SMA and both the 20m and 50m SMAs above the 200m SMA.
 
