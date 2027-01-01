@@ -1,6 +1,6 @@
 # 50-month SMA episode ledger — saved artifact
 
-Generated 2026-12-25; window 2018-01-01 to 2026-12-25.
+Generated 2027-01-01; window 2018-01-01 to 2027-01-01.
 Primary focus per instruction: the 50-month SMA episode ledger, saved on every run.
 Alert rule: depth <= -1% OR below for 2+ month-end closes, AND calendar span >= 60 days (completed-months SMA convention,
 verified against TradingView screenshots to <= 0.06%). Windows: full 2018-01-01
@@ -10,16 +10,16 @@ to date, plus dedicated 2023-01-01, 2024-01-01 and a rolling 2026-11-29 (no end 
 
 Ticker | As of | Close | 50m SMA (completed) | Gap now | 20m SMA | Price>20m | Price>50m | 50m<20m | 200m SMA | Price>200m | 20m>200m | 50m>200m
 --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Thu 2026-12-24 | 89.01 | 78.68 | +13.12% | 82.75 | yes | yes | yes | 57.26 | yes | yes | yes
-RSP | Thu 2026-12-24 | 217.85 | 174.69 | +24.71% | 197.94 | yes | yes | yes | 109.51 | yes | yes | yes
-SOXX | Thu 2026-12-24 | 141.76 | 86.71 | +63.48% | 124.28 | yes | yes | yes | 35.42 | yes | yes | yes
-QQQ | Thu 2026-12-24 | 680.84 | 494.73 | +37.62% | 629.33 | yes | yes | yes | 237.32 | yes | yes | yes
-ACWI | Thu 2026-12-24 | 151.95 | 119.54 | +27.11% | 143.85 | yes | yes | yes | 78.35 | yes | yes | yes
-VTI | Thu 2026-12-24 | 364.72 | 280.94 | +29.82% | 339.05 | yes | yes | yes | 162.50 | yes | yes | yes
-XLK | Thu 2026-12-24 | 167.56 | 117.09 | +43.10% | 152.18 | yes | yes | yes | 53.15 | yes | yes | yes
-SPYM | Thu 2026-12-24 | 87.07 | 66.83 | +30.28% | 80.99 | yes | yes | yes | 37.85 | yes | yes | yes
-XLV | Thu 2026-12-24 | 181.48 | 144.68 | +25.43% | 152.85 | yes | yes | yes | 92.07 | yes | yes | yes
-XLI | Thu 2026-12-24 | 169.66 | 134.32 | +26.31% | 161.86 | yes | yes | yes | 79.76 | yes | yes | yes
+XLP | Thu 2026-12-31 | 87.88 | 78.68 | +11.69% | 82.75 | yes | yes | yes | 57.26 | yes | yes | yes
+RSP | Thu 2026-12-31 | 213.32 | 174.69 | +22.11% | 197.94 | yes | yes | yes | 109.51 | yes | yes | yes
+SOXX | Thu 2026-12-31 | 135.67 | 86.71 | +56.46% | 124.28 | yes | yes | yes | 35.42 | yes | yes | yes
+QQQ | Thu 2026-12-31 | 662.52 | 494.73 | +33.92% | 629.33 | yes | yes | yes | 237.32 | yes | yes | yes
+ACWI | Thu 2026-12-31 | 148.71 | 119.54 | +24.40% | 143.85 | yes | yes | yes | 78.35 | yes | yes | yes
+VTI | Thu 2026-12-31 | 356.39 | 280.94 | +26.85% | 339.05 | yes | yes | yes | 162.50 | yes | yes | yes
+XLK | Thu 2026-12-31 | 162.99 | 117.09 | +39.20% | 152.18 | yes | yes | yes | 53.15 | yes | yes | yes
+SPYM | Thu 2026-12-31 | 85.07 | 66.83 | +27.29% | 80.99 | yes | yes | yes | 37.85 | yes | yes | yes
+XLV | Thu 2026-12-31 | 179.66 | 144.68 | +24.17% | 152.85 | yes | yes | yes | 92.07 | yes | yes | yes
+XLI | Thu 2026-12-31 | 165.39 | 134.32 | +23.13% | 161.86 | yes | yes | yes | 79.76 | yes | yes | yes
 
 ## XLP — Consumer Staples Select Sector SPDR Fund
 
@@ -45,7 +45,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +0.55%
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +12.66% on Thu 2026-12-24 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +11.26% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
@@ -71,7 +71,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +8.68%
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +23.60% on Thu 2026-12-24 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +21.09% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## SOXX — iShares Semiconductor ETF
 
@@ -95,7 +95,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +7.92%
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +59.04% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +52.95% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## QQQ — Invesco QQQ Trust
 
@@ -119,7 +119,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +23.75
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +33.03% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +31.87% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## ACWI — iShares MSCI ACWI ETF
 
@@ -145,7 +145,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +13.12
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +25.66% on Thu 2026-12-24 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +23.04% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## VTI — Vanguard Total Stock Market ETF
 
@@ -169,7 +169,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +17.00
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +28.26% on Thu 2026-12-24 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +25.40% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## XLK — Technology Select Sector SPDR Fund
 
@@ -193,7 +193,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +20.62
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +38.22% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +36.88% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## SPYM — SPDR Portfolio S&P 500 ETF
 
@@ -217,7 +217,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +19.13
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +28.68% on Thu 2026-12-24 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +25.80% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## XLV — Health Care Select Sector SPDR Fund
 
@@ -247,7 +247,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: -4.21%
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +24.59% on Thu 2026-12-24 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +23.37% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## XLI — Industrial Select Sector SPDR Fund
 
@@ -273,7 +273,7 @@ _Closest approach of any month-end close to the 50m SMA since 2024-01-01: +19.58
 
 No month-end close slid below the 50m SMA on or after 2026-11-29.
 
-_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +24.29% on Mon 2026-11-30 — a positive gap means the close stayed above the line._
+_Closest approach of any month-end close to the 50m SMA since 2026-11-29: +21.84% on Thu 2026-12-31 — a positive gap means the close stayed above the line._
 
 ## All 10 ETFs — consolidated 50-month SMA episode ledger (2018-01-01 to date)
 
@@ -292,4 +292,4 @@ Window opens Sun 2026-11-29 and never closes; the first month-end captured is Mo
 
 Ticker | # | Slid below | Close | 50m SMA | Gap | Months | Span | Recovered | Deepest | Cross-source
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-No 50-month SMA episode has begun on or after 2026-11-29. All 10 ETFs closed above their 50-month SMA; tightest current margin +13.12%. This table fills automatically the moment any month-end close crosses below.
+No 50-month SMA episode has begun on or after 2026-11-29. All 10 ETFs closed above their 50-month SMA; tightest current margin +11.69%. This table fills automatically the moment any month-end close crosses below.

@@ -1,6 +1,6 @@
 # 20-month SMA episode ledger — 10 ETFs (post-50m-recovery, rolling)
 
-Window: 2018-01-01 to 2026-12-25. Same episode format and
+Window: 2018-01-01 to 2027-01-01. Same episode format and
 de-noise rule as the 50-month ETF ledger and the 20-month stock ledger.
 Crossing = month-end close falls below its 20-month SMA after being at or
 above it the prior month-end. Monthly de-noise rule: depth <= -1% OR below
@@ -16,10 +16,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## XLP — Consumer Staples Select Sector SPDR Fund
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 336 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 338 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: XLP: 50m episodes since 2018-01-01 = 4 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2018-06-29; 20m ledger counted from Fri 2018-06-29
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
@@ -33,10 +32,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## RSP — Invesco S&P 500 Equal Weight ETF
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 284 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 286 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: RSP: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 4 verified alert(s)
@@ -51,10 +49,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## SOXX — iShares Semiconductor ETF
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 305 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 307 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: SOXX: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
@@ -68,10 +65,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## QQQ — Invesco QQQ Trust
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 333 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 335 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: QQQ: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s)
@@ -83,10 +79,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## ACWI — iShares MSCI ACWI ETF
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 225 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 227 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: ACWI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Wed 2022-11-30; 20m ledger counted from Wed 2022-11-30
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
@@ -100,10 +95,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## VTI — Vanguard Total Stock Market ETF
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 306 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 308 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: VTI: 50m episodes since 2018-01-01 = 2 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s)
@@ -115,10 +109,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## XLK — Technology Select Sector SPDR Fund
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 336 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 338 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: XLK: 50m episodes since 2018-01-01 = 0 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s)
@@ -130,10 +123,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## SPYM — SPDR Portfolio S&P 500 ETF
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 253 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 255 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: SPYM: 50m episodes since 2018-01-01 = 1 (0 verified after de-noise, 0 ongoing); last verified 50m recovery = never breached (full window from start); 20m ledger counted from Mon 2018-01-01
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 1 verified alert(s)
@@ -145,10 +137,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## XLV — Health Care Select Sector SPDR Fund
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-10-01 -> 2016-11-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 336 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 338 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: XLV: 50m episodes since 2018-01-01 = 1 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2025-08-29; 20m ledger counted from Fri 2025-08-29
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
@@ -162,10 +153,9 @@ anchor; ETFs never breached their 50m SMA keep the full window from
 ## XLI — Industrial Select Sector SPDR Fund
 
 - audit: month-end series: 1 calendar gaps > 45d (e.g. 2016-11-01 -> 2016-12-30)
-- autopsy: yahoo monthly series has 1 extra bar(s) in already-seen months (e.g. 2026-12) — not one bar per month; excluded in favour of daily-derived month-ends
-- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/121 bars deviate > 0.5%
-- drift-guard: 335 sealed baseline bars, 0 alarm(s)
-- cross-source coverage: 2021-12-27 to 2026-12-24
+- autopsy: yahoo monthly vs daily-derived month-end overlap: 0/120 bars deviate > 0.5%
+- drift-guard: 337 sealed baseline bars, 0 alarm(s)
+- cross-source coverage: 2021-12-31 to 2026-12-31
 - 50m recovery anchor: XLI: 50m episodes since 2018-01-01 = 2 (1 verified after de-noise, 0 ongoing); last verified 50m recovery = Fri 2020-07-31; 20m ledger counted from Fri 2020-07-31
 
 ### 20-month SMA episode ledger 2018-01-01 to date: 3 verified alert(s)
@@ -182,16 +172,16 @@ Pass rule: the PRICE must be ABOVE the 20-month, 50-month and 200-month SMAs of 
 
 Ticker | As of | Close | 20m SMA | 50m SMA | 200m SMA | Price vs stack | Last 2 bars | Verdict
 --- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Thu 2026-12-24 | 89.01 | 82.75 | 78.68 | 57.26 | above all 3 | — | PASS
-RSP | Thu 2026-12-24 | 217.85 | 197.94 | 174.69 | 109.51 | above all 3 | — | PASS
-SOXX | Thu 2026-12-24 | 141.76 | 124.28 | 86.71 | 35.42 | above all 3 | — | PASS
-QQQ | Thu 2026-12-24 | 680.84 | 629.33 | 494.73 | 237.32 | above all 3 | — | PASS
-ACWI | Thu 2026-12-24 | 151.95 | 143.85 | 119.54 | 78.35 | above all 3 | — | PASS
-VTI | Thu 2026-12-24 | 364.72 | 339.05 | 280.94 | 162.50 | above all 3 | — | PASS
-XLK | Thu 2026-12-24 | 167.56 | 152.18 | 117.09 | 53.15 | above all 3 | — | PASS
-SPYM | Thu 2026-12-24 | 87.07 | 80.99 | 66.83 | 37.85 | above all 3 | — | PASS
-XLV | Thu 2026-12-24 | 181.48 | 152.85 | 144.68 | 92.07 | above all 3 | — | PASS
-XLI | Thu 2026-12-24 | 169.66 | 161.86 | 134.32 | 79.76 | above all 3 | — | PASS
+XLP | Thu 2026-12-31 | 87.88 | 82.75 | 78.68 | 57.26 | above all 3 | — | PASS
+RSP | Thu 2026-12-31 | 213.32 | 197.94 | 174.69 | 109.51 | above all 3 | — | PASS
+SOXX | Thu 2026-12-31 | 135.67 | 124.28 | 86.71 | 35.42 | above all 3 | — | PASS
+QQQ | Thu 2026-12-31 | 662.52 | 629.33 | 494.73 | 237.32 | above all 3 | — | PASS
+ACWI | Thu 2026-12-31 | 148.71 | 143.85 | 119.54 | 78.35 | above all 3 | — | PASS
+VTI | Thu 2026-12-31 | 356.39 | 339.05 | 280.94 | 162.50 | above all 3 | — | PASS
+XLK | Thu 2026-12-31 | 162.99 | 152.18 | 117.09 | 53.15 | above all 3 | — | PASS
+SPYM | Thu 2026-12-31 | 85.07 | 80.99 | 66.83 | 37.85 | above all 3 | — | PASS
+XLV | Thu 2026-12-31 | 179.66 | 152.85 | 144.68 | 92.07 | above all 3 | — | PASS
+XLI | Thu 2026-12-31 | 165.39 | 161.86 | 134.32 | 79.76 | above all 3 | — | PASS
 
 Passing (included in all consolidated tables): XLP, RSP, SOXX, QQQ, ACWI, VTI, XLK, SPYM, XLV, XLI.
 
@@ -271,16 +261,16 @@ Rule check per ticker: price must be ABOVE all three of the 20-month, 50-month a
 
 Ticker | As of | Close | 20m SMA | Gap now | 50m SMA | Price>20m | Price>50m | 20m>50m | 200m SMA | Price>200m | 20m>200m | 50m>200m
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-XLP | Thu 2026-12-24 | 89.01 | 82.75 | +7.57% | 78.68 | yes | yes | yes | 57.26 | yes | yes | yes
-RSP | Thu 2026-12-24 | 217.85 | 197.94 | +10.06% | 174.69 | yes | yes | yes | 109.51 | yes | yes | yes
-SOXX | Thu 2026-12-24 | 141.76 | 124.28 | +14.07% | 86.71 | yes | yes | yes | 35.42 | yes | yes | yes
-QQQ | Thu 2026-12-24 | 680.84 | 629.33 | +8.19% | 494.73 | yes | yes | yes | 237.32 | yes | yes | yes
-ACWI | Thu 2026-12-24 | 151.95 | 143.85 | +5.63% | 119.54 | yes | yes | yes | 78.35 | yes | yes | yes
-VTI | Thu 2026-12-24 | 364.72 | 339.05 | +7.57% | 280.94 | yes | yes | yes | 162.50 | yes | yes | yes
-XLK | Thu 2026-12-24 | 167.56 | 152.18 | +10.11% | 117.09 | yes | yes | yes | 53.15 | yes | yes | yes
-SPYM | Thu 2026-12-24 | 87.07 | 80.99 | +7.50% | 66.83 | yes | yes | yes | 37.85 | yes | yes | yes
-XLV | Thu 2026-12-24 | 181.48 | 152.85 | +18.73% | 144.68 | yes | yes | yes | 92.07 | yes | yes | yes
-XLI | Thu 2026-12-24 | 169.66 | 161.86 | +4.82% | 134.32 | yes | yes | yes | 79.76 | yes | yes | yes
+XLP | Thu 2026-12-31 | 87.88 | 82.75 | +6.20% | 78.68 | yes | yes | yes | 57.26 | yes | yes | yes
+RSP | Thu 2026-12-31 | 213.32 | 197.94 | +7.77% | 174.69 | yes | yes | yes | 109.51 | yes | yes | yes
+SOXX | Thu 2026-12-31 | 135.67 | 124.28 | +9.17% | 86.71 | yes | yes | yes | 35.42 | yes | yes | yes
+QQQ | Thu 2026-12-31 | 662.52 | 629.33 | +5.27% | 494.73 | yes | yes | yes | 237.32 | yes | yes | yes
+ACWI | Thu 2026-12-31 | 148.71 | 143.85 | +3.38% | 119.54 | yes | yes | yes | 78.35 | yes | yes | yes
+VTI | Thu 2026-12-31 | 356.39 | 339.05 | +5.11% | 280.94 | yes | yes | yes | 162.50 | yes | yes | yes
+XLK | Thu 2026-12-31 | 162.99 | 152.18 | +7.11% | 117.09 | yes | yes | yes | 53.15 | yes | yes | yes
+SPYM | Thu 2026-12-31 | 85.07 | 80.99 | +5.03% | 66.83 | yes | yes | yes | 37.85 | yes | yes | yes
+XLV | Thu 2026-12-31 | 179.66 | 152.85 | +17.54% | 144.68 | yes | yes | yes | 92.07 | yes | yes | yes
+XLI | Thu 2026-12-31 | 165.39 | 161.86 | +2.18% | 134.32 | yes | yes | yes | 79.76 | yes | yes | yes
 
 Rule check: all ETFs with sufficient history hold price above the 20m, 50m and 200m SMAs, with the 20m SMA above the 50m SMA and both the 20m and 50m SMAs above the 200m SMA.
 
